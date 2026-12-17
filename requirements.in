@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+pydantic>=2
+sqlalchemy
+alembic
+playwright
+numpy
+pillow
+typer
+httpx
+pytest
+ruff
+mypy
