@@ -1,0 +1,448 @@
+import type { World } from "../core";
+import {
+  System,
+  type Pen,
+  sin,
+  cos,
+  PI,
+  T,
+  min,
+  max,
+  floor,
+  disk,
+  line,
+  ring,
+  text,
+} from "./system";
+
+const flags = [
+  ["FRANCE", "#002395", "#ffffff", "#ed2939"],
+  ["ITALY", "#009246", "#ffffff", "#ce2b37"],
+  ["BELGIUM", "#111111", "#fdda24", "#ef3340"],
+  ["IRELAND", "#169b62", "#ffffff", "#ff883e"],
+  ["ROMANIA", "#002b7f", "#fcd116", "#ce1126"],
+  ["MALI", "#14b53a", "#fcd116", "#ce1126"],
+];
+const house = [
+  [-173, 217],
+  [173, -81],
+  [-173, -81],
+  [0, -235],
+  [173, -81],
+  [173, 217],
+  [-173, 217],
+  [-173, -81],
+  [173, 217],
+];
+const pieces = [
+  [0, 1, 2, 4],
+  [0, 3, 4, 5],
+  [0, 1, 4, 5],
+];
+const fruits = ["APPLE", "ORANGE", "PEAR"];
+const unit = (v: number) => min(1, max(0, v));
+const ease = (v: number) => (1 - cos(PI * unit(v))) / 2;
+
+export class Puzzle extends System {
+  hideBodies = true;
+  noise: number[] = [];
+  dust: number[][] = [];
+  beat = -1;
+  constructor(w: World) {
+    super(w);
+    this.noise = Array.from({ length: Math.max(100, this.c.tiles ** 2) }, () =>
+      w.rng(),
+    );
+    if (this.kind === "gasket") {
+      let x = 0,
+        y = 0;
+      for (let i = 0; i < this.c.rings * 2000; i++) {
+        const a = (floor(w.rng() * 3) * T) / 3;
+        x = (x + 323 * sin(a)) / 2;
+        y = (y - 323 * cos(a)) / 2;
+        this.dust.push([x, y + 48]);
+      }
+    }
+    this.step();
+  }
+  get cycle() {
+    return min(0.999999, this.progress) * this.c.rounds;
+  }
+  get phase() {
+    return this.cycle % 1;
+  }
+  get pick() {
+    return floor(this.noise[0] * 10000) + floor(this.cycle);
+  }
+  step() {
+    const beat = floor(this.cycle * 8);
+    const b = this.balls[0];
+    b.x = -255 + 510 * this.phase;
+    b.y = 275;
+    if (beat !== this.beat) {
+      this.beat = beat;
+      if (this.w.tick)
+        this.cue(b, [0, 4, 7, 12, 9, 7, 4, 12][beat % 8], beat % 8 === 7);
+    }
+  }
+  paint(g: Pen, p: string[]) {
+    const k = this.kind,
+      f = this.phase,
+      q = ease((f - 0.48) * 3),
+      c = this.c,
+      m = c.tiles,
+      s = 520 / m,
+      r = c.radius;
+    this.label = "ROUND " + (1 + floor(this.cycle)) + " / " + c.rounds;
+    if (k === "one_line") {
+      const v = 8 * unit((f - 0.2) / 0.68),
+        flip = this.pick % 2 ? 1 : -1;
+      g.save();
+      g.scale(flip, 1);
+      for (let i = 0; i < 8; i++) {
+        const [x, y] = house[i],
+          [u, w] = house[i + 1],
+          t = unit(v - i);
+        line(g, x, y, u, w, "#526082", 6);
+        if (t > 0) line(g, x, y, x + (u - x) * t, y + (w - y) * t, p[0], 7);
+        if (v >= i && v < i + 1)
+          disk(g, x + (u - x) * t, y + (w - y) * t, r + 7, "white");
+      }
+      for (const [x, y] of house) disk(g, x, y, r, p[1]);
+      g.restore();
+      text(
+        g,
+        0,
+        -292,
+        v === 8 ? "8 / 8   COMPLETE" : "ONE LINE   •   NO RETRACING",
+      );
+    } else if (k === "fit") {
+      const target = this.pick % 3;
+      const piece = (i: number, x: number, y: number, col: string) => {
+        for (const cell of pieces[i]) {
+          g.fillStyle = col;
+          g.fillRect(
+            x + 40 * (cell % 3) - 58,
+            y + 40 * floor(cell / 3) - 38,
+            36,
+            36,
+          );
+        }
+      };
+      for (let i = 0; i < 3; i++) {
+        const x = (i - 1) * 188;
+        g.fillStyle = p[1] + "5c";
+        g.fillRect(x - 80, 73, 160, 137);
+        piece(i, x, 140, c.background);
+        text(g, x, 248, "ABC"[i]);
+      }
+      piece(
+        target,
+        (target - 1) * 188 * ease((f - 0.43) * 4),
+        -171 + 311 * ease((f - 0.65) * 4),
+        p[0],
+      );
+      text(g, 0, -263, f > 0.9 ? "FIT   " + "ABC"[target] : "WHICH SLOT?");
+    } else if (k === "contrast" || k === "size_trick") {
+      const shade = k === "contrast";
+      for (const sign of [-1, 1]) {
+        const x = sign * 151;
+        if (shade) {
+          g.fillStyle = sign < 0 ? "#070707" : "#fafafa";
+          g.fillRect(x - 150, -150 + sign * q * c.stroke * 1.35, 300, 300);
+        } else
+          for (let i = 0; i < c.arms; i++) {
+            const u = (T * i) / c.arms + this.t * 0.2;
+            disk(
+              g,
+              x + 108 * sin(u),
+              108 * cos(u),
+              max(1, (1 - q) * (sign > 0 ? min(41, 265 / c.arms) : 13)),
+              p[1],
+            );
+          }
+        disk(g, x, 0, 39, shade ? "#888888" : p[0]);
+      }
+      if (q > 0) {
+        if (shade) line(g, -151, 0, -151 + 302 * q, 0, "#888888", 56);
+        else
+          for (const y of [-39, 39])
+            line(g, -218, y, -218 + 436 * q, y, "white", 2);
+      }
+      text(
+        g,
+        0,
+        -265,
+        q > 0.98
+          ? "IDENTICAL"
+          : shade
+            ? "WHICH IS LIGHTER?"
+            : "WHICH IS BIGGER?",
+      );
+    } else if (k === "parallel") {
+      g.save();
+      g.beginPath();
+      g.rect(-280, -216, 560, 432);
+      g.clip();
+      const d = 432 / c.rows;
+      for (let j = 0; j < c.rows; j++)
+        for (let i = -1; i <= Math.ceil(560 / d); i++) {
+          g.fillStyle = (i + j) % 2 ? "#111627" : "#fafafa";
+          g.fillRect(
+            -280 + i * d + (j % 2) * d * 0.5 * (1 - q),
+            j * d - 216,
+            d + 0.5,
+            d,
+          );
+        }
+      for (let j = 1; j < c.rows; j++)
+        line(
+          g,
+          -280,
+          j * d - 216,
+          280,
+          j * d - 216,
+          q > 0.95 ? p[0] : "#888888",
+          3,
+        );
+      g.restore();
+      text(g, 0, -260, q > 0.95 ? "ALL PARALLEL" : "ARE THE LINES TILTED?");
+    } else if (k === "tile_count" || k === "memory") {
+      const memory = k === "memory",
+        index = this.pick % (m * m);
+      let total = 0;
+      for (let j = 0; j < m * m; j++) {
+        const x = ((j % m) + 0.5) * s - 260,
+          y = (floor(j / m) + 0.5) * s - 260,
+          lit =
+            this.noise[(j + floor(this.cycle) * 17) % (m * m)] <
+            (memory ? 0.5 : 0.24);
+        const on = memory && f > 0.42 && j === index ? !lit : lit;
+        if (on) total++;
+        g.fillStyle =
+          memory && f > 0.31 && f <= 0.42 ? "#34405a" : on ? p[0] : "#26304a";
+        g.fillRect(x - 0.42 * s, y - 0.42 * s, 0.84 * s, 0.84 * s);
+        if (!memory && on && q > j / (m * m))
+          text(g, x, y, String(total), c.background, s * 0.34);
+        if (memory && j === index && f > 0.82)
+          ring(g, x, y, s * 0.62, "#ffb051", 4);
+      }
+      text(
+        g,
+        0,
+        -293,
+        memory
+          ? f < 0.32
+            ? "REMEMBER"
+            : "WHAT CHANGED?"
+          : q === 1
+            ? total + " LIGHTS"
+            : "COUNT THE LIGHTS",
+      );
+    } else if (k === "flag") {
+      const flag = flags[this.pick % flags.length];
+      for (let j = 0; j < 3; j++) {
+        g.fillStyle = flag[j + 1];
+        g.fillRect(-264 + 176 * j, -176, 176, 352);
+      }
+      for (let i = 0; i < m; i++) {
+        const height = 352 * (1 - ease((f - 0.52 * this.noise[i]) / 0.31));
+        g.fillStyle = i % 2 ? "#253456" : "#334267";
+        g.fillRect(
+          -264 + (i * 528) / m,
+          i % 2 ? -176 : 176 - height,
+          528 / m + 0.2,
+          height,
+        );
+      }
+      text(g, 0, 230, q === 1 ? flag[0] : "NAME THE FLAG", "white", 30);
+    } else if (k === "landscape" || k === "mosaic") {
+      this.picture(g, p);
+    } else if (k === "pair") {
+      for (let j = 0; j < c.arms; j++) {
+        const a = (T * j) / c.arms + this.t * 0.3,
+          age = (f + j / c.arms) % 1,
+          col = p[j % p.length];
+        g.save();
+        g.rotate(a);
+        g.translate(185, 0);
+        const d = 100 * (1 - ease(age / 0.65));
+        if (age < 0.65)
+          for (const sign of [-1, 1]) {
+            line(
+              g,
+              d * sign,
+              d * 0.55 * sign,
+              1.25 * d * sign,
+              d * 0.55 * sign,
+              col + "66",
+              r,
+            );
+            disk(g, d * sign, d * 0.55 * sign, r + 2, col);
+          }
+        else {
+          const t = (age - 0.65) / 0.35;
+          disk(g, 0, 0, 2 * r * (1 - t), "white");
+          for (let i = 0; i < 10; i++)
+            disk(
+              g,
+              68 * t * cos((i * T) / 10),
+              68 * t * sin((i * T) / 10),
+              4 * (1 - t),
+              col,
+            );
+        }
+        g.restore();
+      }
+    } else if (k === "gasket") {
+      const n = floor(this.dust.length * unit(0.02 + this.progress * c.speed));
+      this.label = n + " POINTS";
+      g.rotate(0.12 * sin(this.a));
+      for (let i = 0; i < n; i++) {
+        const [x, y] = this.dust[i];
+        g.fillStyle = y < -28 ? p[0] : x < 0 ? p[1] : p[2];
+        g.fillRect(x, y, 2.4, 2.4);
+      }
+    } else if (k === "orrery") {
+      this.label = c.arms + " ORBITS";
+      disk(g, 0, 0, 28, "#ffce58");
+      ring(g, 0, 0, 35, "#ffcb7466", 5);
+      for (let i = 0; i < c.arms; i++) {
+        const a = (this.a * 4) / (i + 1) ** 1.3 + T * this.noise[i],
+          d = 56 + (225 * (i + 1)) / c.arms;
+        g.save();
+        g.rotate(-0.37);
+        g.strokeStyle = "#ffffff33";
+        g.lineWidth = 2;
+        g.beginPath();
+        g.ellipse(0, 0, d, d * 0.63, 0, 0, T);
+        g.stroke();
+        const x = d * cos(a),
+          y = 0.63 * d * sin(a);
+        disk(g, x, y, r + 2, p[i % p.length]);
+        disk(
+          g,
+          x + 2 * r * cos(this.a * 5 + i),
+          y + 2 * r * sin(this.a * 5 + i),
+          r * 0.34,
+          "white",
+        );
+        g.restore();
+      }
+    } else if (k === "eclipse") {
+      const x = 520 * cos(f * PI),
+        corona = Math.exp(-0.0007 * x * x);
+      for (let j = 0; j < 120; j++) {
+        const a = (T * j) / 120 + this.t * 0.1,
+          d = 162 + (18 + 102 * corona) * (0.55 + 0.45 * sin(a * c.arms));
+        line(
+          g,
+          145 * cos(a),
+          145 * sin(a),
+          d * cos(a),
+          d * sin(a),
+          "#ffb248aa",
+          4,
+        );
+      }
+      disk(g, 0, 0, 154, "#ffdf76");
+      ring(g, 0, 0, 154, "white", 4);
+      disk(g, x, 0, 151, c.background);
+    } else if (k === "snow") {
+      g.save();
+      g.rotate(0.17 * this.t);
+      for (let j = 0; j < c.arms; j++) {
+        g.rotate(T / c.arms);
+        const length = 295 * ease(f * 1.14);
+        line(g, 0, 0, 0, length, "white", 5);
+        for (let h = 1; h <= c.rings; h++) {
+          const y = (249 * h) / (c.rings + 1),
+            branch = min(94 * (1 - y / 315), max(0, (length - y) * 0.81));
+          if (!branch) continue;
+          for (const sign of [-1, 1]) {
+            line(g, 0, y, sign * branch, y + branch, p[h % p.length], 4);
+            disk(g, sign * branch, y + branch, 4, "white");
+          }
+        }
+      }
+      g.restore();
+    }
+    line(g, -255, 275, 255, 275, "#ffffff22", 3);
+    disk(g, this.balls[0].x, 275, 5, p[0]);
+  }
+  picture(g: Pen, p: string[]) {
+    const f = this.phase,
+      m = this.c.tiles,
+      s = 500 / m,
+      fruit = this.pick % 3;
+    g.save();
+    g.beginPath();
+    if (this.kind === "landscape") {
+      for (let j = 0; j < this.c.count; j++) {
+        const x = 432 * (this.noise[j] - 0.5),
+          y = 404 * (this.noise[(j + 37) % 100] - 0.5),
+          r = unit((f - (0.5 * j) / this.c.count) * 2.8) * 130;
+        g.moveTo(x + r, y);
+        g.arc(x, y, r, 0, T);
+      }
+      g.clip();
+      const sky = g.createLinearGradient(0, -240, 0, 220);
+      sky.addColorStop(0, "#6558bf");
+      sky.addColorStop(0.6, "#ff9880");
+      sky.addColorStop(1, "#242c64");
+      g.fillStyle = sky;
+      g.fillRect(-280, -240, 560, 480);
+      disk(g, 63, -78, 84, "#fff3ab");
+      for (let j = 0; j < 3; j++) {
+        g.fillStyle = ["#b45787", "#6d467f", "#19254e"][j];
+        g.beginPath();
+        g.moveTo(-280, 72);
+        for (let x = -280; x <= 280; x += 5)
+          g.lineTo(
+            x,
+            -44 +
+              j * 40 +
+              35 * sin(0.018 * x + j * 2) +
+              14 * cos(0.045 * x + 3 * j),
+          );
+        g.lineTo(280, 72);
+        g.fill();
+      }
+      for (let i = 0; i < 22; i++) {
+        const x = 63 + 23 * cos(this.t * 3 + i),
+          d = 54 - 2 * i;
+        line(g, x - d, 78 + i * 6, x + d, 78 + i * 6, "#ffe3acaa", 3);
+      }
+    } else {
+      for (let j = 0; j < m * m; j++) {
+        const x = ((j % m) + 0.5) * s - 250,
+          y = (floor(j / m) + 0.5) * s - 250;
+        const u = ease((f - this.noise[j] * 0.55) * 3.6);
+        if (!u) continue;
+        const body =
+          fruit === 0
+            ? ((Math.abs(x) - 52) / 127) ** 2 + ((y - 30) / 159) ** 2 < 1
+            : fruit === 1
+              ? x * x + (y - 25) ** 2 < 172 ** 2
+              : (x / (128 + y * 0.32)) ** 2 + ((y - 20) / 185) ** 2 < 1;
+        const leaf =
+          ((x - 66) / 70) ** 2 + ((y + 173 + x * 0.25) / 33) ** 2 < 1;
+        g.fillStyle = leaf
+          ? "#50daa0"
+          : body
+            ? x < -40 && y < 0
+              ? "#ffffffaa"
+              : ["#ff4965", "#ffab34", "#bdea6e"][fruit]
+            : "#22314b";
+        g.fillRect(
+          x - s * 0.46 + (1 - u) * (j % 2 ? 46 : -46),
+          y - s * 0.46,
+          s * 0.92 * u,
+          s * 0.92 * u,
+        );
+      }
+      text(g, 0, -280, f > 0.88 ? fruits[fruit] : "GUESS THE FRUIT", p[0], 27);
+    }
+    g.restore();
+  }
+}

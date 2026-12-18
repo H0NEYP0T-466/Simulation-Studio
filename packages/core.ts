@@ -1,3 +1,5 @@
+import { createSystem } from "./collection";
+import type { Simulation } from "./collection/system";
 import { mechanics, obstacles, type Mechanic } from "./mechanics";
 import contract from "./contract.json";
 import Ajv from "ajv";
@@ -98,6 +100,7 @@ export class World {
     this.events = [];
   }
 
+  system?: Simulation;
   mode?: Mechanic;
   pegs: Point[] = [];
   grid: number[] = [];
@@ -132,6 +135,7 @@ export class World {
       this.score = this.grid.filter((x) => !x).length;
     }
     for (let id = 0; id < c.count; id++) this.bodies.push(this.spawn(id));
+    this.system = createSystem(this);
     this.emit("start", this.bodies[0]);
   }
   spawn(id: number): Body {
@@ -202,10 +206,11 @@ export class World {
     if (this.tick >= this.c.duration * Hz) return;
     this.tick++;
     for (const b of this.bodies) {
-      if (this.tick % 6 === 0 && this.c.trails) {
+      if (this.tick % 6 === 0 && this.c.trails && !this.system?.hideBodies) {
         b.trail.push({ x: b.x, y: b.y });
         if (b.trail.length > 20) b.trail.shift();
       }
+      if (this.system) continue;
       if (this.mode) {
         this.mode.advance(this, b);
         continue;
@@ -218,6 +223,7 @@ export class World {
       b.y += b.vy / Hz;
       this.ring(b);
     }
+    this.system?.step();
     if (this.tick === this.c.duration * Hz) this.dispatch("end", -1);
   }
   advance(seconds: number) {
@@ -246,7 +252,8 @@ export function preflight(c: Scene) {
     warnings.push("No finisher • increase duration or gravity");
   if (c.template === "escape_circle" && !w.score)
     warnings.push("No escapes • widen opening");
-  if (distance < 10 * c.count) warnings.push("Low motion • increase energy");
+  if (!w.system?.hideBodies && c.template !== "loom" && distance < 10 * c.count)
+    warnings.push("Low motion • increase energy");
   return {
     winner: w.winner,
     steps: w.tick,

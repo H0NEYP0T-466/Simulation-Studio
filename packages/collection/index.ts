@@ -1,0 +1,98 @@
+import { Puzzle } from "./puzzles";
+import type { World } from "../core";
+import { Machine } from "./machines";
+import { Course, Demolition, Swarm } from "./courses";
+import { Pattern } from "./patterns";
+import { Challenge } from "./challenges";
+import type { Simulation } from "./system";
+export function createSystem(w: World): Simulation | undefined {
+  switch (w.c.template) {
+    case "one_line":
+    case "fit":
+    case "contrast":
+    case "parallel":
+    case "size_trick":
+    case "tile_count":
+    case "flag":
+    case "memory":
+    case "landscape":
+    case "mosaic":
+    case "pair":
+    case "gasket":
+    case "orrery":
+    case "eclipse":
+    case "snow":
+      return new Puzzle(w);
+    case "propeller":
+    case "planetary":
+    case "geneva":
+    case "scissor":
+    case "vice":
+    case "cross_press":
+    case "anvil":
+    case "iris":
+    case "pendulum_hammer":
+    case "shrink":
+    case "binary":
+    case "quadrupole":
+    case "repulsor":
+    case "gravity_clock":
+    case "accretion":
+    case "nested_escape":
+    case "sieve":
+    case "shutter":
+    case "chime":
+      return new Machine(w);
+    case "slalom":
+    case "duel":
+    case "switchback":
+    case "pinball":
+    case "hourglass":
+    case "multiplier":
+      return new Course(w);
+    case "brick":
+    case "heart":
+    case "diamond":
+    case "brick_orbit":
+      return new Demolition(w);
+    case "fusion":
+    case "infection":
+    case "rps":
+    case "absorb":
+      return new Swarm(w);
+    case "ellipse":
+    case "prism":
+    case "mirror":
+    case "parabola":
+    case "fountain":
+    case "fireworks":
+    case "warp":
+    case "aurora":
+    case "lorenz":
+    case "lissajous":
+    case "bloom":
+    case "loom":
+    case "helix":
+    case "bead_wave":
+    case "heart_echo":
+    case "spiral":
+    case "cascade":
+    case "music_box":
+      return new Pattern(w);
+    case "orbit_race":
+    case "lift":
+    case "sprint":
+    case "thread":
+    case "domino":
+    case "shell_game":
+    case "gold_star":
+    case "odd":
+    case "rhythm":
+    case "barcode":
+    case "blink":
+    case "breath":
+    case "vault":
+    case "alignment":
+      return new Challenge(w);
+  }
+}

@@ -1,0 +1,410 @@
+import {
+  System,
+  type Pen,
+  dt,
+  T,
+  PI,
+  sin,
+  cos,
+  abs,
+  hypot,
+  max,
+  min,
+  floor,
+  disk,
+  ring,
+  line,
+  text,
+} from "./system";
+import type { World } from "../core";
+const months = "JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split(" ");
+export class Challenge extends System {
+  slots: number[] = [];
+  swaps: number[][] = [];
+  marked: number;
+  last = -1;
+  lives: number[] = [];
+  crossing = new Set<number>();
+  constructor(w: World) {
+    super(w);
+    this.marked = floor(this.w.rng() * this.c.count);
+    this.hideBodies = [
+      "odd",
+      "domino",
+      "blink",
+      "barcode",
+      "breath",
+      "shell_game",
+      "alignment",
+    ].includes(this.kind);
+    this.slots = this.balls.map((b) => b.id);
+    for (const b of this.balls) {
+      b.vx = 0;
+      b.vy = 0;
+      b.lane = this.w.rng();
+      this.lives.push(this.c.arms);
+      if (this.kind === "thread") this.launch(b, 250);
+    }
+    for (let j = 0; j < this.c.rounds; j++) {
+      const i = floor(this.w.rng() * this.c.count),
+        other =
+          (i + 1 + floor(this.w.rng() * (this.c.count - 1))) % this.c.count;
+      this.swaps.push([i, other]);
+    }
+    if (this.kind === "odd")
+      this.marked = floor(this.w.rng() * this.c.tiles ** 2);
+    this.step();
+  }
+  get reveal() {
+    return this.progress > 0.82 || this.progress < 0.13;
+  }
+  get phase() {
+    return max(0, min(1, (this.progress - 0.13) / 0.69));
+  }
+  step() {
+    const k = this.kind,
+      c = this.c,
+      n = c.count,
+      a = this.a,
+      q = this.progress;
+    const cycles = this.phase * c.rounds,
+      turn = min(c.rounds - 1, floor(cycles));
+    const beat = floor(
+      (k === "barcode" ? a * 0.85 : k === "domino" ? a * 0.23 : q) *
+        (k === "barcode" || k === "domino" ? n : c.rounds),
+    );
+    if (this.last !== beat && this.w.tick) {
+      this.last = beat;
+      this.cue(
+        this.balls[beat % n],
+        floor(this.balls[beat % n].lane * 16),
+        true,
+      );
+    }
+    if (k === "shell_game") {
+      this.slots = this.balls.map((b) => b.id);
+      for (let j = 0; j < turn; j++) {
+        const [x, y] = this.swaps[j];
+        [this.slots[x], this.slots[y]] = [this.slots[y], this.slots[x]];
+      }
+    }
+    for (const b of this.balls) {
+      const i = b.id,
+        f = (i + 0.5) / n,
+        old = b.y;
+      if (k === "orbit_race" || k === "lift" || k === "sprint") {
+        const x = 535 * (f - 0.5),
+          v =
+            q * (0.92 + 0.36 * b.lane) +
+            0.038 * (sin(q * c.speed * 12 + i) - sin(i));
+        const progress = max(0, min(1, v));
+        if (v >= 1 && this.w.winner === undefined) {
+          this.w.winner = i;
+          this.cue(b, 24, true);
+        }
+        if (k === "orbit_race") {
+          const u = -PI / 2 + T * progress * 3,
+            r = 150 + 124 * f + 23 * cos(u * c.arms);
+          b.x = r * cos(u);
+          b.y = r * sin(u);
+        } else {
+          b.x = x;
+          b.y = (k === "sprint" ? 1 : -1) * 500 * (progress - 0.5);
+          if (k === "sprint") b.y += sin(24 * a + i) * 3;
+        }
+        b.tint = i;
+        if (this.w.winner !== undefined)
+          this.label =
+            "FIRST   " +
+            (k === "sprint" && n === 12
+              ? months[this.w.winner]
+              : "#" + (1 + this.w.winner));
+        else this.label = "FINISH   " + Math.round(q * 100) + "%";
+      } else if (k === "thread") {
+        if (b.hidden) continue;
+        b.x += b.vx * dt * c.speed;
+        b.y += b.vy * dt * c.speed;
+        if (this.contain(b)) this.cue(b);
+      } else if (k === "domino") {
+        const cols = Math.ceil(n / c.rows),
+          row = floor(i / cols);
+        b.x =
+          540 *
+          ((row % 2 ? cols - 1 - (i % cols) : i % cols) / max(1, cols - 1) -
+            0.5);
+        b.y = 500 * (row / max(1, c.rows - 1) - 0.5);
+        b.lane = min(1, max(0, (((a * 0.23) % 1) * n - i) * 0.65));
+        this.label = floor(((a * 0.23) % 1) * n) + " / " + n + " DOWN";
+      } else if (k === "gold_star") {
+        const u = T * f + cycles * 1.32,
+          r = 196 + 64 * sin(u * 3 + cycles);
+        b.x = r * cos(u);
+        b.y = r * sin(u);
+        b.tint = this.reveal && i === this.marked ? 4 : 0;
+        b.size = c.radius * (this.reveal && i === this.marked ? 1.8 : 1);
+      } else if (k === "shell_game") {
+        const [x, y] = this.swaps[turn],
+          p = (1 - cos((cycles - turn) * PI)) * 0.5,
+          sign = i === x ? 1 : i === y ? -1 : 0;
+        const position =
+          this.slots[i] + sign * (this.slots[y] - this.slots[x]) * p;
+        b.x = 544 * ((position + 0.5) / n - 0.5);
+        b.y = sign * 116 * sin(PI * p);
+        this.label =
+          q > 0.82
+            ? "CUP  " +
+              (1 +
+                Math.round(
+                  this.slots[
+                    this.swaps[turn][0] === this.marked
+                      ? y
+                      : this.swaps[turn][1] === this.marked
+                        ? x
+                        : this.marked
+                  ],
+                ))
+            : "TRACK THE GOLD";
+      } else if (k === "rhythm") {
+        b.x = 540 * (f - 0.5);
+        b.y =
+          157 -
+          328 * abs(sin(a * 3 * (i === this.marked ? 1 + 0.14 * c.spread : 1)));
+        if (b.y > 140 && old <= 140) this.cue(b, i * 3);
+        b.tint = q > 0.82 && i === this.marked ? 3 : 0;
+        this.label =
+          q > 0.82 ? "LANE " + (this.marked + 1) : "WHICH BEAT DRIFTS?";
+      } else if (k === "vault") {
+        const u =
+          -PI / 2 + T * (q - 0.72) * c.rounds * (i + 1) * (i % 2 ? 1 : -1);
+        const r = 80 + (205 * (i + 0.5)) / c.rings;
+        b.hidden = i >= c.rings;
+        b.x = min(305, r) * cos(u);
+        b.y = min(305, r) * sin(u);
+      } else {
+        b.x = 233 * sin(T * (i + 1) * (q - 0.72) * c.rounds);
+        b.y = 490 * (f - 0.5);
+        if (k === "alignment")
+          this.label = this.balls.every((p) => abs(p.x) < 34)
+            ? "LOCKED"
+            : "PAUSE AT CENTER";
+      }
+    }
+    if (k === "thread") this.cut();
+  }
+  cut() {
+    const alive = this.balls.filter((b) => !b.hidden);
+    this.label = alive.length + " REMAIN";
+    if (alive.length <= 1) {
+      if (this.w.tick % 360 === 0)
+        this.balls.forEach((b) => {
+          b.hidden = false;
+          this.lives[b.id] = this.c.arms;
+          this.launch(b, 250);
+        });
+      return;
+    }
+    const next = new Set<number>();
+    for (const b of alive) {
+      const u = (T * b.id) / this.c.count,
+        dx = 300 * cos(u) - b.x,
+        dy = 300 * sin(u) - b.y;
+      for (const o of alive) {
+        if (b === o) continue;
+        const f = max(
+          0,
+          min(
+            1,
+            ((o.x - b.x) * dx + (o.y - b.y) * dy) / (dx * dx + dy * dy || 1),
+          ),
+        );
+        if (hypot(o.x - b.x - f * dx, o.y - b.y - f * dy) > this.c.radius)
+          continue;
+        const id = b.id * 100 + o.id;
+        next.add(id);
+        if (this.crossing.has(id)) continue;
+        this.cue(o, 10, true);
+        if (--this.lives[b.id] <= 0) {
+          b.hidden = true;
+          break;
+        }
+      }
+    }
+    this.crossing = next;
+  }
+  paint(g: Pen, p: string[]) {
+    const c = this.c,
+      k = this.kind,
+      q = this.progress,
+      n = c.count,
+      a = this.a;
+    if (k === "odd") {
+      const m = c.tiles,
+        s = 556 / m;
+      for (let j = 0; j < m * m; j++) {
+        const u = 0.28 * sin(a) + (j === this.marked ? PI : 0);
+        ring(
+          g,
+          ((j % m) + 0.5 - m / 2) * s,
+          (floor(j / m) + 0.5 - m / 2) * s,
+          s * 0.31,
+          q > 0.82 && j === this.marked ? p[p.length - 1] : p[0],
+          min(c.radius, s * 0.11),
+          u + 0.47,
+          u + T - 0.47,
+        );
+      }
+      text(
+        g,
+        0,
+        306,
+        q > 0.82
+          ? "ROW " +
+              (floor(this.marked / m) + 1) +
+              "    COLUMN " +
+              ((this.marked % m) + 1)
+          : "FIND THE REVERSED RING",
+      );
+    } else if (k === "breath") {
+      const f = (1 - cos(q * T * c.rounds)) * 0.5;
+      for (let j = 0; j < c.arms; j++)
+        ring(
+          g,
+          0,
+          0,
+          108 + f * 143 + 4 * j,
+          p[j % p.length] + "82",
+          c.radius / 2,
+        );
+      text(g, 0, 0, sin(q * T * c.rounds) >= 0 ? "INHALE" : "EXHALE", p[0], 32);
+    } else if (k === "blink") {
+      const step = q * c.rounds,
+        j = floor(step),
+        f = step - j,
+        side = (j * 7 + c.seed) % 3;
+      disk(g, 0, 40, 191, p[4] ?? "#feeaca");
+      for (const dir of [-1, 1]) {
+        const on = side === 2 || side === (dir === 1 ? 1 : 0);
+        const x = dir * 75;
+        if (on && f > 0.78) line(g, x - 24, 28, x + 24, 28, "#191831", 13);
+        else {
+          disk(g, x, 28, 30, "#191831");
+          disk(g, x - 7, 20, 9, "white");
+        }
+        line(g, x, -292, x, -174, p[1] + "60", 6);
+        if (on) disk(g, x, -292 + f * 118, c.radius + 8, p[p.length - 1]);
+      }
+      ring(g, 0, 85, 49, "#191831", 10, 0.25, PI - 0.25);
+      text(g, 0, 280, "BEAT  " + min(j + 1, c.rounds) + " / " + c.rounds);
+    } else if (k === "thread") ring(g, 0, 0, 303, "#ffffff77");
+    else if (k === "orbit_race") {
+      for (let i = 0; i <= n; i++) {
+        g.beginPath();
+        for (let j = 0; j <= 180; j++) {
+          const u = (T * j) / 180,
+            r = 150 + (124 * i) / n + 23 * cos(u * c.arms);
+          g.lineTo(r * cos(u), r * sin(u));
+        }
+        g.strokeStyle = "#ffffff44";
+        g.lineWidth = 1.5;
+        g.stroke();
+      }
+      line(g, 0, -115, 0, -304, "white", 5);
+    } else if (k === "sprint" || k === "lift") {
+      const finish = k === "lift" ? -250 : 250;
+      for (let j = 0; j < 40; j++)
+        line(g, j * 14 - 280, finish, j * 14 - 274, finish, p[1], 6);
+    }
+    if (k === "vault") {
+      for (let j = 0; j < c.rings; j++) {
+        const u =
+          -PI / 2 + T * (q - 0.72) * c.rounds * (j + 1) * (j % 2 ? 1 : -1);
+        ring(
+          g,
+          0,
+          0,
+          80 + (205 * (j + 0.5)) / c.rings,
+          p[j % p.length],
+          10,
+          u + 0.15,
+          u + T - 0.15,
+        );
+      }
+      line(g, 0, -303, 0, -40, "white", 2);
+    }
+    if (k === "gold_star")
+      text(g, 0, 301, q > 0.82 ? "THERE IT IS" : "FOLLOW THE GOLD LIGHT");
+    for (const b of this.balls) {
+      const { id: i, x, y } = b,
+        col = p[i % p.length];
+      if (k === "sprint" || k === "lift") {
+        line(g, x, -249, x, 249, "#ffffff1c", min(32, 440 / n));
+        if (n <= 15)
+          text(
+            g,
+            x,
+            y + (k === "lift" ? 29 : -26),
+            k === "sprint" && n === 12 ? months[i] : String(i + 1),
+            col,
+            15,
+          );
+      } else if (k === "thread" && !b.hidden) {
+        const u = (T * i) / n;
+        for (let j = 0; j < this.lives[i]; j++)
+          line(
+            g,
+            x,
+            y,
+            300 * cos(u + j * 0.046),
+            300 * sin(u + j * 0.046),
+            col,
+            2,
+          );
+        disk(g, 300 * cos(u), 300 * sin(u), 6, col);
+      } else if (k === "shell_game") {
+        const r = min(50, 211 / n),
+          lift = this.reveal ? 88 : 0;
+        if (this.reveal && i === this.marked)
+          disk(g, x, y, c.radius + 7, "#ffda6f");
+        g.beginPath();
+        g.moveTo(x - r, y + 30 - lift);
+        g.lineTo(x - r * 0.65, y - 45 - lift);
+        g.lineTo(x + r * 0.65, y - 45 - lift);
+        g.lineTo(x + r, y + 30 - lift);
+        g.closePath();
+        g.fillStyle = p[1];
+        g.fill();
+        line(g, x - r, y + 30 - lift, x + r, y + 30 - lift, "white", 5);
+      } else if (k === "domino") {
+        const odd = floor(i / Math.ceil(n / c.rows)) % 2,
+          angle = b.lane * 1.46;
+        line(
+          g,
+          x,
+          y + 17,
+          x + (odd ? -1 : 1) * 37 * sin(angle),
+          y + 17 - 41 * cos(angle),
+          b.lane > 0.6 ? "#797a91" : col,
+          c.radius * 1.5,
+        );
+      } else if (k === "alignment") {
+        line(g, -270, y, 270, y, "#5d709466", min(38, 400 / n));
+        line(g, 0, y - 14, 0, y + 14, p[0], 5);
+        disk(g, x, y, c.radius + 3, abs(x) < 34 ? p[0] : p[p.length - 1]);
+      } else if (k === "barcode") {
+        const left = ((i + 0.5) / n - 0.5) * 552,
+          active = floor(a * 0.85 * n) % n === i;
+        line(
+          g,
+          left,
+          194,
+          left,
+          132 - b.lane * 341,
+          active ? "white" : col,
+          min(38, 394 / n),
+        );
+        if (active) disk(g, left, 230, c.radius, p[0]);
+      } else if (k === "rhythm")
+        line(g, x - 170 / n, 184, x + 170 / n, 184, col, 6);
+    }
+  }
+}

@@ -1,11 +1,14 @@
 import json
+from functools import lru_cache
 from pathlib import Path
-from typing import Literal
+from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from .collection import entries, references
+
 ROOT = Path(__file__).resolve().parents[1]
-templates = {
+templates: dict[str, tuple[str, str, str, dict[str, Any]]] = {
     "escape_circle": (
         "Orbit Break",
         "Escape",
@@ -39,15 +42,22 @@ templates = {
 }
 
 
+templates.update(entries)
+
+
 class Strict(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True, allow_inf_nan=False)
 
 
 class Scene(Strict):
     schema_version: Literal["1.0"] = "1.0"
-    template: Literal[
-        "escape_circle", "peg_race", "pendulum", "vortex", "territory"
-    ] = "escape_circle"
+    template: str = Field("escape_circle", json_schema_extra={"enum": list(templates)})
+    arms: int = Field(4, ge=2, le=12, description="Arms / repeats")
+    rounds: int = Field(4, ge=1, le=18, description="Cycles")
+    stroke: int = Field(175, ge=50, le=212, description="Travel")
+    rings: int = Field(5, ge=2, le=9, description="Layers")
+    bend: float = Field(0.8, ge=0, le=1.7, description="Curvature")
+    cooldown: float = Field(0.4, ge=0.1, le=1.5, description="Recharge time")
     version: Literal["1.0"] = "1.0"
     name: str = Field(
         "Orbit Break", min_length=1, max_length=64, pattern=r"^[^\x00-\x1f]+$"
@@ -83,17 +93,21 @@ class Scene(Strict):
 
     @model_validator(mode="after")
     def budget(self):
+        if self.template not in templates:
+            raise ValueError("Unknown template")
         if self.width * self.height > 3686400:
             raise ValueError("Maximum 3.69 megapixels")
         return self
 
 
+@lru_cache(maxsize=1)
 def registry():
     return [
         {
             "id": k,
             "name": n,
             "category": c,
+            "reference": references.get(k, ""),
             "description": d,
             "parameters": list(p),
             "defaults": Scene.model_validate(

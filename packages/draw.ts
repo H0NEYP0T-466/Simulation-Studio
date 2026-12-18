@@ -1,3 +1,4 @@
+import type { Marble } from "./collection/system";
 import { World, tau } from "./core";
 export const colors: Record<string, string[]> = {
   Aurora: ["#60fcea", "#6db0ff", "#b389ff", "#ff81cf", "#fff7a6"],
@@ -54,7 +55,10 @@ export function draw(canvas: HTMLCanvasElement, w: World) {
       circle(r * Math.cos(a + j * h), r * Math.sin(a + j * h), 5, "white");
   }
   let label = "SCORE  " + String(w.score).padStart(3, "0");
-  if (c.template === "territory") {
+  if (w.system) {
+    w.system.paint(g, P);
+    label = w.system.label || c.name;
+  } else if (c.template === "territory") {
     const cell = 600 / c.tiles;
     w.grid.forEach((v, i) => {
       g.fillStyle = P[v * 2] + "56";
@@ -111,27 +115,41 @@ export function draw(canvas: HTMLCanvasElement, w: World) {
       );
     ring(292, w.angle, w.hole, 0);
   }
-  for (const b of w.bodies) {
-    const color =
-        P[c.template === "territory" ? (b.id % 2) * 2 : b.id % P.length],
-      r = c.radius;
-    b.trail.forEach(({ x, y }, i) => {
-      g.globalAlpha = (i + 1) * 0.022;
-      circle(x, y, (r * (i + 1)) / 21, color);
-    });
-    g.globalAlpha = 1;
-    g.shadowColor = color;
-    g.shadowBlur = c.glow ? 12 * s : 0;
-    circle(b.x, b.y, r, color);
-    g.shadowBlur = 0;
-    circle(b.x - r * 0.3, b.y - r * 0.3, r * 0.32, "#ffffffbb");
-    if (c.template === "peg_race" && c.count <= 24) {
-      g.fillStyle = "#090d1b";
-      g.textAlign = "center";
-      g.font = "bold " + Math.round(r * 1.2) + "px monospace";
-      g.fillText(String(b.id + 1), b.x, b.y + r * 0.4, r * 1.55);
+  if (!w.system?.hideBodies)
+    for (const b of w.bodies as Marble[]) {
+      if (b.hidden) continue;
+      const color =
+          c.template === "gold_star" && b.tint === 4
+            ? "#ffd358"
+            : c.template === "infection"
+              ? b.tint === 3
+                ? "#ff485e"
+                : "#62afff"
+              : b.tint !== undefined
+                ? P[b.tint % P.length]
+                : P[
+                    c.template === "territory"
+                      ? (b.id % 2) * 2
+                      : b.id % P.length
+                  ],
+        r = b.size ?? c.radius;
+      b.trail.forEach(({ x, y }, i) => {
+        g.globalAlpha = (i + 1) * 0.022;
+        circle(x, y, (r * (i + 1)) / 21, color);
+      });
+      g.globalAlpha = 1;
+      g.shadowColor = color;
+      g.shadowBlur = c.glow ? 12 * s : 0;
+      circle(b.x, b.y, r, color);
+      g.shadowBlur = 0;
+      circle(b.x - r * 0.3, b.y - r * 0.3, r * 0.32, "#ffffffbb");
+      if (b.mark || (c.template === "peg_race" && c.count <= 24)) {
+        g.fillStyle = "#090d1b";
+        g.textAlign = "center";
+        g.font = "bold " + Math.round(r * 1.2) + "px monospace";
+        g.fillText(b.mark ?? String(b.id + 1), b.x, b.y + r * 0.4, r * 1.55);
+      }
     }
-  }
   if (c.sparks)
     for (const e of w.events.slice(-16)) {
       const age = (w.time - e.time) * 3;

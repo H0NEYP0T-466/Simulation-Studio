@@ -149,7 +149,7 @@ def validate(c: Scene):
 
 
 class Batch(Strict):
-    templates: list[str] = Field(min_length=1, max_length=30)
+    templates: list[str] = Field(min_length=1, max_length=150)
     seed: int = Field(42, ge=0, le=2147483000)
     count: int = Field(5, ge=1, le=200)
     ranges: dict[str, tuple[float, float]] | dict[str, list[float]] = Field(

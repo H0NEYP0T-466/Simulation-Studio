@@ -1,0 +1,423 @@
+import type { World } from "../core";
+import {
+  System,
+  type Marble,
+  type Pen,
+  dt,
+  T,
+  PI,
+  sin,
+  cos,
+  hypot,
+  max,
+  min,
+  atan2,
+  floor,
+  disk,
+  ring,
+  line,
+} from "./system";
+
+type Bar = {
+  x: number;
+  y: number;
+  u: number;
+  v: number;
+  r: number;
+  vx: number;
+  vy: number;
+  spin: number;
+  index: number;
+};
+export class Machine extends System {
+  bars: Bar[] = [];
+  active = 0;
+  wall = 305;
+  openings = 0;
+  multiplying: boolean;
+  constructor(w: World) {
+    super(w);
+    this.multiplying = ["propeller", "scissor", "vice"].includes(this.kind);
+    this.active = this.multiplying ? min(5, this.c.count) : this.c.count;
+    for (const b of this.balls) {
+      b.hidden = b.id >= this.active;
+      if (this.kind === "nested_escape") {
+        b.x *= 0.29;
+        b.y *= 0.29;
+      }
+    }
+    this.geometry();
+  }
+  geometry() {
+    const { arms: n, speed, stroke, bend } = this.c,
+      k = this.kind,
+      a = this.a,
+      t = this.t;
+    this.bars = [];
+    const bar = (
+      x: number,
+      y: number,
+      u: number,
+      v: number,
+      r: number,
+      index = 0,
+      vx = 0,
+      vy = 0,
+      spin = 0,
+    ) => this.bars.push({ x, y, u, v, r, index, vx, vy, spin });
+    const piston = (
+      angle: number,
+      phase: number,
+      index: number,
+      wide: number,
+    ) => {
+      const x = cos(angle),
+        y = sin(angle),
+        d = 255 - stroke * (1 + cos(phase)) * 0.5,
+        vel = stroke * speed * sin(phase);
+      bar(
+        x * d + y * wide,
+        y * d - x * wide,
+        x * d - y * wide,
+        y * d + x * wide,
+        16,
+        index,
+        x * vel,
+        y * vel,
+      );
+    };
+    if (k === "vice" || k === "cross_press" || k === "anvil") {
+      if (k !== "anvil") for (const d of [0, PI]) piston(d, 2 * a + PI, 0, 112);
+      if (k === "cross_press")
+        for (const d of [PI / 2, -PI / 2]) piston(d, 2 * a + PI * 1.5, 2, 112);
+      if (k === "anvil") {
+        piston(-PI / 2, 2 * a + PI, 1, 136);
+        bar(-170, 119, 170, 119, 24, 3);
+      }
+    } else if (k === "iris") {
+      for (let j = 0; j < n; j++)
+        piston((j * T) / n + 0.27 * a, 2 * a + PI, j, min(112, 400 / n));
+    } else if (k === "pendulum_hammer") {
+      const angle = 0.83 * sin(a),
+        x = 410 * sin(angle),
+        y = 410 * cos(angle) - 230;
+      bar(0, -230, x, y, 4, 1);
+      const u = 0.83 * speed * cos(a) * 410;
+      bar(x, y, x, y, 48, 3, cos(angle) * u, -sin(angle) * u);
+    } else if (k === "planetary") {
+      for (let i = 0; i < n; i++) {
+        const phase = (i * T) / n + a * 0.45,
+          x = 178 * cos(phase),
+          y = 178 * sin(phase),
+          r = min(69, 385 / n);
+        bar(x, y, x, y, r, i, -y * 0.45 * speed, x * 0.45 * speed, -speed);
+      }
+      bar(0, 0, 0, 0, 80, n, 0, 0, speed);
+    } else if (["geneva", "propeller", "scissor"].includes(k)) {
+      const f = a % 1,
+        run = min(1, f * 2.4);
+      for (let i = 0; i < n; i++) {
+        const indexed = k === "geneva";
+        const head =
+          (i * T) / n +
+          (indexed ? ((floor(a) + run * run * (3 - 2 * run)) * T) / n : a);
+        const omega = indexed
+          ? (speed * 14.4 * run * (1 - run) * T) / n
+          : speed;
+        let x = 0,
+          y = 0;
+        const parts = k === "propeller" ? 9 : 1;
+        for (let j = 1; j <= parts; j++) {
+          const r = (j * 238) / parts,
+            theta = head + (bend * j) / parts;
+          const u = r * cos(theta),
+            v = r * sin(theta);
+          bar(x, y, u, v, 9, i, 0, 0, omega);
+          x = u;
+          y = v;
+        }
+        if (k === "scissor")
+          bar(
+            0,
+            0,
+            185 * cos((i * T) / n - a),
+            185 * sin((i * T) / n - a),
+            7,
+            i + 2,
+            0,
+            0,
+            -speed,
+          );
+      }
+    } else if (k === "chime") {
+      for (let i = 0; i < n; i++) {
+        const u = (T * i) / n;
+        bar(
+          242 * cos(u),
+          242 * sin(u),
+          242 * cos(u),
+          242 * sin(u),
+          min(47, 310 / n),
+          i,
+        );
+      }
+    } else if (k === "shrink")
+      this.wall = 305 - stroke * 0.5 * (1 - cos(2 * a));
+    else if (k === "gravity_clock" || k === "accretion") return;
+    else if (k === "binary" || k === "quadrupole" || k === "repulsor") {
+      const count = k === "binary" ? 2 : k === "quadrupole" ? 4 : 1;
+      for (let i = 0; i < count; i++) {
+        const u = a + (i * T) / count,
+          x = 151 * cos(u),
+          y = 151 * sin(u);
+        bar(x, y, x, y, 19, i, -y * speed, x * speed);
+      }
+    }
+    if (t === 0) this.label = this.active + " IN PLAY";
+  }
+  split(b: Marble) {
+    if (
+      !this.multiplying ||
+      this.active >= this.c.count ||
+      this.t < (b.ready ?? 0)
+    )
+      return;
+    const child = this.balls[this.active++];
+    child.hidden = false;
+    child.x = b.x;
+    child.y = b.y;
+    child.ready = b.ready = this.t + 0.18;
+    this.launch(child, 450);
+    this.w.dispatch("spawn", child.id);
+    this.cue(b, 12, true);
+  }
+  strike(b: Marble, bar: Bar) {
+    const { x, y, u, v, r, vx, vy, spin, index } = bar;
+    const dx = u - x,
+      dy = v - y,
+      proj = max(
+        0,
+        min(1, ((b.x - x) * dx + (b.y - y) * dy) / (dx * dx + dy * dy || 1)),
+      );
+    const px = x + proj * dx,
+      py = y + proj * dy,
+      ox = b.x - px,
+      oy = b.y - py,
+      d = hypot(ox, oy),
+      size = r + this.c.radius;
+    if (d >= size || !d) return;
+    const nx = ox / d,
+      ny = oy / d;
+    b.x = px + size * nx;
+    b.y = py + size * ny;
+    if (this.bounce(b, nx, ny, (vx - py * spin) * nx + (vy + px * spin) * ny)) {
+      if (this.kind === "planetary") {
+        b.vx -= ny * spin * r * 0.44;
+        b.vy += nx * spin * r * 0.44;
+      }
+      this.split(b);
+      if (this.kind === "chime") {
+        b.tint = index;
+        this.cue(b, [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24, 26][index], true);
+      } else this.cue(b);
+    }
+  }
+  gate(i: number) {
+    const k = this.kind,
+      a = this.a,
+      amount = k === "sieve" ? this.c.arms : 1;
+    return {
+      angle:
+        k === "shutter" ? floor(a) * PI * 0.58 : a * (i % 2 ? -1 : 1) + i * 1.7,
+      radius:
+        k === "nested_escape" ? 75 + (215 * i) / max(1, this.c.rings - 1) : 292,
+      gap:
+        min(this.w.hole, (PI / amount) * 0.78) *
+        (k === "shutter" ? 0.5 + 0.5 * cos(T * a) : 1),
+      amount,
+    };
+  }
+  escape(b: Marble) {
+    const multi = this.kind === "nested_escape",
+      i = multi ? this.openings : 0;
+    const { angle, radius, gap, amount } = this.gate(i);
+    if (b.lane === 1) {
+      if (hypot(b.x, b.y) > 337 || hypot(b.x, b.y) < radius - 18) {
+        b.lane = 0;
+        b.x = 0;
+        b.y = 0;
+        this.launch(b);
+      }
+      return;
+    }
+    if (hypot(b.x, b.y) < radius - this.c.radius) return;
+    if (
+      cos((atan2(b.y, b.x) - angle) * amount) >
+      cos(max(0, gap - this.c.radius / radius) * amount)
+    ) {
+      this.cue(b, 2 * i, true);
+      if (multi) {
+        if (++this.openings === this.c.rings) {
+          this.openings = 0;
+          for (const p of this.balls) {
+            p.x = 0;
+            p.y = 0;
+            this.launch(p);
+          }
+        }
+      } else b.lane = 1;
+    } else if (this.contain(b, radius)) this.cue(b);
+  }
+  step() {
+    const k = this.kind,
+      c = this.c;
+    this.geometry();
+    for (const b of this.balls) {
+      if (b.hidden) continue;
+      if (k === "gravity_clock") {
+        const theta = (T * floor(this.a)) / c.arms;
+        b.vx += cos(theta) * c.gravity * dt;
+        b.vy += sin(theta) * c.gravity * dt;
+      }
+      if (k === "accretion") {
+        const d = hypot(b.x, b.y);
+        if (d < 32) {
+          this.cue(b, 7, true);
+          const a = T * this.w.rng();
+          b.x = 273 * cos(a);
+          b.y = 273 * sin(a);
+          b.vx = -240 * sin(a);
+          b.vy = 240 * cos(a);
+          b.trail = [];
+          continue;
+        }
+        const f = (dt * 950 * c.pull) / (d * (d + 25));
+        b.vx = b.vx * 0.998 - b.x * f;
+        b.vy = b.vy * 0.998 - b.y * f;
+      }
+      if (["binary", "quadrupole", "repulsor"].includes(k))
+        for (const o of this.bars) {
+          const dx = o.x - b.x,
+            dy = o.y - b.y,
+            d = hypot(dx, dy);
+          const polarity =
+            k === "repulsor"
+              ? -1.5 - sin(4 * this.a)
+              : k === "quadrupole" && o.index % 2
+                ? -1
+                : 1;
+          const f = (polarity * c.pull * dt * 1250) / (d * d + 1200);
+          b.vx += dx * f;
+          b.vy += dy * f;
+        }
+      this.move(
+        b,
+        [
+          "iris",
+          "gravity_clock",
+          "shrink",
+          "accretion",
+          "binary",
+          "quadrupole",
+          "repulsor",
+          "cross_press",
+        ].includes(k)
+          ? k === "cross_press"
+            ? c.gravity
+            : 0
+          : c.gravity,
+      );
+      if (["nested_escape", "sieve", "shutter"].includes(k)) {
+        this.escape(b);
+        continue;
+      }
+      for (const bar of this.bars) this.strike(b, bar);
+      if (
+        this.contain(
+          b,
+          this.wall,
+          k === "shrink" ? -c.stroke * c.speed * sin(2 * this.a) : 0,
+        )
+      )
+        this.cue(b);
+    }
+    this.label = this.multiplying
+      ? this.active + " / " + c.count + " MARBLES"
+      : this.w.score
+        ? this.w.score + " HITS"
+        : this.active + " IN PLAY";
+  }
+  paint(g: Pen, p: string[]) {
+    const k = this.kind;
+    if (["nested_escape", "sieve", "shutter"].includes(k)) {
+      for (
+        let i = this.openings;
+        i < (k === "nested_escape" ? this.c.rings : 1);
+        i++
+      ) {
+        const { angle, radius, gap, amount } = this.gate(i);
+        for (let j = 0; j < amount; j++)
+          ring(
+            g,
+            0,
+            0,
+            radius,
+            p[(i + j) % p.length],
+            5,
+            angle + (T * j) / amount + gap,
+            angle + (T * (j + 1)) / amount - gap,
+          );
+      }
+      return;
+    }
+    ring(g, 0, 0, this.wall, "#b2cae683", 3);
+    if (k === "gravity_clock")
+      for (let i = 0; i < this.c.arms; i++)
+        disk(
+          g,
+          294 * cos((T * i) / this.c.arms),
+          294 * sin((T * i) / this.c.arms),
+          8,
+          i === floor(this.a) % this.c.arms ? p[0] : "#526480",
+        );
+    if (k === "accretion") {
+      disk(g, 0, 0, 34, "black");
+      ring(g, 0, 0, 38, p[2], 6);
+      ring(g, 0, 0, 53, p[p.length - 1] + "97", 3);
+    }
+    for (const o of this.bars) {
+      const { x, y, u, v, r, index } = o,
+        col = p[index % p.length];
+      if (x === u && y === v) {
+        if (k === "planetary")
+          for (let j = 0; j < 14; j++) {
+            const a = o.spin * this.t + (j * T) / 14;
+            line(
+              g,
+              x + cos(a) * (r - 6),
+              y + sin(a) * (r - 6),
+              x + cos(a) * (r + 5),
+              y + sin(a) * (r + 5),
+              col,
+              9,
+            );
+          }
+        disk(g, x, y, r, "#141b2f");
+        ring(g, x, y, r, col, 4);
+        disk(g, x, y, r * 0.42, col + "73");
+        disk(g, x, y, 5, col);
+        if (["binary", "quadrupole", "repulsor"].includes(k))
+          for (let i = 1; i < 4; i++)
+            ring(g, x, y, 22 + i * 14 + 8 * sin(this.a * 4), col + "52", 2);
+      } else {
+        line(g, x, y, u, v, "#354159", 2 * r + 3);
+        line(g, x, y, u, v, col, r);
+      }
+    }
+    if (["propeller", "geneva", "scissor"].includes(k)) {
+      disk(g, 0, 0, 28, "#282e41");
+      ring(g, 0, 0, 23, p[0], 3);
+      disk(g, 0, 0, 8, "white");
+    }
+  }
+}

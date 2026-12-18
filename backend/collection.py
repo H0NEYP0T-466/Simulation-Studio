@@ -1,0 +1,858 @@
+"""Curated mechanics. Archive IDs refer to docs/archive/files.txt."""
+
+from typing import Any
+
+entries: dict[str, tuple[str, str, str, dict[str, Any]]] = {}
+references: dict[str, str] = {}
+
+
+def add(key: str, title: str, group: str, ref: str, description: str, **params: Any):
+    if key in entries:
+        raise ValueError(key)
+    entries[key] = (title, group, description, params)
+    references[key] = ref
+
+
+add(
+    "propeller",
+    "S-Curve Splitter",
+    "Machines",
+    "A001 · A003 · A005",
+    "A bent impeller splits marbles on contact until the chamber fills.",
+    count=80,
+    arms=2,
+    speed=1.8,
+    bend=0.85,
+    gravity=185,
+    radius=8,
+)
+add(
+    "planetary",
+    "Planetary Mill",
+    "Machines",
+    "A002 · A011 · A034",
+    "Orbiting toothed wheels transfer their tangential velocity to the swarm.",
+    count=60,
+    arms=3,
+    speed=1.2,
+    gravity=250,
+    bounce=0.94,
+)
+add(
+    "geneva",
+    "Indexed Star",
+    "Machines",
+    "A007 · A036 · A048",
+    "A star wheel steps between locked positions, throwing marbles off its spokes.",
+    count=44,
+    arms=6,
+    speed=1.6,
+    gravity=180,
+)
+add(
+    "scissor",
+    "Scissor Storm",
+    "Machines",
+    "A009 · A050 · A328",
+    "Two counter-rotating blade sets shear through a growing swarm.",
+    count=84,
+    arms=3,
+    speed=1.4,
+    gravity=280,
+)
+add(
+    "vice",
+    "Twin Pistons",
+    "Machines",
+    "B001 · B012 · B016",
+    "Opposed jaws clone balls as they close on the central seam.",
+    count=88,
+    speed=1.3,
+    stroke=190,
+    gravity=220,
+)
+add(
+    "anvil",
+    "Stamping Bed",
+    "Machines",
+    "B002 · B019 · A305",
+    "A moving platen drives a stream of marbles against a fixed anvil.",
+    count=62,
+    speed=1.5,
+    stroke=200,
+    gravity=420,
+    bounce=0.92,
+)
+add(
+    "cross_press",
+    "Cross Vice",
+    "Machines",
+    "B003 · B021",
+    "Horizontal and vertical presses fire a quarter cycle apart.",
+    count=72,
+    speed=1.1,
+    stroke=144,
+    gravity=100,
+)
+add(
+    "iris",
+    "Iris Lock",
+    "Machines",
+    "B004 · B010 · A046 · A308",
+    "Radial pistons narrow a turning polygon and release its trapped swarm.",
+    count=66,
+    arms=6,
+    speed=1.1,
+    stroke=150,
+)
+add(
+    "pendulum_hammer",
+    "Wrecking Pendulum",
+    "Machines",
+    "A010 · A178 · A314",
+    "A heavy swinging bob knocks particles across the basin.",
+    count=58,
+    speed=1.8,
+    gravity=375,
+    bounce=0.96,
+)
+add(
+    "shrink",
+    "Closing Time",
+    "Machines",
+    "A152 · A304 · A329",
+    "The boundary contracts, accelerates its contents, then springs open.",
+    count=48,
+    speed=1.25,
+    stroke=183,
+    bounce=0.96,
+)
+add(
+    "binary",
+    "Binary Slingshot",
+    "Fields",
+    "A062 · A074 · A087",
+    "Two orbiting attractors exchange passing satellites.",
+    count=64,
+    pull=100,
+    speed=0.75,
+    radius=5,
+)
+add(
+    "quadrupole",
+    "Four Poles",
+    "Fields",
+    "A063 · A085",
+    "Two attractors and two repulsors stretch the cloud across rotating axes.",
+    count=72,
+    pull=75,
+    speed=0.55,
+    radius=5,
+)
+add(
+    "repulsor",
+    "Pulse Magnet",
+    "Fields",
+    "A015 · A065 · A081",
+    "A pulsing repulsive charge sweeps the drum and kicks nearby bodies outward.",
+    count=50,
+    pull=95,
+    speed=1.6,
+    radius=6,
+)
+add(
+    "gravity_clock",
+    "Gravity Clock",
+    "Fields",
+    "A079 · A167",
+    "Gravity steps through clock positions, carrying the crowd around the rim.",
+    count=64,
+    gravity=630,
+    speed=1.4,
+    arms=8,
+    bounce=0.88,
+)
+add(
+    "accretion",
+    "Event Horizon",
+    "Fields",
+    "A061 · A067 · A150",
+    "A dissipative central well consumes orbiting dust and feeds a new outer stream.",
+    count=90,
+    pull=90,
+    radius=4,
+)
+add(
+    "nested_escape",
+    "Shell Break",
+    "Escape",
+    "B032 · B037 · B067 · A037 remake",
+    "Each successful passage shatters one shared rotating shell.",
+    count=4,
+    rings=7,
+    speed=1.5,
+    gap=66,
+    gravity=155,
+)
+add(
+    "sieve",
+    "Four Way Sieve",
+    "Escape",
+    "B041 · B052 · B059",
+    "Rotating apertures open simultaneously around the drum.",
+    count=42,
+    arms=4,
+    speed=1.3,
+    gap=40,
+    gravity=285,
+)
+add(
+    "shutter",
+    "Blink Gate",
+    "Escape",
+    "B033 · B034 · B046 · A156 remake-v2",
+    "An indexed gate breathes shut between short escape windows.",
+    count=22,
+    speed=1.7,
+    gap=94,
+    gravity=220,
+)
+add(
+    "slalom",
+    "Sliding Staircase",
+    "Courses",
+    "B074 · A100",
+    "Drop through a stack of shifting slots. Each crossing rings a note.",
+    count=9,
+    rows=6,
+    gap=106,
+    gravity=620,
+    speed=1.7,
+)
+add(
+    "duel",
+    "Tower Duel",
+    "Courses",
+    "B079 · A106",
+    "Independent sliding gates stall two teams racing to the bottom.",
+    count=6,
+    rows=5,
+    gap=88,
+    gravity=540,
+    speed=1.4,
+)
+add(
+    "switchback",
+    "Switchback",
+    "Courses",
+    "A094 · A109 · A116",
+    "Marbles roll down alternating inclined shelves and spill off their tips.",
+    count=24,
+    rows=6,
+    gravity=680,
+    bounce=0.76,
+    radius=8,
+)
+add(
+    "pinball",
+    "Pinball Bloom",
+    "Courses",
+    "A101 · A113 · B068",
+    "Shifting bumpers launch falling marbles through a staggered field.",
+    count=28,
+    rows=6,
+    speed=2,
+    gravity=555,
+)
+add(
+    "hourglass",
+    "Hourglass",
+    "Courses",
+    "A217 · A235 · A246 remake-v2",
+    "Twin slopes funnel falling beads through a narrow throat.",
+    count=86,
+    gravity=480,
+    gap=54,
+    bounce=0.78,
+    radius=6,
+)
+add(
+    "multiplier",
+    "Power Drop",
+    "Courses",
+    "A341–350 remake-v2",
+    "Balls multiply as they drop through successive gates. The reservoir cycles when full.",
+    count=96,
+    rows=6,
+    gravity=445,
+    radius=6,
+)
+add(
+    "cascade",
+    "Harp Steps",
+    "Sound",
+    "A272 · A282 · A293 · A115 remake-v2",
+    "Moving hammers strike staggered bars in a pentatonic cascade.",
+    count=13,
+    speed=1.2,
+    spread=0.72,
+)
+add(
+    "music_box",
+    "Pin Drum",
+    "Sound",
+    "A172 studio · A299",
+    "A rotating pin cylinder plucks tuned keys as pins cross the comb.",
+    count=24,
+    arms=8,
+    speed=1.5,
+)
+add(
+    "chime",
+    "Crystal Bells",
+    "Sound",
+    "A271 · A277 · A288",
+    "Balls strike a circular bank of bells. Each bell carries its own pitch.",
+    count=6,
+    arms=8,
+    gravity=104,
+    bounce=1.0,
+)
+add(
+    "brick",
+    "Rainbow Break",
+    "Demolition",
+    "B070 · A185 · A048 arcade",
+    "Each brick releases another ball into the clearing sky.",
+    count=64,
+    tiles=14,
+    speed=1.45,
+    radius=6,
+)
+add(
+    "heart",
+    "Heartbreaker",
+    "Demolition",
+    "B071 · A109 remake-v2",
+    "Break a pixel heart one strike at a time. Its fragments join the attack.",
+    count=74,
+    tiles=15,
+    speed=1.5,
+    radius=6,
+)
+add(
+    "diamond",
+    "Double Impact",
+    "Demolition",
+    "B078 · A039 remake",
+    "Crack each diamond tile first, then hit it again to release a new ball.",
+    count=58,
+    tiles=13,
+    speed=2.3,
+    radius=7,
+)
+add(
+    "brick_orbit",
+    "Core Breach",
+    "Demolition",
+    "B076 · B080 · A188",
+    "Clear concentric shields from the inside out with ricocheting shards.",
+    count=42,
+    rings=4,
+    speed=1.9,
+    radius=6,
+)
+add(
+    "infection",
+    "Patient Zero",
+    "Competition",
+    "B069 · B075",
+    "A single red carrier spreads through contact with a recharge delay.",
+    count=85,
+    speed=1.25,
+    cooldown=0.45,
+)
+add(
+    "rps",
+    "Three Kingdoms",
+    "Competition",
+    "A321–330 remake-v2",
+    "Three factions convert opponents on contact. Palette color one beats two, two beats three and three beats one.",
+    count=90,
+    speed=1.2,
+    cooldown=0.28,
+)
+add(
+    "fusion",
+    "Pair Reactor",
+    "Fusion",
+    "A121 · A129 · B271–280",
+    "Equal ranks fuse into larger numbered orbs. Fresh drops replenish the flask.",
+    count=18,
+    gravity=520,
+    bounce=0.83,
+    radius=12,
+)
+add(
+    "absorb",
+    "Mass Collector",
+    "Fusion",
+    "A124 · A134 · A149",
+    "A roaming collector absorbs smaller particles and resets at critical mass.",
+    count=55,
+    speed=1.5,
+    radius=7,
+)
+add(
+    "ellipse",
+    "Twin Foci",
+    "Optics",
+    "B061 · A201 remake-v2",
+    "Rays leaving one focus of an ellipse converge at the opposite focus.",
+    count=60,
+    speed=1.4,
+    spread=0.76,
+    radius=4,
+)
+add(
+    "parabola",
+    "Solar Furnace",
+    "Optics",
+    "B063 · B084 · B086",
+    "A parabolic dish concentrates parallel rays at its focus.",
+    count=55,
+    speed=1.4,
+    radius=4,
+)
+add(
+    "prism",
+    "Prism Fan",
+    "Optics",
+    "A013 · A261 · A123 studio",
+    "A narrow beam separates into a fan of spectral paths at the exit face.",
+    count=42,
+    speed=1.6,
+    spread=0.8,
+    radius=4,
+)
+add(
+    "mirror",
+    "Mirror Vault",
+    "Optics",
+    "A253 · A343 · A359",
+    "Reflect a ray through repeated mirrored sectors of a circular vault.",
+    count=3,
+    arms=6,
+    speed=1.4,
+    radius=5,
+)
+add(
+    "fountain",
+    "Spark Fountain",
+    "Particles",
+    "A219 · A250 · A252",
+    "A swivelling nozzle launches ballistic arcs under gravity.",
+    count=80,
+    gravity=535,
+    speed=2.1,
+    radius=5,
+)
+add(
+    "fireworks",
+    "Supernova",
+    "Particles",
+    "A246 · A269 · A360",
+    "A compact burst expands into a falling crown, then reignites at a new location.",
+    count=94,
+    gravity=155,
+    speed=1.2,
+    radius=5,
+)
+add(
+    "warp",
+    "Warp Tunnel",
+    "Particles",
+    "A262 · A305 remake-v2",
+    "Perspective accelerates stars from a vanishing point to the edge.",
+    count=95,
+    speed=1.3,
+    radius=4,
+)
+add(
+    "aurora",
+    "Aurora Tide",
+    "Particles",
+    "A241 · A254 · A263",
+    "Interfering sine waves carry glowing threads across the stage.",
+    count=88,
+    speed=1.8,
+    arms=3,
+    radius=4,
+)
+add(
+    "lorenz",
+    "Butterfly Attractor",
+    "Geometry",
+    "A355",
+    "Integrate the Lorenz system and trace the two lobes in projection.",
+    count=36,
+    speed=1.3,
+    radius=4,
+)
+add(
+    "lissajous",
+    "Laser Harp",
+    "Geometry",
+    "A347 · A220 remake-v2",
+    "Two frequencies braid a changing knot as their phase shifts.",
+    count=56,
+    arms=3,
+    speed=1.1,
+    radius=4,
+)
+add(
+    "bloom",
+    "Petal Engine",
+    "Geometry",
+    "A352 · A095 arcade",
+    "A rolling circle traces a spinning epicycloid.",
+    count=62,
+    arms=5,
+    speed=1.1,
+    radius=5,
+)
+add(
+    "loom",
+    "Chord Loom",
+    "Geometry",
+    "A053 arcade · A067 arcade · A081 arcade",
+    "A moving multiplication table stretches chords between points on a circle.",
+    count=80,
+    speed=1.6,
+    radius=4,
+)
+add(
+    "helix",
+    "Twin Helix",
+    "Geometry",
+    "A101 remake-v2 · A286 remake-v2",
+    "Counterphased beads wind around a tilted axis with depth-dependent scale.",
+    count=80,
+    arms=3,
+    speed=1.7,
+    radius=6,
+)
+add(
+    "bead_wave",
+    "Saturn Wave",
+    "Geometry",
+    "A281–300 remake-v2",
+    "Projected rings of beads oscillate at successively higher frequencies.",
+    count=100,
+    rings=7,
+    speed=1.4,
+    radius=6,
+)
+add(
+    "heart_echo",
+    "Pulse Heart",
+    "Geometry",
+    "A262 remake-v2 · A283 remake-v2",
+    "Nested heart contours close on a circulating point in successive layers.",
+    count=64,
+    rings=8,
+    speed=1.7,
+    radius=4,
+)
+add(
+    "spiral",
+    "Spiral Chase",
+    "Geometry",
+    "A340 · A353 · A331 remake-v2",
+    "Trace an Archimedean spiral as a wave races from the hub to its rim.",
+    count=75,
+    arms=5,
+    speed=1.3,
+    radius=4,
+)
+add(
+    "orbit_race",
+    "Orbit Sprint",
+    "Race",
+    "A151 · A046 arcade · A088 arcade",
+    "Staggered runners circle an undulating track. The first finisher takes the crown.",
+    count=6,
+    arms=4,
+    speed=1.5,
+    radius=8,
+)
+add(
+    "lift",
+    "Lift Race",
+    "Race",
+    "B099 · B109 · B119 · B129",
+    "Independent elevators compete for the top floor through bursts and pauses.",
+    count=5,
+    speed=1.6,
+    radius=11,
+)
+add(
+    "sprint",
+    "Midnight Grand Prix",
+    "Race",
+    "B351–360",
+    "Twelve month markers surge down the track. Watch the leader change before the finish.",
+    count=12,
+    speed=1.8,
+    radius=12,
+)
+add(
+    "thread",
+    "Last Thread",
+    "Competition",
+    "A221–240 remake-v2 and remake-v3",
+    "Rivals sever each other’s tethers. A new round starts with the last survivor.",
+    count=6,
+    speed=1.2,
+    arms=3,
+    radius=12,
+)
+add(
+    "domino",
+    "Chain Reaction",
+    "Demolition",
+    "A181 · A143 studio · B091",
+    "A falling line of tiles races around the turns of a serpentine course.",
+    count=66,
+    rows=6,
+    speed=1.3,
+    radius=5,
+)
+add(
+    "shell_game",
+    "Double Bluff",
+    "Perception",
+    "B261–270 · A103 studio",
+    "Track a gold token through a sequence of paired cup swaps.",
+    count=4,
+    rounds=7,
+    radius=13,
+)
+add(
+    "gold_star",
+    "Hidden Star",
+    "Perception",
+    "B281–290 · A306 remake-v2",
+    "Memorize one light, then follow it through a rotating constellation.",
+    count=16,
+    rounds=5,
+    radius=9,
+)
+add(
+    "odd",
+    "Odd One Out",
+    "Perception",
+    "B100 · B110 · A131 studio · A308 remake-v2",
+    "Find the ring whose opening faces the wrong way before time runs out.",
+    tiles=9,
+    speed=1.1,
+    radius=8,
+)
+add(
+    "rhythm",
+    "Off Beat",
+    "Perception",
+    "B093 · B103 · A318 remake-v2",
+    "One bouncing beat drifts out of sync. Spot its lane before the reveal.",
+    count=4,
+    speed=1.7,
+    spread=0.65,
+    radius=14,
+)
+add(
+    "barcode",
+    "Barcode Beats",
+    "Sound",
+    "B095 · B105 · B115",
+    "Read the skyline as a sequence of notes. Bar height sets the pitch.",
+    count=23,
+    speed=1.2,
+    radius=6,
+)
+add(
+    "blink",
+    "Wink on Beat",
+    "Sound",
+    "B341–350",
+    "Incoming cues trigger left, right or paired winks on a hand-drawn face.",
+    rounds=10,
+    radius=12,
+)
+add(
+    "breath",
+    "Quiet Orbit",
+    "Focus",
+    "A301 remake-v2 · A303 remake-v2",
+    "A luminous breathing guide expands and contracts in steady cycles.",
+    rounds=2,
+    arms=9,
+    radius=6,
+)
+add(
+    "vault",
+    "Safecracker",
+    "Focus",
+    "A116 remake-v2 · A165 remake-v2",
+    "Watch three counter-rotating notches converge on the same mark.",
+    rings=3,
+    rounds=3,
+    radius=9,
+)
+add(
+    "alignment",
+    "Dead Center",
+    "Focus",
+    "A102 remake-v2 · A158 remake-v2 · A175 remake-v2",
+    "Pause when the sliding indicators all cross the highlighted band.",
+    count=4,
+    rounds=4,
+    radius=12,
+)
+
+add(
+    "one_line",
+    "One Stroke",
+    "Puzzles",
+    "B092 · B102 · A104 studio",
+    "Try drawing the house without retracing an edge. A single pen reveals the solution.",
+    rounds=2,
+    radius=9,
+)
+add(
+    "fit",
+    "Missing Piece",
+    "Puzzles",
+    "B094 · B104",
+    "Which of three silhouettes matches the falling piece? Watch it slide into the cutout.",
+    rounds=2,
+)
+add(
+    "contrast",
+    "Twin Shades",
+    "Illusions",
+    "B096 · B106",
+    "Two gray patches look different until their contrasting surroundings slide away.",
+    rounds=2,
+    stroke=160,
+)
+add(
+    "parallel",
+    "Café Wall",
+    "Illusions",
+    "B096 series · A125 studio",
+    "Offset checkerboard courses make parallel mortar lines appear to tilt. The grid realigns each cycle.",
+    rows=8,
+    rounds=2,
+)
+add(
+    "size_trick",
+    "Size Trap",
+    "Illusions",
+    "B096 series",
+    "Two equal discs sit among different sized neighbors. Watch the measuring lines appear.",
+    arms=6,
+    rounds=2,
+)
+add(
+    "tile_count",
+    "Count the Lights",
+    "Puzzles",
+    "B097 · B107 · B117",
+    "Count the lit cells before the scan reveals their numbers.",
+    tiles=8,
+    rounds=2,
+)
+add(
+    "flag",
+    "Flag Decoder",
+    "Reveal",
+    "B098 · B108 · B118",
+    "Shutters slide away from a seeded tricolor flag. Guess the country before the answer appears.",
+    tiles=12,
+    rounds=2,
+)
+add(
+    "memory",
+    "Afterimage",
+    "Puzzles",
+    "A309 remake-v2 · A310 remake-v2",
+    "Memorize the grid. Find the cell that flips during the blackout.",
+    tiles=8,
+    rounds=2,
+)
+add(
+    "landscape",
+    "Ink Horizon",
+    "Reveal",
+    "B301–310 · A157 studio",
+    "Overlapping ink drops expose a moving mountain sunset and its reflection.",
+    count=38,
+    rounds=2,
+)
+add(
+    "mosaic",
+    "Pixel Orchard",
+    "Reveal",
+    "B311–340 · A200 studio",
+    "Reassemble an original fruit illustration from sliding mosaic tiles and guess the fruit.",
+    tiles=14,
+    rounds=2,
+)
+add(
+    "pair",
+    "Spark Pairs",
+    "Particles",
+    "B291–300 · A177 studio",
+    "Twins arc toward a shared point, merge and burst into a new pair of lights.",
+    arms=8,
+    rounds=4,
+    radius=9,
+)
+add(
+    "gasket",
+    "Triangle Dust",
+    "Geometry",
+    "A159 studio",
+    "Repeatedly jump halfway toward a random vertex. Thousands of points form a triangular fractal.",
+    rings=6,
+    speed=1.4,
+)
+add(
+    "orrery",
+    "Clockwork Sky",
+    "Geometry",
+    "A198 studio · A181 studio",
+    "A nested system of moving moons traces tilted elliptical paths around a sun.",
+    arms=6,
+    speed=1.4,
+    radius=9,
+)
+add(
+    "eclipse",
+    "Totality",
+    "Focus",
+    "A107 studio",
+    "A moving lunar silhouette covers a glowing sun. The chromosphere appears at totality.",
+    arms=10,
+    rounds=2,
+)
+add(
+    "snow",
+    "Crystal Branches",
+    "Geometry",
+    "A118 studio · A186 studio",
+    "Symmetric branches grow one fork at a time as a crystal turns in the air.",
+    arms=6,
+    rings=6,
+    rounds=2,
+)
