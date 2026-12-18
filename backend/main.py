@@ -1,0 +1,419 @@
+import hashlib
+import json
+import random
+import asyncio
+import zipfile
+import tempfile
+import base64
+from typing import Annotated
+from fastapi import FastAPI, APIRouter, HTTPException, Header, Query, Request, Body
+from fastapi.responses import FileResponse, StreamingResponse, JSONResponse, Response
+from fastapi.staticfiles import StaticFiles
+from starlette.middleware.trustedhost import TrustedHostMiddleware
+from starlette.background import BackgroundTask
+from sqlalchemy import select, update, delete, func
+from .db import DATA, initialize, engine, read, projects, jobs, settings, ident
+from .schema import Scene, registry, ROOT, Field, Strict
+from .media import runtime, inspect
+from threading import BoundedSemaphore
+
+initialize()
+app = FastAPI(title="Simulation Studio", version="1.0")
+app.add_middleware(
+    TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver"]
+)
+api = APIRouter(prefix="/api/v1")
+gate = BoundedSemaphore(1)
+
+
+@app.middleware("http")
+async def local(request: Request, call_next):
+    h = request.headers
+    if h.get("origin") and h["origin"] != "http://" + h.get("host", ""):
+        return JSONResponse({"detail": "origin_denied"}, 403)
+    if request.method in ("POST", "PATCH", "DELETE") and (
+        not h.get("content-length", "").isdigit() or int(h["content-length"]) > 1000000
+    ):
+        return JSONResponse({"detail": "body_limit"}, 413)
+    return await call_next(request)
+
+
+@api.get("/health")
+def health():
+    return {"ok": True, "version": "1.0"}
+
+
+@api.get("/templates")
+def catalog():
+    return registry()
+
+
+def find(k):
+    for t in registry():
+        if t["id"] == k:
+            return t
+    raise HTTPException(404, "unknown_template")
+
+
+api.get("/templates/{k}")(find)
+
+
+@api.get("/templates/{k}/schema")
+def schema(k: str):
+    return {**Scene.model_json_schema(), "templateDefaults": find(k)["defaults"]}
+
+
+def get(t, i):
+    row = read(t, i)
+    if not row:
+        raise HTTPException(404, "not_found")
+    return dict(row)
+
+
+def listing(t, status=None, limit=100, offset=0):
+    q = select(t).order_by(t.c.created.desc())
+    if status:
+        q = q.where(t.c.status == status)
+    with engine.connect() as db:
+        return [dict(r) for r in db.execute(q.limit(limit).offset(offset)).mappings()]
+
+
+Limit = Annotated[int, Query(ge=1, le=500)]
+
+
+@api.get("/projects")
+def saved(limit: Limit = 100, offset: int = 0):
+    return listing(projects, None, limit, offset)
+
+
+@api.get("/projects/{i}")
+def project(i: str):
+    return get(projects, i)
+
+
+@api.post("/projects", status_code=201)
+def create(c: Scene):
+    i = ident()
+    with engine.begin() as db:
+        db.execute(projects.insert().values(id=i, config=c.model_dump()))
+    return project(i)
+
+
+@api.patch("/projects/{i}")
+def save(i: str, c: Scene):
+    with engine.begin() as db:
+        db.execute(
+            update(projects).where(projects.c.id == i).values(config=c.model_dump())
+        )
+    return project(i)
+
+
+@api.delete("/projects/{i}")
+def remove(i: str):
+    with engine.begin() as db:
+        db.execute(delete(projects).where(projects.c.id == i))
+    return {"id": i}
+
+
+@api.get("/settings")
+def prefs():
+    return get(settings, "defaults")["config"]
+
+
+@api.patch("/settings")
+def configure(changes: dict):
+    s = prefs() | changes
+    workers = s.pop("workers")
+    if (
+        type(workers) is not int
+        or not 1 <= workers <= 4
+        or set(s) != set(prefs()) - {"workers"}
+    ):
+        raise HTTPException(422, "invalid_settings")
+    try:
+        Scene(**s)
+    except ValueError:
+        raise HTTPException(422, "invalid_defaults")
+    with engine.begin() as db:
+        db.execute(update(settings).values(config=dict(s, workers=workers)))
+    return prefs()
+
+
+@api.post("/simulations/validate")
+def validate(c: Scene):
+    return c
+
+
+class Batch(Strict):
+    templates: list[str] = Field(min_length=1, max_length=30)
+    seed: int = Field(42, ge=0, le=2147483000)
+    count: int = Field(5, ge=1, le=200)
+    ranges: dict[str, tuple[float, float]] | dict[str, list[float]] = Field(
+        default_factory=dict
+    )
+    overrides: dict = Field(default_factory=dict)
+    exclude: list[int] = Field(default_factory=list, max_length=500)
+
+
+@api.post("/simulations/generate")
+def generate(b: Batch):
+    rng = random.Random(b.seed)
+    result = []
+    keys = [find(k) for k in b.templates]
+    for i in range(b.count):
+        seed = b.seed + i
+        if seed in b.exclude:
+            continue
+        t = keys[i % len(keys)]
+        data = {
+            **t["defaults"],
+            "seed": seed,
+            "name": t["name"] + " " + str(seed),
+            "palette": rng.choice(["Solar", "Aurora", "Sorbet", "Chrome"]),
+        }
+        try:
+            for field, pair in b.ranges.items():
+                lo, hi = pair
+                if field not in data or lo > hi or field == "seed":
+                    raise ValueError()
+                data[field] = (
+                    rng.randint(int(lo), int(hi))
+                    if type(data[field]) is int
+                    else round(rng.uniform(lo, hi), 2)
+                )
+            result.append(Scene(**(data | b.overrides)))
+        except (ValueError, OverflowError):
+            raise HTTPException(422, "invalid_generation_parameters")
+    return result
+
+
+@api.post("/simulations/preflight")
+def preflight(c: Scene):
+    with gate, runtime() as page:
+        return page.evaluate("c=>check(c)", c.model_dump())
+
+
+@api.post("/simulations/preview")
+def preview(c: Scene):
+    with gate, runtime() as page:
+        page.evaluate("c=>load(c)", c.model_dump())
+        return Response(
+            base64.b64decode(page.evaluate("n=>frame(n)", c.fps // 2)),
+            media_type="image/jpeg",
+        )
+
+
+def digest(c):
+    return hashlib.sha256(json.dumps(c, sort_keys=True).encode()).hexdigest()
+
+
+def submit(items, key):
+    ids = []
+    with engine.begin() as db:
+        db.exec_driver_sql("BEGIN IMMEDIATE")
+        if (
+            db.scalar(
+                select(func.count()).select_from(jobs).where(jobs.c.status == "queued")
+            )
+            + len(items)
+            > 1000
+        ):
+            raise HTTPException(429, "queue_full")
+        for index, c in enumerate(items):
+            data = c.model_dump()
+            k = digest([key, index]) if key else None
+            if k and (
+                old := db.execute(select(jobs).where(jobs.c.key == k))
+                .mappings()
+                .first()
+            ):
+                if old["config"] != data:
+                    raise HTTPException(409, "key_conflict")
+                ids.append(old["id"])
+                continue
+            i = ident()
+            ids.append(i)
+            db.execute(jobs.insert().values(id=i, key=k, config=data))
+    return ids
+
+
+@api.post("/render/jobs", status_code=202)
+def queue(c: Scene, idempotency_key: str | None = Header(None)):
+    return {"id": submit([c], idempotency_key)[0]}
+
+
+@api.post("/render/batch", status_code=202)
+def batch(
+    items: Annotated[list[Scene], Body(min_length=1, max_length=200)],
+    idempotency_key: str | None = Header(None),
+):
+    if len({digest(c.model_dump(exclude={"name"})) for c in items}) != len(items):
+        raise HTTPException(409, "duplicate_configuration")
+    return {"ids": submit(items, idempotency_key)}
+
+
+@api.get("/render/jobs")
+def history(status: str | None = None, limit: Limit = 100, offset: int = 0):
+    return listing(jobs, status, limit, offset)
+
+
+@api.get("/render/jobs/{i}")
+def job(i: str):
+    return get(jobs, i)
+
+
+@api.post("/render/jobs/{i}/{action}")
+def change(i: str, action: str):
+    options = {
+        "cancel": (["queued", "running", "paused"], {"status": "cancelled"}),
+        "retry": (
+            ["failed", "cancelled"],
+            {"status": "queued", "frame": 0, "elapsed": 0, "error": None},
+        ),
+        "pause": (["queued"], {"status": "paused"}),
+        "resume": (["paused"], {"status": "queued"}),
+        "boost": (["queued"], {"priority": jobs.c.priority + 1}),
+    }
+    if action not in options:
+        raise HTTPException(404, "unknown_action")
+    states, values = options[action]
+    with engine.begin() as db:
+        if not db.execute(
+            update(jobs)
+            .where(jobs.c.id == i, jobs.c.status.in_(states))
+            .values(**values)
+        ).rowcount:
+            raise HTTPException(409, "invalid_transition")
+    return job(i)
+
+
+@api.get("/stats")
+def stats():
+    with engine.connect() as db:
+        counts = dict(
+            db.execute(
+                select(jobs.c.status, func.count()).group_by(jobs.c.status)
+            ).all()
+        )
+        size, seconds, frames = db.execute(
+            select(
+                func.sum(jobs.c.size), func.sum(jobs.c.elapsed), func.sum(jobs.c.frame)
+            ).where(jobs.c.status == "completed")
+        ).one()
+        return dict(
+            counts=counts,
+            size=size or 0,
+            speed=frames / seconds if seconds else 0,
+            projects=db.scalar(select(func.count()).select_from(projects)),
+        )
+
+
+@api.get("/events")
+async def events():
+    async def stream():
+        previous = None
+        while True:
+            state = await asyncio.to_thread(lambda: history(None, 500, 0))
+            stamp = digest(
+                [(j["id"], j["status"], j["heartbeat"], j["priority"]) for j in state]
+            )
+            if stamp != previous:
+                yield "data: " + stamp + "\n\n"
+            previous = stamp
+            await asyncio.sleep(1)
+
+    return StreamingResponse(stream(), media_type="text/event-stream")
+
+
+@api.get("/content")
+def content(limit: Limit = 100, offset: int = 0):
+    return listing(jobs, "completed", limit, offset)
+
+
+@api.get("/content/{i}")
+def item(i: str):
+    j = job(i)
+    if j["status"] != "completed":
+        raise HTTPException(404, "not_ready")
+    return j
+
+
+def media(j):
+    path = DATA / j["file"]
+    if path.resolve().parent != DATA.resolve() or not path.is_file():
+        raise HTTPException(410, "media_missing")
+    return path
+
+
+@api.get("/content/{i}/download")
+def download(i: str):
+    return FileResponse(media(item(i)))
+
+
+@api.get("/content/{i}/thumbnail")
+def thumb(i: str):
+    return FileResponse(media(item(i)).with_suffix(".png"))
+
+
+@api.post("/content/{i}/quality-check")
+def check(i: str):
+    j = item(i)
+    with gate:
+        return inspect(media(j), Scene(**j["config"]))
+
+
+@api.patch("/content/{i}")
+def favorite(i: str):
+    info = item(i)["info"]
+    info["favorite"] = not info["favorite"]
+    with engine.begin() as db:
+        db.execute(update(jobs).where(jobs.c.id == i).values(info=info))
+    return info
+
+
+@api.post("/content/export")
+def pack(ids: Annotated[list[str], Body(min_length=1, max_length=100)]):
+    with tempfile.NamedTemporaryFile(dir=DATA, delete=False, suffix=".zip") as f:
+        try:
+            with zipfile.ZipFile(f, "w") as z:
+                for i in set(ids):
+                    j = item(i)
+                    path = media(j)
+                    info = j["info"]
+                    z.write(path, i + "/video" + path.suffix)
+                    z.write(path.with_suffix(".png"), i + "/thumbnail.png")
+                    for key, name in [
+                        ("config", "configuration"),
+                        ("info", "metadata"),
+                        ("report", "quality-report"),
+                    ]:
+                        z.writestr(
+                            i + "/" + name + ".json", json.dumps(j[key], indent=2)
+                        )
+                    for platform in ("youtube", "instagram", "tiktok"):
+                        z.writestr(
+                            i + "/" + platform + ".txt",
+                            "\n".join(
+                                [
+                                    info["title"],
+                                    info["description"],
+                                    " ".join(info["hashtags"]),
+                                ]
+                            ),
+                        )
+        except Exception:
+            import os
+
+            os.unlink(f.name)
+            raise
+    import os
+
+    return FileResponse(
+        f.name,
+        filename="content-pack.zip",
+        background=BackgroundTask(os.unlink, f.name),
+    )
+
+
+app.include_router(api)
+app.mount("/", StaticFiles(directory=ROOT / "dist", html=True, check_dir=False))

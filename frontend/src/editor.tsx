@@ -1,0 +1,91 @@
+import {useState,useEffect,useRef} from 'react'
+import {Play,Pause,RotateCcw,StepForward,Scan,Maximize,Undo2,Redo2,Download,Save,Clapperboard,Layers,Settings2,Volume2,ChevronDown,Dices,Activity,Palette,SlidersHorizontal,Film,PanelLeft,PanelRight} from 'lucide-react'
+import {Root as Label} from '@radix-ui/react-label'
+import {useNavigate} from 'react-router-dom'
+import {World,catalog,type Scene} from '../../packages/core'
+import contract from '../../packages/contract.json'
+import {draw,colors} from '../../packages/draw'
+import {useStudio,api,json,save,notify,client} from './state'
+import {unlock,sound} from './audio'
+type Key=keyof Scene
+const fields:Record<string,{minimum?:number;maximum?:number;description?:string;enum?:unknown[];type?:string;maxLength?:number}>=contract.schema.properties
+export function Control({field:k}:{field:Key}){
+ const {c,edit}=useStudio(),v=c[k],p=fields[k]
+ const change=(val:unknown)=>edit({[k]:val})
+ const title=p.description||k[0].toUpperCase()+k.slice(1)
+ const numeric=typeof v==='number'
+ const step=['width','height'].includes(k)?2:p.type==='integer'?1:.01
+ return <Label className="field"><span>{title}</span>
+ {p.enum?<select value={String(v)} onChange={e=>change(numeric?+e.target.value:e.target.value)}>{p.enum.map(a=><option key={String(a)}>{String(a)}</option>)}</select>:typeof v==='boolean'?<input type="checkbox" checked={v} onChange={()=>change(!v)}/>:numeric?<div className="flex items-center gap-2">{k==='seed'?<button aria-label="Randomize seed" onClick={()=>change(crypto.getRandomValues(new Uint32Array(1))[0]>>>1)}><Dices/></button>:<input aria-label={title+' slider'} type="range" value={v} min={p.minimum} max={p.maximum} step={step} onChange={e=>change(+e.target.value)}/>}<input aria-label={title} key={v} type="number" min={p.minimum} max={p.maximum} step={step} defaultValue={v} onKeyDown={e=>{if(e.key==='Enter')e.currentTarget.blur()}} onBlur={e=>{change(+e.target.value);e.target.value=String(useStudio.getState().c[k])}}/></div>:<input type={k==='background'?'color':'text'} maxLength={p.maxLength} value={v} onChange={e=>change(e.target.value)}/>}</Label>
+}
+export function Still({c}:{c:Scene}){
+ const ref=useRef<HTMLCanvasElement>(null)
+ useEffect(()=>{const w=new World(c);w.advance(.64);draw(ref.current!,w)},[c])
+ return <canvas ref={ref} width={500} height={500}/>
+}
+function Monitor(){
+ const c=useStudio(s=>s.c)
+ const [playing,play]=useState(false),[speed,rate]=useState(1),[zoom,scale]=useState(1),[safe,guides]=useState(false),[debug,toggle]=useState(false)
+ const ref=useRef<HTMLCanvasElement>(null),stage=useRef<HTMLDivElement>(null),world=useRef(new World(c)),clock=useRef(0)
+ const [time,display]=useState(0),[fps,meter]=useState(0)
+ function seek(t:number){
+ if(t<world.current.time||world.current.c!==c)world.current=new World(c)
+ clock.current=t;world.current.advance(t);draw(ref.current!,world.current);display(t)}
+ function start(){unlock();if(time>=c.duration)seek(0);play(v=>!v)}
+ useEffect(()=>{seek(0)},[c])
+ useEffect(()=>{
+ let handle=0,last=performance.now(),since=last,frames=0
+ function run(now:number){
+ const dt=Math.min(.1,(now-last)/1000);last=now
+ const w=world.current,prev=w.events.length
+ seek(Math.min(c.duration,clock.current+dt*speed))
+ if(w.events.length>prev)sound(c,w.events.at(-1)!)
+ frames++;if(now-since>500){meter(Math.round(frames*1000/(now-since)));since=now;frames=0}
+ if(clock.current>=c.duration)play(false);else handle=requestAnimationFrame(run)}
+ if(playing)handle=requestAnimationFrame(run)
+ return ()=>cancelAnimationFrame(handle)
+ },[playing,c,speed])
+ useEffect(()=>{
+ function key(e:KeyboardEvent){if((e.target as HTMLElement).closest('input,select,textarea,button'))return
+ if(e.code==='Space'){e.preventDefault();start()}
+ if(e.ctrlKey&&e.key==='z'){e.preventDefault();useStudio.getState().undo(e.shiftKey)}
+ if(e.ctrlKey&&e.key==='s'){e.preventDefault();void save()}}
+ window.addEventListener('keydown',key);return ()=>window.removeEventListener('keydown',key)})
+ return <section className="monitor">
+ <div className="tools"><span className="status"><i/>Preview</span><small>{c.width} × {c.height}</small><div className="grow"/><select aria-label="Preview zoom" value={zoom} onChange={e=>scale(+e.target.value)}><option value={1}>Fit</option><option value={.75}>75%</option><option value={1.5}>150%</option></select>
+ <button title="Safe area" aria-pressed={safe} onClick={()=>guides(!safe)}><Scan/></button><button title="Diagnostics" aria-pressed={debug} onClick={()=>toggle(!debug)}><Activity/></button><button title="Fullscreen" onClick={()=>stage.current?.requestFullscreen()}><Maximize/></button></div>
+ <div className="stage" ref={stage}><div style={{aspectRatio:c.width/c.height,transform:'scale('+zoom+')',width:'min(92cqw, '+(94*c.width/c.height)+'cqh)'}}><canvas ref={ref} width={c.width} height={c.height}/>{safe&&<div className="guide"/>}{debug&&<code>{world.current.tick} ticks · {world.current.events.length} events</code>}</div></div>
+ <div className="tools transport"><button title="Restart" onClick={()=>seek(0)}><RotateCcw/></button><button className="primary" title={playing?'Pause':'Play'} onClick={start}>{playing?<Pause/>:<Play/>}</button><button title="Step" onClick={()=>{play(false);seek(Math.min(c.duration,clock.current+1/c.fps))}}><StepForward/></button>
+ <select aria-label="Speed" value={speed} onChange={e=>rate(+e.target.value)}>{[.25,.5,1,2].map(x=><option key={x} value={x}>{x}×</option>)}</select><div className="grow"/><code>{time.toFixed(2)} / {c.duration}s</code><small>F {Math.floor(time*c.fps)} · {fps} fps</small></div>
+ <div className="track"><div className="flex justify-between">{Array.from({length:6},(_,i)=><small key={i}>{+(i*c.duration/5).toFixed(1)}s</small>)}</div>
+ <div>{world.current.events.slice(-500).map((e,i)=><b key={i} title={e.kind} style={{left:e.time/c.duration*100+'%',background:e.kind==='impact'?'#8474db':'#6be7bd'}}/>)}
+ <input aria-label="Seek" type="range" value={time} max={c.duration} step={1/c.fps} onChange={e=>seek(+e.target.value)}/></div></div>
+ </section>
+}
+export function Editor(){
+ const {c,edit,past,future,undo,dirty,open}=useStudio(),nav=useNavigate(),[left,L]=useState(true),[right,R]=useState(true)
+ const t=catalog.find(t=>t.id===c.template)!
+ const groups:[string,typeof Film,Key[]][]=[
+ ['Physics',SlidersHorizontal,['seed',...t.parameters as Key[],'radius']],
+ ['Appearance',Palette,['palette','background','trails','glow','sparks','zoom','hud','caption']],
+ ['Sound',Volume2,['audio',...(c.audio?['volume','pitch'] as Key[]:[])]],
+ ['Output',Film,['width','height','fps','duration','quality','format']]]
+ async function render(){await api('render/jobs',c);client.invalidateQueries();nav('/queue')}
+ return <div className="editor">
+ <div className="tools top"><button title="Scene panel" onClick={()=>L(!left)}><PanelLeft/></button><input aria-label="Project name" value={c.name} maxLength={64} onChange={e=>edit({name:e.target.value})}/><small>{dirty?'Local draft':'Saved'}</small><div className="grow"/><button disabled={!past.length} title="Undo" onClick={()=>undo()}><Undo2/></button><button disabled={!future.length} title="Redo" onClick={()=>undo(true)}><Redo2/></button><button title="Export JSON" onClick={()=>json(c)}><Download/></button><button onClick={save}><Save/>Save</button><button className="primary" onClick={render}><Clapperboard/>Render</button><button title="Inspector" onClick={()=>R(!right)}><PanelRight/></button></div>
+ <div className="workspace">
+ {left&&<aside><h3><Layers/>Scene</h3><div className="pad">
+ <Still c={c}/><select aria-label="Template" value={c.template} onChange={e=>open(catalog.find(t=>t.id===e.target.value)!.defaults)}>{catalog.map(x=><option key={x.id} value={x.id}>{x.name}</option>)}</select>
+ <p>{t.description}</p><h4>Layers</h4>
+ <button onClick={()=>edit({hud:!c.hud})}>{c.hud?'●':'○'} Score & timer</button>
+ <div className="row"><i/>{c.count} bodies</div>
+ <button onClick={()=>edit({trails:!c.trails})}>{c.trails?'●':'○'} Motion trails</button>
+ <div className="row"><span style={{background:c.background,width:14,height:14,border:'1px solid gray'}}/>Backdrop</div>
+ <h4>Color presets</h4>{Object.entries(colors).map(([name,list])=><button className="swatch" key={name} aria-pressed={c.palette===name} onClick={()=>edit({palette:name})}>{name}<div className="grow"/>{list.map(v=><i key={v} style={{background:v}}/>)}</button>)}
+ </div></aside>}
+ <Monitor/>
+ {right&&<aside className="right"><h3><Settings2/>Inspector</h3>
+ <div className="pad"><div className="flex gap-1">{[[1080,1920,'9:16'],[1920,1080,'16:9'],[1080,1080,'1:1'],[1080,1350,'4:5']].map(([a,b,n])=><button className="grow" key={n} aria-pressed={c.width/c.height===+a/+b} onClick={()=>edit({width:+a,height:+b})}>{n}</button>)}</div></div>
+ {groups.map(([title,Icon,keys])=><details open key={title}><summary><Icon/>{title}<ChevronDown className="ml-auto"/></summary><div className="pad">{[...new Set(keys)].map(k=><Control key={k} field={k}/>)}</div></details>)}</aside>}
+ </div></div>
+}

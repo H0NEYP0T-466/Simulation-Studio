@@ -1,0 +1,223 @@
+import os
+from pathlib import Path
+import subprocess as sp
+import json
+import wave
+import base64
+from fractions import Fraction
+import numpy as np
+from PIL import Image
+from playwright.sync_api import sync_playwright
+from contextlib import contextmanager
+from .schema import ROOT, Scene
+
+
+@contextmanager
+def runtime():
+    with sync_playwright() as p:
+        browser = p.chromium.launch(executable_path=os.getenv("STUDIO_CHROME"))
+        try:
+            page = browser.new_page()
+            page.route("**/*", lambda route: route.abort())
+            page.add_script_tag(path=ROOT / "dist/runtime.js")
+            yield page
+        finally:
+            browser.close()
+
+
+def mix(path, c, cues):
+    rate = 48000
+    signal = np.zeros(rate * c.duration, dtype=np.float32)
+    t = np.arange(rate // 3) / rate
+    prev = -1
+    for e in cues:
+        if e["time"] - prev < 0.04:
+            continue
+        prev = e["time"]
+        start = round(prev * rate)
+        phase = 2 * np.pi * e["hz"] * t
+        tone = (
+            (np.sin(phase) + 0.26 * np.sin(4.01 * phase) * np.exp(-42 * t))
+            * np.exp(-16 * t)
+            * np.minimum(t * 600, 1)
+        )
+        part = signal[start : start + len(t)]
+        part += tone[: len(part)]
+    with wave.open(str(path), "wb") as f:
+        f.setparams((1, 2, rate, 0, "NONE", ""))
+        f.writeframes(
+            (signal * (24576 * c.volume / max(1, np.abs(signal).max())))
+            .astype("<i2")
+            .tobytes()
+        )
+
+
+def output(*args):
+    return sp.check_output(args, timeout=60, stderr=sp.PIPE)
+
+
+def inspect(path: Path, c: Scene):
+    probe = json.loads(
+        output(
+            "ffprobe",
+            "-v",
+            "error",
+            "-show_streams",
+            "-show_format",
+            "-of",
+            "json",
+            path,
+        )
+    )
+    v = next(s for s in probe["streams"] if s["codec_type"] == "video")
+    duration = float(probe["format"]["duration"])
+    checks = {
+        "dimensions": (v["width"], v["height"]) == (c.width, c.height),
+        "fps": Fraction(v["avg_frame_rate"]) == c.fps,
+        "duration": abs(duration - c.duration) < 0.1,
+        "audio": any(s["codec_type"] == "audio" for s in probe["streams"]) == c.audio,
+    }
+    frames = (
+        np.frombuffer(
+            output(
+                "ffmpeg",
+                "-v",
+                "error",
+                "-xerror",
+                "-i",
+                path,
+                "-an",
+                "-vf",
+                "fps=4,scale=160:160",
+                "-pix_fmt",
+                "gray",
+                "-f",
+                "rawvideo",
+                "-",
+            ),
+            np.uint8,
+        )
+        .reshape(-1, 160, 160)
+        .astype(np.float32)
+    )
+    checks["visible"] = bool(frames.std(axis=(1, 2)).min() > 1)
+    motion = np.abs(np.diff(frames, axis=0)).mean(axis=(1, 2))
+    warnings = []
+    if (motion < 0.02).mean() > 0.3:
+        warnings.append("Repeated samples • check velocity")
+    peak = None
+    if c.audio:
+        pcm = np.frombuffer(
+            output(
+                "ffmpeg",
+                "-v",
+                "error",
+                "-xerror",
+                "-i",
+                path,
+                "-vn",
+                "-f",
+                "f32le",
+                "-",
+            ),
+            np.float32,
+        )
+        peak = float(np.max(np.abs(pcm)))
+        if peak > 1 or (c.volume and peak < 0.0001):
+            warnings.append("Check volume and clipping")
+    return dict(
+        checks=checks,
+        passed=all(checks.values()),
+        warnings=warnings,
+        seconds=duration,
+        peak=peak,
+        motion=float(motion.mean()),
+        codec=v["codec_name"],
+        fps=c.fps,
+        width=v["width"],
+        height=v["height"],
+    )
+
+
+def render(c, tmp, report):
+    mp4 = c.format == "mp4"
+    raw = tmp / ("silent." + c.format)
+    wav = tmp / "mix.wav"
+    final = tmp / ("video." + c.format)
+    with runtime() as page:
+        data = c.model_dump()
+        qa = page.evaluate("x=>check(x)", data)
+        page.evaluate("x=>load(x)", data)
+        args = [
+            "ffmpeg",
+            "-v",
+            "error",
+            "-xerror",
+            "-f",
+            "image2pipe",
+            "-framerate",
+            str(c.fps),
+            "-c:v",
+            "mjpeg",
+            "-i",
+            "pipe:0",
+            "-pix_fmt",
+            "yuv420p",
+            "-threads",
+            "2",
+            "-crf",
+            str(c.quality),
+        ]
+        args += (
+            ["-c:v", "libx264", "-preset", "veryfast"]
+            if mp4
+            else ["-c:v", "libvpx-vp9", "-b:v", "0", "-cpu-used", "5"]
+        )
+        with sp.Popen([*args, raw], stdin=sp.PIPE) as proc:
+            try:
+                for i in range(c.duration * c.fps):
+                    blob = base64.b64decode(page.evaluate("i=>frame(i)", i))
+                    assert proc.stdin
+                    proc.stdin.write(blob)
+                    report(i + 1)
+                proc.stdin.close()
+                if proc.wait(timeout=60):
+                    raise RuntimeError("Encoder failed")
+            finally:
+                if proc.poll() is None:
+                    proc.kill()
+        if c.audio:
+            mix(wav, c, page.evaluate("cues()"))
+    args = ["ffmpeg", "-v", "error", "-i", raw]
+    if c.audio:
+        args += ["-i", wav, "-c:a", "aac" if mp4 else "libopus"]
+    output(*args, "-c:v", "copy", *(["-movflags", "+faststart"] if mp4 else []), final)
+    result = inspect(final, c)
+    result["simulation"] = qa
+    if not result["passed"]:
+        raise ValueError(json.dumps(result))
+    import io
+
+    thumb = Image.open(
+        io.BytesIO(
+            output(
+                "ffmpeg",
+                "-v",
+                "error",
+                "-ss",
+                str(c.duration * 0.4),
+                "-i",
+                final,
+                "-frames:v",
+                "1",
+                "-f",
+                "image2pipe",
+                "-vcodec",
+                "png",
+                "-",
+            )
+        )
+    )
+    thumb.thumbnail((540, 960))
+    thumb.save(tmp / "thumbnail.png")
+    return final, result

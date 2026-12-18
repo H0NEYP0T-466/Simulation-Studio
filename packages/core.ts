@@ -1,0 +1,82 @@
+import contract from './contract.json'
+import Ajv from 'ajv'
+import {z} from 'zod'
+export const catalog=contract.templates
+export type Scene=typeof catalog[number]['defaults']
+const valid=new Ajv({strict:false, useDefaults:true}).compile(contract.schema)
+export const parse=(input:unknown)=>{
+ const copy=structuredClone(input)
+ z.object({schema_version:z.literal('1.0'),template:z.string()}).parse(copy)
+ if(!valid(copy))throw Error(JSON.stringify(valid.errors))
+ const c=copy as Scene
+ if(c.width*c.height>3686400)throw Error('Limit is 3.69 MP')
+ return c
+}
+export function random(seed:number){
+ return ()=>{seed=(seed+0x6D2B79F5)|0;let t=Math.imul(seed^(seed>>>15),1|seed);t=(t+Math.imul(t^(t>>>7),61|t))^t;return (t>>>0)/4294967296}
+}
+export const tau=Math.PI*2,Hz=240
+export type Point={x:number,y:number}
+export type Body=Point & {vx:number,vy:number,id:number,trail:Point[],lane:number}
+export type Cue=Point & {kind:string,time:number,hz:number,id:number}
+export function reflect(b:Body,nx:number,ny:number,e:number){
+ const dot=b.vx*nx+b.vy*ny
+ if(dot>0){b.vx-=(1+e)*dot*nx;b.vy-=(1+e)*dot*ny}
+ return dot
+}
+export class World{
+ tick=0;score=0;events:Cue[]=[];bodies:Body[]=[];rng:()=>number
+ get time(){return this.tick/Hz}
+ get angle(){return this.time*this.c.speed-.8}
+ get hole(){return this.c.gap*tau/720}
+ constructor(public c:Scene){
+ this.rng=random(c.seed)
+ for(let id=0;id<c.count;id++)this.bodies.push(this.spawn(id))
+ this.emit('start',this.bodies[0])
+ }
+ spawn(id:number):Body{
+ const a=tau*this.rng(),r=140*Math.sqrt(this.rng()),v=320+160*this.rng()
+ return {id,x:r*Math.cos(a),y:r*Math.sin(a),vx:v*Math.sin(a),vy:-v*Math.cos(a),trail:[],lane:0}
+ }
+ emit(kind:string,b:Body){
+ if(kind==='escape')this.score++
+ if(this.time-(this.events.at(-1)?.time??-1)<.045 && kind==='impact')return
+ const note=[0,3,5,7,10,12,15,17][b.id%8]+this.c.pitch
+ this.events.push({kind,id:b.id,time:this.time,x:b.x,y:b.y,hz:(kind==='escape'?440:220)*2**(note/12)})
+ if(this.events.length>15000)throw Error('Event budget exceeded')
+ }
+ ring(b:Body){
+ const c=this.c,d=Math.hypot(b.x,b.y),limit=292-c.radius
+ if(b.lane){if(d>340)Object.assign(b,this.spawn(b.id));return}
+ if(d<limit)return
+ if(Math.cos(Math.atan2(b.y,b.x)-this.angle)>Math.cos(this.hole-c.radius/292)){
+ b.lane=1;this.emit('escape',b);return
+ }
+ const nx=b.x/d,ny=b.y/d
+ b.x=nx*limit;b.y=ny*limit
+ if(reflect(b,nx,ny,c.bounce)>12)this.emit('impact',b)
+ }
+ step(){
+ this.tick++
+ for(const b of this.bodies){
+ if(this.tick%6===0&&this.c.trails){b.trail.push({x:b.x,y:b.y});if(b.trail.length>20)b.trail.shift()}
+ b.vy+=this.c.gravity/Hz
+ const scale=Math.max(1,Math.hypot(b.vx,b.vy)/900)
+ b.vx/=scale;b.vy/=scale
+ b.x+=b.vx/Hz;b.y+=b.vy/Hz
+ this.ring(b)
+ }
+ }
+ advance(seconds:number){const goal=Math.round(Hz*Math.min(seconds,this.c.duration));while(this.tick<goal)this.step()}
+}
+export function preflight(c:Scene){
+ const w=new World(c);let distance=0
+ for(let i=0;i<c.duration*Hz;i++){
+ w.step()
+ if(i%12===0)for(const b of w.bodies){
+ if(!(Math.hypot(b.x,b.y)<600 && Number.isFinite(b.vx+b.vy)))throw Error('Invalid trajectory')
+ distance+=Math.hypot(b.vx,b.vy)/20
+ }
+ }
+ return {steps:w.tick,events:w.events.length,score:w.score,distance,warnings:distance<10*c.count?['Low motion • increase energy']:[]}
+}

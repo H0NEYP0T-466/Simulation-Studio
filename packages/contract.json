@@ -1,0 +1,251 @@
+{
+  "schema": {
+    "additionalProperties": false,
+    "properties": {
+      "schema_version": {
+        "const": "1.0",
+        "default": "1.0",
+        "title": "Schema Version",
+        "type": "string"
+      },
+      "template": {
+        "const": "escape_circle",
+        "default": "escape_circle",
+        "title": "Template",
+        "type": "string"
+      },
+      "version": {
+        "const": "1.0",
+        "default": "1.0",
+        "title": "Version",
+        "type": "string"
+      },
+      "name": {
+        "default": "Orbit Break",
+        "maxLength": 64,
+        "minLength": 1,
+        "pattern": "^[^\\x00-\\x1f]+$",
+        "title": "Name",
+        "type": "string"
+      },
+      "seed": {
+        "default": 42,
+        "maximum": 2147483647,
+        "minimum": 0,
+        "title": "Seed",
+        "type": "integer"
+      },
+      "count": {
+        "default": 16,
+        "description": "Active bodies",
+        "maximum": 100,
+        "minimum": 1,
+        "title": "Count",
+        "type": "integer"
+      },
+      "radius": {
+        "default": 9,
+        "description": "Body radius",
+        "maximum": 15,
+        "minimum": 3,
+        "title": "Radius",
+        "type": "integer"
+      },
+      "gravity": {
+        "default": 240,
+        "description": "Gravity",
+        "maximum": 700,
+        "minimum": 0,
+        "title": "Gravity",
+        "type": "integer"
+      },
+      "speed": {
+        "default": 1.4,
+        "description": "Rotation speed",
+        "maximum": 4,
+        "minimum": 0.3,
+        "title": "Speed",
+        "type": "number"
+      },
+      "gap": {
+        "default": 64,
+        "description": "Opening angle",
+        "maximum": 120,
+        "minimum": 25,
+        "title": "Gap",
+        "type": "integer"
+      },
+      "bounce": {
+        "default": 0.98,
+        "description": "Restitution",
+        "maximum": 1,
+        "minimum": 0.75,
+        "title": "Bounce",
+        "type": "number"
+      },
+      "palette": {
+        "default": "Aurora",
+        "enum": [
+          "Aurora",
+          "Sorbet",
+          "Solar",
+          "Chrome"
+        ],
+        "title": "Palette",
+        "type": "string"
+      },
+      "background": {
+        "default": "#090d1b",
+        "pattern": "^#[a-fA-F0-9]{6}$",
+        "title": "Background",
+        "type": "string"
+      },
+      "trails": {
+        "default": true,
+        "title": "Trails",
+        "type": "boolean"
+      },
+      "glow": {
+        "default": true,
+        "title": "Glow",
+        "type": "boolean"
+      },
+      "sparks": {
+        "default": true,
+        "title": "Sparks",
+        "type": "boolean"
+      },
+      "hud": {
+        "default": true,
+        "title": "Hud",
+        "type": "boolean"
+      },
+      "caption": {
+        "default": "",
+        "maxLength": 40,
+        "title": "Caption",
+        "type": "string"
+      },
+      "zoom": {
+        "default": 1,
+        "maximum": 1.1,
+        "minimum": 0.6,
+        "title": "Zoom",
+        "type": "number"
+      },
+      "audio": {
+        "default": true,
+        "title": "Audio",
+        "type": "boolean"
+      },
+      "volume": {
+        "default": 0.65,
+        "maximum": 1,
+        "minimum": 0,
+        "title": "Volume",
+        "type": "number"
+      },
+      "pitch": {
+        "default": 0,
+        "maximum": 12,
+        "minimum": -12,
+        "title": "Pitch",
+        "type": "integer"
+      },
+      "width": {
+        "default": 1080,
+        "maximum": 2560,
+        "minimum": 240,
+        "multipleOf": 2,
+        "title": "Width",
+        "type": "integer"
+      },
+      "height": {
+        "default": 1920,
+        "maximum": 2560,
+        "minimum": 240,
+        "multipleOf": 2,
+        "title": "Height",
+        "type": "integer"
+      },
+      "fps": {
+        "default": 30,
+        "enum": [
+          24,
+          30,
+          60
+        ],
+        "title": "Fps",
+        "type": "integer"
+      },
+      "duration": {
+        "default": 10,
+        "maximum": 120,
+        "minimum": 1,
+        "title": "Duration",
+        "type": "integer"
+      },
+      "quality": {
+        "default": 19,
+        "maximum": 32,
+        "minimum": 14,
+        "title": "Quality",
+        "type": "integer"
+      },
+      "format": {
+        "default": "mp4",
+        "enum": [
+          "mp4",
+          "webm"
+        ],
+        "title": "Format",
+        "type": "string"
+      }
+    },
+    "title": "Scene",
+    "type": "object"
+  },
+  "templates": [
+    {
+      "id": "escape_circle",
+      "name": "Orbit Break",
+      "category": "Escape",
+      "description": "Bounce through the rotating aperture to score.",
+      "parameters": [
+        "count",
+        "speed",
+        "gap"
+      ],
+      "defaults": {
+        "schema_version": "1.0",
+        "template": "escape_circle",
+        "version": "1.0",
+        "name": "Orbit Break",
+        "seed": 42,
+        "count": 16,
+        "radius": 9,
+        "gravity": 240,
+        "speed": 1.4,
+        "gap": 64,
+        "bounce": 0.98,
+        "palette": "Aurora",
+        "background": "#090d1b",
+        "trails": true,
+        "glow": true,
+        "sparks": true,
+        "hud": true,
+        "caption": "",
+        "zoom": 1,
+        "audio": true,
+        "volume": 0.65,
+        "pitch": 0,
+        "width": 1080,
+        "height": 1920,
+        "fps": 30,
+        "duration": 10,
+        "quality": 19,
+        "format": "mp4"
+      }
+    }
+  ]
+}

@@ -8,3 +8,4 @@ storage/
 __pycache__/
 .*cache/
 test-results/
+.localenv/
