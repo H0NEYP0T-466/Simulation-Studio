@@ -1,12 +1,13 @@
 """Exercise a running worker through its local REST service."""
 
-import httpx
-import time
-import json
 import io
-import zipfile
+import json
 import os
+import time
+import zipfile
 from pathlib import Path
+
+import httpx
 
 url = os.getenv("STUDIO_URL", "http://127.0.0.1:8118") + "/api/v1/"
 client = httpx.Client(base_url=url, timeout=60)

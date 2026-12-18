@@ -1,0 +1,21 @@
+# Architecture
+
+A scene is a value. The project, local draft, queue snapshot and pack each retain a copy. Pydantic v2 validates the REST boundary. The build exports JSON Schema and resolved template recipes to packages/contract.json. Browser import checks the version and template using Zod, applies Ajv validation and defaults, and enforces the pixel budget. Prefer complete recipes from /templates. The API also accepts partial input using Scene defaults.
+
+React Router hash routes keep SPA deep links independent of API routing. Zustand manages draft, project identity and bounded undo. TanStack Query refetches on job change signals from an SSE endpoint. React Hook Form collects batch options. Native and Radix controls share Tailwind and custom styling. Canvas handles final art, PixiJS draws the optional inspection overlay in a separate pass.
+
+World advances at 240 steps per simulated second. Preview wall time controls the target tick only. Frame i uses i/fps and floor-independent integer ticks for 24, 30 or 60 fps. Seeking backward recreates the world. Snapshots replay from the scene and tick. Determinism covers state on matching engine builds and compatible JS math implementations. Fonts, rasterization, audio and encoders may differ between hosts. Independent bodies interact with constraints, tiles or pegs. There is no inter-body impulse solver.
+
+* Orbit Break projects against an analytic circle and tests angular clearance at the rotating gap.
+* Plinko Rush resolves pinned circular obstacles, tracks the first crossing and recycles entrants.
+* Phase Choir integrates gravitational angular acceleration on graded lengths.
+* Tidal Core integrates radial drift and angular speed, recycling tracers at the core.
+* Chromatic Clash flips opposing cells and reflects the invading tracer along the crossing axis.
+
+World dispatches lifecycle and impact notifications separately from rate-limited presentation cues. The browser plays short synthesized notes after user interaction. Offline, the worker schedules the same cue frequencies on a 48 kHz sample grid with decaying overtones, normalizes the mix, and muxes it separately. Live preview is approximate under load.
+
+## Durable execution
+
+SQLAlchemy Core and Alembic manage SQLite WAL tables under storage/PROFILE. A filesystem lock serializes startup migrations. Jobs hold the full scene and double as content records after successful publication. Files and thumbnails live outside SQLite. Claims select the highest priority and oldest queued row in an atomic UPDATE RETURNING transaction. Progress writes compare worker, status and attempt. A supervisor checks children every half-second, kills cancelled or stalled process groups and drains on TERM. A lost lease is requeued after 90 seconds up to three claims. Ordinary failures wait for explicit retry. Recovery starts at frame zero.
+
+A worker loads only the built JS bundle into a blank Chromium page with network routing disabled. Preflight runs the same world without drawing. Each frame crosses Playwright as quality .965 JPEG and goes directly into a blocking FFmpeg pipe. Backpressure bounds the in-flight frame count. There is one temporary encoded video and optional WAV. FFprobe checks dimensions, frame rate, duration and streams. FFmpeg decodes with errors fatal. NumPy measures sampled luminance variation, motion and peak PCM. Pillow writes the thumbnail. Completed jobs are registered after moving both files. Warnings require human review.

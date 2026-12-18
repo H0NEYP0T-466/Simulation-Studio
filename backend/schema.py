@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 from typing import Literal
+
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -89,14 +90,16 @@ class Scene(Strict):
 
 def registry():
     return [
-        dict(
-            id=k,
-            name=n,
-            category=c,
-            description=d,
-            parameters=list(p),
-            defaults=Scene.model_validate(dict(template=k, name=n, **p)).model_dump(),
-        )
+        {
+            "id": k,
+            "name": n,
+            "category": c,
+            "description": d,
+            "parameters": list(p),
+            "defaults": Scene.model_validate(
+                dict(template=k, name=n, **p)
+            ).model_dump(),
+        }
         for k, (n, c, d, p) in templates.items()
     ]
 
@@ -104,6 +107,6 @@ def registry():
 if __name__ == "__main__":
     (ROOT / "packages/contract.json").write_text(
         json.dumps(
-            dict(schema=Scene.model_json_schema(), templates=registry()), indent=2
+            {"schema": Scene.model_json_schema(), "templates": registry()}, indent=2
         )
     )

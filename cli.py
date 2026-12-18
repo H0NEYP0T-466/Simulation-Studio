@@ -1,11 +1,13 @@
 """Structured local client. All mutations go through the versioned API."""
 
+import json
 import os
 import sys
-import json
 from pathlib import Path
-import typer
+from typing import Annotated
+
 import httpx
+import typer
 
 app = typer.Typer(no_args_is_help=True)
 templates = typer.Typer()
@@ -75,12 +77,17 @@ def generate(
     """Provide comma-separated template IDs for round robin generation."""
     rows = call(
         "simulations/generate",
-        dict(
-            templates=template.split(","),
-            count=count,
-            seed=seed,
-            overrides=dict(duration=duration, width=width, height=height, fps=fps),
-        ),
+        {
+            "templates": template.split(","),
+            "count": count,
+            "seed": seed,
+            "overrides": {
+                "duration": duration,
+                "width": width,
+                "height": height,
+                "fps": fps,
+            },
+        },
     )
     output.mkdir(parents=True, exist_ok=True)
     targets = [output / f"{c['template']}-{c['seed']}.json" for c in rows]
@@ -89,7 +96,7 @@ def generate(
     for c, p in zip(rows, targets):
         with p.open("x") as f:
             json.dump(c, f, indent=2)
-    emit(dict(count=len(rows), path=str(output)))
+    emit({"count": len(rows), "path": str(output)})
 
 
 @app.command()
@@ -102,15 +109,17 @@ def validate(path: Path):
 
 @app.command()
 def preflight(path: Path):
-    emit([call("simulations/preflight", c) for c in scenes(path)])
+    emit(call("simulations/preflight-batch", scenes(path)))
 
 
 @app.command()
 def render(
-    input: Path = typer.Option(...), workers: int | None = None, key: str | None = None
+    input: Annotated[Path, typer.Option()],
+    workers: int | None = None,
+    key: str | None = None,
 ):
     if workers is not None:
-        call("settings", dict(workers=workers), method="PATCH")
+        call("settings", {"workers": workers}, method="PATCH")
     emit(call("render/batch", scenes(input), key=key))
 
 
@@ -169,11 +178,11 @@ if __name__ == "__main__":
         app(args=[x for x in sys.argv[1:] if x != "--json"])
     except (httpx.HTTPError, ValueError, OSError) as error:
         emit(
-            dict(
-                error=str(error),
-                detail=error.response.text[:500]
+            {
+                "error": str(error),
+                "detail": error.response.text[:500]
                 if isinstance(error, httpx.HTTPStatusError)
                 else None,
-            )
+            }
         )
         sys.exit(1)

@@ -1,0 +1,114 @@
+{
+  "chromium": "153.0.8010.12",
+  "updates": [
+    {
+      "template": "escape_circle",
+      "count": 10,
+      "steps_per_second": 222222
+    },
+    {
+      "template": "escape_circle",
+      "count": 50,
+      "steps_per_second": 96000
+    },
+    {
+      "template": "escape_circle",
+      "count": 100,
+      "steps_per_second": 46243
+    },
+    {
+      "template": "peg_race",
+      "count": 10,
+      "steps_per_second": 88889
+    },
+    {
+      "template": "peg_race",
+      "count": 50,
+      "steps_per_second": 31455
+    },
+    {
+      "template": "peg_race",
+      "count": 100,
+      "steps_per_second": 10794
+    },
+    {
+      "template": "pendulum",
+      "count": 10,
+      "steps_per_second": 324324
+    },
+    {
+      "template": "pendulum",
+      "count": 50,
+      "steps_per_second": 55427
+    },
+    {
+      "template": "pendulum",
+      "count": 100,
+      "steps_per_second": 27875
+    },
+    {
+      "template": "vortex",
+      "count": 10,
+      "steps_per_second": 375000
+    },
+    {
+      "template": "vortex",
+      "count": 50,
+      "steps_per_second": 80402
+    },
+    {
+      "template": "vortex",
+      "count": 100,
+      "steps_per_second": 37500
+    },
+    {
+      "template": "territory",
+      "count": 10,
+      "steps_per_second": 227488
+    },
+    {
+      "template": "territory",
+      "count": 50,
+      "steps_per_second": 105727
+    },
+    {
+      "template": "territory",
+      "count": 100,
+      "steps_per_second": 53691
+    }
+  ],
+  "render_seconds": 7.628101360001892,
+  "render_fps": 7.865653216750795,
+  "cpu_seconds": 5.70623,
+  "max_rss_kib": [
+    71196,
+    168316
+  ],
+  "transcode_fps": 66.07242871534288,
+  "quality": {
+    "checks": {
+      "dimensions": true,
+      "fps": true,
+      "duration": true,
+      "audio": true,
+      "visible": true
+    },
+    "passed": true,
+    "warnings": [],
+    "seconds": 2.0,
+    "peak": 0.491765558719635,
+    "motion": 4.036489963531494,
+    "codec": "h264",
+    "fps": 30,
+    "width": 720,
+    "height": 1280,
+    "simulation": {
+      "winner": null,
+      "steps": 480,
+      "events": 16,
+      "score": 6,
+      "distance": 14325.991811795744,
+      "warnings": []
+    }
+  }
+}

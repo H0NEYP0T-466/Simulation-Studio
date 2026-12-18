@@ -4,3 +4,7 @@
 3. Preflight and inspect decoded media. Add four distinct mechanics. Exercise each with real exports.
 4. Expose batch operations, CLI, packs, settings and agent guides. Verify 100 configurations, portrait 30/60, failure paths, clean build, offline UI and browser workflow.
 5. Gate public deployment separately on authentication, quotas, independent security and license review. Track gaps in known-issues.md.
+
+## Current milestones
+
+The initial workflow, five mechanics, core workspaces, local worker, QA, CLI, and measured verification have shipped to the working tree. See development-status.md for test evidence. The next engineering work is longer render stress testing, better error recovery, profiles and backups, shared behavior components, and asset management. External distribution and public hosting remain separate gates. See known-issues.md for the detailed backlog.

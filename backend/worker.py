@@ -1,14 +1,15 @@
-from multiprocessing.process import BaseProcess
-import time
 import json
-import signal
-import os
-import tempfile
 import multiprocessing as mp
+import os
 import shutil
-from .db import DATA, claim, progress, initialize, read, settings, ident, jobs
-from .schema import Scene, templates
+import signal
+import tempfile
+import time
+from multiprocessing.process import BaseProcess
+
+from .db import DATA, claim, ident, initialize, jobs, progress, read, settings
 from .media import render
+from .schema import Scene, templates
 
 
 def execute(job):
@@ -32,15 +33,15 @@ def execute(job):
             final, qa = render(c, Path(folder), report)
             name = job["id"] + "-" + str(job["attempt"])
             n, category, d, _ = templates[c.template]
-            info = dict(
-                title=c.name,
-                description=f"{n} • {d} Seed {c.seed}",
-                category=category,
-                tags=[category, "Simulation"],
-                hashtags=["#Physics", "#" + n.replace(" ", "")],
-                favorite=False,
-                publishing="draft",
-            )
+            info = {
+                "title": c.name,
+                "description": f"{n} • {d} Seed {c.seed}",
+                "category": category,
+                "tags": [category, "Simulation"],
+                "hashtags": ["#Physics", "#" + n.replace(" ", "")],
+                "favorite": False,
+                "publishing": "draft",
+            }
             file = name + final.suffix
             final.replace(DATA / file)
             (Path(folder) / "thumbnail.png").replace(DATA / (name + ".png"))
@@ -54,9 +55,9 @@ def execute(job):
             ):
                 (DATA / file).unlink()
                 (DATA / (name + ".png")).unlink()
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001 - isolate failed render processes at the job boundary
         progress(job, status="failed", error=str(exc).split("\n")[0][:400])
-        print(json.dumps(dict(job=job["id"], error=str(exc))), flush=True)
+        print(json.dumps({"job": job["id"], "error": str(exc)}), flush=True)
 
 
 def main():
@@ -74,36 +75,38 @@ def main():
         for worker, (proc, j) in list(active.items()):
             row = read(jobs, j["id"])
             if (
-                time.time() - j["started"] > 3600
-                or row["worker"] != worker
-                or row["status"] == "cancelled"
-                or time.time() - row["heartbeat"] > 80
+                (
+                    time.time() - j["started"] > 3600
+                    or row["worker"] != worker
+                    or row["status"] == "cancelled"
+                    or time.time() - row["heartbeat"] > 80
+                )
+                and proc.is_alive()
+                and proc.pid is not None
             ):
-                if proc.is_alive() and proc.pid is not None:
-                    try:
-                        os.killpg(proc.pid, signal.SIGKILL)
-                    except ProcessLookupError:
-                        proc.kill()
+                try:
+                    os.killpg(proc.pid, signal.SIGKILL)
+                except ProcessLookupError:
+                    proc.kill()
             if not proc.is_alive():
                 proc.join()
                 progress(j, status="failed", error="Worker exited or timed out")
                 for path in DATA.glob("tmp-" + worker + "*"):
                     shutil.rmtree(path, ignore_errors=True)
                 print(
-                    json.dumps(dict(job=j["id"], status=read(jobs, j["id"])["status"])),
+                    json.dumps(
+                        {"job": j["id"], "status": read(jobs, j["id"])["status"]}
+                    ),
                     flush=True,
                 )
                 del active[worker]
         if (
             not stopping
             and len(active) < read(settings, "defaults")["config"]["workers"]
-        ):
-            if job := claim(ident()):
-                proc = mp.get_context("spawn").Process(
-                    target=execute, args=(dict(job),)
-                )
-                proc.start()
-                active[job["worker"]] = (proc, job)
+        ) and (job := claim(ident())):
+            proc = mp.get_context("spawn").Process(target=execute, args=(dict(job),))
+            proc.start()
+            active[job["worker"]] = (proc, job)
         time.sleep(0.5)
 
 

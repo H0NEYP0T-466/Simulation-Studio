@@ -1,19 +1,24 @@
-import time
+import fcntl
 import os
+import time
 import uuid
+
+from alembic import command
+from alembic.config import Config
 from sqlalchemy import (
-    create_engine,
-    Table,
-    Column,
-    String,
-    Integer,
-    Float,
     JSON,
+    Column,
+    Float,
+    Integer,
     MetaData,
+    String,
+    Table,
+    create_engine,
     event,
     select,
     update,
 )
+
 from .schema import ROOT
 
 DATA = ROOT / "storage" / os.getenv("STUDIO_PROFILE", "local")
@@ -71,7 +76,9 @@ jobs = table(
 
 
 def initialize():
-    meta.create_all(engine)
+    with (DATA / "migration.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        command.upgrade(Config(str(ROOT / "alembic.ini")), "head")
     with engine.begin() as db:
         db.execute(
             settings.insert()

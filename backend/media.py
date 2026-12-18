@@ -1,14 +1,16 @@
-import os
-from pathlib import Path
-import subprocess as sp
-import json
-import wave
 import base64
+import json
+import os
+import subprocess as sp
+import wave
+from contextlib import contextmanager
 from fractions import Fraction
+from pathlib import Path
+
 import numpy as np
 from PIL import Image
 from playwright.sync_api import sync_playwright
-from contextlib import contextmanager
+
 from .schema import ROOT, Scene
 
 
@@ -125,18 +127,18 @@ def inspect(path: Path, c: Scene):
         peak = float(np.max(np.abs(pcm)))
         if peak > 1 or (c.volume and peak < 0.0001):
             warnings.append("Check volume and clipping")
-    return dict(
-        checks=checks,
-        passed=all(checks.values()),
-        warnings=warnings,
-        seconds=duration,
-        peak=peak,
-        motion=float(motion.mean()),
-        codec=v["codec_name"],
-        fps=c.fps,
-        width=v["width"],
-        height=v["height"],
-    )
+    return {
+        "checks": checks,
+        "passed": all(checks.values()),
+        "warnings": warnings,
+        "seconds": duration,
+        "peak": peak,
+        "motion": float(motion.mean()),
+        "codec": v["codec_name"],
+        "fps": c.fps,
+        "width": v["width"],
+        "height": v["height"],
+    }
 
 
 def render(c, tmp, report):

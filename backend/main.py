@@ -1,21 +1,23 @@
+import asyncio
+import base64
 import hashlib
 import json
 import random
-import asyncio
-import zipfile
 import tempfile
-import base64
-from typing import Annotated, Any
-from fastapi import FastAPI, APIRouter, HTTPException, Header, Query, Request, Body
-from fastapi.responses import FileResponse, StreamingResponse, JSONResponse, Response
-from fastapi.staticfiles import StaticFiles
-from starlette.middleware.trustedhost import TrustedHostMiddleware
-from starlette.background import BackgroundTask
-from sqlalchemy import select, update, delete, func
-from .db import DATA, initialize, engine, read, projects, jobs, settings, ident
-from .schema import Scene, registry, ROOT, Field, Strict
-from .media import runtime, inspect
+import zipfile
 from threading import BoundedSemaphore
+from typing import Annotated, Any
+
+from fastapi import APIRouter, Body, FastAPI, Header, HTTPException, Query, Request
+from fastapi.responses import FileResponse, JSONResponse, Response, StreamingResponse
+from fastapi.staticfiles import StaticFiles
+from sqlalchemy import delete, func, select, update
+from starlette.background import BackgroundTask
+from starlette.middleware.trustedhost import TrustedHostMiddleware
+
+from .db import DATA, engine, ident, initialize, jobs, projects, read, settings
+from .media import inspect, runtime
+from .schema import ROOT, Field, Scene, Strict, registry
 
 initialize()
 app = FastAPI(title="Simulation Studio", version="1.0")
@@ -195,6 +197,14 @@ def preflight(c: Scene):
         return page.evaluate("c=>check(c)", c.model_dump())
 
 
+@api.post("/simulations/preflight-batch")
+def preflight_batch(items: Annotated[list[Scene], Body(min_length=1, max_length=200)]):
+    if sum(c.count * c.duration for c in items) > 100000:
+        raise HTTPException(422, "split_preflight_batch")
+    with gate, runtime() as page:
+        return [page.evaluate("c=>check(c)", c.model_dump()) for c in items]
+
+
 @api.post("/simulations/preview")
 def preview(c: Scene):
     with gate, runtime() as page:
@@ -302,12 +312,24 @@ def stats():
                 func.sum(jobs.c.size), func.sum(jobs.c.elapsed), func.sum(jobs.c.frame)
             ).where(jobs.c.status == "completed")
         ).one()
-        return dict(
-            counts=counts,
-            size=size or 0,
-            speed=frames / seconds if seconds else 0,
-            projects=db.scalar(select(func.count()).select_from(projects)),
-        )
+        return {
+            "counts": counts,
+            "size": size or 0,
+            "speed": frames / seconds if seconds else 0,
+            "projects": db.scalar(select(func.count()).select_from(projects)),
+        }
+
+
+def job_stamp():
+    with engine.connect() as db:
+        q = select(
+            jobs.c.status,
+            func.count(),
+            func.max(jobs.c.heartbeat),
+            func.sum(jobs.c.priority),
+            func.max(jobs.c.created),
+        ).group_by(jobs.c.status)
+        return digest([tuple(r) for r in db.execute(q)])
 
 
 @api.get("/events")
@@ -315,10 +337,7 @@ async def events():
     async def stream():
         previous = None
         while True:
-            state = await asyncio.to_thread(lambda: history(None, 500, 0))
-            stamp = digest(
-                [(j["id"], j["status"], j["heartbeat"], j["priority"]) for j in state]
-            )
+            stamp = await asyncio.to_thread(job_stamp)
             if stamp != previous:
                 yield "data: " + stamp + "\n\n"
             previous = stamp

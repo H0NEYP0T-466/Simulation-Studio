@@ -1,25 +1,28 @@
+import json
 import os
 import uuid
-import json
 
 os.environ["STUDIO_PROFILE"] = "test-" + uuid.uuid4().hex
-from fastapi.testclient import TestClient
-from backend.main import app
-from backend.db import engine, jobs, claim, progress, initialize, read
-from backend.schema import Scene, registry, ROOT
-from sqlalchemy import update
-from concurrent.futures import ThreadPoolExecutor
-import pytest
-from backend.media import inspect
 import subprocess as sp
+from concurrent.futures import ThreadPoolExecutor
+
+import pytest
+from fastapi.testclient import TestClient
+from sqlalchemy import update
+
+from backend.db import claim, engine, initialize, jobs, progress, read
+from backend.main import app
+from backend.media import inspect
+from backend.schema import ROOT, Scene, registry
 
 api = TestClient(app, base_url="http://testserver/api/v1/")
 
 
 def test_contract():
-    assert json.loads((ROOT / "packages/contract.json").read_text()) == dict(
-        schema=Scene.model_json_schema(), templates=registry()
-    )
+    assert json.loads((ROOT / "packages/contract.json").read_text()) == {
+        "schema": Scene.model_json_schema(),
+        "templates": registry(),
+    }
     for t in registry():
         assert (
             api.get("templates/" + t["id"] + "/schema").json()["templateDefaults"]
@@ -42,20 +45,20 @@ def test_project():
         == 403
     )
     for patch in [
-        dict(width=3),
-        dict(audio="true"),
-        dict(template="../../oops"),
-        dict(script="test"),
+        {"width": 3},
+        {"audio": "true"},
+        {"template": "../../oops"},
+        {"script": "test"},
     ]:
         assert api.post("render/jobs", json=c | patch).status_code == 422
 
 
 def test_generate():
-    b = dict(
-        count=100,
-        templates=list(t["id"] for t in registry()),
-        ranges=dict(count=[2, 10]),
-    )
+    b = {
+        "count": 100,
+        "templates": [t["id"] for t in registry()],
+        "ranges": {"count": [2, 10]},
+    }
     a = api.post("simulations/generate", json=b).json()
     assert a == api.post("simulations/generate", json=b).json()
     assert len({c["seed"] for c in a}) == 100
