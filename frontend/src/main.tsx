@@ -186,8 +186,29 @@ function Home() {
     </>
   );
 }
+const categories = [...new Set(catalog.map((t) => t.category))].sort();
+function matches(t: (typeof catalog)[number], search: string) {
+  const term = search.trim().toLowerCase();
+  if (
+    [t.id, t.name, t.category, t.description, t.reference]
+      .join(" ")
+      .toLowerCase()
+      .includes(term)
+  )
+    return true;
+  if (!/^[ab]\d{3}$/.test(term)) return false;
+  const id = Number(term.slice(1));
+  return Array.from(t.reference.matchAll(/([AB])(\d{3})–(\d{3})/g)).some(
+    ([, letter, start, end]) =>
+      letter.toLowerCase() === term[0] &&
+      id >= Number(start) &&
+      id <= Number(end),
+  );
+}
 function Gallery({ compact = false }: { compact?: boolean } = {}) {
   const [search, set] = useState(""),
+    [category, group] = useState(""),
+    [page, turn] = useState(0),
     [fav, mark] = useState<string[]>(
       JSON.parse(localStorage.favorites || "[]"),
     ),
@@ -195,32 +216,94 @@ function Gallery({ compact = false }: { compact?: boolean } = {}) {
   const prefs = useRead<Prefs>("settings"),
     nav = useNavigate(),
     open = useStudio((s) => s.open);
+  const filtered = catalog.filter(
+    (t) =>
+      (!category || category === t.category) &&
+      (!only || fav.includes(t.id)) &&
+      matches(t, search),
+  );
+  const pageSize = compact ? 5 : 12;
+  const pages = Math.max(1, Math.ceil(filtered.length / pageSize));
+  const current = Math.min(page, pages - 1);
+  function clear() {
+    set("");
+    group("");
+    filter(false);
+    turn(0);
+  }
   return (
     <>
       {!compact && (
         <>
           <h1>Templates</h1>
-          <div className="row">
+          <div className="row flex-wrap">
             <input
-              placeholder="Search name or category"
-              onChange={(e) => set(e.target.value)}
+              aria-label="Search templates"
+              className="grow"
+              placeholder="Search names, mechanics or archive IDs"
+              type="search"
+              value={search}
+              onChange={(e) => {
+                set(e.target.value);
+                turn(0);
+              }}
             />
-            <button aria-pressed={only} onClick={() => filter(!only)}>
+            <select
+              aria-label="Category"
+              value={category}
+              onChange={(e) => {
+                group(e.target.value);
+                turn(0);
+              }}
+            >
+              <option value="">All categories</option>
+              {categories.map((x) => (
+                <option key={x}>{x}</option>
+              ))}
+            </select>
+            <button
+              aria-pressed={only}
+              onClick={() => {
+                filter(!only);
+                turn(0);
+              }}
+            >
               <Star />
               Favorites
             </button>
           </div>
+          <div className="row mt-4">
+            <small className="grow" aria-live="polite">
+              {filtered.length} results
+            </small>
+            {pages > 1 && (
+              <>
+                <button disabled={!current} onClick={() => turn(current - 1)}>
+                  Previous
+                </button>
+                <span>
+                  {current + 1} / {pages}
+                </span>
+                <button
+                  disabled={current + 1 >= pages}
+                  onClick={() => turn(current + 1)}
+                >
+                  Next
+                </button>
+              </>
+            )}
+          </div>
+          {!filtered.length && (
+            <div className="list">
+              No matching templates.{" "}
+              <button onClick={clear}>Clear filters</button>
+            </div>
+          )}
         </>
       )}
-      <div className="cards">
-        {catalog
-          .filter(
-            (t) =>
-              (t.name + t.category)
-                .toLowerCase()
-                .includes(search.toLowerCase()) &&
-              (!only || fav.includes(t.id)),
-          )
+      <div className="cards gallery">
+        {filtered
+          .slice(current * pageSize, (current + 1) * pageSize)
           .map((t) => (
             <article key={t.id}>
               <Still c={t.defaults} />
@@ -235,9 +318,9 @@ function Gallery({ compact = false }: { compact?: boolean } = {}) {
                     <p>
                       {t.parameters.join(" · ")}
                       <br />
-                      {t.defaults.duration}s · All ratios · {t.defaults.count}{" "}
-                      bodies
+                      {t.defaults.duration}s · All ratios
                     </p>
+                    {t.reference && <small>Archive · {t.reference}</small>}
                   </>
                 )}
                 <div className="row">
@@ -279,6 +362,7 @@ function Gallery({ compact = false }: { compact?: boolean } = {}) {
 }
 function Batch() {
   const [items, set] = useState<Scene[]>([]),
+    [query, search] = useState(""),
     nav = useNavigate(),
     [checked, check] = useState(0);
   const { register, handleSubmit } = useForm({
@@ -295,6 +379,13 @@ function Batch() {
   return (
     <>
       <h1>Batch generator</h1>
+      <input
+        type="search"
+        placeholder="Filter templates"
+        aria-label="Filter templates"
+        value={query}
+        onChange={(e) => search(e.target.value)}
+      />
       <form
         onChange={() => {
           set([]);
@@ -312,9 +403,9 @@ function Batch() {
           );
         })}
       >
-        <div className="row flex-wrap">
+        <div className="batch-templates">
           {catalog.map((t) => (
-            <label key={t.id}>
+            <label key={t.id} hidden={!matches(t, query)}>
               <input type="checkbox" value={t.id} {...register("templates")} />
               {t.name}
             </label>

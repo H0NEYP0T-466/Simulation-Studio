@@ -39,13 +39,11 @@ test("save, import, render, watch and download", async ({ page }) => {
     format: "webm",
     name: "Browser test " + Date.now(),
   };
-  await page
-    .locator("input[type=file]")
-    .setInputFiles({
-      name: "scene.json",
-      mimeType: "application/json",
-      buffer: Buffer.from(JSON.stringify(c)),
-    });
+  await page.locator("input[type=file]").setInputFiles({
+    name: "scene.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(c)),
+  });
   await expect(page.getByLabel("Project name")).toHaveValue(c.name);
   const submission = page.waitForResponse(
     (r) => r.url().endsWith("/render/jobs") && r.request().method() === "POST",
@@ -73,4 +71,32 @@ test("save, import, render, watch and download", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.screenshot({ path: "storage/mobile.png" });
   expect(errors).toEqual([]);
+});
+
+test("browse the collection and edit a reveal recipe", async ({ page }) => {
+  const base = process.env.STUDIO_URL || "http://127.0.0.1:8118";
+  await page.goto(base + "/#/templates");
+  await expect(page.locator(".gallery article")).toHaveCount(12);
+  await page.getByRole("button", { name: "Next", exact: true }).click();
+  await expect(page.getByText("Plinko Rush", { exact: true })).toHaveCount(0);
+  await page.getByLabel("Category", { exact: true }).selectOption("Reveal");
+  await page.getByLabel("Search templates").fill("B305");
+  const card = page.locator(".gallery article");
+  await expect(card).toHaveCount(1);
+  await expect(card).toContainText("Ink Horizon");
+  await card.getByTitle("Favorite").click();
+  await page.getByRole("button", { name: "Favorites" }).click();
+  await card.getByText("Customize").click();
+  await expect(page.getByLabel("Template", { exact: true })).toHaveValue(
+    "landscape",
+  );
+  await page.getByLabel("Cycles", { exact: true }).fill("3");
+  await page.keyboard.press("Tab");
+  const download = page.waitForEvent("download");
+  await page.getByTitle("Export JSON").click();
+  const file = await (await download).path();
+  expect(JSON.parse(readFileSync(file, "utf8"))).toMatchObject({
+    template: "landscape",
+    rounds: 3,
+  });
 });

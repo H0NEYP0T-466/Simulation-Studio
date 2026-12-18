@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useMemo } from "react";
 import {
   Play,
   Pause,
@@ -122,7 +122,7 @@ export function Still({ c }: { c: Scene }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const w = new World(c);
-    w.advance(0.64);
+    w.advance(Math.min(c.duration * 0.26, w.system ? 2.6 : 0.64));
     draw(ref.current!, w);
   }, [c]);
   return <canvas ref={ref} width={500} height={500} />;
@@ -357,11 +357,19 @@ export function Editor() {
     [left, L] = useState(true),
     [right, R] = useState(true);
   const t = catalog.find((t) => t.id === c.template)!;
+  const bodyLayer = useMemo(
+    () => !new World(t.defaults).system?.hideBodies,
+    [t],
+  );
   const groups: [string, typeof Film, Key[]][] = [
     [
-      "Physics",
+      bodyLayer ? "Physics" : "Animation",
       SlidersHorizontal,
-      ["seed", ...(t.parameters as Key[]), "radius"],
+      [
+        "seed",
+        ...(t.parameters as Key[]),
+        ...(bodyLayer ? ["radius" as const] : []),
+      ],
     ],
     [
       "Appearance",
@@ -369,8 +377,7 @@ export function Editor() {
       [
         "palette",
         "background",
-        "trails",
-        "glow",
+        ...(bodyLayer ? (["trails", "glow"] as const) : []),
         "sparks",
         "zoom",
         "hud",
@@ -448,24 +455,36 @@ export function Editor() {
                   open(catalog.find((t) => t.id === e.target.value)!.defaults)
                 }
               >
-                {catalog.map((x) => (
-                  <option key={x.id} value={x.id}>
-                    {x.name}
-                  </option>
-                ))}
+                {[...new Set(catalog.map((x) => x.category))]
+                  .sort()
+                  .map((category) => (
+                    <optgroup key={category} label={category}>
+                      {catalog
+                        .filter((x) => x.category === category)
+                        .map((x) => (
+                          <option key={x.id} value={x.id}>
+                            {x.name}
+                          </option>
+                        ))}
+                    </optgroup>
+                  ))}
               </select>
               <p>{t.description}</p>
               <h4>Layers</h4>
               <button onClick={() => edit({ hud: !c.hud })}>
                 {c.hud ? "●" : "○"} Score & timer
               </button>
-              <div className="row">
-                <i />
-                {c.count} bodies
-              </div>
-              <button onClick={() => edit({ trails: !c.trails })}>
-                {c.trails ? "●" : "○"} Motion trails
-              </button>
+              {bodyLayer && (
+                <>
+                  <div className="row">
+                    <i />
+                    {c.count} bodies
+                  </div>
+                  <button onClick={() => edit({ trails: !c.trails })}>
+                    {c.trails ? "●" : "○"} Motion trails
+                  </button>
+                </>
+              )}
               <div className="row">
                 <span
                   style={{
