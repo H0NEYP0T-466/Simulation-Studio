@@ -1,3 +1,4 @@
+from multiprocessing.process import BaseProcess
 import time
 import json
 import signal
@@ -60,7 +61,7 @@ def execute(job):
 
 def main():
     initialize()
-    active = {}
+    active: dict[str, tuple[BaseProcess, dict]] = {}
     stopping = False
 
     def stop(*args):
@@ -78,7 +79,7 @@ def main():
                 or row["status"] == "cancelled"
                 or time.time() - row["heartbeat"] > 80
             ):
-                if proc.is_alive():
+                if proc.is_alive() and proc.pid is not None:
                     try:
                         os.killpg(proc.pid, signal.SIGKILL)
                     except ProcessLookupError:

@@ -1,3 +1,4 @@
+import {mechanics,obstacles,type Mechanic} from './mechanics'
 import contract from './contract.json'
 import Ajv from 'ajv'
 import {z} from 'zod'
@@ -25,16 +26,24 @@ export function reflect(b:Body,nx:number,ny:number,e:number){
  return dot
 }
 export class World{
+ mode?:Mechanic;pegs:Point[]=[];grid:number[]=[];winner?:number
  tick=0;score=0;events:Cue[]=[];bodies:Body[]=[];rng:()=>number
  get time(){return this.tick/Hz}
  get angle(){return this.time*this.c.speed-.8}
  get hole(){return this.c.gap*tau/720}
  constructor(public c:Scene){
  this.rng=random(c.seed)
+ this.mode=mechanics[c.template]
+ if(c.template==='peg_race')this.pegs=obstacles(c.rows)
+ if(c.template==='territory'){
+ this.grid=Array.from({length:c.tiles**2},(_,i)=>+(i%c.tiles>=c.tiles/2))
+ this.score=this.grid.filter(x=>!x).length
+ }
  for(let id=0;id<c.count;id++)this.bodies.push(this.spawn(id))
  this.emit('start',this.bodies[0])
  }
  spawn(id:number):Body{
+ if(this.mode)return {id,lane:0,x:0,y:0,vx:0,vy:0,trail:[],...this.mode.init(this,id)}
  const a=tau*this.rng(),r=140*Math.sqrt(this.rng()),v=320+160*this.rng()
  return {id,x:r*Math.cos(a),y:r*Math.sin(a),vx:v*Math.sin(a),vy:-v*Math.cos(a),trail:[],lane:0}
  }
@@ -47,7 +56,7 @@ export class World{
  }
  ring(b:Body){
  const c=this.c,d=Math.hypot(b.x,b.y),limit=292-c.radius
- if(b.lane){if(d>340)Object.assign(b,this.spawn(b.id));return}
+ if(b.lane){if(d>340||d<limit-3)Object.assign(b,this.spawn(b.id));return}
  if(d<limit)return
  if(Math.cos(Math.atan2(b.y,b.x)-this.angle)>Math.cos(this.hole-c.radius/292)){
  b.lane=1;this.emit('escape',b);return
@@ -60,6 +69,7 @@ export class World{
  this.tick++
  for(const b of this.bodies){
  if(this.tick%6===0&&this.c.trails){b.trail.push({x:b.x,y:b.y});if(b.trail.length>20)b.trail.shift()}
+ if(this.mode){this.mode.advance(this,b);continue}
  b.vy+=this.c.gravity/Hz
  const scale=Math.max(1,Math.hypot(b.vx,b.vy)/900)
  b.vx/=scale;b.vy/=scale
@@ -70,13 +80,17 @@ export class World{
  advance(seconds:number){const goal=Math.round(Hz*Math.min(seconds,this.c.duration));while(this.tick<goal)this.step()}
 }
 export function preflight(c:Scene){
- const w=new World(c);let distance=0
+ const w=new World(c);let distance=0; const last=w.bodies.map(({x,y})=>({x,y}))
  for(let i=0;i<c.duration*Hz;i++){
  w.step()
  if(i%12===0)for(const b of w.bodies){
  if(!(Math.hypot(b.x,b.y)<600 && Number.isFinite(b.vx+b.vy)))throw Error('Invalid trajectory')
- distance+=Math.hypot(b.vx,b.vy)/20
+ const point=last[b.id];distance+=Math.hypot(b.x-point.x,b.y-point.y);point.x=b.x;point.y=b.y
  }
  }
- return {steps:w.tick,events:w.events.length,score:w.score,distance,warnings:distance<10*c.count?['Low motion • increase energy']:[]}
+ const warnings:string[]=[]
+ if(c.template==='peg_race'&&w.winner===undefined)warnings.push('No finisher • increase duration or gravity')
+ if(c.template==='escape_circle'&&!w.score)warnings.push('No escapes • widen opening')
+ if(distance<10*c.count)warnings.push('Low motion • increase energy')
+ return {winner:w.winner,steps:w.tick,events:w.events.length,score:w.score,distance,warnings}
 }

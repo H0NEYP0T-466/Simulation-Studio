@@ -9,7 +9,31 @@ templates = {
         "Orbit Break",
         "Escape",
         "Bounce through the rotating aperture to score.",
-        {"count": 16, "speed": 1.4, "gap": 64},
+        {"count": 16, "speed": 1.4, "gap": 64, "gravity": 240, "bounce": 0.98},
+    ),
+    "peg_race": (
+        "Plinko Rush",
+        "Race",
+        "Drop through staggered pegs. First to the finish stripe takes the lead.",
+        {"count": 18, "gravity": 540, "bounce": 0.77, "rows": 8},
+    ),
+    "pendulum": (
+        "Phase Choir",
+        "Harmonics",
+        "Length-graded pendulums strike a chord as each crosses center.",
+        {"count": 22, "speed": 1.2, "spread": 0.7},
+    ),
+    "vortex": (
+        "Tidal Core",
+        "Particles",
+        "Spiral inward under radial drag, then pulse back into orbit.",
+        {"count": 84, "speed": 1.8, "pull": 55, "radius": 5},
+    ),
+    "territory": (
+        "Chromatic Clash",
+        "Competition",
+        "Rival swarms convert opposing tiles on impact. Win the most ground.",
+        {"count": 6, "speed": 1.3, "tiles": 16},
     ),
 }
 
@@ -20,7 +44,9 @@ class Strict(BaseModel):
 
 class Scene(Strict):
     schema_version: Literal["1.0"] = "1.0"
-    template: Literal["escape_circle"] = "escape_circle"
+    template: Literal[
+        "escape_circle", "peg_race", "pendulum", "vortex", "territory"
+    ] = "escape_circle"
     version: Literal["1.0"] = "1.0"
     name: str = Field(
         "Orbit Break", min_length=1, max_length=64, pattern=r"^[^\x00-\x1f]+$"
@@ -28,8 +54,12 @@ class Scene(Strict):
     seed: int = Field(42, ge=0, le=2147483647)
     count: int = Field(16, ge=1, le=100, description="Active bodies")
     radius: int = Field(9, ge=3, le=15, description="Body radius")
+    rows: int = Field(8, ge=4, le=10, description="Peg rows")
+    tiles: int = Field(16, ge=8, le=24, description="Grid size")
+    spread: float = Field(0.7, ge=0.2, le=1, description="Length spread")
+    pull: int = Field(55, ge=15, le=120, description="Inward pull")
     gravity: int = Field(240, ge=0, le=700, description="Gravity")
-    speed: float = Field(1.4, ge=0.3, le=4, description="Rotation speed")
+    speed: float = Field(1.4, ge=0.3, le=4, description="Speed")
     gap: int = Field(64, ge=25, le=120, description="Opening angle")
     bounce: float = Field(0.98, ge=0.75, le=1, description="Restitution")
     palette: Literal["Aurora", "Sorbet", "Solar", "Chrome"] = "Aurora"
@@ -65,7 +95,7 @@ def registry():
             category=c,
             description=d,
             parameters=list(p),
-            defaults=Scene(template=k, name=n, **p).model_dump(),
+            defaults=Scene.model_validate(dict(template=k, name=n, **p)).model_dump(),
         )
         for k, (n, c, d, p) in templates.items()
     ]

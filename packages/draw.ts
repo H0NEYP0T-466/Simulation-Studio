@@ -22,13 +22,36 @@ export function draw(canvas:HTMLCanvasElement,w:World){
  g.shadowBlur=0
  for(const j of [-1,1])circle(r*Math.cos(a+j*h),r*Math.sin(a+j*h),5,'white')
  }
+ let label='SCORE  '+String(w.score).padStart(3,'0')
+ if(c.template==='territory'){
+ const cell=600/c.tiles
+ w.grid.forEach((v,i)=>{g.fillStyle=P[v*2]+'56';g.fillRect(i%c.tiles*cell-299,Math.floor(i/c.tiles)*cell-299,cell-2,cell-2)})
+ label=w.score+'   VS   '+(w.grid.length-w.score)
+ }else if(c.template==='peg_race'){
+ g.fillStyle=P[0]+'99'
+ g.fillRect(-305,-312,3,600);g.fillRect(302,-312,3,600)
+ for(let i=0;i<40;i++)g.fillRect(i*15-300,282+i%2*12,15,12)
+ for(const pin of w.pegs){circle(pin.x,pin.y,10,'#c6d2e466');circle(pin.x,pin.y,5,'#e2f3ff')}
+ label=w.winner===undefined?'RACING':'FIRST   #'+(w.winner+1)
+ }else if(c.template==='pendulum'){
+ for(const b of w.bodies){g.strokeStyle=P[b.id%P.length]+'60';g.lineWidth=1.6;g.beginPath();g.moveTo(0,-255);g.lineTo(b.x,b.y);g.stroke()}
+ circle(0,-255,10,'white')
+ label='PHASE  '+Math.round(w.time*c.speed*100)+'°'
+ }else if(c.template==='vortex'){
+ for(let j=0;j<6;j++)arc(34+48*j,0,tau,'#ffffff13',1)
+ for(let j=0;j<3;j++)arc(25+3*Math.sin(w.time*6),w.angle+j*tau/3,w.angle+(j+.8)*tau/3,P[j],4)
+ circle(0,0,17,'#ffffff')
+ label='ABSORBED  '+w.score
+ }else{
  for(let j=0;j<120;j++)arc(325,j*tau/120,j*tau/120+.004,'#ffffff38',j%10?2:6)
  ring(292,w.angle,w.hole,0)
+ }
  for(const b of w.bodies){
- const color=P[b.id%P.length],r=c.radius
+ const color=P[c.template==="territory"?b.id%2*2:b.id%P.length],r=c.radius
  b.trail.forEach(({x,y},i)=>{g.globalAlpha=(i+1)*.022;circle(x,y,r*(i+1)/21,color)})
  g.globalAlpha=1;g.shadowColor=color;g.shadowBlur=c.glow?12*s:0
  circle(b.x,b.y,r,color);g.shadowBlur=0;circle(b.x-r*.3,b.y-r*.3,r*.32,'#ffffffbb')
+ if(c.template==='peg_race'&&c.count<=24){g.fillStyle='#090d1b';g.textAlign='center';g.font='bold '+Math.round(r*1.2)+'px monospace';g.fillText(String(b.id+1),b.x,b.y+r*.4,r*1.55)}
  }
  if(c.sparks)for(const e of w.events.slice(-16)){
  const age=(w.time-e.time)*3;if(age>=1||e.kind==='start')continue
@@ -39,7 +62,7 @@ export function draw(canvas:HTMLCanvasElement,w:World){
  g.fillStyle='white';g.textAlign='center'
  if(edge>425){
  g.font='bold 34px sans-serif';g.fillText(c.caption||c.name,0,-edge*.72,640)
- if(c.hud){g.font='bold 25px monospace';g.fillText('SCORE  '+String(w.score).padStart(3,'0')+'     '+(c.duration-w.time).toFixed(1)+'s',0,edge*.73)}
+ if(c.hud){g.font='bold 25px monospace';g.fillText(label+'     '+(c.duration-w.time).toFixed(1)+'s',0,edge*.73)}
  }else if(c.caption){g.font='bold 19px sans-serif';g.fillText(c.caption,0,-edge+23,540)}
  if(c.hud){g.fillStyle=P[0];g.fillRect(-W/s/2,edge-6,W/s*w.time/c.duration,6)}
  g.restore()

@@ -180,6 +180,7 @@ def render(c, tmp, report):
                     assert proc.stdin
                     proc.stdin.write(blob)
                     report(i + 1)
+                assert proc.stdin
                 proc.stdin.close()
                 if proc.wait(timeout=60):
                     raise RuntimeError("Encoder failed")

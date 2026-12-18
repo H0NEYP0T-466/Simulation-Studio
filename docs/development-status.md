@@ -1,3 +1,5 @@
 # Verification journal
 
 First vertical slice, Dec 18. Built separate SPA and worker runtime bundles. Browser smoke on loopback saved Orbit Break, submitted 30 portrait frames and displayed the queue. Worker produced 1080×1920 H.264 in MP4, 1 s, decoded peak 0.487, motion 3.87, 240 simulation steps. HTTP download matched the disk file byte-for-byte. Local Chromium headless shell 153, Python 3.12, Node 22.
+
+Five-template expansion. Actual five-item batch via tests/render_batch.py completed and downloaded with QA, including a 60 fps vertical Tidal Core and silent WebM. Two additional CLI submissions completed. Generated and validated 100 CLI scenes. Vitest 8 passed including 100 trajectory checks. Pytest 5 passed after correcting DELETE size handling. Browser workflow passed in headless Chromium with save/import, video playback and download. Checked desktop editor and template gallery, mobile library. Fixed false low-motion warnings for angular coordinates. Two-second peg races can end without a finisher.

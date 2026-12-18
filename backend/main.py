@@ -5,7 +5,7 @@ import asyncio
 import zipfile
 import tempfile
 import base64
-from typing import Annotated
+from typing import Annotated, Any
 from fastapi import FastAPI, APIRouter, HTTPException, Header, Query, Request, Body
 from fastapi.responses import FileResponse, StreamingResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
@@ -32,7 +32,9 @@ async def local(request: Request, call_next):
     if h.get("origin") and h["origin"] != "http://" + h.get("host", ""):
         return JSONResponse({"detail": "origin_denied"}, 403)
     if request.method in ("POST", "PATCH", "DELETE") and (
-        not h.get("content-length", "").isdigit() or int(h["content-length"]) > 1000000
+        "transfer-encoding" in h
+        or not h.get("content-length", "0").isdigit()
+        or int(h.get("content-length", "0")) > 1000000
     ):
         return JSONResponse({"detail": "body_limit"}, 413)
     return await call_next(request)
@@ -215,9 +217,8 @@ def submit(items, key):
             db.scalar(
                 select(func.count()).select_from(jobs).where(jobs.c.status == "queued")
             )
-            + len(items)
-            > 1000
-        ):
+            or 0
+        ) + len(items) > 1000:
             raise HTTPException(429, "queue_full")
         for index, c in enumerate(items):
             data = c.model_dump()
@@ -264,7 +265,7 @@ def job(i: str):
 
 @api.post("/render/jobs/{i}/{action}")
 def change(i: str, action: str):
-    options = {
+    options: dict[str, tuple[list[str], dict[str, Any]]] = {
         "cancel": (["queued", "running", "paused"], {"status": "cancelled"}),
         "retry": (
             ["failed", "cancelled"],
@@ -290,11 +291,12 @@ def change(i: str, action: str):
 @api.get("/stats")
 def stats():
     with engine.connect() as db:
-        counts = dict(
-            db.execute(
+        counts = {
+            k: v
+            for k, v in db.execute(
                 select(jobs.c.status, func.count()).group_by(jobs.c.status)
             ).all()
-        )
+        }
         size, seconds, frames = db.execute(
             select(
                 func.sum(jobs.c.size), func.sum(jobs.c.elapsed), func.sum(jobs.c.frame)

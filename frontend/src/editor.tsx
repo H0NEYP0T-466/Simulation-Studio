@@ -5,7 +5,7 @@ import {useNavigate} from 'react-router-dom'
 import {World,catalog,type Scene} from '../../packages/core'
 import contract from '../../packages/contract.json'
 import {draw,colors} from '../../packages/draw'
-import {useStudio,api,json,save,notify,client} from './state'
+import {useStudio,api,json,save,client} from './state'
 import {unlock,sound} from './audio'
 type Key=keyof Scene
 const fields:Record<string,{minimum?:number;maximum?:number;description?:string;enum?:unknown[];type?:string;maxLength?:number}>=contract.schema.properties
