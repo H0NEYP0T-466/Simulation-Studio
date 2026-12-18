@@ -25,9 +25,11 @@ Poll `./simstudio jobs status ID --json` for queued/running/completed/failed. Us
 
 ## Extend
 
-* backend/schema.py owns Scene and registry. Add a literal ID, name, category, description and default parameter mapping. Those keys drive the physics controls. Add safe numeric bounds and descriptions. Rebuild the contract using `make build`.
-* packages/core.ts owns ticks, seeded RNG, event listeners and replay. Add init and advance in packages/mechanics.ts. Use world.rng only, keep velocities bounded, and initialize additional data on World. Reuse reflect, walls, emit, spawn and trails. Draw in packages/draw.ts without mutating state. Add template-specific preflight checks.
+* backend/schema.py owns Scene and registry. Add a unique ID, title, group, reference, description and parameter defaults in backend/collection.py. Those keys drive the physics controls. Add safe numeric bounds and descriptions. Rebuild the contract using `make build`.
+* packages/core.ts owns ticks, seeded RNG, event listeners and replay. For a collection scene, register a system in packages/collection/index.ts and implement step and paint. The simpler original modes use packages/mechanics.ts. Use world.rng only, keep velocities bounded, and initialize additional data on World. Reuse reflect, walls, emit, spawn and trails. Draw in packages/draw.ts without mutating state. Add template-specific preflight checks.
 * packages/runtime.ts is the worker bridge. frontend/src contains editor, routes, diagnostics, store and preview sound. backend/main.py owns HTTP, db.py owns SQLite, worker.py owns processes and media.py owns rendering and QA. Keep CLI thin. Snapshot schema changes in backend/migrations/versions. Bump contract versions for breaking changes and preserve replay compatibility.
 * Use strict TypeScript, Prettier, Python types and Ruff. Require deterministic replay and mechanic-specific assertions in packages/core.test.ts, API coverage in tests/test_studio.py, `make build test`, then `make e2e integration` against a running isolated server. Inspect actual video and reports. Never infer successful rendering from HTTP 202.
 
 If jobs stay queued check worker profile and storage. For failed renders inspect error, FFmpeg codecs and Chromium path. See docs/operations.md for startup, backup and security.
+
+See docs/archive/README.md for source IDs and review limits. The templates endpoint includes a reference field. Test a subset on an isolated profile with `STUDIO_TEMPLATE_IDS=propeller,zipper,wrap make integration`. The full integration target renders the whole catalog and writes a QA report in storage/results.json.
