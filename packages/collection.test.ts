@@ -70,3 +70,22 @@ test("reveal transitions replay at the same tick including hidden answers", () =
 test("fountain hides spent droplets even at maximum gravity", () => {
   expect(preflight({ ...scene("fountain"), gravity: 700 }).steps).toBe(2400);
 });
+
+test("every kernel pops exactly once and rebounds inside the pan", () => {
+  const w = new World({ ...scene("popcorn"), gravity: 1, duration: 40 });
+  w.advance(40);
+  expect(w.score).toBe(w.c.count);
+  for (const b of w.bodies) {
+    expect(Math.abs(b.x)).toBeLessThanOrEqual(229);
+    expect(b.y).toBeLessThanOrEqual(172);
+    expect(b.y).toBeGreaterThan(-286);
+  }
+});
+test("the pop front visits cells in row order, each once per round", () => {
+  const w = new World({ ...scene("wrap"), tiles: 8, rounds: 1 });
+  w.advance(10);
+  const pops = w.events.filter((e) => e.kind === "impact");
+  expect(pops).toHaveLength(64);
+  expect(pops[1].x).toBeGreaterThan(pops[0].x);
+  expect(pops[8].y).toBeGreaterThan(pops[0].y);
+});

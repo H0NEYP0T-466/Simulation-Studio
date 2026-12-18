@@ -1,3 +1,4 @@
+import { Vignette } from "./vignettes";
 import { Puzzle } from "./puzzles";
 import type { World } from "../core";
 import { Machine } from "./machines";
@@ -7,6 +8,22 @@ import { Challenge } from "./challenges";
 import type { Simulation } from "./system";
 export function createSystem(w: World): Simulation | undefined {
   switch (w.c.template) {
+    case "zipper":
+    case "popcorn":
+    case "rain":
+    case "false_spiral":
+    case "beacon":
+    case "moire":
+    case "web":
+    case "tide":
+    case "doors":
+    case "zero":
+    case "straws":
+    case "fireflies":
+    case "sound_flower":
+    case "combination":
+    case "wrap":
+      return new Vignette(w);
     case "one_line":
     case "fit":
     case "contrast":

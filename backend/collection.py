@@ -856,3 +856,142 @@ add(
     rings=6,
     rounds=2,
 )
+
+add(
+    "zipper",
+    "Unzip the Dawn",
+    "Scenes",
+    "A101 studio",
+    "A moving slider parts the starry sky to reveal a mountain sunrise.",
+    rounds=2,
+    tiles=22,
+)
+add(
+    "popcorn",
+    "Last Kernel",
+    "Scenes",
+    "A105 studio",
+    "A pan of kernels pops in a seeded order. Follow the last one as the popcorn tumbles back.",
+    count=32,
+    gravity=590,
+    radius=12,
+)
+add(
+    "rain",
+    "Wrong Way Rain",
+    "Scenes",
+    "A108 studio",
+    "Rain reverses direction as the cloud darkens and a bolt lights up the mountains.",
+    count=82,
+    rounds=3,
+)
+add(
+    "false_spiral",
+    "Concentric Trick",
+    "Illusions",
+    "A111 studio",
+    "Alternating slanted segments create a spiral before resolving into concentric circles.",
+    rings=9,
+    rounds=2,
+)
+add(
+    "beacon",
+    "Lightkeeper",
+    "Scenes",
+    "A127 studio",
+    "A lighthouse sweeps the waves. A gold sail flares when the beam crosses it.",
+    rounds=3,
+    arms=5,
+)
+add(
+    "moire",
+    "Dancing Combs",
+    "Illusions",
+    "A137 studio",
+    "Two dense gratings turn against one another and generate moving interference bands.",
+    tiles=18,
+    rounds=2,
+)
+add(
+    "web",
+    "Silk Architect",
+    "Scenes",
+    "A144 studio",
+    "Watch a spider connect the spokes of its web in a widening spiral.",
+    arms=10,
+    rings=7,
+)
+add(
+    "tide",
+    "Crest Rider",
+    "Scenes",
+    "A147 studio",
+    "A sailboat pitches with the tangent of a traveling wave between moving wave layers.",
+    speed=1.7,
+    stroke=130,
+)
+add(
+    "doors",
+    "Door Within",
+    "Illusions",
+    "A162 studio",
+    "A corridor of colored doors swings open one panel at a time as the camera advances.",
+    rings=6,
+    rounds=5,
+)
+add(
+    "zero",
+    "Stop at Zero",
+    "Focus",
+    "A170 studio",
+    "A swinging needle sweeps past zero. Pause as the pointer hits the narrow target.",
+    rounds=5,
+    gap=28,
+)
+add(
+    "straws",
+    "Short Draw",
+    "Puzzles",
+    "A174 studio",
+    "Choose a straw while the cup hides its length. The shortest one lights up on the lift.",
+    arms=6,
+    rounds=2,
+)
+add(
+    "fireflies",
+    "Lantern Jar",
+    "Scenes",
+    "A180 studio",
+    "Lights drift and bounce inside a glass jar, gradually synchronizing their pulses.",
+    count=42,
+    radius=5,
+    speed=1.4,
+)
+add(
+    "sound_flower",
+    "Harmonic Petals",
+    "Sound",
+    "A187 studio",
+    "A rainbow of standing waves curls into a flower. Each chord advances the petal phase.",
+    arms=7,
+    rings=8,
+    rounds=3,
+)
+add(
+    "combination",
+    "Four Letter Lock",
+    "Puzzles",
+    "A193 studio",
+    "Letter reels lock in sequence to reveal a hidden word and release the vault.",
+    rounds=2,
+    speed=1.6,
+)
+add(
+    "wrap",
+    "Bubble Run",
+    "Focus",
+    "A196 studio",
+    "A traveling pop front empties a sheet of bubbles. Each collapse sounds its own note.",
+    tiles=9,
+    rounds=2,
+)
