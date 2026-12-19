@@ -1,4 +1,5 @@
 import type { World } from "../core";
+import { Chamber } from "./chamber";
 import {
   System,
   type Marble,
@@ -30,6 +31,13 @@ type Bar = {
   index: number;
 };
 export class Machine extends System {
+  chamber?: Chamber;
+  outcome() {
+    if (this.chamber) {
+      const { coverage, burstAt } = this.chamber;
+      return { active: this.active, splits: this.w.score, coverage, burstAt };
+    }
+  }
   bars: Bar[] = [];
   active = 0;
   wall = 305;
@@ -47,6 +55,7 @@ export class Machine extends System {
       }
     }
     this.geometry();
+    if (this.c.goal === "Fill & burst") this.chamber = new Chamber(this);
   }
   geometry() {
     const { arms: n, speed, stroke, bend } = this.c,
@@ -203,19 +212,36 @@ export class Machine extends System {
       py = y + proj * dy,
       ox = b.x - px,
       oy = b.y - py,
-      d = hypot(ox, oy),
-      size = r + this.c.radius;
+      d = hypot(ox, oy);
+    let size = r + (b.size ?? this.c.radius);
+    if (this.chamber && this.kind === "planetary" && d < size + 10) {
+      const pitch = T / 14;
+      const delta = atan2(oy, ox) - spin * this.t;
+      const edge = r * sin(delta - Math.round(delta / pitch) * pitch);
+      const tip = 4.5 + (b.size ?? this.c.radius);
+      size = max(size, r + 5 + Math.sqrt(max(0, tip * tip - edge * edge)));
+    }
     if (d >= size || !d) return;
     const nx = ox / d,
       ny = oy / d;
     b.x = px + size * nx;
     b.y = py + size * ny;
-    if (this.bounce(b, nx, ny, (vx - py * spin) * nx + (vy + px * spin) * ny)) {
+    const localSpin = this.chamber && this.kind === "planetary" ? 0 : spin;
+    if (
+      this.bounce(
+        b,
+        nx,
+        ny,
+        (vx - py * localSpin) * nx + (vy + px * localSpin) * ny,
+      )
+    ) {
       if (this.kind === "planetary") {
         b.vx -= ny * spin * r * 0.44;
         b.vy += nx * spin * r * 0.44;
       }
-      this.split(b);
+      if (this.chamber) {
+        if (this.chamber.split(b, nx, ny)) return;
+      } else this.split(b);
       if (this.kind === "chime") {
         b.tint = index;
         this.cue(b, [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24, 26][index], true);
@@ -272,7 +298,15 @@ export class Machine extends System {
     const k = this.kind,
       c = this.c;
     this.geometry();
-    for (const b of this.balls) {
+    const chamber = this.chamber;
+    if (chamber && chamber.burstAt !== null) {
+      chamber.disperse();
+      return;
+    }
+    chamber?.prepare();
+    const end = chamber ? this.active : this.balls.length;
+    for (let i = 0; i < end; i++) {
+      const b = this.balls[i];
       if (b.hidden) continue;
       if (k === "gravity_clock") {
         const theta = (T * floor(this.a)) / c.arms;
@@ -325,7 +359,9 @@ export class Machine extends System {
           ? k === "cross_press"
             ? c.gravity
             : 0
-          : c.gravity,
+          : chamber
+            ? c.gravity * (1 - this.active / c.count)
+            : c.gravity,
       );
       if (["nested_escape", "sieve", "shutter"].includes(k)) {
         this.escape(b);
@@ -340,6 +376,10 @@ export class Machine extends System {
         )
       )
         this.cue(b);
+    }
+    if (chamber) {
+      chamber.finishTick();
+      return;
     }
     this.label = this.multiplying
       ? this.active + " / " + c.count + " MARBLES"
@@ -370,7 +410,10 @@ export class Machine extends System {
       }
       return;
     }
-    ring(g, 0, 0, this.wall, "#b2cae683", 3);
+    if (this.chamber) {
+      this.chamber.paint(g, p);
+      if (k === "planetary") ring(g, 0, 0, 178, "#acd4ff30", 1.5);
+    } else ring(g, 0, 0, this.wall, "#b2cae683", 3);
     if (k === "gravity_clock")
       for (let i = 0; i < this.c.arms; i++)
         disk(

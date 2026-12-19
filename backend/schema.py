@@ -51,6 +51,7 @@ class Strict(BaseModel):
 
 
 class Scene(Strict):
+    goal: Literal["Continuous", "Fill & burst"] = "Continuous"
     distinct_flags: bool = Field(False, description="Distinct flag designs")
     question_order: str = Field(
         "",
@@ -119,6 +120,8 @@ class Scene(Strict):
     def budget(self):
         if self.template not in templates:
             raise ValueError("Unknown template")
+        if self.goal != "Continuous" and "goal" not in templates[self.template][3]:
+            raise ValueError("This template does not support chamber goals")
         if self.question_order:
             questions(self.model_dump())
         if (

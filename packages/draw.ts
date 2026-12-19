@@ -166,27 +166,36 @@ export function draw(canvas: HTMLCanvasElement, w: World) {
   const edge = H / s / 2;
   g.fillStyle = "white";
   g.textAlign = "center";
+  // Protect the title and counter as debris crosses the safe area.
+  const lettering = (value: string, y: number, limit: number) => {
+    if (c.goal === "Fill & burst") {
+      g.strokeStyle = "#060912e6";
+      g.lineWidth = edge > 425 ? 6 : 3;
+      g.lineJoin = "round";
+      g.strokeText(value, 0, y, limit);
+    }
+    g.fillText(value, 0, y, limit);
+  };
   if (edge > 425) {
     g.font = "bold 34px sans-serif";
-    g.fillText(c.caption || c.name, 0, -edge * 0.72, 640);
+    lettering(c.caption || c.name, -edge * 0.72, 640);
     if (c.hud) {
       g.font = "bold 25px monospace";
-      g.fillText(
+      lettering(
         label + "     " + (c.duration - w.time).toFixed(1) + "s",
-        0,
         edge * 0.73,
+        665,
       );
     }
   } else {
     if (c.caption) {
       g.font = "bold 19px sans-serif";
-      g.fillText(c.caption, 0, -edge + 23, 540);
+      lettering(c.caption, -edge + 23, 540);
     }
     if (c.hud) {
       g.font = "bold 15px monospace";
-      g.fillText(
+      lettering(
         label + "    " + (c.duration - w.time).toFixed(1) + "s",
-        0,
         edge - 17,
         540,
       );

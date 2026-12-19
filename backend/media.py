@@ -47,7 +47,7 @@ def mix(path, c, cues):
     t = np.arange(rate // 3) / rate
     prev = -1
     for e in cues:
-        if e["time"] - prev < 0.04:
+        if e["kind"] != "burst" and e["time"] - prev < 0.04:
             continue
         prev = e["time"]
         start = round(prev * rate)
@@ -57,6 +57,15 @@ def mix(path, c, cues):
             * np.exp(-16 * t)
             * np.minimum(t * 600, 1)
         )
+        if e["kind"] == "burst":
+            # A falling fundamental and two short metallic overtones.
+            sweep = 2 * np.pi * (145 * t - 165 * t**2)
+            tone = np.minimum(t * 500, 1) * (
+                1.8 * np.sin(sweep) * np.exp(-8 * t)
+                + 0.36
+                * (np.sin(2400 * np.pi * t) + np.sin(3600 * np.pi * t))
+                * np.exp(-24 * t)
+            )
         part = signal[start : start + len(t)]
         part += tone[: len(part)]
     with wave.open(str(path), "wb") as f:

@@ -17,6 +17,11 @@ export const parse = (input: unknown) => {
   );
   if (!valid(copy)) throw Error(JSON.stringify(valid.errors));
   const c = copy as Scene;
+  if (
+    c.goal !== "Continuous" &&
+    !catalog.find((t) => t.id === c.template)?.parameters.includes("goal")
+  )
+    throw Error("This template does not support chamber goals");
   questions(c);
   if (c.width * c.height > 3686400) throw Error("Limit is 3.69 MP");
   return c;
@@ -40,7 +45,7 @@ export type Body = Point & {
   lane: number;
 };
 export type Cue = Point & {
-  kind: string;
+  kind: "start" | "impact" | "escape" | "split" | "burst";
   time: number;
   hz: number;
   id: number;
@@ -54,7 +59,7 @@ export function reflect(b: Body, nx: number, ny: number, e: number) {
   return dot;
 }
 export type Transition = {
-  kind: "spawn" | "escape" | "impact" | "end" | "start";
+  kind: "spawn" | "end" | Cue["kind"];
   tick: number;
   id: number;
 };
@@ -141,7 +146,7 @@ export class World {
     this.emit("start", this.bodies[0]);
   }
   spawn(id: number): Body {
-    this.dispatch("spawn", id);
+    if (this.c.goal !== "Fill & burst") this.dispatch("spawn", id);
     if (this.mode)
       return {
         id,
@@ -166,10 +171,11 @@ export class World {
       lane: 0,
     };
   }
-  emit(kind: "start" | "impact" | "escape", b: Body) {
+  emit(kind: Cue["kind"], b: Body) {
     this.dispatch(kind, b.id);
-    if (kind === "escape") this.score++;
-    if (this.time - (this.events.at(-1)?.time ?? -1) < 0.04) return;
+    if (kind === "escape" || kind === "split") this.score++;
+    if (kind !== "burst" && this.time - (this.events.at(-1)?.time ?? -1) < 0.04)
+      return;
     const note = [0, 3, 5, 7, 10, 12, 15, 17][b.id % 8] + this.c.pitch;
     this.events.push({
       kind,
@@ -208,7 +214,12 @@ export class World {
     if (this.tick >= this.c.duration * Hz) return;
     this.tick++;
     for (const b of this.bodies) {
-      if (this.tick % 6 === 0 && this.c.trails && !this.system?.hideBodies) {
+      if (
+        this.tick % 6 === 0 &&
+        this.c.trails &&
+        !this.system?.hideBodies &&
+        !(this.c.goal === "Fill & burst" && this.system?.balls[b.id].hidden)
+      ) {
         b.trail.push({ x: b.x, y: b.y });
         if (b.trail.length > 20) b.trail.shift();
       }
@@ -250,6 +261,19 @@ export function preflight(c: Scene) {
       }
   }
   const warnings: string[] = [];
+  const chamber = w.system?.outcome?.();
+  if (chamber && chamber.burstAt === null)
+    warnings.push(
+      c.count < 32
+        ? "Chamber did not burst • raise marble capacity to 48 or more"
+        : "Chamber did not burst • allow more time or try another seed",
+    );
+  else if (
+    chamber &&
+    chamber.burstAt !== null &&
+    chamber.burstAt > c.duration - 0.4
+  )
+    warnings.push("Burst close to final frame • allow more time for debris");
   if (c.template === "peg_race" && w.winner === undefined)
     warnings.push("No finisher • increase duration or gravity");
   if (c.template === "escape_circle" && !w.score)
@@ -257,6 +281,7 @@ export function preflight(c: Scene) {
   if (!w.system?.hideBodies && c.template !== "loom" && distance < 10 * c.count)
     warnings.push("Low motion • increase energy");
   return {
+    ...(chamber ? { chamber } : {}),
     winner: w.winner,
     steps: w.tick,
     events: w.events.length,

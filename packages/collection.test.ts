@@ -89,3 +89,82 @@ test("the pop front visits cells in row order, each once per round", () => {
   expect(pops[1].x).toBeGreaterThan(pops[0].x);
   expect(pops[8].y).toBeGreaterThan(pops[0].y);
 });
+
+test("a gear strike splits just the struck marble and recharges both children", () => {
+  const events: string[] = [];
+  const w = new World(scene("planetary"), (e) => events.push(e.kind));
+  const m = w.system as Machine;
+  expect(m.active).toBe(1);
+  expect(events).toEqual(["spawn", "start"]);
+  const sun = m.bars.at(-1)!;
+  const b = m.balls[0];
+  Object.assign(b, { x: 0, y: -125, vx: 0, vy: 400 });
+  m.strike(b, sun);
+  expect(m.active).toBe(1);
+  Object.assign(b, { x: 0, y: -85, vx: 0, vy: 400 });
+  m.strike(b, sun);
+  expect(events).toEqual(["spawn", "start", "spawn", "split"]);
+  expect(m.active).toBe(2);
+  expect(m.balls[1].vx).not.toBe(b.vx);
+  for (const child of m.balls.slice(0, 2)) {
+    Object.assign(child, { x: 0, y: -85, vx: 0, vy: 400 });
+    m.strike(child, sun);
+  }
+  expect(m.active).toBe(2);
+  expect(w.score).toBe(1);
+});
+
+test("pool capacity alone cannot break an empty chamber", () => {
+  const w = new World(scene("planetary"));
+  const m = w.system as Machine;
+  m.active = w.c.count;
+  for (const b of m.balls) Object.assign(b, { x: 0, y: 0, hidden: false });
+  m.chamber!.prepare();
+  expect(m.chamber!.packed()).toBe(false);
+  const short = preflight({ ...scene("planetary"), duration: 1 });
+  expect(short.chamber?.burstAt).toBeNull();
+  expect(short.warnings.join()).toContain("did not burst");
+});
+
+test("each machine goal saturates, breaks once and ejects marbles", () => {
+  const templates = catalog.filter((t) => t.defaults.goal === "Fill & burst");
+  expect(templates).toHaveLength(9);
+  for (const t of templates) {
+    const events: string[] = [];
+    const w = new World(t.defaults, (e) => events.push(e.kind));
+    const m = w.system as Machine;
+    const original = m.active;
+    w.advance(w.c.duration);
+    expect(m.active, t.id).toBe(w.c.count);
+    expect(w.score, t.id).toBe(m.active - original);
+    expect(events.filter((e) => e === "spawn")).toHaveLength(w.c.count);
+    expect(events.filter((e) => e === "burst")).toHaveLength(1);
+    const result = m.outcome()!;
+    expect(result.coverage, t.id).toBeGreaterThanOrEqual(0.6);
+    expect(result.burstAt, t.id).toBeGreaterThan(0);
+    expect(result.burstAt, t.id).toBeLessThan(w.c.duration - 0.4);
+    expect(
+      w.events.filter((e) => e.kind === "burst").map((e) => e.time),
+    ).toEqual([result.burstAt]);
+    expect(m.balls.some((b) => Math.hypot(b.x, b.y) > m.wall)).toBe(true);
+  }
+}, 60000);
+
+test("old mill configs retain continuous mode and chamber events replay", () => {
+  const old = parse({
+    schema_version: "1.0",
+    template: "planetary",
+    count: 60,
+  });
+  expect(old.goal).toBe("Continuous");
+  const original = new World(old);
+  expect((original.system as Machine).active).toBe(60);
+  expect(original.system?.outcome?.()).toBeUndefined();
+  expect(() => parse({ ...scene("flag"), goal: "Fill & burst" })).toThrow();
+  const w = new World(scene("planetary"));
+  w.advance(9);
+  const restored = World.restore(w.serialize());
+  expect(restored.events).toEqual(w.events);
+  expect(restored.system?.outcome?.()).toEqual(w.system?.outcome?.());
+  expect(restored.snapshot()).toEqual(w.snapshot());
+}, 30000);

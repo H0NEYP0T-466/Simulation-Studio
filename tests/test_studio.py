@@ -184,3 +184,20 @@ def test_history_and_manual_controls():
     params.update(ranges={"arms": [5, 5]}, overrides={"gravity": 405})
     c = api.post("simulations/generate", json=params).json()[0]
     assert (c["arms"], c["gravity"]) == (5, 405)
+
+
+def test_machine_goals():
+    old = {"template": "planetary", "count": 60}
+    assert api.post("simulations/validate", json=old).json()["goal"] == "Continuous"
+    assert api.get("templates/planetary").json()["defaults"]["goal"] == "Fill & burst"
+    assert (
+        api.post(
+            "simulations/validate", json={"template": "flag", "goal": "Fill & burst"}
+        ).status_code
+        == 422
+    )
+    generated = api.post(
+        "simulations/generate",
+        json={"templates": ["planetary", "propeller"], "count": 4},
+    )
+    assert all(scene["goal"] == "Fill & burst" for scene in generated.json())

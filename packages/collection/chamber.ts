@@ -1,0 +1,311 @@
+import type { Machine } from "./machines";
+import {
+  type Marble,
+  type Pen,
+  PI,
+  T,
+  dt,
+  cos,
+  sin,
+  hypot,
+  min,
+  max,
+  ring,
+  line,
+  disk,
+} from "./system";
+
+// The duration tunes the recharge period. Only a machine contact can release
+// a child, and only a packed chamber can break its boundary.
+export class Chamber {
+  burstAt: number | null = null;
+  coverage = 0;
+  initial: number;
+  radius: number;
+  packedTicks = 0;
+  lastHit = -1;
+  constructor(readonly m: Machine) {
+    const { kind, c, balls, w } = m;
+    this.initial = m.active = min(c.count, kind === "planetary" ? 1 : 5);
+    this.radius = c.radius;
+    for (const b of balls) {
+      b.hidden = b.id >= m.active;
+      if (b.hidden) continue;
+      w.dispatch("spawn", b.id);
+      b.level = 0;
+      b.tint = 0;
+      b.x = (b.id - (m.active - 1) * 0.5) * 38 + (w.rng() - 0.5) * 28;
+      b.y = kind === "anvil" ? 15 : -253 + w.rng() * 28;
+      b.vx = 115 * (w.rng() - 0.5);
+      b.vy = 350 + 85 * w.rng();
+    }
+    this.updateLabel();
+  }
+  updateLabel() {
+    const { m } = this;
+    m.label =
+      this.burstAt !== null
+        ? m.active + " MARBLES  •  BURST!"
+        : m.active +
+          " / " +
+          m.c.count +
+          "  •  " +
+          (m.active === m.c.count ? "PRESSURE" : "HIT TO SPLIT");
+  }
+  split(b: Marble, nx: number, ny: number) {
+    const { m, initial } = this,
+      { w, c, t } = m;
+    if (m.active >= c.count || t < (b.ready ?? 0)) return false;
+    const other = m.balls[m.active++];
+    const spread = 230 + w.rng() * 100;
+    const vx = b.vx * 0.64 + nx * 230,
+      vy = b.vy * 0.64 + ny * 230;
+    other.hidden = false;
+    other.trail = [];
+    other.size = b.size;
+    other.level = b.level = (b.level ?? 0) + 1;
+    other.tint = b.tint = b.level;
+    // Estimate time remaining per doubling. Let early generations recharge
+    // more slowly and give late arrivals another chance to catch the blades.
+    const generations = max(1, Math.log2(c.count / initial));
+    const lead =
+      (0.72 * c.duration * Math.log2(m.active / initial)) / generations - t;
+    const flight = ["propeller", "vice", "pendulum_hammer"].includes(m.kind)
+      ? 0.68
+      : m.kind === "planetary"
+        ? 0.34
+        : 0.24;
+    const delay = max(
+      0.07,
+      (0.64 * c.duration) / generations - flight + 0.32 * lead,
+    );
+    b.ready = t + delay * (0.68 + 0.58 * w.rng());
+    other.ready = t + delay * (0.68 + 0.58 * w.rng());
+    other.x = b.x - ny * this.radius;
+    other.y = b.y + nx * this.radius;
+    b.x += ny * this.radius;
+    b.y -= nx * this.radius;
+    other.vx = vx - ny * spread;
+    other.vy = vy + nx * spread;
+    b.vx = vx + ny * spread;
+    b.vy = vy - nx * spread;
+    w.dispatch("spawn", other.id);
+    this.lastHit = t;
+    const previous = w.events.length;
+    w.emit("split", b);
+    if (w.events.length > previous)
+      w.events[previous].hz =
+        220 *
+        2 **
+          ((c.pitch + [0, 3, 5, 7, 10, 12, 15, 19][min(7, b.level - 1)]) / 12);
+    return true;
+  }
+  prepare() {
+    const { m } = this;
+    // Grow discs as the population rises so a bounded pool can fill the drum.
+    let area = m.wall ** 2;
+    for (const b of m.bars)
+      area -= b.r * b.r + (2 * b.r * hypot(b.u - b.x, b.v - b.y)) / PI;
+    const target = min(
+      48,
+      Math.sqrt((max(0.51 * m.wall ** 2, area) * 0.8) / m.c.count),
+    );
+    const fill = (m.active - this.initial) / max(1, m.c.count - this.initial);
+    this.radius = m.c.radius + max(0, target - m.c.radius) * Math.sqrt(fill);
+    const lag =
+      m.progress -
+      (0.68 * Math.log2(m.active / this.initial)) /
+        max(1, Math.log2(m.c.count / this.initial));
+    const boost = max(0, min(2, (lag - 0.07) * 9));
+    for (let i = 0; i < m.active; i++) {
+      const b = m.balls[i];
+      b.size = this.radius;
+      if (b.ready && b.ready > m.t) b.ready -= dt * boost;
+      // Circulate settled balls back through the mechanism.
+      const speed = hypot(b.vx, b.vy);
+      if (speed < 225) {
+        const a = Math.atan2(-b.y, -b.x) + (i % 2 ? 0.38 : -0.38);
+        b.vx = 350 * cos(a);
+        b.vy = 350 * sin(a);
+      }
+    }
+  }
+  separate() {
+    const { m } = this,
+      diameter = 2 * this.radius;
+    for (let i = 0; i < m.active; i++) {
+      const b = m.balls[i];
+      for (let j = i + 1; j < m.active; j++) {
+        const o = m.balls[j],
+          dx = o.x - b.x;
+        if (Math.abs(dx) >= diameter) continue;
+        const dy = o.y - b.y,
+          squared = dx * dx + dy * dy;
+        if (squared >= diameter * diameter) continue;
+        const d = Math.sqrt(squared),
+          nx = d ? dx / d : 1,
+          ny = d ? dy / d : 0;
+        const overlap = (diameter - d) * 0.5;
+        b.x -= nx * overlap;
+        b.y -= ny * overlap;
+        o.x += nx * overlap;
+        o.y += ny * overlap;
+        const impulse = max(0, (b.vx - o.vx) * nx + (b.vy - o.vy) * ny) * 0.96;
+        b.vx -= impulse * nx;
+        b.vy -= impulse * ny;
+        o.vx += impulse * nx;
+        o.vy += impulse * ny;
+      }
+      m.contain(b, m.wall);
+    }
+  }
+  // Sample the free area, excluding the actual obstacle capsules. A few
+  // overlaid balls at the spawn point must never be enough to trigger a burst.
+  packed() {
+    const { m, radius: r } = this;
+    let available = 0,
+      covered = 0,
+      space = 0;
+    const quadrants = [0, 0, 0, 0];
+    for (let x = -295; x <= 295; x += 20) {
+      next: for (let y = -295; y <= 295; y += 20) {
+        if (x * x + y * y > m.wall * m.wall) continue;
+        let gap = m.wall - hypot(x, y);
+        for (const o of m.bars) {
+          const dx = o.u - o.x,
+            dy = o.v - o.y;
+          const h = max(
+            0,
+            min(
+              1,
+              ((x - o.x) * dx + (y - o.y) * dy) / (dx * dx + dy * dy || 1),
+            ),
+          );
+          gap = min(gap, hypot(x - o.x - h * dx, y - o.y - h * dy) - o.r);
+          if (gap <= 0) continue next;
+        }
+        available++;
+        for (let j = 0; j < m.active; j++) {
+          const b = m.balls[j],
+            dx = x - b.x,
+            dy = y - b.y,
+            d = dx * dx + dy * dy;
+          if (d < r * r) {
+            covered++;
+            quadrants[+(x > 0) + 2 * +(y > 0)]++;
+            continue next;
+          }
+          if (d < 4 * r * r) gap = 0;
+        }
+        if (gap >= r) space++;
+      }
+    }
+    this.coverage = covered / max(1, available);
+    return (
+      this.coverage >= 0.6 &&
+      space <= available * 0.01 &&
+      quadrants.every((q) => q >= 0.14 * covered)
+    );
+  }
+  finishTick() {
+    const { m } = this;
+    this.separate();
+    if (m.active === m.c.count && m.w.tick % 6 === 0) {
+      this.packedTicks = this.packed() ? this.packedTicks + 6 : 0;
+      if (this.packedTicks >= 36) this.rupture();
+    } else if (m.progress === 1) this.packed();
+    this.updateLabel();
+  }
+  rupture() {
+    const { m } = this;
+    this.burstAt = m.t;
+    for (const b of m.balls) {
+      const a = Math.atan2(b.y, b.x) + (m.w.rng() - 0.5) * 0.45;
+      const velocity = 230 + 600 * m.w.rng();
+      b.vx = velocity * cos(a);
+      b.vy = velocity * sin(a);
+    }
+    m.w.emit("burst", { ...m.balls[0], x: 0, y: 0 });
+  }
+  get phase() {
+    return this.burstAt === null
+      ? 0
+      : (this.m.t - this.burstAt) / max(dt, this.m.c.duration - this.burstAt);
+  }
+  disperse() {
+    const { m, phase } = this;
+    const delta = dt / max(dt, m.c.duration - this.burstAt!);
+    for (const b of m.balls) {
+      if (b.hidden) continue;
+      b.x += b.vx * delta;
+      b.y += b.vy * delta;
+      b.vy += delta * 210;
+      const d = hypot(b.x, b.y);
+      b.size =
+        this.radius *
+        max(0, 1 - 0.65 * phase) *
+        min(1, max(0, (550 - d) / 100));
+      if (d >= 550) {
+        b.hidden = true;
+        b.x *= 550 / d;
+        b.y *= 550 / d;
+        b.trail = [];
+      }
+    }
+  }
+  paint(g: Pen, p: string[]) {
+    const { m } = this;
+    if (this.burstAt === null) {
+      const pulse = max(0, 1 - (m.t - this.lastHit) * 6);
+      const charge = m.active / m.c.count;
+      const col = charge > 0.85 ? "#ffb951" : p[0];
+      ring(g, 0, 0, m.wall, "#9ac1ed88", 3);
+      ring(
+        g,
+        0,
+        0,
+        m.wall + 9,
+        col,
+        3 + 2 * pulse,
+        -PI / 2,
+        T * charge - PI / 2,
+      );
+      for (let j = 0; j < 48; j++) {
+        const a = (T * j) / 48;
+        line(
+          g,
+          320 * cos(a),
+          320 * sin(a),
+          326 * cos(a),
+          326 * sin(a),
+          j / 48 < charge ? col : "#415474",
+          2,
+        );
+      }
+      return;
+    }
+    const f = this.phase;
+    g.save();
+    g.globalAlpha = max(0, 1 - 4 * f);
+    disk(g, 0, 0, 310 + 600 * f, "#ffde9455");
+    ring(g, 0, 0, 305 + 650 * f, "white", 10 * (1 - f));
+    g.globalAlpha = 1 - f * f;
+    for (let j = 0; j < 48; j++) {
+      const a = (T * j) / 48,
+        d = 305 + (100 + 205 * sin(38 * j) ** 2) * f;
+      const spin = a + f * (j % 2 ? -1 : 1) * (2 + 4 * cos(17 * j));
+      const x = d * cos(a),
+        y = d * sin(a) + 105 * f * f;
+      line(
+        g,
+        x - 17 * sin(spin),
+        y + 17 * cos(spin),
+        x + 17 * sin(spin),
+        y - 17 * cos(spin),
+        j % 3 === 0 ? "#ffe799" : p[j % p.length],
+        4,
+      );
+    }
+    g.restore();
+  }
+}

@@ -160,6 +160,14 @@ export class System {
   }
 }
 export interface Simulation extends System {
+  outcome?():
+    | {
+        active: number;
+        splits: number;
+        coverage: number;
+        burstAt: number | null;
+      }
+    | undefined;
   step(): void;
   paint(g: Pen, p: string[]): void;
 }
