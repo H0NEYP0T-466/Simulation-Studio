@@ -238,3 +238,30 @@ test("batch preflight warns about a clip too short to burst", async ({
     page.getByText(/Planetary Mill 42 .*Chamber did not burst/),
   ).toBeVisible({ timeout: 30000 });
 });
+
+test("finite physics and puzzle results use the current scene", async ({
+  page,
+}) => {
+  test.setTimeout(120000);
+  const base = process.env.STUDIO_URL || "http://127.0.0.1:8118";
+  await page.goto(base + "/#/templates");
+  await page.getByLabel("Search templates").fill("Event Horizon");
+  await page.getByText("Customize", { exact: true }).first().click();
+  const goal = page.getByRole("combobox", { name: "Goal", exact: true });
+  await expect(goal).toHaveValue("Finish");
+  await expect(goal.locator("option")).toHaveText(["Continuous", "Finish"]);
+  const check = page.getByRole("button", { name: "Check ending" });
+  await check.click();
+  await expect(page.getByText(/SUPERNOVA .* ABSORBED/)).toBeVisible({
+    timeout: 30000,
+  });
+  await goal.selectOption("Continuous");
+  await expect(check).toHaveCount(0);
+  await page.getByLabel("Template", { exact: true }).selectOption("flag");
+  await expect(goal).toHaveValue("Finish");
+  await check.click();
+  await expect(page.getByText(/Seychelles · [0-9.]+s/)).toBeVisible({
+    timeout: 30000,
+  });
+  await page.screenshot({ path: "storage/finite-editor.png" });
+});

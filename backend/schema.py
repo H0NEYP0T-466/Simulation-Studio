@@ -6,6 +6,7 @@ from typing import Any, Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from .collection import entries, references
+from .objectives import objectives
 from .variation import axes, flag_pool, questions
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -51,7 +52,7 @@ class Strict(BaseModel):
 
 
 class Scene(Strict):
-    goal: Literal["Continuous", "Fill & burst"] = "Continuous"
+    goal: Literal["Continuous", "Finish", "Fill & burst"] = "Continuous"
     distinct_flags: bool = Field(False, description="Distinct flag designs")
     question_order: str = Field(
         "",
@@ -120,8 +121,10 @@ class Scene(Strict):
     def budget(self):
         if self.template not in templates:
             raise ValueError("Unknown template")
-        if self.goal != "Continuous" and "goal" not in templates[self.template][3]:
-            raise ValueError("This template does not support chamber goals")
+        if self.goal != "Continuous" and self.goal != templates[self.template][3].get(
+            "goal", "Finish"
+        ):
+            raise ValueError("This template does not support this goal")
         if self.question_order:
             questions(self.model_dump())
         if (
@@ -155,7 +158,8 @@ def registry():
             "category": c,
             "reference": references.get(k, ""),
             "description": d,
-            "parameters": list(p),
+            "objective": objectives[k] if "goal" not in p else d,
+            "parameters": list({"goal": "Finish", **p}),
             "axes": axes(k, p, fields),
             "defaults": Scene.model_validate(
                 dict(
@@ -163,7 +167,7 @@ def registry():
                     name=n,
                     variation="Dynamic",
                     distinct_flags=k == "flag",
-                    **p,
+                    **{"goal": "Finish", **p},
                 )
             ).model_dump(),
         }

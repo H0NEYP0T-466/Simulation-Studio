@@ -27,7 +27,7 @@ function path(b: Marble, points: number[][], f: number) {
     .map(([x, y], i) => hypot(x - points[i][0], y - points[i][1]));
   let target = f * distance.reduce((a, v) => a + v);
   for (const [i, d] of distance.entries()) {
-    if (target <= d) {
+    if (target <= d || i === distance.length - 1) {
       const p = points[i],
         q = points[i + 1];
       b.x = p[0] + ((q[0] - p[0]) * target) / d;
@@ -39,6 +39,33 @@ function path(b: Marble, points: number[][], f: number) {
 }
 export class Pattern extends System {
   phase: number;
+  traces: number[][][] = [];
+  lit = new Set<number>();
+  reflections = 0;
+  drops = 0;
+  get mirrors() {
+    return this.finite
+      ? min(this.c.arms, 1 + floor(this.reflections / 3))
+      : this.c.arms;
+  }
+  get build() {
+    return min(1, 0.055 + this.progress * 1.08);
+  }
+  get lockActive() {
+    return this.finite ? this.lock : 0;
+  }
+  get lock() {
+    return min(1, Math.max(0, (this.progress - 0.64) / 0.23));
+  }
+  get finalAngle() {
+    return this.finite
+      ? this.c.duration *
+          this.c.speed *
+          (this.progress -
+            0.115 * this.lock ** 2 -
+            0.13 * Math.max(0, (this.progress - 0.87) / 0.13))
+      : this.a;
+  }
   points: number[][][] = [];
   orbit: number[][] = [];
   constructor(w: World) {
@@ -49,6 +76,7 @@ export class Pattern extends System {
     for (const b of this.balls) {
       const f = (b.id + 0.5) / c.count;
       b.lane = w.rng();
+      this.traces.push([]);
       if (k === "ellipse") {
         const minor = 130 + c.spread * 140,
           focus = sqrt(300 ** 2 - minor ** 2);
@@ -87,11 +115,15 @@ export class Pattern extends System {
   }
   step() {
     this.place();
+    if (this.finite) this.resolve();
   }
   place() {
     const { arms: n, rings, gravity, count, speed, radius, spread } = this.c,
       k = this.kind,
-      a = this.a,
+      a =
+        k === "music_box" || k === "fireworks" || k === "cascade"
+          ? this.a
+          : this.finalAngle,
       phi = this.phase;
     for (const b of this.balls) {
       const i = b.id,
@@ -99,14 +131,41 @@ export class Pattern extends System {
         theta = T * f,
         p = a + theta;
       const old = b.y;
+      if (
+        this.finite &&
+        ![
+          "fireworks",
+          "warp",
+          "fountain",
+          "mirror",
+          "cascade",
+          "music_box",
+          "lorenz",
+        ].includes(k)
+      ) {
+        b.hidden = f >= this.build;
+        if (b.hidden) continue;
+      }
       if (this.points.length) {
-        const s = mod(a * 0.34 + f + this.variant * 0.42);
+        const s =
+          this.finite && this.progress >= 0.64
+            ? (1 - this.lock) *
+                mod(
+                  this.c.duration * speed * 0.64 * 0.34 +
+                    f +
+                    this.variant * 0.42,
+                ) +
+              this.lock * (k === "parabola" ? 0.5 : 1)
+            : mod(a * 0.34 + f + this.variant * 0.42);
         path(b, this.points[i], s);
         if (s < speed * dt * 0.34) b.trail = [];
       } else if (k === "mirror") {
         b.x += dt * b.vx * speed;
         b.y += dt * b.vy * speed;
-        if (this.contain(b)) this.cue(b);
+        if (this.contain(b)) {
+          this.reflections++;
+          this.cue(b);
+        }
       } else if (k === "lorenz") {
         const q = this.orbit[i],
           [x, y, z] = q,
@@ -116,6 +175,10 @@ export class Pattern extends System {
         q[2] += (x * y - (8 * z) / 3) * h;
         b.x = x * 13;
         b.y = 280 - z * 11;
+        if (this.finite && i < 6 && this.w.tick % 5 === 0) {
+          this.traces[i].push([b.x, b.y]);
+          if (this.traces[i].length > 900) this.traces[i].shift();
+        }
       } else if (k === "fountain") {
         const age = mod(this.t * 0.5 + f) * 2;
         const angle = sin((this.t - age) * speed) * 0.6;
@@ -126,15 +189,40 @@ export class Pattern extends System {
         );
         if (b.y > 308 || b.y < -310) b.hidden = true;
         else b.hidden = false;
+        if (
+          this.finite &&
+          !this.w.result &&
+          old < 260 &&
+          b.y >= 260 &&
+          age > 0.1
+        ) {
+          this.drops++;
+          this.cue(b, 7, true);
+        }
         if (age < dt) b.trail = [];
       } else if (k === "fireworks") {
-        const age = mod(a * 0.46),
-          r = age * (95 + 157 * b.lane);
-        b.x = 38 * sin(phi + floor(a * 0.46) * 2) + r * cos(theta);
+        const age =
+            this.finite && this.progress >= 0.72
+              ? (this.progress - 0.72) / 0.28
+              : mod(a * 0.46),
+          r =
+            age *
+            (95 + 157 * b.lane) *
+            (this.finite && this.progress < 0.72
+              ? 0.3 + this.progress * 0.7
+              : 1);
+        const origin =
+          this.finite && this.progress >= 0.72
+            ? 0
+            : 38 * sin(phi + floor(a * 0.46) * 2);
+        b.x = origin + r * cos(theta);
         b.y = -60 + r * sin(theta) + age * age * gravity * 0.15;
         if (age < dt * speed * 0.46) b.trail = [];
       } else if (k === "warp") {
-        const age = mod(f + a * 0.45),
+        const age = this.finite
+            ? (1 - this.lock) * mod(f + this.a * 0.45 * (0.4 + this.progress)) +
+              this.lock * (0.9 + 0.1 * b.lane)
+            : mod(f + a * 0.45),
           r = 12 + 295 * age ** 3;
         b.x = r * cos(b.lane * T);
         b.y = r * sin(b.lane * T);
@@ -166,12 +254,13 @@ export class Pattern extends System {
             (T * floor(i / rings)) / Math.ceil(count / rings) +
             a * 0.25 +
             this.variant * j;
-        const r = 165 + 85 * cos(a * (1 + j * 0.095) + phi);
+        const r =
+          165 + 85 * cos(a * (1 + j * 0.095 * (1 - this.lockActive)) + phi);
         b.x = r * cos(angle);
         b.y =
           340 * ((j + 0.5) / rings - 0.5) +
           r * 0.31 * sin(angle) +
-          57 * sin(a * (1 + j * 0.095));
+          57 * sin(a * (1 + j * 0.095 * (1 - this.lockActive)));
         b.size = radius * (0.94 + 0.33 * sin(angle));
         b.tint = j;
       } else if (k === "heart_echo") {
@@ -190,13 +279,23 @@ export class Pattern extends System {
           (1 + (i * spread) / count) * a * 2.6 + this.variant * i * 0.16;
         b.x = 552 * ((i + 0.5) / count - 0.5);
         b.y = 120 - 326 * abs(cos(angle));
-        if (old < 119 && b.y >= 119) this.cue(b, scale[i % scale.length], true);
+        // A fast hammer can cross the bar and rebound between sampled positions.
+        const previous = angle - (1 + (i * spread) / count) * speed * dt * 2.6;
+        const strike = this.finite
+          ? this.w.tick > 0 &&
+            floor((angle + PI / 2) / PI) > floor((previous + PI / 2) / PI)
+          : old < 119 && b.y >= 119;
+        if (strike && !this.w.result) {
+          this.lit.add(i);
+          this.cue(b, scale[i % scale.length], true);
+        }
       } else if (k === "music_box") {
         const s = mod(f + a * 0.19 + this.variant * b.lane);
         b.x = 540 * (((i % n) + 0.5) / n - 0.5);
         b.y = 405 * s - 252;
-        if (s < dt * speed * 0.19) {
+        if (s < dt * speed * 0.19 && !this.w.result) {
           b.trail = [];
+          this.lit.add(i % n);
           this.cue(b, scale[i % n], true);
         }
       }
@@ -209,6 +308,57 @@ export class Pattern extends System {
       k === "music_box" || k === "cascade"
         ? this.w.score + " NOTES"
         : count + " TRACERS";
+  }
+  resolve() {
+    const k = this.kind,
+      n = this.c.count;
+    const built = this.balls.filter((b) => !b.hidden).length;
+    const names: Record<string, string> = {
+      ellipse: "FOCI CONNECTED",
+      parabola: "ONE FOCUS",
+      prism: "SPECTRUM SPLIT",
+      aurora: "CURTAIN WOVEN",
+      lissajous: "CURVE CLOSED",
+      bloom: this.c.arms + " PETALS",
+      loom: "WEAVE COMPLETE",
+      helix: "STRANDS JOINED",
+      bead_wave: "RINGS IN SYNC",
+      heart_echo: "HEART FORMED",
+      spiral: this.c.arms + " TURNS",
+    };
+    if (k === "mirror") {
+      this.label = this.mirrors + " / " + this.c.arms + " MIRRORS";
+      if (this.mirrors === this.c.arms) this.w.finish("FULL SYMMETRY");
+    } else if (k === "music_box" || k === "cascade") {
+      const keys = k === "cascade" ? n : this.c.arms;
+      this.label =
+        this.lit.size + " / " + keys + " KEYS   " + this.w.score + " NOTES";
+      if (this.w.closing)
+        this.w.finish(
+          this.lit.size === keys ? "ALL " + keys + " KEYS PLAYED" : this.label,
+          this.lit.size === keys,
+        );
+    } else if (k === "fireworks") {
+      this.label =
+        this.progress < 0.72
+          ? "SALVO " + (1 + floor(this.a * 0.46))
+          : "GRAND FINALE";
+      if (this.progress >= 0.72)
+        this.w.finish("FINAL SALVO  •  " + n + " STARS");
+    } else if (k === "fountain") {
+      this.label = this.drops + " DROPS CAUGHT";
+      if (this.w.closing) this.w.finish(this.label, this.drops > 0);
+    } else if (k === "warp") {
+      this.label = "ACCELERATION  " + Math.round(this.lock * 100) + "%";
+      if (this.lock === 1) this.w.finish("LIGHTSPEED");
+    } else if (k === "lorenz") {
+      this.label = this.traces[0].length + " SAMPLES";
+      if (this.w.closing) this.w.finish("BUTTERFLY TRACE");
+    } else {
+      this.label =
+        built + " / " + n + " " + (this.points.length ? "RAYS" : "POINTS");
+      if (this.lock === 1 && built === n) this.w.finish(names[k]);
+    }
   }
   paint(g: Pen, p: string[]) {
     const k = this.kind,
@@ -245,7 +395,8 @@ export class Pattern extends System {
         g.stroke();
       }
       this.points.forEach((pts, i) => {
-        g.globalAlpha = 0.13;
+        if (this.balls[i].hidden) return;
+        g.globalAlpha = 0.13 + this.lockActive * 0.32;
         for (let j = 1; j < pts.length; j++)
           line(
             g,
@@ -261,7 +412,7 @@ export class Pattern extends System {
     }
     if (k === "mirror") {
       ring(g, 0, 0, 305, p[0]);
-      for (let j = 0; j < c.arms; j++) {
+      for (let j = 0; j < this.mirrors; j++) {
         g.save();
         g.rotate((T * j) / c.arms);
         for (const b of this.balls)
@@ -273,6 +424,21 @@ export class Pattern extends System {
           }
         g.restore();
       }
+    }
+    if (this.finite && k === "lorenz") {
+      this.traces.forEach((path, i) => {
+        g.beginPath();
+        for (const [x, y] of path) g.lineTo(x, y);
+        g.strokeStyle = p[i % p.length] + "8a";
+        g.lineWidth = 2;
+        g.stroke();
+      });
+    }
+    if (this.finite && k === "fountain") {
+      const h = min(105, (this.drops * 30) / c.count);
+      g.fillStyle = p[0] + "6e";
+      g.fillRect(-270, 306 - h, 540, h);
+      line(g, -270, 306 - h, 270, 306 - h, p[0]);
     }
     if (k === "cascade" || k === "music_box") {
       const n = k === "cascade" ? c.count : c.arms;
@@ -286,7 +452,7 @@ export class Pattern extends System {
           y,
           x,
           y + 113 - (74 * j) / n,
-          p[j % p.length],
+          this.finite && !this.lit.has(j) ? "#455074" : p[j % p.length],
           min(25, 415 / n),
         );
       }
@@ -295,15 +461,23 @@ export class Pattern extends System {
       for (let j = 0; j < c.rings; j++) {
         const f = (j + mod(this.a * 0.55)) / c.rings;
         g.beginPath();
-        for (const b of this.balls) g.lineTo(b.x * f, b.y * f);
-        g.closePath();
+        for (const b of this.balls) if (!b.hidden) g.lineTo(b.x * f, b.y * f);
+        if (!this.finite || this.build === 1) g.closePath();
         g.strokeStyle = hue(330 - 150 * f);
         g.lineWidth = 3;
         g.stroke();
       }
     if (k === "loom")
       for (const b of this.balls) {
-        const u = T * (b.id / c.count) * (2 + this.a) + this.phase;
+        if (b.hidden) continue;
+        const multiple = this.finalAngle;
+        const u =
+          T *
+            (b.id / c.count) *
+            (2 +
+              multiple +
+              (Math.round(multiple) - multiple) * this.lockActive) +
+          this.phase;
         g.globalAlpha = 0.62;
         line(
           g,
@@ -323,9 +497,19 @@ export class Pattern extends System {
       k === "helix" ||
       k === "bloom"
     ) {
+      if (
+        this.finite &&
+        this.build === 1 &&
+        (k === "bloom" || k === "lissajous")
+      ) {
+        const first = this.balls[0],
+          last = this.balls.at(-1)!;
+        line(g, first.x, first.y, last.x, last.y, p[0], 2);
+      }
       for (let i = 1; i < this.balls.length; i++) {
         const b = this.balls[i],
           prev = this.balls[i - 1];
+        if (b.hidden || prev.hidden) continue;
         line(g, b.x, b.y, prev.x, prev.y, p[i % p.length] + "75", 1.5);
       }
     }

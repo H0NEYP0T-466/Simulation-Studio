@@ -6,6 +6,7 @@
         "default": "Continuous",
         "enum": [
           "Continuous",
+          "Finish",
           "Fill & burst"
         ],
         "title": "Goal",
@@ -470,7 +471,9 @@
       "category": "Escape",
       "reference": "",
       "description": "Bounce through the rotating aperture to score.",
+      "objective": "How many can escape before the ring seals?",
       "parameters": [
+        "goal",
         "count",
         "speed",
         "gap",
@@ -510,7 +513,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -564,7 +567,9 @@
       "category": "Race",
       "reference": "",
       "description": "Drop through staggered pegs. First to the finish stripe takes the lead.",
+      "objective": "Which marble crosses the stripe first?",
       "parameters": [
+        "goal",
         "count",
         "gravity",
         "bounce",
@@ -597,7 +602,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -651,7 +656,9 @@
       "category": "Harmonics",
       "reference": "",
       "description": "Length-graded pendulums strike a chord as each crosses center.",
+      "objective": "Watch the pendulums fall into sync",
       "parameters": [
+        "goal",
         "count",
         "speed",
         "spread"
@@ -677,7 +684,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -731,7 +738,9 @@
       "category": "Particles",
       "reference": "",
       "description": "Spiral inward under radial drag, then pulse back into orbit.",
+      "objective": "When the last star falls in, the core erupts",
       "parameters": [
+        "goal",
         "count",
         "speed",
         "pull",
@@ -764,7 +773,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -818,7 +827,9 @@
       "category": "Competition",
       "reference": "",
       "description": "Rival swarms convert opposing tiles on impact. Win the most ground.",
+      "objective": "Most tiles at the buzzer wins",
       "parameters": [
+        "goal",
         "count",
         "speed",
         "tiles"
@@ -844,7 +855,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -898,6 +909,7 @@
       "category": "Machines",
       "reference": "A001 \u00b7 A003 \u00b7 A005",
       "description": "The curved impeller splits each ready marble it strikes. Pack the chamber to break the rim.",
+      "objective": "The curved impeller splits each ready marble it strikes. Pack the chamber to break the rim.",
       "parameters": [
         "goal",
         "count",
@@ -1000,6 +1012,7 @@
       "category": "Machines",
       "reference": "A002 \u00b7 A011 \u00b7 A034",
       "description": "One marble starts the chain. Gear hits split it into two. Fill the chamber to shatter the rim.",
+      "objective": "One marble starts the chain. Gear hits split it into two. Fill the chamber to shatter the rim.",
       "parameters": [
         "goal",
         "count",
@@ -1095,6 +1108,7 @@
       "category": "Machines",
       "reference": "A007 \u00b7 A036 \u00b7 A048",
       "description": "Each stroke of the indexing wheel can split a marble. Fill the drum to blow the rim apart.",
+      "objective": "Each stroke of the indexing wheel can split a marble. Fill the drum to blow the rim apart.",
       "parameters": [
         "goal",
         "count",
@@ -1183,6 +1197,7 @@
       "category": "Machines",
       "reference": "A009 \u00b7 A050 \u00b7 A328",
       "description": "Counter-rotating blades split passing marbles until the packed arena bursts.",
+      "objective": "Counter-rotating blades split passing marbles until the packed arena bursts.",
       "parameters": [
         "goal",
         "count",
@@ -1271,6 +1286,7 @@
       "category": "Machines",
       "reference": "B001 \u00b7 B012 \u00b7 B016",
       "description": "Marbles split on the opposing jaws. Pack all four quadrants to rupture the drum.",
+      "objective": "Marbles split on the opposing jaws. Pack all four quadrants to rupture the drum.",
       "parameters": [
         "goal",
         "count",
@@ -1359,6 +1375,7 @@
       "category": "Machines",
       "reference": "B002 \u00b7 B019 \u00b7 A305",
       "description": "Impacts on the ram and anvil split marbles until the packed chamber bursts.",
+      "objective": "Impacts on the ram and anvil split marbles until the packed chamber bursts.",
       "parameters": [
         "goal",
         "count",
@@ -1454,6 +1471,7 @@
       "category": "Machines",
       "reference": "B003 \u00b7 B021",
       "description": "Four pistons split marbles and squeeze them toward the corners until the rim breaks.",
+      "objective": "Four pistons split marbles and squeeze them toward the corners until the rim breaks.",
       "parameters": [
         "goal",
         "count",
@@ -1542,6 +1560,7 @@
       "category": "Machines",
       "reference": "B004 \u00b7 B010 \u00b7 A046 \u00b7 A308",
       "description": "Radial pistons clone marbles on impact. Fill the chamber to break the ring.",
+      "objective": "Radial pistons clone marbles on impact. Fill the chamber to break the ring.",
       "parameters": [
         "goal",
         "count",
@@ -1630,6 +1649,7 @@
       "category": "Machines",
       "reference": "A010 \u00b7 A178 \u00b7 A314",
       "description": "Each strike of the swinging hammer can split a marble. Fill the basin to shatter its rim.",
+      "objective": "Each strike of the swinging hammer can split a marble. Fill the basin to shatter its rim.",
       "parameters": [
         "goal",
         "count",
@@ -1717,8 +1737,10 @@
       "name": "Closing Time",
       "category": "Machines",
       "reference": "A152 \u00b7 A304 \u00b7 A329",
-      "description": "The boundary contracts, accelerates its contents, then springs open.",
+      "description": "Each contraction puts the marbles at risk of elimination on impact.",
+      "objective": "Each squeeze knocks marbles out. Who survives?",
       "parameters": [
+        "goal",
         "count",
         "speed",
         "stroke",
@@ -1751,7 +1773,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -1805,7 +1827,9 @@
       "category": "Fields",
       "reference": "A062 \u00b7 A074 \u00b7 A087",
       "description": "Two orbiting attractors exchange passing satellites.",
+      "objective": "Which well gets the most hits?",
       "parameters": [
+        "goal",
         "count",
         "pull",
         "speed",
@@ -1838,7 +1862,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -1892,7 +1916,9 @@
       "category": "Fields",
       "reference": "A063 \u00b7 A085",
       "description": "Two attractors and two repulsors stretch the cloud across rotating axes.",
+      "objective": "A or B? The negative poles push marbles away",
       "parameters": [
+        "goal",
         "count",
         "pull",
         "speed",
@@ -1925,7 +1951,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -1979,7 +2005,9 @@
       "category": "Fields",
       "reference": "A015 \u00b7 A065 \u00b7 A081",
       "description": "A pulsing repulsive charge sweeps the drum and kicks nearby bodies outward.",
+      "objective": "Repeated hits break each shield segment",
       "parameters": [
+        "goal",
         "count",
         "pull",
         "speed",
@@ -2012,7 +2040,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -2066,7 +2094,9 @@
       "category": "Fields",
       "reference": "A079 \u00b7 A167",
       "description": "Gravity steps through clock positions, carrying the crowd around the rim.",
+      "objective": "Hit each hour while it\u2019s active",
       "parameters": [
+        "goal",
         "count",
         "gravity",
         "speed",
@@ -2106,7 +2136,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -2160,7 +2190,9 @@
       "category": "Fields",
       "reference": "A061 \u00b7 A067 \u00b7 A150",
       "description": "A dissipative central well consumes orbiting dust and feeds a new outer stream.",
+      "objective": "Feed the core until it erupts",
       "parameters": [
+        "goal",
         "count",
         "pull",
         "radius"
@@ -2186,7 +2218,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -2240,7 +2272,9 @@
       "category": "Escape",
       "reference": "B032 \u00b7 B037 \u00b7 B067 \u00b7 A037 remake",
       "description": "Each successful passage shatters one shared rotating shell.",
+      "objective": "One escape breaks a whole ring",
       "parameters": [
+        "goal",
         "count",
         "rings",
         "speed",
@@ -2280,7 +2314,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -2334,7 +2368,9 @@
       "category": "Escape",
       "reference": "B041 \u00b7 B052 \u00b7 B059",
       "description": "Rotating apertures open simultaneously around the drum.",
+      "objective": "How many can beat the rotating gates?",
       "parameters": [
+        "goal",
         "count",
         "arms",
         "speed",
@@ -2374,7 +2410,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -2428,7 +2464,9 @@
       "category": "Escape",
       "reference": "B033 \u00b7 B034 \u00b7 B046 \u00b7 A156 remake-v2",
       "description": "An indexed gate breathes shut between short escape windows.",
+      "objective": "Can they escape before the gate shuts?",
       "parameters": [
+        "goal",
         "count",
         "speed",
         "gap",
@@ -2461,7 +2499,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -2515,7 +2553,9 @@
       "category": "Courses",
       "reference": "B074 \u00b7 A100",
       "description": "Drop through a stack of shifting slots. Each crossing rings a note.",
+      "objective": "First through every gap wins",
       "parameters": [
+        "goal",
         "count",
         "rows",
         "gap",
@@ -2555,7 +2595,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -2609,7 +2649,9 @@
       "category": "Courses",
       "reference": "B079 \u00b7 A106",
       "description": "Independent sliding gates stall two teams racing to the bottom.",
+      "objective": "Left or right? First marble down wins",
       "parameters": [
+        "goal",
         "count",
         "rows",
         "gap",
@@ -2643,7 +2685,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -2697,7 +2739,9 @@
       "category": "Courses",
       "reference": "A094 \u00b7 A109 \u00b7 A116",
       "description": "Marbles roll down alternating inclined shelves and spill off their tips.",
+      "objective": "Who will reach the bottom first?",
       "parameters": [
+        "goal",
         "count",
         "rows",
         "gravity",
@@ -2737,7 +2781,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -2791,7 +2835,9 @@
       "category": "Courses",
       "reference": "A101 \u00b7 A113 \u00b7 B068",
       "description": "Shifting bumpers launch falling marbles through a staggered field.",
+      "objective": "Which marble gets past the bumpers first?",
       "parameters": [
+        "goal",
         "count",
         "rows",
         "speed",
@@ -2824,7 +2870,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -2878,7 +2924,9 @@
       "category": "Courses",
       "reference": "A217 \u00b7 A235 \u00b7 A246 remake-v2",
       "description": "Twin slopes funnel falling beads through a narrow throat.",
+      "objective": "Can every bead get through the funnel?",
       "parameters": [
+        "goal",
         "count",
         "gravity",
         "gap",
@@ -2918,7 +2966,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -2971,8 +3019,10 @@
       "name": "Power Drop",
       "category": "Courses",
       "reference": "A341\u2013350 remake-v2",
-      "description": "Balls multiply as they drop through successive gates. The reservoir cycles when full.",
+      "description": "Balls multiply as they drop through successive gates. Count how many reach the reservoir.",
+      "objective": "Each gate doubles the drop up to capacity",
       "parameters": [
+        "goal",
         "count",
         "rows",
         "gravity",
@@ -3005,7 +3055,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -3059,7 +3109,9 @@
       "category": "Sound",
       "reference": "A272 \u00b7 A282 \u00b7 A293 \u00b7 A115 remake-v2",
       "description": "Moving hammers strike staggered bars in a pentatonic cascade.",
+      "objective": "Can the hammers play every note?",
       "parameters": [
+        "goal",
         "count",
         "speed",
         "spread"
@@ -3085,7 +3137,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -3139,7 +3191,9 @@
       "category": "Sound",
       "reference": "A172 studio \u00b7 A299",
       "description": "A rotating pin cylinder plucks tuned keys as pins cross the comb.",
+      "objective": "Light every key with a falling note",
       "parameters": [
+        "goal",
         "count",
         "arms",
         "speed"
@@ -3165,7 +3219,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -3219,7 +3273,9 @@
       "category": "Sound",
       "reference": "A271 \u00b7 A277 \u00b7 A288",
       "description": "Balls strike a circular bank of bells. Each bell carries its own pitch.",
+      "objective": "Three strikes light a bell. Can they light them all?",
       "parameters": [
+        "goal",
         "count",
         "arms",
         "gravity",
@@ -3252,7 +3308,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -3306,7 +3362,9 @@
       "category": "Demolition",
       "reference": "B070 \u00b7 A185 \u00b7 A048 arcade",
       "description": "Each brick releases another ball into the clearing sky.",
+      "objective": "Break bricks to release more marbles",
       "parameters": [
+        "goal",
         "count",
         "tiles",
         "speed",
@@ -3339,7 +3397,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -3393,7 +3451,9 @@
       "category": "Demolition",
       "reference": "B071 \u00b7 A109 remake-v2",
       "description": "Break a pixel heart one strike at a time. Its fragments join the attack.",
+      "objective": "Break the heart to see it beat again",
       "parameters": [
+        "goal",
         "count",
         "tiles",
         "speed",
@@ -3426,7 +3486,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -3480,7 +3540,9 @@
       "category": "Demolition",
       "reference": "B078 \u00b7 A039 remake",
       "description": "Crack each diamond tile first, then hit it again to release a new ball.",
+      "objective": "Every tile takes two hits to break",
       "parameters": [
+        "goal",
         "count",
         "tiles",
         "speed",
@@ -3513,7 +3575,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -3567,7 +3629,9 @@
       "category": "Demolition",
       "reference": "B076 \u00b7 B080 \u00b7 A188",
       "description": "Clear concentric shields from the inside out with ricocheting shards.",
+      "objective": "Can the shards break through every shield?",
       "parameters": [
+        "goal",
         "count",
         "rings",
         "speed",
@@ -3600,7 +3664,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -3654,7 +3718,9 @@
       "category": "Competition",
       "reference": "B069 \u00b7 B075",
       "description": "A single red carrier spreads through contact with a recharge delay.",
+      "objective": "Red spreads on contact. Can blue survive?",
       "parameters": [
+        "goal",
         "count",
         "speed",
         "cooldown"
@@ -3680,7 +3746,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -3734,7 +3800,9 @@
       "category": "Competition",
       "reference": "A321\u2013330 remake-v2",
       "description": "Three factions convert opponents on contact. Palette color one beats two, two beats three and three beats one.",
+      "objective": "Rock beats scissors, scissors beat paper, paper beats rock",
       "parameters": [
+        "goal",
         "count",
         "speed",
         "cooldown"
@@ -3760,7 +3828,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -3814,7 +3882,9 @@
       "category": "Fusion",
       "reference": "A121 \u00b7 A129 \u00b7 B271\u2013280",
       "description": "Equal ranks fuse into larger numbered orbs. Fresh drops replenish the flask.",
+      "objective": "Equal tiles merge. How high can they go?",
       "parameters": [
+        "goal",
         "count",
         "gravity",
         "bounce",
@@ -3847,7 +3917,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -3900,8 +3970,10 @@
       "name": "Mass Collector",
       "category": "Fusion",
       "reference": "A124 \u00b7 A134 \u00b7 A149",
-      "description": "A roaming collector absorbs smaller particles and resets at critical mass.",
+      "description": "A roaming collector grows with every particle it swallows.",
+      "objective": "Can one marble swallow all the others?",
       "parameters": [
+        "goal",
         "count",
         "speed",
         "radius"
@@ -3927,7 +3999,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -3981,7 +4053,9 @@
       "category": "Optics",
       "reference": "B061 \u00b7 A201 remake-v2",
       "description": "Rays leaving one focus of an ellipse converge at the opposite focus.",
+      "objective": "Can every ray reach the opposite focus?",
       "parameters": [
+        "goal",
         "count",
         "speed",
         "spread",
@@ -4014,7 +4088,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -4068,7 +4142,9 @@
       "category": "Optics",
       "reference": "B063 \u00b7 B084 \u00b7 B086",
       "description": "A parabolic dish concentrates parallel rays at its focus.",
+      "objective": "Watch the rays meet at one point",
       "parameters": [
+        "goal",
         "count",
         "speed",
         "radius"
@@ -4094,7 +4170,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -4148,7 +4224,9 @@
       "category": "Optics",
       "reference": "A013 \u00b7 A261 \u00b7 A123 studio",
       "description": "A narrow beam separates into a fan of spectral paths at the exit face.",
+      "objective": "One beam splits into a spectrum",
       "parameters": [
+        "goal",
         "count",
         "speed",
         "spread",
@@ -4181,7 +4259,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -4235,7 +4313,9 @@
       "category": "Optics",
       "reference": "A253 \u00b7 A343 \u00b7 A359",
       "description": "Reflect a ray through repeated mirrored sectors of a circular vault.",
+      "objective": "Every three bounces add a reflection",
       "parameters": [
+        "goal",
         "count",
         "arms",
         "speed",
@@ -4268,7 +4348,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -4322,7 +4402,9 @@
       "category": "Particles",
       "reference": "A219 \u00b7 A250 \u00b7 A252",
       "description": "A swivelling nozzle launches ballistic arcs under gravity.",
+      "objective": "Catch the falling drops to fill the basin",
       "parameters": [
+        "goal",
         "count",
         "gravity",
         "speed",
@@ -4355,7 +4437,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -4409,7 +4491,9 @@
       "category": "Particles",
       "reference": "A246 \u00b7 A269 \u00b7 A360",
       "description": "A compact burst expands into a falling crown, then reignites at a new location.",
+      "objective": "Each salvo grows until the finale",
       "parameters": [
+        "goal",
         "count",
         "gravity",
         "speed",
@@ -4442,7 +4526,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -4496,7 +4580,9 @@
       "category": "Particles",
       "reference": "A262 \u00b7 A305 remake-v2",
       "description": "Perspective accelerates stars from a vanishing point to the edge.",
+      "objective": "Watch the stars form a halo",
       "parameters": [
+        "goal",
         "count",
         "speed",
         "radius"
@@ -4522,7 +4608,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -4576,7 +4662,9 @@
       "category": "Particles",
       "reference": "A241 \u00b7 A254 \u00b7 A263",
       "description": "Interfering sine waves carry glowing threads across the stage.",
+      "objective": "Follow the wave across the sky",
       "parameters": [
+        "goal",
         "count",
         "speed",
         "arms",
@@ -4609,7 +4697,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -4663,7 +4751,9 @@
       "category": "Geometry",
       "reference": "A355",
       "description": "Integrate the Lorenz system and trace the two lobes in projection.",
+      "objective": "Watch the butterfly emerge",
       "parameters": [
+        "goal",
         "count",
         "speed",
         "radius"
@@ -4689,7 +4779,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -4743,7 +4833,9 @@
       "category": "Geometry",
       "reference": "A347 \u00b7 A220 remake-v2",
       "description": "Two frequencies braid a changing knot as their phase shifts.",
+      "objective": "Where will the two ends meet?",
       "parameters": [
+        "goal",
         "count",
         "arms",
         "speed",
@@ -4776,7 +4868,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -4830,7 +4922,9 @@
       "category": "Geometry",
       "reference": "A352 \u00b7 A095 arcade",
       "description": "A rolling circle traces a spinning epicycloid.",
+      "objective": "Count the petals as they form",
       "parameters": [
+        "goal",
         "count",
         "arms",
         "speed",
@@ -4863,7 +4957,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -4917,7 +5011,9 @@
       "category": "Geometry",
       "reference": "A053 arcade \u00b7 A067 arcade \u00b7 A081 arcade",
       "description": "A moving multiplication table stretches chords between points on a circle.",
+      "objective": "A new chord with every point",
       "parameters": [
+        "goal",
         "count",
         "speed",
         "radius"
@@ -4943,7 +5039,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -4997,7 +5093,9 @@
       "category": "Geometry",
       "reference": "A101 remake-v2 \u00b7 A286 remake-v2",
       "description": "Counterphased beads wind around a tilted axis with depth-dependent scale.",
+      "objective": "Watch two strands twist together",
       "parameters": [
+        "goal",
         "count",
         "arms",
         "speed",
@@ -5030,7 +5128,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -5084,7 +5182,9 @@
       "category": "Geometry",
       "reference": "A281\u2013300 remake-v2",
       "description": "Projected rings of beads oscillate at successively higher frequencies.",
+      "objective": "Can every ring pulse in sync?",
       "parameters": [
+        "goal",
         "count",
         "rings",
         "speed",
@@ -5117,7 +5217,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -5171,7 +5271,9 @@
       "category": "Geometry",
       "reference": "A262 remake-v2 \u00b7 A283 remake-v2",
       "description": "Nested heart contours close on a circulating point in successive layers.",
+      "objective": "What shape will the echoes form?",
       "parameters": [
+        "goal",
         "count",
         "rings",
         "speed",
@@ -5204,7 +5306,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -5258,7 +5360,9 @@
       "category": "Geometry",
       "reference": "A340 \u00b7 A353 \u00b7 A331 remake-v2",
       "description": "Trace an Archimedean spiral as a wave races from the hub to its rim.",
+      "objective": "How many turns before the edge?",
       "parameters": [
+        "goal",
         "count",
         "arms",
         "speed",
@@ -5291,7 +5395,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -5345,7 +5449,9 @@
       "category": "Race",
       "reference": "A151 \u00b7 A046 arcade \u00b7 A088 arcade",
       "description": "Staggered runners circle an undulating track. The first finisher takes the crown.",
+      "objective": "First to complete three laps wins",
       "parameters": [
+        "goal",
         "count",
         "arms",
         "speed",
@@ -5378,7 +5484,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -5432,7 +5538,9 @@
       "category": "Race",
       "reference": "B099 \u00b7 B109 \u00b7 B119 \u00b7 B129",
       "description": "Independent elevators compete for the top floor through bursts and pauses.",
+      "objective": "Which lane reaches the top first?",
       "parameters": [
+        "goal",
         "count",
         "speed",
         "radius"
@@ -5458,7 +5566,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -5512,7 +5620,9 @@
       "category": "Race",
       "reference": "B351\u2013360",
       "description": "Twelve month markers surge down the track. Watch the leader change before the finish.",
+      "objective": "Pick a lane before the finish",
       "parameters": [
+        "goal",
         "count",
         "speed",
         "radius"
@@ -5532,7 +5642,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -5586,7 +5696,9 @@
       "category": "Competition",
       "reference": "A221\u2013240 remake-v2 and remake-v3",
       "description": "Rivals sever each other\u2019s tethers. A new round starts with the last survivor.",
+      "objective": "Cut rivals\u2019 threads. Most threads left wins",
       "parameters": [
+        "goal",
         "count",
         "speed",
         "arms",
@@ -5619,7 +5731,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -5673,7 +5785,9 @@
       "category": "Demolition",
       "reference": "A181 \u00b7 A143 studio \u00b7 B091",
       "description": "A falling line of tiles races around the turns of a serpentine course.",
+      "objective": "Follow the chain to the last tile",
       "parameters": [
+        "goal",
         "count",
         "rows",
         "speed",
@@ -5706,7 +5820,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -5760,7 +5874,9 @@
       "category": "Perception",
       "reference": "B261\u2013270 \u00b7 A103 studio",
       "description": "Track a gold token through a sequence of paired cup swaps.",
+      "objective": "Which cup hides the gold?",
       "parameters": [
+        "goal",
         "count",
         "rounds",
         "radius"
@@ -5780,7 +5896,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -5834,7 +5950,9 @@
       "category": "Perception",
       "reference": "B281\u2013290 \u00b7 A306 remake-v2",
       "description": "Memorize one light, then follow it through a rotating constellation.",
+      "objective": "Keep your eyes on the gold light",
       "parameters": [
+        "goal",
         "count",
         "rounds",
         "radius"
@@ -5854,7 +5972,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -5908,7 +6026,9 @@
       "category": "Perception",
       "reference": "B100 \u00b7 B110 \u00b7 A131 studio \u00b7 A308 remake-v2",
       "description": "Find the ring whose opening faces the wrong way before time runs out.",
+      "objective": "Find the reversed ring",
       "parameters": [
+        "goal",
         "tiles",
         "speed",
         "radius"
@@ -5934,7 +6054,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -5988,7 +6108,9 @@
       "category": "Perception",
       "reference": "B093 \u00b7 B103 \u00b7 A318 remake-v2",
       "description": "One bouncing beat drifts out of sync. Spot its lane before the reveal.",
+      "objective": "Which lane drifts off beat?",
       "parameters": [
+        "goal",
         "count",
         "speed",
         "spread",
@@ -6021,7 +6143,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -6075,7 +6197,9 @@
       "category": "Sound",
       "reference": "B095 \u00b7 B105 \u00b7 B115",
       "description": "Read the skyline as a sequence of notes. Bar height sets the pitch.",
+      "objective": "Hear the code one bar at a time",
       "parameters": [
+        "goal",
         "count",
         "speed",
         "radius"
@@ -6101,7 +6225,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -6155,7 +6279,9 @@
       "category": "Sound",
       "reference": "B341\u2013350",
       "description": "Incoming cues trigger left, right or paired winks on a hand-drawn face.",
+      "objective": "Count the double blinks",
       "parameters": [
+        "goal",
         "rounds",
         "radius"
       ],
@@ -6168,7 +6294,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -6222,7 +6348,9 @@
       "category": "Focus",
       "reference": "A301 remake-v2 \u00b7 A303 remake-v2",
       "description": "A luminous breathing guide expands and contracts in steady cycles.",
+      "objective": "Breathe with the rings",
       "parameters": [
+        "goal",
         "rounds",
         "arms",
         "radius"
@@ -6242,7 +6370,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -6296,7 +6424,9 @@
       "category": "Focus",
       "reference": "A116 remake-v2 \u00b7 A165 remake-v2",
       "description": "Watch three counter-rotating notches converge on the same mark.",
+      "objective": "Wait for the notches to line up",
       "parameters": [
+        "goal",
         "rings",
         "rounds",
         "radius"
@@ -6316,7 +6446,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -6370,7 +6500,9 @@
       "category": "Focus",
       "reference": "A102 remake-v2 \u00b7 A158 remake-v2 \u00b7 A175 remake-v2",
       "description": "Pause when the sliding indicators all cross the highlighted band.",
+      "objective": "When will every lane hit the center?",
       "parameters": [
+        "goal",
         "count",
         "rounds",
         "radius"
@@ -6390,7 +6522,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -6444,7 +6576,9 @@
       "category": "Puzzles",
       "reference": "B092 \u00b7 B102 \u00b7 A104 studio",
       "description": "Trace the diagram without retracing an edge. A single pen reveals the solution.",
+      "objective": "Can you draw it without retracing?",
       "parameters": [
+        "goal",
         "rounds",
         "radius"
       ],
@@ -6457,7 +6591,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -6511,12 +6645,14 @@
       "category": "Puzzles",
       "reference": "B094 \u00b7 B104",
       "description": "Which of three silhouettes matches the falling piece? Watch it slide into the cutout.",
+      "objective": "Which slot fits?",
       "parameters": [
+        "goal",
         "rounds"
       ],
       "axes": [],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -6570,7 +6706,9 @@
       "category": "Illusions",
       "reference": "B096 \u00b7 B106",
       "description": "Two gray patches look different until their contrasting surroundings slide away.",
+      "objective": "Which circle is lighter?",
       "parameters": [
+        "goal",
         "rounds",
         "stroke"
       ],
@@ -6583,7 +6721,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -6637,7 +6775,9 @@
       "category": "Illusions",
       "reference": "B096 series \u00b7 A125 studio",
       "description": "Offset checkerboard courses make parallel mortar lines appear to tilt. The grid realigns each cycle.",
+      "objective": "Are the lines tilted?",
       "parameters": [
+        "goal",
         "rows",
         "rounds"
       ],
@@ -6650,7 +6790,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -6704,7 +6844,9 @@
       "category": "Illusions",
       "reference": "B096 series",
       "description": "Two equal discs sit among different sized neighbors. Watch the measuring lines appear.",
+      "objective": "Which circle is bigger?",
       "parameters": [
+        "goal",
         "arms",
         "rounds"
       ],
@@ -6717,7 +6859,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -6771,7 +6913,9 @@
       "category": "Puzzles",
       "reference": "B097 \u00b7 B107 \u00b7 B117",
       "description": "Count the lit cells before the scan reveals their numbers.",
+      "objective": "Count the lights",
       "parameters": [
+        "goal",
         "tiles",
         "rounds"
       ],
@@ -6784,7 +6928,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -6838,7 +6982,9 @@
       "category": "Reveal",
       "reference": "B098 \u00b7 B108 \u00b7 B118",
       "description": "Guess the flag before the reveal. Choose a region, difficulty or custom country pool.",
+      "objective": "Name the flag before the reveal",
       "parameters": [
+        "goal",
         "tiles",
         "rounds"
       ],
@@ -6851,7 +6997,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": true,
         "question_order": "",
         "variation": "Dynamic",
@@ -6905,7 +7051,9 @@
       "category": "Puzzles",
       "reference": "A309 remake-v2 \u00b7 A310 remake-v2",
       "description": "Memorize the grid. Find the cell that flips during the blackout.",
+      "objective": "Remember the tiles. Which one changes?",
       "parameters": [
+        "goal",
         "tiles",
         "rounds"
       ],
@@ -6918,7 +7066,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -6972,7 +7120,9 @@
       "category": "Reveal",
       "reference": "B301\u2013310 \u00b7 A157 studio",
       "description": "Overlapping ink drops expose a moving mountain sunset and its reflection.",
+      "objective": "Guess the scene as it appears",
       "parameters": [
+        "goal",
         "count",
         "rounds"
       ],
@@ -6985,7 +7135,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -7039,7 +7189,9 @@
       "category": "Reveal",
       "reference": "B311\u2013340 \u00b7 A200 studio",
       "description": "Reassemble an original fruit illustration from sliding mosaic tiles and guess the fruit.",
+      "objective": "Name the fruit before the last tile",
       "parameters": [
+        "goal",
         "tiles",
         "rounds"
       ],
@@ -7052,7 +7204,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -7106,7 +7258,9 @@
       "category": "Particles",
       "reference": "B291\u2013300 \u00b7 A177 studio",
       "description": "Twins arc toward a shared point, merge and burst into a new pair of lights.",
+      "objective": "Watch every pair meet at once",
       "parameters": [
+        "goal",
         "arms",
         "rounds",
         "radius"
@@ -7126,7 +7280,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -7180,7 +7334,9 @@
       "category": "Geometry",
       "reference": "A159 studio",
       "description": "Repeatedly jump halfway toward a random vertex. Thousands of points form a triangular fractal.",
+      "objective": "A triangle hidden in the dots",
       "parameters": [
+        "goal",
         "rings",
         "speed"
       ],
@@ -7199,7 +7355,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -7253,7 +7409,9 @@
       "category": "Geometry",
       "reference": "A198 studio \u00b7 A181 studio",
       "description": "A nested system of moving moons traces tilted elliptical paths around a sun.",
+      "objective": "Watch for the planetary alignment",
       "parameters": [
+        "goal",
         "arms",
         "speed",
         "radius"
@@ -7279,7 +7437,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -7333,7 +7491,9 @@
       "category": "Focus",
       "reference": "A107 studio",
       "description": "A moving lunar silhouette covers a glowing sun. The chromosphere appears at totality.",
+      "objective": "Wait for totality",
       "parameters": [
+        "goal",
         "arms",
         "rounds"
       ],
@@ -7346,7 +7506,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -7400,7 +7560,9 @@
       "category": "Geometry",
       "reference": "A118 studio \u00b7 A186 studio",
       "description": "Symmetric branches grow one fork at a time as a crystal turns in the air.",
+      "objective": "Count the branches as the crystal grows",
       "parameters": [
+        "goal",
         "arms",
         "rings",
         "rounds"
@@ -7420,7 +7582,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -7474,7 +7636,9 @@
       "category": "Scenes",
       "reference": "A101 studio",
       "description": "A moving slider parts the starry sky to reveal a mountain sunrise.",
+      "objective": "What\u2019s behind the night sky?",
       "parameters": [
+        "goal",
         "rounds",
         "tiles"
       ],
@@ -7487,7 +7651,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -7541,7 +7705,9 @@
       "category": "Scenes",
       "reference": "A105 studio",
       "description": "A pan of kernels pops in a seeded order. Follow the last one as the popcorn tumbles back.",
+      "objective": "Wait for the last kernel",
       "parameters": [
+        "goal",
         "count",
         "gravity",
         "radius"
@@ -7567,7 +7733,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -7621,7 +7787,9 @@
       "category": "Scenes",
       "reference": "A108 studio",
       "description": "Rain reverses direction as the cloud darkens and a bolt lights up the mountains.",
+      "objective": "Watch for lightning before the sky clears",
       "parameters": [
+        "goal",
         "count",
         "rounds"
       ],
@@ -7634,7 +7802,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -7688,7 +7856,9 @@
       "category": "Illusions",
       "reference": "A111 studio",
       "description": "Alternating slanted segments create a spiral before resolving into concentric circles.",
+      "objective": "Is it really a spiral?",
       "parameters": [
+        "goal",
         "rings",
         "rounds"
       ],
@@ -7701,7 +7871,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -7755,7 +7925,9 @@
       "category": "Scenes",
       "reference": "A127 studio",
       "description": "A lighthouse sweeps the waves. A gold sail flares when the beam crosses it.",
+      "objective": "Can the lighthouse find the sail?",
       "parameters": [
+        "goal",
         "rounds",
         "arms"
       ],
@@ -7768,7 +7940,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -7822,7 +7994,9 @@
       "category": "Illusions",
       "reference": "A137 studio",
       "description": "Two dense gratings turn against one another and generate moving interference bands.",
+      "objective": "Watch the two grids become one",
       "parameters": [
+        "goal",
         "tiles",
         "rounds"
       ],
@@ -7835,7 +8009,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -7889,7 +8063,9 @@
       "category": "Scenes",
       "reference": "A144 studio",
       "description": "Watch a spider connect the spokes of its web in a widening spiral.",
+      "objective": "Follow the last strand to the edge",
       "parameters": [
+        "goal",
         "arms",
         "rings"
       ],
@@ -7908,7 +8084,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -7962,7 +8138,9 @@
       "category": "Scenes",
       "reference": "A147 studio",
       "description": "A sailboat pitches with the tangent of a traveling wave between moving wave layers.",
+      "objective": "Ride the waves to the finish flag",
       "parameters": [
+        "goal",
         "speed",
         "stroke"
       ],
@@ -7981,7 +8159,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -8035,7 +8213,9 @@
       "category": "Illusions",
       "reference": "A162 studio",
       "description": "A corridor of colored doors swings open one panel at a time as the camera advances.",
+      "objective": "How many doors before the exit?",
       "parameters": [
+        "goal",
         "rings",
         "rounds"
       ],
@@ -8048,7 +8228,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -8102,7 +8282,9 @@
       "category": "Focus",
       "reference": "A170 studio",
       "description": "A swinging needle sweeps past zero. Pause as the pointer hits the narrow target.",
+      "objective": "Try to pause at zero",
       "parameters": [
+        "goal",
         "rounds",
         "gap"
       ],
@@ -8115,7 +8297,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -8169,7 +8351,9 @@
       "category": "Puzzles",
       "reference": "A174 studio",
       "description": "Choose a straw while the cup hides its length. The shortest one lights up on the lift.",
+      "objective": "Pick the shortest straw",
       "parameters": [
+        "goal",
         "arms",
         "rounds"
       ],
@@ -8182,7 +8366,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -8236,7 +8420,9 @@
       "category": "Scenes",
       "reference": "A180 studio",
       "description": "Lights drift and bounce inside a glass jar, gradually synchronizing their pulses.",
+      "objective": "Can every light flash together?",
       "parameters": [
+        "goal",
         "count",
         "radius",
         "speed"
@@ -8262,7 +8448,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -8316,7 +8502,9 @@
       "category": "Sound",
       "reference": "A187 studio",
       "description": "A rainbow of standing waves curls into a flower. Each chord advances the petal phase.",
+      "objective": "Watch the waves become petals",
       "parameters": [
+        "goal",
         "arms",
         "rings",
         "rounds"
@@ -8336,7 +8524,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -8390,7 +8578,9 @@
       "category": "Puzzles",
       "reference": "A193 studio",
       "description": "Letter reels lock in sequence to reveal a hidden word and release the vault.",
+      "objective": "Guess the word before the lock opens",
       "parameters": [
+        "goal",
         "rounds",
         "speed"
       ],
@@ -8403,7 +8593,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",
@@ -8457,7 +8647,9 @@
       "category": "Focus",
       "reference": "A196 studio",
       "description": "A traveling pop front empties a sheet of bubbles. Each collapse sounds its own note.",
+      "objective": "Follow the pops to the last bubble",
       "parameters": [
+        "goal",
         "tiles",
         "rounds"
       ],
@@ -8470,7 +8662,7 @@
         ]
       ],
       "defaults": {
-        "goal": "Continuous",
+        "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
         "variation": "Dynamic",

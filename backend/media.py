@@ -47,7 +47,7 @@ def mix(path, c, cues):
     t = np.arange(rate // 3) / rate
     prev = -1
     for e in cues:
-        if e["kind"] != "burst" and e["time"] - prev < 0.04:
+        if e["kind"] not in ("burst", "finish") and e["time"] - prev < 0.04:
             continue
         prev = e["time"]
         start = round(prev * rate)

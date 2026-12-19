@@ -1,4 +1,5 @@
 import type { World } from "../core";
+import { answers } from "../variation";
 import { paintFlag, paths, options, fruitColor } from "./quiz";
 import {
   System,
@@ -66,8 +67,85 @@ export class Puzzle extends System {
     }
     this.step();
   }
-  get cycle() {
-    return min(0.999999, this.progress) * this.c.rounds;
+  get join() {
+    return this.finite ? ease((this.progress - 0.56) * 3) : 0;
+  }
+  get finalRound() {
+    return this.cycle >= this.c.rounds - 1;
+  }
+  get fit() {
+    return this.cards.length
+      ? options(this.cards[floor(this.cycle)], this.c.seed + floor(this.cycle))
+      : { target: this.pick % 3, candidates: pieces };
+  }
+  lit(j: number) {
+    return (
+      this.noise[(j + floor(this.cycle) * 17) % this.c.tiles ** 2] <
+      (this.kind === "memory" ? 0.5 : 0.24)
+    );
+  }
+  get plotted() {
+    return floor(this.dust.length * unit(0.02 + this.progress * this.c.speed));
+  }
+  resolve() {
+    const c = this.c,
+      k = this.kind,
+      m = c.tiles,
+      w = this.w;
+    if (k === "gasket") {
+      if (this.plotted === this.dust.length) w.finish(this.plotted + " POINTS");
+      return;
+    }
+    if (k === "orrery" || k === "pair") {
+      if (this.join === 1)
+        w.finish(k === "orrery" ? "PLANETS ALIGNED" : c.arms + " PAIRS UNITED");
+      return;
+    }
+    if (!this.finalRound || this.phase < 0.92) return;
+    const index = this.pick % (m * m);
+    switch (k) {
+      case "one_line":
+        w.finish("PATH COMPLETE");
+        break;
+      case "fit":
+        w.finish("SLOT " + "ABC"[this.fit.target]);
+        break;
+      case "contrast":
+        w.finish("SAME SHADE");
+        break;
+      case "parallel":
+        w.finish("PARALLEL LINES");
+        break;
+      case "size_trick":
+        w.finish("SAME SIZE");
+        break;
+      case "memory":
+        w.finish(
+          "ROW " + (1 + floor(index / m)) + "  COLUMN " + (1 + (index % m)),
+        );
+        break;
+      case "tile_count":
+        w.finish(
+          Array.from({ length: m * m }, (_, j) => this.lit(j)).filter(Boolean)
+            .length + " LIGHTS",
+        );
+        break;
+      case "flag":
+        w.finish(answers(c).at(-1) ?? flags[this.pick % flags.length][0]);
+        break;
+      case "mosaic":
+        w.finish(this.cards.at(-1) ?? "PICTURE REVEALED");
+        break;
+      case "landscape":
+        w.finish("SCENE REVEALED");
+        break;
+      case "snow":
+        w.finish(c.arms + " BRANCHES");
+        break;
+      case "eclipse":
+        w.finish("TOTAL ECLIPSE");
+        break;
+    }
   }
   get phase() {
     return this.cycle % 1;
@@ -76,6 +154,7 @@ export class Puzzle extends System {
     return floor(this.noise[0] * 10000) + floor(this.cycle);
   }
   step() {
+    if (this.finite && !this.w.result) this.resolve();
     const beat = floor(this.cycle * 8);
     const b = this.balls[0];
     b.x = -255 + 510 * this.phase;
@@ -122,9 +201,7 @@ export class Puzzle extends System {
           : "ONE LINE   •   NO RETRACING",
       );
     } else if (k === "fit") {
-      const { target, candidates } = this.cards.length
-        ? options(this.cards[floor(this.cycle)], c.seed + floor(this.cycle))
-        : { target: this.pick % 3, candidates: pieces };
+      const { target, candidates } = this.fit;
       const piece = (i: number, x: number, y: number, col: string) => {
         for (const cell of candidates[i]) {
           g.fillStyle = col;
@@ -223,9 +300,7 @@ export class Puzzle extends System {
       for (let j = 0; j < m * m; j++) {
         const x = ((j % m) + 0.5) * s - 260,
           y = (floor(j / m) + 0.5) * s - 260,
-          lit =
-            this.noise[(j + floor(this.cycle) * 17) % (m * m)] <
-            (memory ? 0.5 : 0.24);
+          lit = this.lit(j);
         const on = memory && f > 0.42 && j === index ? !lit : lit;
         if (on) total++;
         g.fillStyle =
@@ -272,7 +347,7 @@ export class Puzzle extends System {
     } else if (k === "pair") {
       for (let j = 0; j < c.arms; j++) {
         const a = (T * j) / c.arms + this.t * (0.3 + 0.55 * this.variant),
-          age = (f + j / c.arms) % 1,
+          age = this.join * 0.65 + (1 - this.join) * ((f + j / c.arms) % 1),
           col = p[j % p.length];
         g.save();
         g.rotate(a);
@@ -306,7 +381,7 @@ export class Puzzle extends System {
         g.restore();
       }
     } else if (k === "gasket") {
-      const n = floor(this.dust.length * unit(0.02 + this.progress * c.speed));
+      const n = this.plotted;
       this.label = n + " POINTS";
       g.rotate(0.12 * sin(this.a));
       for (let i = 0; i < n; i++) {
@@ -319,7 +394,15 @@ export class Puzzle extends System {
       disk(g, 0, 0, 28, "#ffce58");
       ring(g, 0, 0, 35, "#ffcb7466", 5);
       for (let i = 0; i < c.arms; i++) {
-        const a = (this.a * 4) / (i + 1) ** 1.3 + T * this.noise[i],
+        const raw = (this.a * 4) / (i + 1) ** 1.3 + T * this.noise[i],
+          target =
+            T *
+            Math.ceil(
+              ((this.c.duration * 0.9 * c.speed * 4) / (i + 1) ** 1.3 +
+                T * this.noise[i]) /
+                T,
+            ),
+          a = raw + (target - raw) * this.join,
           d = 56 + (225 * (i + 1)) / c.arms;
         g.save();
         g.rotate(-0.37);
@@ -341,7 +424,11 @@ export class Puzzle extends System {
         g.restore();
       }
     } else if (k === "eclipse") {
-      const x = 520 * cos(f * PI) * (this.variant < 0 ? -1 : 1),
+      const total = this.finite && this.finalRound;
+      const x =
+          520 *
+          cos((total ? 0.5 * ease(f / 0.92) : f) * PI) *
+          (this.variant < 0 ? -1 : 1),
         corona = Math.exp(-0.0007 * x * x);
       for (let j = 0; j < 120; j++) {
         const a = (T * j) / 120 + this.t * 0.1,
@@ -358,7 +445,13 @@ export class Puzzle extends System {
       }
       disk(g, 0, 0, 154, "#ffdf76");
       ring(g, 0, 0, 154, "white", 4);
-      disk(g, x, 45 * this.variant, 151, c.background);
+      disk(
+        g,
+        x,
+        45 * this.variant * (total ? 1 - ease(f / 0.92) : 1),
+        total ? 155 : 151,
+        c.background,
+      );
     } else if (k === "snow") {
       g.save();
       g.rotate((0.17 + 0.32 * this.variant) * this.t);

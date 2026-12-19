@@ -90,9 +90,16 @@ export function Control({
           value={String(v)}
           onChange={(e) => change(numeric ? +e.target.value : e.target.value)}
         >
-          {p.enum.map((a) => (
-            <option key={String(a)}>{String(a)}</option>
-          ))}
+          {p.enum
+            .filter(
+              (a) =>
+                k !== "goal" ||
+                a === "Continuous" ||
+                a === catalog.find((t) => t.id === c.template)?.defaults.goal,
+            )
+            .map((a) => (
+              <option key={String(a)}>{String(a)}</option>
+            ))}
         </select>
       ) : typeof v === "boolean" ? (
         <input type="checkbox" checked={v} onChange={() => change(!v)} />
@@ -474,10 +481,26 @@ function EndingCheck({ c }: { c: Scene }) {
   async function inspect() {
     setPending(true);
     try {
-      const { chamber, warnings } = await api<ReturnType<typeof preflight>>(
-        "simulations/preflight",
-        c,
-      );
+      const {
+        chamber,
+        warnings,
+        result: ending,
+      } = await api<ReturnType<typeof preflight>>("simulations/preflight", c);
+      if (c.goal === "Finish") {
+        setResult({
+          scene: c,
+          message:
+            [
+              ending?.success
+                ? ending.label + " · " + ending.at.toFixed(2) + "s"
+                : "",
+              ...warnings,
+            ]
+              .filter(Boolean)
+              .join(" · ") || "No result. Rebuild the renderer.",
+        });
+        return;
+      }
       if (!chamber)
         throw Error("Rebuild and restart the renderer to check this goal.");
       const { burstAt, splits } = chamber;
@@ -499,14 +522,16 @@ function EndingCheck({ c }: { c: Scene }) {
     }
   }
   return (
-    <div className="answer-list">
+    <div className="ending-check">
       <button onClick={inspect} disabled={pending}>
         {pending ? "Simulating…" : "Check ending"}
       </button>
       <div aria-live="polite">
         {result?.scene === c
           ? result.message
-          : "Check when the chamber breaks before rendering."}
+          : c.goal === "Finish"
+            ? "Simulate the outcome before rendering."
+            : "Check when the chamber breaks before rendering."}
       </div>
     </div>
   );
@@ -630,7 +655,9 @@ export function Editor() {
               <p>
                 {t.defaults.goal === "Fill & burst" && c.goal === "Continuous"
                   ? "Continuous motion. Choose Fill & burst under Physics to add a collision-driven ending."
-                  : t.description}
+                  : c.goal === "Finish"
+                    ? t.objective
+                    : t.description}
               </p>
               <h4>Layers</h4>
               <button onClick={() => edit({ hud: !c.hud })}>
@@ -750,9 +777,8 @@ export function Editor() {
                   {[...new Set(keys)].map((k) => (
                     <Control key={k} field={k} />
                   ))}
-                  {title === "Physics" && c.goal === "Fill & burst" && (
-                    <EndingCheck c={c} />
-                  )}
+                  {(title === "Physics" || title === "Animation") &&
+                    c.goal !== "Continuous" && <EndingCheck c={c} />}
                 </div>
               </details>
             ))}

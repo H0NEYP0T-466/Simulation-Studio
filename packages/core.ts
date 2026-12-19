@@ -19,9 +19,9 @@ export const parse = (input: unknown) => {
   const c = copy as Scene;
   if (
     c.goal !== "Continuous" &&
-    !catalog.find((t) => t.id === c.template)?.parameters.includes("goal")
+    c.goal !== catalog.find((t) => t.id === c.template)?.defaults.goal
   )
-    throw Error("This template does not support chamber goals");
+    throw Error("This template does not support this goal");
   questions(c);
   if (c.width * c.height > 3686400) throw Error("Limit is 3.69 MP");
   return c;
@@ -43,9 +43,12 @@ export type Body = Point & {
   id: number;
   trail: Point[];
   lane: number;
+  hidden?: boolean;
+  mark?: string;
+  level?: number;
 };
 export type Cue = Point & {
-  kind: "start" | "impact" | "escape" | "split" | "burst";
+  kind: "start" | "impact" | "escape" | "split" | "burst" | "finish";
   time: number;
   hz: number;
   id: number;
@@ -78,6 +81,7 @@ export class World {
       tick: this.tick,
       score: this.score,
       winner: this.winner,
+      result: this.result,
       bodies: this.bodies,
       grid: this.grid,
     });
@@ -112,6 +116,21 @@ export class World {
   pegs: Point[] = [];
   grid: number[] = [];
   winner?: number;
+  result?: { at: number; label: string; success: boolean };
+  get finite() {
+    return this.c.goal === "Finish";
+  }
+  get closing() {
+    return (
+      this.finite &&
+      this.time >= this.c.duration - Math.min(1.25, this.c.duration * 0.13)
+    );
+  }
+  finish(label: string, success = true, b = this.bodies[this.winner ?? 0]) {
+    if (!this.finite || this.result) return;
+    this.result = { at: this.time, label, success };
+    if (success) this.emit("finish", b);
+  }
   tick = 0;
   score = 0;
   events: Cue[] = [];
@@ -124,7 +143,10 @@ export class World {
     return this.time * this.c.speed - 0.8;
   }
   get hole() {
-    return (this.c.gap * tau) / 720;
+    const extra = this.finite
+      ? Math.max(0, this.time / this.c.duration - 0.58) ** 2 * 11
+      : 0;
+    return (this.c.gap * tau) / 720 + extra;
   }
   constructor(
     public c: Scene,
@@ -174,7 +196,11 @@ export class World {
   emit(kind: Cue["kind"], b: Body) {
     this.dispatch(kind, b.id);
     if (kind === "escape" || kind === "split") this.score++;
-    if (kind !== "burst" && this.time - (this.events.at(-1)?.time ?? -1) < 0.04)
+    if (
+      kind !== "finish" &&
+      kind !== "burst" &&
+      this.time - (this.events.at(-1)?.time ?? -1) < 0.04
+    )
       return;
     const note = [0, 3, 5, 7, 10, 12, 15, 17][b.id % 8] + this.c.pitch;
     this.events.push({
@@ -183,7 +209,10 @@ export class World {
       time: this.time,
       x: b.x,
       y: b.y,
-      hz: (kind === "escape" ? 440 : 220) * 2 ** (note / 12),
+      hz:
+        kind === "finish"
+          ? 880
+          : (kind === "escape" ? 440 : 220) * 2 ** (note / 12),
     });
     if (this.events.length > 15000) throw Error("Event budget exceeded");
   }
@@ -192,7 +221,18 @@ export class World {
       d = Math.hypot(b.x, b.y),
       limit = 292 - c.radius;
     if (b.lane) {
-      if (d > 340 || d < limit - 3) Object.assign(b, this.spawn(b.id));
+      if (d > 340 || d < limit - 3) {
+        if (this.finite) b.hidden = true;
+        else Object.assign(b, this.spawn(b.id));
+      }
+      return;
+    }
+    if (this.result) {
+      if (d >= limit) {
+        b.x *= limit / d;
+        b.y *= limit / d;
+        reflect(b, b.x / limit, b.y / limit, c.bounce);
+      }
       return;
     }
     if (d < limit) return;
@@ -202,6 +242,8 @@ export class World {
     ) {
       b.lane = 1;
       this.emit("escape", b);
+      if (this.score === c.count)
+        this.finish("ALL " + c.count + " ESCAPED", true, b);
       return;
     }
     const nx = b.x / d,
@@ -218,12 +260,24 @@ export class World {
         this.tick % 6 === 0 &&
         this.c.trails &&
         !this.system?.hideBodies &&
-        !(this.c.goal === "Fill & burst" && this.system?.balls[b.id].hidden)
+        (this.c.goal === "Continuous" || !b.hidden)
       ) {
         b.trail.push({ x: b.x, y: b.y });
         if (b.trail.length > 20) b.trail.shift();
       }
-      if (this.system) continue;
+      if (
+        this.system ||
+        b.hidden ||
+        (this.result && this.c.template === "territory")
+      )
+        continue;
+      if (
+        this.finite &&
+        this.c.template === "peg_race" &&
+        this.result &&
+        !b.level
+      )
+        continue;
       if (this.mode) {
         this.mode.advance(this, b);
         continue;
@@ -237,6 +291,41 @@ export class World {
       this.ring(b);
     }
     this.system?.step();
+    if (this.closing && this.c.template === "escape_circle")
+      this.finish(
+        this.score + " FREE  •  " + (this.c.count - this.score) + " TRAPPED",
+        this.score > 0,
+      );
+    if (this.closing && !this.result) {
+      const { template: k, count } = this.c;
+      if (k === "territory") {
+        const other = this.grid.length - this.score;
+        this.finish(
+          (other === this.score
+            ? "DRAW"
+            : "TEAM " + (this.score > other ? 1 : 2) + " WINS") +
+            "  " +
+            this.score +
+            " • " +
+            other,
+        );
+      }
+      if (k === "peg_race")
+        this.finish(
+          this.winner === undefined
+            ? "NO FINISHERS"
+            : "FIRST  #" + (this.winner + 1) + "   " + this.score + " FINISHED",
+          this.winner !== undefined,
+        );
+      if (k === "pendulum" && this.bodies.every((b) => b.level))
+        this.finish(count + " VOICES IN UNISON");
+    }
+    if (this.finite && !this.result && this.tick === this.c.duration * Hz) {
+      this.finish(
+        "TIME UP" + (this.system?.label ? "  •  " + this.system.label : ""),
+        false,
+      );
+    }
     if (this.tick === this.c.duration * Hz) this.dispatch("end", -1);
   }
   advance(seconds: number) {
@@ -280,7 +369,15 @@ export function preflight(c: Scene) {
     warnings.push("No escapes • widen opening");
   if (!w.system?.hideBodies && c.template !== "loom" && distance < 10 * c.count)
     warnings.push("Low motion • increase energy");
+  if (c.goal === "Finish" && !w.result?.success)
+    warnings.push(
+      (w.result?.label ?? "Goal not reached") +
+        " • increase duration or adjust parameters",
+    );
+  if (w.result?.success && w.result.at > c.duration - 0.35)
+    warnings.push("Late ending • allow longer to see the result");
   return {
+    ...(w.result ? { result: w.result } : {}),
     ...(chamber ? { chamber } : {}),
     winner: w.winner,
     steps: w.tick,

@@ -29,11 +29,15 @@ type Rail = {
 };
 export class Course extends System {
   rails: Rail[] = [];
+  get collecting() {
+    return this.kind === "hourglass" || this.kind === "multiplier";
+  }
   active = 1;
   constructor(w: World) {
     super(w);
     for (const b of this.balls) {
       this.drop(b);
+      if (this.finite && !this.collecting) b.mark = String(b.id + 1);
       b.y += w.rng() * 90;
       b.hidden = this.kind === "multiplier" && b.id > 0;
     }
@@ -100,7 +104,65 @@ export class Course extends System {
       this.layout();
     for (const b of this.balls) {
       if (b.hidden) continue;
-      this.move(b, this.c.gravity);
+      if (this.finite) {
+        if (b.level && !this.collecting) {
+          // Keep competitors on their own side and show the actual order.
+          const dual = this.kind === "duel",
+            rank = b.level - 1;
+          const x = dual
+            ? (b.id % 2 ? 150 : -150) +
+              ((b.id >> 1) - floor((this.c.count - 1) / 4)) *
+                min(32, 440 / this.c.count)
+            : 540 * ((rank + 0.5) / this.c.count - 0.5);
+          b.x += (x - b.x) * 0.05;
+          b.y += (316 - b.y) * 0.05;
+          continue;
+        }
+        if (b.level) {
+          const slot = b.level - 1,
+            cols = Math.min(20, this.c.count);
+          const x =
+              ((slot % cols) - (cols - 1) / 2) *
+              Math.min(23, 2 * this.c.radius + 4),
+            y = 283 - floor(slot / cols) * (2 * this.c.radius + 3);
+          b.x += (x - b.x) * 0.05;
+          b.y += (y - b.y) * 0.05;
+          continue;
+        }
+        if (
+          this.kind === "hourglass" &&
+          this.progress < (0.56 * b.id) / this.c.count
+        )
+          continue;
+        if (this.kind === "slalom" || this.kind === "duel") {
+          const rail = this.rails.find(
+            (r) =>
+              r.y > b.y &&
+              r.x === (this.kind === "slalom" ? -300 : b.id % 2 ? 0 : -300),
+          );
+          if (rail && rail.y - b.y < 78) {
+            const target = rail.u + this.c.gap * 0.45 + 14;
+            b.vx += ((target - b.x) * 6 - b.vx) * dt * (1 + this.progress * 8);
+          }
+        }
+        if (this.kind === "switchback") {
+          const rail = this.rails.find((r) => b.y <= r.v + 6);
+          if (rail)
+            b.vx += Math.sign(rail.u - rail.x) * this.c.gravity * dt * 0.85;
+        }
+      }
+      if (!this.finite) this.move(b, this.c.gravity);
+      else {
+        const slow =
+          this.kind === "multiplier"
+            ? Math.max(1, this.c.duration * 0.6)
+            : this.kind === "duel"
+              ? 1.38
+              : 1;
+        b.vy += (this.c.gravity * dt) / slow;
+        b.x += (b.vx * dt) / slow;
+        b.y += (b.vy * dt) / slow;
+      }
       const dual = this.kind === "duel",
         cx = dual ? (b.id % 2 ? 150 : -150) : 0,
         limit = (dual ? 150 : 300) - this.c.radius;
@@ -125,7 +187,8 @@ export class Course extends System {
                 x: b.x,
                 y: b.y,
                 lane: b.lane,
-                vx: b.vx + 68,
+                vx: b.vx + 68 + (this.finite ? this.w.rng() * 90 : 0),
+                trail: [],
                 vy: b.vy,
               });
               b.vx -= 68;
@@ -166,13 +229,50 @@ export class Course extends System {
         if (this.kind === "slalom" || this.kind === "duel")
           b.vx += sin(this.a * 4 + level) * 1.7;
       }
-      if (b.y > 302) {
-        this.w.winner ??= b.id;
+      if (b.y > (this.finite && this.collecting ? 270 : 302)) {
+        if (!this.finite || !this.collecting) this.w.winner ??= b.id;
         this.cue(b, 19, true);
-        if (this.kind === "multiplier") {
+        if (this.finite) {
+          b.level = this.w.score;
+          b.trail = [];
+        } else if (this.kind === "multiplier") {
           b.hidden = true;
         } else this.drop(b);
       }
+    }
+    if (this.finite) {
+      const winner = this.w.winner,
+        target =
+          this.kind === "multiplier"
+            ? min(2 ** this.c.rows, this.c.count)
+            : this.c.count;
+      if (this.collecting) {
+        this.label =
+          this.kind === "multiplier"
+            ? this.active + " / " + target + " MARBLES"
+            : this.w.score + " / " + target + " COLLECTED";
+        if (this.w.score === target)
+          this.w.finish(
+            this.kind === "hourglass"
+              ? "ALL " + target + " COLLECTED"
+              : "1 → " + target + " MARBLES",
+          );
+      } else {
+        const lead =
+          winner === undefined
+            ? ""
+            : this.kind === "duel"
+              ? winner % 2
+                ? "RIGHT"
+                : "LEFT"
+              : "#" + (winner + 1);
+        this.label = lead
+          ? lead + "   " + this.w.score + " FINISHED"
+          : "FIRST TO THE STRIPE";
+        if ((this.w.closing || this.w.score === target) && !this.w.result)
+          this.w.finish(lead ? lead + " WINS" : "NO FINISHERS", !!lead);
+      }
+      return;
     }
     if (this.kind === "multiplier" && this.balls.every((b) => b.hidden)) {
       this.active = 1;
@@ -206,9 +306,16 @@ export class Course extends System {
   }
 }
 
-type Brick = { x: number; y: number; hp: number; tone: number };
+type Brick = {
+  lastHit?: number;
+  x: number;
+  y: number;
+  hp: number;
+  tone: number;
+};
 export class Demolition extends System {
   blocks: Brick[] = [];
+  shape: Brick[] = [];
   active = 1;
   initial = 0;
   constructor(w: World) {
@@ -248,6 +355,7 @@ export class Demolition extends System {
           });
         }
     this.active = 1;
+    this.shape = this.blocks.slice();
     this.initial = this.blocks.length;
     for (const b of this.balls) {
       b.hidden = b.id > 0;
@@ -263,8 +371,30 @@ export class Demolition extends System {
       r = radial ? 10 : 186 / this.c.tiles;
     for (const b of this.balls) {
       if (b.hidden) continue;
-      b.x += dt * this.c.speed * b.vx;
-      b.y += dt * this.c.speed * b.vy;
+      if (this.w.result) {
+        const target = this.shape[floor((b.id * this.initial) / this.active)];
+        const pulse = 1 + 0.05 * sin((this.t - this.w.result.at) * 5);
+        b.x += (target.x * pulse - b.x) * 0.034;
+        b.y += (target.y * pulse - b.y) * 0.034;
+        continue;
+      }
+      if (this.finite && this.progress > 0.52 && this.blocks.length) {
+        // Distribute the homing volley over the remaining targets.
+        const tile = this.blocks[b.id % this.blocks.length];
+        const dx = tile.x - b.x,
+          dy = tile.y - b.y,
+          d = hypot(dx, dy) || 1;
+        const steering = min(0.32, (this.progress - 0.52) * 0.8);
+        b.vx += ((385 * dx) / d - b.vx) * steering;
+        b.vy += ((385 * dy) / d - b.vy) * steering;
+      }
+      const pace =
+        this.finite && this.kind !== "diamond"
+          ? (this.kind === "heart" ? 0.36 : 0.56) +
+            min(0.8, max(0, this.progress - 0.45) * 2)
+          : 1;
+      b.x += dt * this.c.speed * b.vx * pace;
+      b.y += dt * this.c.speed * b.vy * pace;
       if (radial ? this.contain(b) : this.box(b)) this.cue(b);
       for (let i = this.blocks.length - 1; i >= 0; i--) {
         const tile = this.blocks[i],
@@ -273,6 +403,8 @@ export class Demolition extends System {
         if (abs(x) > r + this.c.radius || abs(y) > r + this.c.radius) continue;
         const d = hypot(x, y) || 1;
         this.bounce(b, x / d, y / d, 0, 1);
+        if (this.finite && this.t - (tile.lastHit ?? -1) < 0.06) continue;
+        tile.lastHit = this.t;
         if (--tile.hp === 0) {
           this.blocks.splice(i, 1);
           this.cue(b, i % 14, true);
@@ -291,7 +423,12 @@ export class Demolition extends System {
       b.vy *= 385 / d;
     }
     this.label = this.blocks.length + " / " + this.initial + " LEFT";
-    if (!this.blocks.length) this.reset();
+    if (!this.blocks.length) {
+      if (!this.finite) this.reset();
+      else if (!this.w.result) {
+        this.w.finish(this.initial + " BLOCKS CLEARED");
+      }
+    }
   }
   paint(g: Pen) {
     const radial = this.kind === "brick_orbit";
@@ -300,6 +437,13 @@ export class Demolition extends System {
       g.strokeStyle = "#bac7ef88";
       g.lineWidth = 3;
       g.strokeRect(-300, -300, 600, 600);
+    }
+    if (this.w.result) {
+      for (const [i, b] of this.shape.entries()) {
+        const age = this.t - this.w.result.at;
+        if (age > (i / this.initial) * 1.2)
+          disk(g, b.x, b.y, 4 + 2 * sin(i * 0.1 + age * 4), hue(b.tone));
+      }
     }
     for (const b of this.blocks) {
       const col = hue(b.tone),
@@ -343,7 +487,32 @@ export class Swarm extends System {
       c = this.c,
       merge = k === "fusion",
       absorb = k === "absorb";
+    if (this.w.result && (k === "infection" || k === "rps")) {
+      // Separate the surviving factions into concentric victory formations.
+      const age = this.t - this.w.result.at;
+      const groups = [0, 1, 2, 3].map((i) =>
+        this.balls.filter((b) => b.tint === i),
+      );
+      for (const group of groups)
+        group.forEach((b, i) => {
+          const angle = (T * i) / group.length + age * 0.65;
+          const r =
+            group.length === c.count
+              ? 210 + 48 * sin(6 * angle - age * 4)
+              : 88 + 58 * (b.tint ?? 0);
+          b.x += (r * cos(angle) - b.x) * 0.026;
+          b.y += (r * sin(angle) - b.y) * 0.026;
+        });
+      return;
+    }
     for (const b of this.balls) {
+      if (b.hidden) continue;
+      if (this.finite && !merge && this.progress > 0.5) {
+        const r = k === "absorb" ? this.balls[0] : { x: 0, y: 0 };
+        const force = (this.progress - 0.5) * dt * 13;
+        b.vx += (r.x - b.x) * force;
+        b.vy += (r.y - b.y) * force;
+      }
       if (merge) this.move(b, c.gravity);
       else {
         b.x += b.vx * c.speed * dt;
@@ -353,6 +522,7 @@ export class Swarm extends System {
     }
     for (const b of this.balls)
       for (let j = b.id + 1; j < this.balls.length; j++) {
+        if (b.hidden || this.balls[j].hidden) continue;
         const o = this.balls[j],
           r = (b.size ?? c.radius) + (o.size ?? c.radius);
         const x = o.x - b.x,
@@ -375,6 +545,7 @@ export class Swarm extends System {
           o.vx += imp * nx;
           o.vy += imp * ny;
         }
+        if (this.w.result) continue;
         if (merge || absorb) {
           if (merge ? b.level !== o.level : b.id !== 0) continue;
           const rank = (b.level ?? 1) + 1;
@@ -383,7 +554,11 @@ export class Swarm extends System {
           b.tint = rank % 4;
           if (merge) b.mark = String(2 ** rank);
           this.cue(b, rank * 2, true);
-          if (rank >= (merge ? 7 : 20)) this.assign(b);
+          if (rank >= (merge ? 7 : 20) && !this.finite) this.assign(b);
+          if (this.finite && absorb) {
+            o.hidden = true;
+            continue;
+          }
           this.assign(o);
           o.x = this.w.rng() * 160 - 80;
           o.y = -220;
@@ -399,7 +574,9 @@ export class Swarm extends System {
               : ((b.tint ?? 0) + 1) % 3 === o.tint;
           const loser = bWins ? o : b;
           loser.tint = bWins ? b.tint : o.tint;
-          b.ready = o.ready = this.t + c.cooldown;
+          b.ready = o.ready =
+            this.t +
+            c.cooldown * (this.finite ? (k === "infection" ? 1.75 : 1.35) : 1);
           this.cue(loser, 5 * (loser.tint ?? 0), true);
         }
       }
@@ -411,9 +588,30 @@ export class Swarm extends System {
       }
       this.contain(b, 300);
     }
-    if (merge || absorb)
+    if (merge || absorb) {
       this.label = this.w.score + (merge ? " FUSIONS" : " ABSORBED");
-    else {
+      if (this.finite) {
+        const biggest = this.balls.reduce((a, b) =>
+          (a.level ?? 0) >= (b.level ?? 0) ? a : b,
+        );
+        const size = 2 ** (biggest.level ?? 1);
+        this.label = merge
+          ? "BEST " + size + "  •  " + this.label
+          : this.w.score + " / " + (c.count - 1) + " ABSORBED";
+        if (this.w.closing || (absorb && this.w.score === c.count - 1)) {
+          this.w.winner = biggest.id;
+          this.w.finish(
+            merge
+              ? "HIGHEST TILE  " + size
+              : this.w.score === c.count - 1
+                ? "LAST ONE STANDING"
+                : c.count - 1 - this.w.score + " SURVIVED",
+            !merge || this.w.score > 0,
+            biggest,
+          );
+        }
+      }
+    } else {
       const groups = [0, 1, 2, 3].map(
         (i) => this.balls.filter((b) => b.tint === i).length,
       );
@@ -421,6 +619,33 @@ export class Swarm extends System {
         k === "rps"
           ? groups.slice(0, 3).join("    /    ")
           : groups[3] + " RED    " + groups[1] + " BLUE";
+      if (this.finite) {
+        const high = max(...groups),
+          leaders = groups.filter((x) => x === high).length;
+        if (k === "rps") {
+          for (const b of this.balls) b.mark = ["R", "S", "P"][b.tint ?? 0];
+          this.label =
+            "ROCK " +
+            groups[0] +
+            "   SCISSORS " +
+            groups[1] +
+            "   PAPER " +
+            groups[2];
+        }
+        if (this.w.closing || high === c.count)
+          this.w.finish(
+            k === "infection"
+              ? groups[1]
+                ? groups[1] + " BLUE SURVIVED"
+                : "TOTAL INFECTION"
+              : leaders > 1
+                ? "DRAW  •  " + high
+                : ["ROCK", "SCISSORS", "PAPER"][groups.indexOf(high)] +
+                  (groups.indexOf(high) === 1 ? " WIN  •  " : " WINS  •  ") +
+                  high,
+          );
+        return;
+      }
       if (
         this.balls.length > 1 &&
         groups.includes(c.count) &&

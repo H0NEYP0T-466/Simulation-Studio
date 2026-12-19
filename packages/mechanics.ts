@@ -34,6 +34,11 @@ const plinko: Mechanic = {
     vy: 80 + 70 * w.rng(),
   }),
   advance(w, b) {
+    if (b.level) {
+      b.x += (-270 + (540 * (b.level - 0.5)) / w.c.count - b.x) * 0.04;
+      b.y += (315 - b.y) * 0.04;
+      return;
+    }
     b.vy += w.c.gravity / Hz;
     b.x += b.vx / Hz;
     b.y += b.vy / Hz;
@@ -56,7 +61,11 @@ const plinko: Mechanic = {
     if (b.y > 285) {
       w.winner ??= b.id;
       w.emit("escape", b);
-      Object.assign(b, w.spawn(b.id));
+      if (w.finite) {
+        // Finishers assemble in arrival order under the stripe.
+        b.level = w.score;
+        b.trail = [];
+      } else Object.assign(b, w.spawn(b.id));
     }
   },
 };
@@ -78,10 +87,23 @@ const pendulum: Mechanic = {
     const l = lengthFor(w, b.id),
       old = b.x;
     b.vx -= (((1900 * w.c.speed ** 2) / l) * Math.sin(b.lane)) / Hz;
+    if (w.finite) {
+      // Couple each arm to the conductor for the last movement.
+      const mix = Math.min(
+        1,
+        Math.max(0, (w.time / w.c.duration - 0.58) / 0.27),
+      );
+      const phase = w.time * w.c.speed * 2;
+      b.vx += (0.95 * w.c.speed * Math.cos(phase) - b.vx) * mix * 0.06;
+      b.lane += (0.475 * Math.sin(phase) - b.lane) * mix * 0.08;
+    }
     b.lane += b.vx / Hz;
     b.x = l * Math.sin(b.lane);
     b.y = l * Math.cos(b.lane) - 255;
-    if (old * b.x < 0) w.emit("impact", b);
+    if (old * b.x < 0) {
+      b.level = 1;
+      w.emit("impact", b);
+    }
   },
 };
 const vortex: Mechanic = {
@@ -91,10 +113,31 @@ const vortex: Mechanic = {
     return { x: r * Math.cos(a), y: r * Math.sin(a), lane: a, vx: r, vy: 0 };
   },
   advance(w, b) {
+    if (w.finite && w.result) {
+      b.hidden = false;
+      const age = w.time - w.result.at,
+        r = 22 + (270 - (80 * (b.id % 7)) / 7) * (1 - Math.exp(-age * 2.1));
+      b.lane += 0.65 / Hz;
+      b.x = r * Math.cos(b.lane);
+      b.y = r * Math.sin(b.lane);
+      return;
+    }
     b.vx -= w.c.pull / Hz;
     b.lane += (w.c.speed * (0.45 + 130 / b.vx)) / Hz;
     if (b.vx < 26) {
       w.emit("escape", b);
+      if (w.finite && w.time / w.c.duration > 0.32) {
+        b.hidden = true;
+        b.trail = [];
+        if (w.bodies.every((o) => o.hidden)) {
+          w.finish("CORE RELEASE  •  " + w.score + " CAPTURES", true, b);
+          for (const o of w.bodies) {
+            o.hidden = false;
+            o.lane = (tau * o.id) / w.c.count;
+          }
+        }
+        return;
+      }
       b.vx = 310;
       b.trail = [];
       b.lane = w.time * w.c.speed + ((b.id % 3) * tau) / 3 + w.rng() * 0.12;

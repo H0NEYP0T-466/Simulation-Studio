@@ -90,11 +90,20 @@ export class System {
     this.kind = w.c.template;
     this.balls = w.bodies;
   }
+  get finite() {
+    return this.w.finite;
+  }
   get t() {
     return this.w.time;
   }
   get a() {
     return this.t * this.c.speed;
+  }
+  // Keep round boundaries stable and reserve a readable final reveal.
+  get cycle() {
+    const q = min(0.999999, this.progress) * this.c.rounds;
+    if (!this.finite || q < this.c.rounds - 0.55) return q;
+    return this.c.rounds - 1 + min(0.999999, 0.45 + ((q % 1) - 0.45) * 1.4);
   }
   get progress() {
     return this.t / this.c.duration;

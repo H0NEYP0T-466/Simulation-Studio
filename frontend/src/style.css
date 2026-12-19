@@ -234,6 +234,7 @@ h4 {
   padding-left: 0;
   color: var(--accent);
 }
+.ending-check,
 .answer-list {
   margin-top: 8px;
   line-height: 1.6;

@@ -43,7 +43,7 @@ export class Challenge extends System {
       b.vy = 0;
       b.lane = this.w.rng();
       this.lives.push(this.c.arms);
-      if (this.kind === "thread") this.launch(b, 250);
+      if (this.kind === "thread") this.launch(b, this.finite ? 125 : 250);
     }
     for (let j = 0; j < this.c.rounds; j++) {
       const i = floor(this.w.rng() * this.c.count),
@@ -54,6 +54,22 @@ export class Challenge extends System {
     if (this.kind === "odd")
       this.marked = floor(this.w.rng() * this.c.tiles ** 2);
     this.step();
+  }
+  get lockPhase() {
+    const delta = this.progress - 0.72 - this.variant * 0.17;
+    return this.finite ? min(0, delta) : delta;
+  }
+  get fall() {
+    return this.finite
+      ? min(1, this.progress / 0.87) ** (1 / Math.sqrt(this.c.speed)) *
+          (this.c.count + 1)
+      : ((this.a * 0.23) % 1) * this.c.count;
+  }
+  get scan() {
+    return this.finite
+      ? min(0.99999, this.progress / 0.87) ** (1 / Math.sqrt(this.c.speed)) *
+          this.c.count
+      : this.a * 0.85 * this.c.count;
   }
   get reveal() {
     return this.progress > 0.82 || this.progress < 0.13;
@@ -70,8 +86,11 @@ export class Challenge extends System {
     const cycles = this.phase * c.rounds,
       turn = min(c.rounds - 1, floor(cycles));
     const beat = floor(
-      (k === "barcode" ? a * 0.85 : k === "domino" ? a * 0.23 : q) *
-        (k === "barcode" || k === "domino" ? n : c.rounds),
+      k === "barcode"
+        ? this.scan
+        : k === "domino"
+          ? min(this.fall, n)
+          : q * c.rounds,
     );
     if (this.last !== beat && this.w.tick) {
       this.last = beat;
@@ -95,9 +114,10 @@ export class Challenge extends System {
       if (k === "orbit_race" || k === "lift" || k === "sprint") {
         const x = 535 * (f - 0.5),
           v =
-            q * (0.92 + 0.36 * b.lane) +
+            q * ((this.finite ? 1.08 : 0.92) + 0.36 * b.lane) +
             0.038 * (sin(q * c.speed * 12 + i) - sin(i));
         const progress = max(0, min(1, v));
+        if (this.finite && k === "orbit_race") b.mark = String(i + 1);
         if (v >= 1 && this.w.winner === undefined) {
           this.w.winner = i;
           this.cue(b, 24, true);
@@ -135,8 +155,8 @@ export class Challenge extends System {
         b.y =
           500 * (row / max(1, c.rows - 1) - 0.5) +
           this.variant * 17 * sin(i * 0.53);
-        b.lane = min(1, max(0, (((a * 0.23) % 1) * n - i) * 0.65));
-        this.label = floor(((a * 0.23) % 1) * n) + " / " + n + " DOWN";
+        b.lane = min(1, max(0, (this.fall - i) * 0.65));
+        this.label = min(n, floor(this.fall)) + " / " + n + " DOWN";
       } else if (k === "gold_star") {
         const u = T * f + cycles * (1.32 + this.variant * 0.49),
           r = 196 + 64 * sin(u * 3 + cycles);
@@ -177,19 +197,13 @@ export class Challenge extends System {
           q > 0.82 ? "LANE " + (this.marked + 1) : "WHICH BEAT DRIFTS?";
       } else if (k === "vault") {
         const u =
-          -PI / 2 +
-          T *
-            (q - 0.72 - this.variant * 0.17) *
-            c.rounds *
-            (i + 1) *
-            (i % 2 ? 1 : -1);
+          -PI / 2 + T * this.lockPhase * c.rounds * (i + 1) * (i % 2 ? 1 : -1);
         const r = 80 + (205 * (i + 0.5)) / c.rings;
         b.hidden = i >= c.rings;
         b.x = min(305, r) * cos(u);
         b.y = min(305, r) * sin(u);
       } else {
-        b.x =
-          233 * sin(T * (i + 1) * (q - 0.72 - this.variant * 0.17) * c.rounds);
+        b.x = 233 * sin(T * (i + 1) * this.lockPhase * c.rounds);
         b.y = 490 * (f - 0.5);
         if (k === "alignment")
           this.label = this.balls.every((p) => abs(p.x) < 34)
@@ -197,13 +211,75 @@ export class Challenge extends System {
             : "PAUSE AT CENTER";
       }
     }
-    if (k === "thread") this.cut();
+    if (k === "thread" && (!this.finite || this.w.tick)) this.cut();
+    if (!this.finite || this.w.result) return;
+    const w = this.w;
+    if (k === "thread") {
+      const survivors = this.balls.filter((b) => !b.hidden);
+      const high = max(...survivors.map((b) => this.lives[b.id]));
+      const best = survivors.filter((b) => this.lives[b.id] === high);
+      if (survivors.length === 1 || w.closing) {
+        if (best.length === 1) w.winner = best[0].id;
+        w.finish(
+          best.length === 1
+            ? "#" +
+                (best[0].id + 1) +
+                " WINS  •  " +
+                high +
+                (high === 1 ? " THREAD" : " THREADS")
+            : "DRAW  •  " + high + (high === 1 ? " THREAD" : " THREADS"),
+        );
+      }
+    }
+    if (w.winner !== undefined && k !== "thread") w.finish(this.label);
+    if (k === "vault" || k === "alignment") {
+      this.label = "WAIT FOR THE LOCK";
+      if (this.lockPhase === 0)
+        w.finish(k === "vault" ? "VAULT OPEN" : "LOCKED");
+    }
+    if (k === "domino" && this.balls.at(-1)!.lane === 1)
+      w.finish(n + " DOMINOES DOWN");
+    if (k === "barcode") {
+      this.label = "READING  " + (floor(this.scan) + 1) + " / " + n;
+      if (this.scan >= n - 0.001) w.finish(n + " BARS READ");
+    }
+    if (q > 0.82) {
+      if (k === "rhythm" || k === "shell_game") w.finish(this.label);
+      if (k === "gold_star")
+        w.finish("GOLD LIGHT FOUND", true, this.balls[this.marked]);
+      if (k === "odd")
+        w.finish(
+          "ROW " +
+            (floor(this.marked / c.tiles) + 1) +
+            "  COLUMN " +
+            ((this.marked % c.tiles) + 1),
+        );
+    }
+    if (k === "breath" || k === "blink") {
+      this.label =
+        (k === "blink" ? "COUNT BOTH EYES" : "BREATH") +
+        "  " +
+        min(c.rounds, 1 + floor(q * c.rounds)) +
+        " / " +
+        c.rounds;
+      if (q >= 0.91) {
+        let both = 0;
+        for (let j = 0; j < c.rounds; j++) if (this.eye(j) === 2) both++;
+        w.finish(
+          k === "blink"
+            ? both + " DOUBLE BLINKS"
+            : c.rounds + " BREATHS COMPLETE",
+        );
+      }
+    }
   }
   cut() {
+    if (this.w.result) return;
     const alive = this.balls.filter((b) => !b.hidden);
+    if (this.finite) for (const b of alive) b.mark = String(b.id + 1);
     this.label = alive.length + " REMAIN";
     if (alive.length <= 1) {
-      if (this.w.tick % 360 === 0)
+      if (!this.finite && this.w.tick % 360 === 0)
         this.balls.forEach((b) => {
           b.hidden = false;
           this.lives[b.id] = this.c.arms;
@@ -217,7 +293,7 @@ export class Challenge extends System {
         dx = 300 * cos(u) - b.x,
         dy = 300 * sin(u) - b.y;
       for (const o of alive) {
-        if (b === o) continue;
+        if (b === o || (this.finite && o.hidden)) continue;
         const f = max(
           0,
           min(
@@ -238,6 +314,11 @@ export class Challenge extends System {
       }
     }
     this.crossing = next;
+  }
+  eye(j: number) {
+    return this.c.variation === "Dynamic"
+      ? floor(this.balls[j % this.c.count].lane * 3)
+      : (j * 7 + this.c.seed) % 3;
   }
   paint(g: Pen, p: string[]) {
     const c = this.c,
@@ -274,7 +355,7 @@ export class Challenge extends System {
           : "FIND THE REVERSED RING",
       );
     } else if (k === "breath") {
-      const cycle = q * T * c.rounds,
+      const cycle = (this.finite ? min(1, q / 0.91) : q) * T * c.rounds,
         phase = cycle + this.variant * 0.65 * (cos(cycle) - 1);
       const f = (1 - cos(phase)) * 0.5;
       for (let j = 0; j < c.arms; j++)
@@ -286,15 +367,19 @@ export class Challenge extends System {
           p[j % p.length] + "82",
           c.radius / 2,
         );
-      text(g, 0, 0, sin(phase) >= 0 ? "INHALE" : "EXHALE", p[0], 32);
+      text(
+        g,
+        0,
+        0,
+        this.w.result ? "REST" : sin(phase) >= 0 ? "INHALE" : "EXHALE",
+        p[0],
+        32,
+      );
     } else if (k === "blink") {
-      const step = q * c.rounds,
+      const step = (this.finite ? min(1, q / 0.91) : q) * c.rounds,
         j = floor(step),
         f = step - j,
-        side =
-          c.variation === "Dynamic"
-            ? floor(this.balls[j % n].lane * 3)
-            : (j * 7 + c.seed) % 3;
+        side = this.w.result ? -1 : this.eye(j);
       disk(g, 0, 40, 191, p[4] ?? "#feeaca");
       for (const dir of [-1, 1]) {
         const on = side === 2 || side === (dir === 1 ? 1 : 0);
@@ -331,12 +416,7 @@ export class Challenge extends System {
     if (k === "vault") {
       for (let j = 0; j < c.rings; j++) {
         const u =
-          -PI / 2 +
-          T *
-            (q - 0.72 - this.variant * 0.17) *
-            c.rounds *
-            (j + 1) *
-            (j % 2 ? 1 : -1);
+          -PI / 2 + T * this.lockPhase * c.rounds * (j + 1) * (j % 2 ? 1 : -1);
         ring(
           g,
           0,
@@ -348,7 +428,15 @@ export class Challenge extends System {
           u + T - 0.15,
         );
       }
-      line(g, 0, -303, 0, -40, "white", 2);
+      line(
+        g,
+        0,
+        -303,
+        0,
+        -40,
+        this.w.result ? "#ffdf75" : "white",
+        this.w.result ? 9 : 2,
+      );
     }
     if (k === "gold_star")
       text(g, 0, 301, q > 0.82 ? "THERE IT IS" : "FOLLOW THE GOLD LIGHT");
@@ -411,14 +499,14 @@ export class Challenge extends System {
         disk(g, x, y, c.radius + 3, abs(x) < 34 ? p[0] : p[p.length - 1]);
       } else if (k === "barcode") {
         const left = ((i + 0.5) / n - 0.5) * 552,
-          active = floor(a * 0.85 * n) % n === i;
+          active = floor(this.scan) % n === i;
         line(
           g,
           left,
           194,
           left,
           132 - b.lane * 341,
-          active ? "white" : col,
+          active ? "white" : this.finite && i > this.scan ? "#485670" : col,
           min(38, 394 / n),
         );
         if (active) disk(g, left, 230, c.radius, p[0]);

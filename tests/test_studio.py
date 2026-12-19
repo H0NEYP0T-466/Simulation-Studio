@@ -201,3 +201,24 @@ def test_machine_goals():
         json={"templates": ["planetary", "propeller"], "count": 4},
     )
     assert all(scene["goal"] == "Fill & burst" for scene in generated.json())
+
+
+def test_finite_defaults_and_legacy_validation():
+    recipes = api.get("templates").json()
+    finite = [t for t in recipes if t["defaults"]["goal"] == "Finish"]
+    assert len(finite) == 91
+    assert all("goal" in t["parameters"] and t["objective"] for t in finite)
+    for scene in (
+        {"template": "planetary", "goal": "Finish"},
+        {"template": "flag", "goal": "burst"},
+    ):
+        assert api.post("simulations/validate", json=scene).status_code == 422
+    assert (
+        api.post("simulations/validate", json={"template": "brick"}).json()["goal"]
+        == "Continuous"
+    )
+    batch = api.post(
+        "simulations/generate",
+        json={"templates": ["brick", "flag", "thread"], "count": 6},
+    )
+    assert [scene["goal"] for scene in batch.json()] == ["Finish"] * 6

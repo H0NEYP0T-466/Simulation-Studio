@@ -42,6 +42,27 @@ export class Machine extends System {
   active = 0;
   wall = 305;
   openings = 0;
+  lit = new Set<number>();
+  hits = new Map<number, number>();
+  get strength() {
+    return this.kind === "chime" ? 3 : this.kind === "repulsor" ? 11 : 1;
+  }
+  charge(i: number) {
+    if (this.w.result || this.lit.has(i)) return;
+    const count = (this.hits.get(i) ?? 0) + 1;
+    this.hits.set(i, count);
+    if (count >= this.strength) this.lit.add(i);
+  }
+  captures = [0, 0, 0, 0];
+  get core() {
+    return this.finite ? 32 + min(95, this.w.score * 0.24) : 32;
+  }
+  get hour() {
+    return floor(this.a * (this.finite ? 0.67 : 1));
+  }
+  get segments() {
+    return this.kind === "repulsor" ? 24 : this.c.arms;
+  }
   multiplying: boolean;
   constructor(w: World) {
     super(w);
@@ -244,7 +265,18 @@ export class Machine extends System {
       } else this.split(b);
       if (this.kind === "chime") {
         b.tint = index;
+        if (this.finite) this.charge(index);
         this.cue(b, [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24, 26][index], true);
+      } else if (
+        this.finite &&
+        (this.kind === "binary" || this.kind === "quadrupole") &&
+        (this.kind === "binary" || index % 2 === 0)
+      ) {
+        b.tint = index;
+        if (!this.w.result) {
+          this.captures[index]++;
+          this.cue(b, index * 5, true);
+        }
       } else this.cue(b);
     }
   }
@@ -266,14 +298,26 @@ export class Machine extends System {
   escape(b: Marble) {
     const multi = this.kind === "nested_escape",
       i = multi ? this.openings : 0;
+    if (this.finite && multi && i >= this.c.rings) {
+      this.contain(b);
+      return;
+    }
     const { angle, radius, gap, amount } = this.gate(i);
     if (b.lane === 1) {
       if (hypot(b.x, b.y) > 337 || hypot(b.x, b.y) < radius - 18) {
+        if (this.finite) {
+          b.hidden = true;
+          return;
+        }
         b.lane = 0;
         b.x = 0;
         b.y = 0;
         this.launch(b);
       }
+      return;
+    }
+    if (this.w.result) {
+      this.contain(b, radius);
       return;
     }
     if (hypot(b.x, b.y) < radius - this.c.radius) return;
@@ -284,6 +328,10 @@ export class Machine extends System {
       this.cue(b, 2 * i, true);
       if (multi) {
         if (++this.openings === this.c.rings) {
+          if (this.finite) {
+            this.w.finish(this.openings + " RINGS BROKEN", true, b);
+            return;
+          }
           this.openings = 0;
           for (const p of this.balls) {
             p.x = 0;
@@ -308,14 +356,31 @@ export class Machine extends System {
     for (let i = 0; i < end; i++) {
       const b = this.balls[i];
       if (b.hidden) continue;
+      if (
+        this.finite &&
+        k === "chime" &&
+        this.progress > 0.56 &&
+        !this.w.result
+      ) {
+        const targets = this.bars.filter((bar) => !this.lit.has(bar.index));
+        const target = targets[b.id % targets.length];
+        if (target) {
+          const dx = target.x - b.x,
+            dy = target.y - b.y,
+            d = hypot(dx, dy) || 1;
+          const force = dt * (this.progress - 0.56) * 20;
+          b.vx += ((460 * dx) / d - b.vx) * force;
+          b.vy += ((460 * dy) / d - b.vy) * force;
+        }
+      }
       if (k === "gravity_clock") {
-        const theta = (T * floor(this.a)) / c.arms;
+        const theta = (T * this.hour) / c.arms;
         b.vx += cos(theta) * c.gravity * dt;
         b.vy += sin(theta) * c.gravity * dt;
       }
-      if (k === "accretion") {
+      if (k === "accretion" && !this.w.result) {
         const d = hypot(b.x, b.y);
-        if (d < 32) {
+        if (d < this.core) {
           this.cue(b, 7, true);
           const a = T * this.w.rng();
           b.x = 273 * cos(a);
@@ -325,7 +390,7 @@ export class Machine extends System {
           b.trail = [];
           continue;
         }
-        const f = (dt * 950 * c.pull) / (d * (d + 25));
+        const f = (dt * 950 * c.pull) / (max(0.01, d) * (d + 25));
         b.vx = b.vx * 0.998 - b.x * f;
         b.vy = b.vy * 0.998 - b.y * f;
       }
@@ -374,8 +439,32 @@ export class Machine extends System {
           this.wall,
           k === "shrink" ? -c.stroke * c.speed * sin(2 * this.a) : 0,
         )
-      )
-        this.cue(b);
+      ) {
+        if (
+          this.finite &&
+          k === "shrink" &&
+          this.active > 1 &&
+          this.progress > 0.09 &&
+          sin(2 * this.a) > 0 &&
+          this.progress > 0.08 + 0.72 * (1 - this.active / c.count)
+        ) {
+          b.hidden = true;
+          this.active--;
+          this.cue(b, this.active % 14, true);
+        } else if (this.finite && (k === "repulsor" || k === "gravity_clock")) {
+          const sector =
+            Math.round((atan2(b.y, b.x) * this.segments) / T + this.segments) %
+            this.segments;
+          if (k === "repulsor" || sector === this.hour % c.arms) {
+            this.charge(sector);
+            this.cue(b, sector % 14, true);
+          }
+        } else this.cue(b);
+      }
+    }
+    if (this.finite) {
+      this.resolve();
+      return;
     }
     if (chamber) {
       chamber.finishTick();
@@ -387,9 +476,76 @@ export class Machine extends System {
         ? this.w.score + " HITS"
         : this.active + " IN PLAY";
   }
+  resolve() {
+    const k = this.kind,
+      w = this.w,
+      n = this.c.count;
+    if (k === "shrink") {
+      this.label = this.active + " SURVIVORS";
+      for (const b of this.balls) if (!b.hidden) b.mark = String(b.id + 1);
+      if (this.active === 1) {
+        w.winner = this.balls.find((b) => !b.hidden)!.id;
+        w.finish("LAST MARBLE  #" + (w.winner + 1));
+      }
+    } else if (k === "binary" || k === "quadrupole") {
+      const [a, b] = [this.captures[0], this.captures[k === "binary" ? 1 : 2]];
+      this.label = "WELL A  " + a + "    " + b + "  WELL B";
+      if (w.closing)
+        w.finish(
+          (a === b ? "DRAW" : a > b ? "WELL A WINS" : "WELL B WINS") +
+            "  " +
+            a +
+            " • " +
+            b,
+          a + b > 0,
+        );
+    } else if (k === "accretion") {
+      this.label = w.score + " ABSORBED";
+      if (w.closing && w.score && !w.result) {
+        w.finish("SUPERNOVA  •  " + w.score + " ABSORBED");
+        for (const b of this.balls) {
+          const a = (T * b.id) / n;
+          b.x = 48 * cos(a);
+          b.y = 48 * sin(a);
+          const speed = 175 + 570 * w.rng();
+          b.vx = speed * cos(a);
+          b.vy = speed * sin(a);
+          b.trail = [];
+        }
+      }
+    } else if (k === "sieve" || k === "shutter") {
+      this.label = w.score + " / " + n + " ESCAPED";
+      if (w.closing)
+        w.finish(
+          w.score + " FREE  •  " + (n - w.score) + " TRAPPED",
+          w.score > 0,
+        );
+      if (w.score === n) w.finish("ALL " + n + " ESCAPED");
+    } else if (k === "nested_escape") {
+      this.label = this.openings + " / " + this.c.rings + " BROKEN";
+    } else {
+      const name =
+        k === "chime" ? "BELLS" : k === "repulsor" ? "SHIELDS" : "HOURS";
+      this.label = this.lit.size + " / " + this.segments + " " + name;
+      if (w.closing && this.lit.size !== this.segments)
+        w.finish(this.label + "  •  TIME UP", false);
+      if (this.lit.size === this.segments)
+        w.finish(
+          k === "chime"
+            ? "ALL BELLS RUNG"
+            : k === "repulsor"
+              ? "SHIELD BROKEN"
+              : "CLOCK COMPLETE",
+        );
+    }
+  }
   paint(g: Pen, p: string[]) {
     const k = this.kind;
     if (["nested_escape", "sieve", "shutter"].includes(k)) {
+      if (this.w.result && k !== "nested_escape") {
+        ring(g, 0, 0, 292, p[0], 4);
+        return;
+      }
       for (
         let i = this.openings;
         i < (k === "nested_escape" ? this.c.rings : 1);
@@ -414,6 +570,28 @@ export class Machine extends System {
       this.chamber.paint(g, p);
       if (k === "planetary") ring(g, 0, 0, 178, "#acd4ff30", 1.5);
     } else ring(g, 0, 0, this.wall, "#b2cae683", 3);
+    if (this.finite && (k === "repulsor" || k === "gravity_clock")) {
+      const a = T / this.segments;
+      for (let i = 0; i < this.segments; i++) {
+        if (k === "repulsor" && this.lit.has(i)) continue;
+        ring(
+          g,
+          0,
+          0,
+          this.wall,
+          this.lit.has(i)
+            ? "#fff19e"
+            : k === "repulsor"
+              ? p[i % p.length]
+              : "#617291",
+          k === "repulsor"
+            ? 3 + 1.2 * (this.strength - (this.hits.get(i) ?? 0))
+            : 9,
+          a * (i - 0.45),
+          a * (i + 0.45),
+        );
+      }
+    }
     if (k === "gravity_clock")
       for (let i = 0; i < this.c.arms; i++)
         disk(
@@ -421,12 +599,18 @@ export class Machine extends System {
           294 * cos((T * i) / this.c.arms),
           294 * sin((T * i) / this.c.arms),
           8,
-          i === floor(this.a) % this.c.arms ? p[0] : "#526480",
+          i === this.hour % this.c.arms ? p[0] : "#526480",
         );
-    if (k === "accretion") {
+    if (k === "accretion" && !this.w.result) {
+      g.save();
+      if (this.finite) {
+        const s = this.core / 32;
+        g.scale(s, s);
+      }
       disk(g, 0, 0, 34, "black");
       ring(g, 0, 0, 38, p[2], 6);
       ring(g, 0, 0, 53, p[p.length - 1] + "97", 3);
+      g.restore();
     }
     for (const o of this.bars) {
       const { x, y, u, v, r, index } = o,
@@ -445,10 +629,37 @@ export class Machine extends System {
               9,
             );
           }
-        disk(g, x, y, r, "#141b2f");
+        if (this.finite && k === "chime")
+          ring(
+            g,
+            x,
+            y,
+            r + 7,
+            "#ffde8b",
+            5,
+            -PI / 2,
+            -PI / 2 + T * min(1, (this.hits.get(index) ?? 0) / this.strength),
+          );
+        disk(
+          g,
+          x,
+          y,
+          r,
+          this.lit.has(index) && k === "chime" ? col : "#141b2f",
+        );
         ring(g, x, y, r, col, 4);
         disk(g, x, y, r * 0.42, col + "73");
         disk(g, x, y, 5, col);
+        if (this.finite && (k === "binary" || k === "quadrupole")) {
+          g.fillStyle = "white";
+          g.textAlign = "center";
+          g.font = "bold 18px monospace";
+          g.fillText(
+            index === 0 ? "A" : k === "binary" || index === 2 ? "B" : "−",
+            x,
+            y + 6,
+          );
+        }
         if (["binary", "quadrupole", "repulsor"].includes(k))
           for (let i = 1; i < 4; i++)
             ring(g, x, y, 22 + i * 14 + 8 * sin(this.a * 4), col + "52", 2);

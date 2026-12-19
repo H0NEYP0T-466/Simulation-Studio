@@ -70,8 +70,62 @@ export class Vignette extends System {
       }
     }
   }
-  get cycle() {
-    return min(0.999999, this.progress) * this.c.rounds;
+  get settle() {
+    return this.finite ? ease((this.progress - 0.66) / 0.23) : 0;
+  }
+  get woven() {
+    return this.finite ? min(1, this.progress / 0.89) : this.progress;
+  }
+  get boatX() {
+    return this.finite
+      ? -198 + 396 * ease(this.progress / 0.89)
+      : 92 * sin(0.75 * this.a);
+  }
+  get word() {
+    return this.cards[floor(this.cycle)] ?? words[this.secret % words.length];
+  }
+  resolve() {
+    const c = this.c,
+      k = this.kind,
+      w = this.w;
+    if (k === "web" && this.woven === 1)
+      w.finish(c.arms * c.rings + " LINKS WOVEN");
+    if (this.settle === 1) {
+      if (k === "tide") w.finish("FINISH BUOY REACHED");
+      if (k === "zero") w.finish("ON TARGET");
+      if (k === "beacon") w.finish("SAIL IN SIGHT");
+      if (k === "fireflies") w.finish(c.count + " LIGHTS IN SYNC");
+    }
+    if (this.cycle < c.rounds - 1 || this.f < 0.95) return;
+    switch (k) {
+      case "doors":
+        w.finish(c.rounds + " DOORS OPEN");
+        break;
+      case "wrap":
+        w.finish(c.rounds * c.tiles ** 2 + " BUBBLES POPPED");
+        break;
+      case "combination":
+        w.finish("UNLOCKED  •  " + this.word);
+        break;
+      case "straws":
+        w.finish("SHORTEST  #" + (1 + (this.secret % c.arms)));
+        break;
+      case "zipper":
+        w.finish("SUNRISE");
+        break;
+      case "rain":
+        w.finish("STORM CLEARED");
+        break;
+      case "false_spiral":
+        w.finish(c.rings + " CIRCLES");
+        break;
+      case "moire":
+        w.finish("GRIDS ALIGNED");
+        break;
+      case "sound_flower":
+        w.finish(c.arms + " PETALS");
+        break;
+    }
   }
   get f() {
     return this.cycle % 1;
@@ -102,6 +156,7 @@ export class Vignette extends System {
     const k = this.kind,
       c = this.c,
       cycle = this.cycle;
+    if (this.finite && !this.w.result) this.resolve();
     if (k === "popcorn") {
       for (const b of this.balls) {
         if (this.progress < (b.ready ?? 0)) continue;
@@ -124,6 +179,7 @@ export class Vignette extends System {
         }
       }
       this.label = this.w.score + " / " + c.count + " POPPED";
+      if (this.w.score === c.count) this.w.finish("ALL " + c.count + " POPPED");
       return;
     }
     if (k === "fireflies") {
@@ -140,7 +196,7 @@ export class Vignette extends System {
       k === "wrap"
         ? (floor(cycle) + min(1, this.f / 0.94)) * c.tiles ** 2
         : k === "web"
-          ? this.progress * c.arms * c.rings
+          ? this.woven * c.arms * c.rings
           : k === "zipper"
             ? cycle * c.tiles
             : k === "combination"
@@ -197,7 +253,13 @@ export class Vignette extends System {
       line(g, -164, -208, -164, -122, "#ffffff44", 7);
       for (const b of this.balls) {
         const glow =
-          (0.5 + 0.5 * cos(this.a * 4 + T * b.lane * (1 - this.progress))) ** 4;
+          (0.5 +
+            0.5 *
+              cos(
+                this.a * 4 +
+                  T * b.lane * (1 - (this.finite ? this.woven : this.progress)),
+              )) **
+          4;
         for (let j = 5; j >= 1; j--) {
           g.globalAlpha = glow * 0.13;
           disk(g, b.x, b.y, j * 5, gold);
@@ -257,7 +319,7 @@ export class Vignette extends System {
       }
       g.restore();
     } else if (k === "web") {
-      const v = this.progress * n * c.rings;
+      const v = this.woven * n * c.rings;
       for (let j = 0; j < n; j++)
         line(
           g,
@@ -297,7 +359,15 @@ export class Vignette extends System {
       g.beginPath();
       g.rect(-275, -275, 550, 550);
       g.clip();
-      for (let j = 0; j <= c.rings; j++) {
+      if (this.finite && q >= c.rounds - 1) {
+        disk(g, 0, 0, 116, gold);
+        text(g, 0, 0, "EXIT", c.background, 42);
+      }
+      for (
+        let j = 0;
+        j <= (this.finite ? min(c.rings, c.rounds - 1 - floor(q)) : c.rings);
+        j++
+      ) {
         const d = 280 * (0.61 + 0.14 * this.variant) ** (j - f);
         const left = (floor(q) + j) % 2 === 0;
         const width = j === 0 ? 2 * d * (1 - ease(f * 2)) : d * 2;
@@ -316,7 +386,7 @@ export class Vignette extends System {
       }
       g.restore();
     } else if (k === "zero") {
-      const a = 2.45 * cos(T * f + this.variant * PI);
+      const a = 2.45 * cos(T * f + this.variant * PI) * (1 - this.settle);
       ring(g, 0, 0, 244, p[1] + "77", 3, -PI / 2 - 2.45, -PI / 2 + 2.45);
       for (let j = -30; j <= 30; j++) {
         const u = (j * 2.45) / 30,
@@ -366,8 +436,7 @@ export class Vignette extends System {
       line(g, -253, 0, 253, 0, p[1], 15);
       text(g, 0, 115, f > 0.8 ? "NUMBER " + (target + 1) : "PICK THE SHORTEST");
     } else if (k === "combination") {
-      const word =
-        this.cards[floor(this.cycle)] ?? words[this.secret % words.length];
+      const word = this.word;
       for (let i = 0; i < 4; i++) {
         const x = 131 * (i - 1.5),
           locked = f >= (i + 1) * 0.19;
@@ -482,6 +551,8 @@ export class Vignette extends System {
         polygon(g, p[1], [x - 148, 235], [x, 12], [x + 148, 235]);
         polygon(g, "white", [x - 39, 71], [x, 12], [x + 39, 71]);
       }
+      if (this.settle) disk(g, 0, -164, 72, gold);
+      g.globalAlpha = 1 - this.settle;
       for (let i = 0; i < c.count; i++) {
         const x = 382 * (this.noise[i] - 0.5),
           y = -161 + 416 * ((this.noise[i + 1] + 1 - cos(T * f)) % 1);
@@ -506,8 +577,13 @@ export class Vignette extends System {
           [58, -22],
           [6, -20],
         );
+      g.globalAlpha = 1;
     } else if (k === "beacon") {
-      const a = 0.55 + sin(f * T + this.variant * PI) * 0.64;
+      const x = 65 + 115 * cos(T * f),
+        y = 105 + 21 * sin(this.a);
+      const a =
+        (0.55 + sin(f * T + this.variant * PI) * 0.64) * (1 - this.settle) +
+        this.settle * Math.atan2(y + 110, x + 166);
       polygon(
         g,
         "#ffd66d66",
@@ -529,8 +605,7 @@ export class Vignette extends System {
       }
       polygon(g, "#ed5369", [-224, -140], [-166, -191], [-108, -140]);
       disk(g, -166, -142, 13, gold);
-      const x = 65 + 115 * cos(T * f),
-        y = 105 + 21 * sin(this.a);
+
       boat(
         g,
         x,
@@ -551,7 +626,17 @@ export class Vignette extends System {
           j * 48 +
           height * sin(omega * x + time + j * 2.1);
         if (tide && j === 1) {
-          const x = 92 * sin(0.75 * time);
+          const x = this.boatX;
+          if (this.finite) {
+            line(g, 198, wave(198), 198, wave(198) - 125, "white", 4);
+            polygon(
+              g,
+              gold,
+              [198, wave(198) - 125],
+              [250, wave(198) - 110],
+              [198, wave(198) - 95],
+            );
+          }
           boat(
             g,
             x,

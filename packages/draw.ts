@@ -1,5 +1,5 @@
 import type { Marble } from "./collection/system";
-import { World, tau } from "./core";
+import { World, tau, catalog } from "./core";
 export const colors: Record<string, string[]> = {
   Aurora: ["#60fcea", "#6db0ff", "#b389ff", "#ff81cf", "#fff7a6"],
   Solar: ["#fff6bb", "#ffb242", "#ff6953", "#f64281"],
@@ -113,8 +113,11 @@ export function draw(canvas: HTMLCanvasElement, w: World) {
         "#ffffff38",
         j % 10 ? 2 : 6,
       );
-    ring(292, w.angle, w.hole, 0);
+    if (w.result) arc(292, 0, tau, P[0], 5);
+    else ring(292, w.angle, w.hole, 0);
   }
+  if (w.finite && c.template === "escape_circle")
+    label = w.score + " / " + c.count + " ESCAPED";
   if (!w.system?.hideBodies)
     for (const b of w.bodies as Marble[]) {
       if (b.hidden) continue;
@@ -143,6 +146,13 @@ export function draw(canvas: HTMLCanvasElement, w: World) {
       circle(b.x, b.y, r, color);
       g.shadowBlur = 0;
       circle(b.x - r * 0.3, b.y - r * 0.3, r * 0.32, "#ffffffbb");
+      if (w.finite && w.winner === b.id) {
+        g.beginPath();
+        g.arc(b.x, b.y, r + 6 + 2 * Math.sin(w.time * 7), 0, tau);
+        g.strokeStyle = "#fff39b";
+        g.lineWidth = 3;
+        g.stroke();
+      }
       if (b.mark || (c.template === "peg_race" && c.count <= 24)) {
         g.fillStyle = "#090d1b";
         g.textAlign = "center";
@@ -162,13 +172,40 @@ export function draw(canvas: HTMLCanvasElement, w: World) {
           "#ffffff",
         );
     }
+  if (w.finite && ["escape_circle", "sieve", "shutter"].includes(c.template)) {
+    // Leave a bead in the outer orbit for each marble that made it out.
+    let j = 0;
+    for (const b of w.bodies)
+      if (b.lane && b.hidden) {
+        const a = (tau * j++) / c.count + w.time * 0.48;
+        const r = w.result ? 319 + 7 * Math.sin(w.time * 2 + 5 * a) : 320;
+        circle(r * Math.cos(a), r * Math.sin(a), c.radius, P[b.id % P.length]);
+      }
+  }
+  if (w.result) {
+    const age = w.time - w.result.at;
+    if (c.sparks && !w.system?.hideBodies && w.result.success && age < 1.4) {
+      g.globalAlpha = 1 - age / 1.4;
+      for (let i = 0; i < 72; i++) {
+        const r = (1 - Math.exp(-age * 3)) * (212 + 110 * Math.sin(i * 71)),
+          a = (i * tau) / 72;
+        circle(
+          r * Math.cos(a),
+          r * Math.sin(a) + age * age * 42,
+          3 + (i % 4),
+          P[i % P.length],
+        );
+      }
+      g.globalAlpha = 1;
+    }
+  }
   g.restore();
   const edge = H / s / 2;
   g.fillStyle = "white";
   g.textAlign = "center";
   // Protect the title and counter as debris crosses the safe area.
   const lettering = (value: string, y: number, limit: number) => {
-    if (c.goal === "Fill & burst") {
+    if (c.goal !== "Continuous") {
       g.strokeStyle = "#060912e6";
       g.lineWidth = edge > 425 ? 6 : 3;
       g.lineJoin = "round";
@@ -176,16 +213,29 @@ export function draw(canvas: HTMLCanvasElement, w: World) {
     }
     g.fillText(value, 0, y, limit);
   };
+  const counter =
+    w.result?.label ?? label + "    " + (c.duration - w.time).toFixed(1) + "s";
+  const resultColor = w.result
+    ? w.result.success
+      ? "#fff4b4"
+      : "#ffbaa4"
+    : "white";
+  const prompt =
+    w.finite && c.hud
+      ? catalog.find((t) => t.id === c.template)?.objective
+      : undefined;
   if (edge > 425) {
     g.font = "bold 34px sans-serif";
     lettering(c.caption || c.name, -edge * 0.72, 640);
     if (c.hud) {
-      g.font = "bold 25px monospace";
-      lettering(
-        label + "     " + (c.duration - w.time).toFixed(1) + "s",
-        edge * 0.73,
-        665,
-      );
+      if (prompt && !w.result) {
+        g.font = "bold 23px sans-serif";
+        g.fillStyle = P[0];
+        lettering(prompt, edge * 0.61, 645);
+      }
+      g.fillStyle = resultColor;
+      g.font = w.result ? "bold 32px monospace" : "bold 25px monospace";
+      lettering(counter, edge * 0.73, 665);
     }
   } else {
     if (c.caption) {
@@ -193,12 +243,14 @@ export function draw(canvas: HTMLCanvasElement, w: World) {
       lettering(c.caption, -edge + 23, 540);
     }
     if (c.hud) {
-      g.font = "bold 15px monospace";
-      lettering(
-        label + "    " + (c.duration - w.time).toFixed(1) + "s",
-        edge - 17,
-        540,
-      );
+      if (prompt && !c.caption && !w.result) {
+        g.font = "bold 18px sans-serif";
+        g.fillStyle = P[0];
+        lettering(prompt, -edge + 23, 615);
+      }
+      g.fillStyle = resultColor;
+      g.font = w.result ? "bold 21px monospace" : "bold 15px monospace";
+      lettering(counter, edge - 17, 540);
     }
   }
   if (c.hud) {
