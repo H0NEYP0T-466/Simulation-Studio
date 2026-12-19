@@ -1,4 +1,5 @@
 import type { World } from "../core";
+import { paintFlag, paths, options, fruitColor } from "./quiz";
 import {
   System,
   type Pen,
@@ -95,35 +96,41 @@ export class Puzzle extends System {
       r = c.radius;
     this.label = "ROUND " + (1 + floor(this.cycle)) + " / " + c.rounds;
     if (k === "one_line") {
-      const v = 8 * unit((f - 0.2) / 0.68),
+      const path = paths[this.cards[floor(this.cycle)]] ?? house,
+        edges = path.length - 1,
+        v = edges * unit((f - 0.2) / 0.68),
         flip = this.pick % 2 ? 1 : -1;
       g.save();
       g.scale(flip, 1);
-      for (let i = 0; i < 8; i++) {
-        const [x, y] = house[i],
-          [u, w] = house[i + 1],
+      for (let i = 0; i < edges; i++) {
+        const [x, y] = path[i],
+          [u, w] = path[i + 1],
           t = unit(v - i);
         line(g, x, y, u, w, "#526082", 6);
         if (t > 0) line(g, x, y, x + (u - x) * t, y + (w - y) * t, p[0], 7);
         if (v >= i && v < i + 1)
           disk(g, x + (u - x) * t, y + (w - y) * t, r + 7, "white");
       }
-      for (const [x, y] of house) disk(g, x, y, r, p[1]);
+      for (const [x, y] of path) disk(g, x, y, r, p[1]);
       g.restore();
       text(
         g,
         0,
         -292,
-        v === 8 ? "8 / 8   COMPLETE" : "ONE LINE   •   NO RETRACING",
+        v === edges
+          ? edges + " / " + edges + "   COMPLETE"
+          : "ONE LINE   •   NO RETRACING",
       );
     } else if (k === "fit") {
-      const target = this.pick % 3;
+      const { target, candidates } = this.cards.length
+        ? options(this.cards[floor(this.cycle)], c.seed + floor(this.cycle))
+        : { target: this.pick % 3, candidates: pieces };
       const piece = (i: number, x: number, y: number, col: string) => {
-        for (const cell of pieces[i]) {
+        for (const cell of candidates[i]) {
           g.fillStyle = col;
           g.fillRect(
             x + 40 * (cell % 3) - 58,
-            y + 40 * floor(cell / 3) - 38,
+            y + 40 * floor(cell / 3) - (this.cards.length ? 58 : 38),
             36,
             36,
           );
@@ -145,14 +152,16 @@ export class Puzzle extends System {
       text(g, 0, -263, f > 0.9 ? "FIT   " + "ABC"[target] : "WHICH SLOT?");
     } else if (k === "contrast" || k === "size_trick") {
       const shade = k === "contrast";
+      const radius = 39 + this.variant * 10;
       for (const sign of [-1, 1]) {
         const x = sign * 151;
         if (shade) {
-          g.fillStyle = sign < 0 ? "#070707" : "#fafafa";
+          g.fillStyle =
+            sign * (this.variant < 0 ? -1 : 1) < 0 ? "#070707" : "#fafafa";
           g.fillRect(x - 150, -150 + sign * q * c.stroke * 1.35, 300, 300);
         } else
           for (let i = 0; i < c.arms; i++) {
-            const u = (T * i) / c.arms + this.t * 0.2;
+            const u = (T * i) / c.arms + this.t * 0.2 + this.variant * PI;
             disk(
               g,
               x + 108 * sin(u),
@@ -161,12 +170,12 @@ export class Puzzle extends System {
               p[1],
             );
           }
-        disk(g, x, 0, 39, shade ? "#888888" : p[0]);
+        disk(g, x, 0, radius, shade ? "#888888" : p[0]);
       }
       if (q > 0) {
         if (shade) line(g, -151, 0, -151 + 302 * q, 0, "#888888", 56);
         else
-          for (const y of [-39, 39])
+          for (const y of [-radius, radius])
             line(g, -218, y, -218 + 436 * q, y, "white", 2);
       }
       text(
@@ -189,7 +198,7 @@ export class Puzzle extends System {
         for (let i = -1; i <= Math.ceil(560 / d); i++) {
           g.fillStyle = (i + j) % 2 ? "#111627" : "#fafafa";
           g.fillRect(
-            -280 + i * d + (j % 2) * d * 0.5 * (1 - q),
+            -280 + i * d + (j % 2) * d * (0.5 + 0.24 * this.variant) * (1 - q),
             j * d - 216,
             d + 0.5,
             d,
@@ -239,6 +248,8 @@ export class Puzzle extends System {
             ? total + " LIGHTS"
             : "COUNT THE LIGHTS",
       );
+    } else if (k === "flag" && this.cards.length) {
+      paintFlag(g, c, this.cards[floor(this.cycle)], floor(this.cycle), f);
     } else if (k === "flag") {
       const flag = flags[this.pick % flags.length];
       for (let j = 0; j < 3; j++) {
@@ -260,7 +271,7 @@ export class Puzzle extends System {
       this.picture(g, p);
     } else if (k === "pair") {
       for (let j = 0; j < c.arms; j++) {
-        const a = (T * j) / c.arms + this.t * 0.3,
+        const a = (T * j) / c.arms + this.t * (0.3 + 0.55 * this.variant),
           age = (f + j / c.arms) % 1,
           col = p[j % p.length];
         g.save();
@@ -330,7 +341,7 @@ export class Puzzle extends System {
         g.restore();
       }
     } else if (k === "eclipse") {
-      const x = 520 * cos(f * PI),
+      const x = 520 * cos(f * PI) * (this.variant < 0 ? -1 : 1),
         corona = Math.exp(-0.0007 * x * x);
       for (let j = 0; j < 120; j++) {
         const a = (T * j) / 120 + this.t * 0.1,
@@ -347,10 +358,10 @@ export class Puzzle extends System {
       }
       disk(g, 0, 0, 154, "#ffdf76");
       ring(g, 0, 0, 154, "white", 4);
-      disk(g, x, 0, 151, c.background);
+      disk(g, x, 45 * this.variant, 151, c.background);
     } else if (k === "snow") {
       g.save();
-      g.rotate(0.17 * this.t);
+      g.rotate((0.17 + 0.32 * this.variant) * this.t);
       for (let j = 0; j < c.arms; j++) {
         g.rotate(T / c.arms);
         const length = 295 * ease(f * 1.14);
@@ -392,7 +403,8 @@ export class Puzzle extends System {
       sky.addColorStop(1, "#242c64");
       g.fillStyle = sky;
       g.fillRect(-280, -240, 560, 480);
-      disk(g, 63, -78, 84, "#fff3ab");
+      const sun = 63 + 120 * this.variant;
+      disk(g, sun, -78, 84 - 21 * this.variant, "#fff3ab");
       for (let j = 0; j < 3; j++) {
         g.fillStyle = ["#b45787", "#6d467f", "#19254e"][j];
         g.beginPath();
@@ -402,14 +414,14 @@ export class Puzzle extends System {
             x,
             -44 +
               j * 40 +
-              35 * sin(0.018 * x + j * 2) +
+              35 * sin((0.018 + this.variant * 0.012) * x + j * 2) +
               14 * cos(0.045 * x + 3 * j),
           );
         g.lineTo(280, 72);
         g.fill();
       }
       for (let i = 0; i < 22; i++) {
-        const x = 63 + 23 * cos(this.t * 3 + i),
+        const x = sun + 23 * cos(this.t * 3 + i),
           d = 54 - 2 * i;
         line(g, x - d, 78 + i * 6, x + d, 78 + i * 6, "#ffe3acaa", 3);
       }
@@ -427,13 +439,15 @@ export class Puzzle extends System {
               : (x / (128 + y * 0.32)) ** 2 + ((y - 20) / 185) ** 2 < 1;
         const leaf =
           ((x - 66) / 70) ** 2 + ((y + 173 + x * 0.25) / 33) ** 2 < 1;
-        g.fillStyle = leaf
-          ? "#50daa0"
-          : body
-            ? x < -40 && y < 0
-              ? "#ffffffaa"
-              : ["#ff4965", "#ffab34", "#bdea6e"][fruit]
-            : "#22314b";
+        g.fillStyle = this.cards.length
+          ? fruitColor(this.cards[floor(this.cycle)], x, y)
+          : leaf
+            ? "#50daa0"
+            : body
+              ? x < -40 && y < 0
+                ? "#ffffffaa"
+                : ["#ff4965", "#ffab34", "#bdea6e"][fruit]
+              : "#22314b";
         g.fillRect(
           x - s * 0.46 + (1 - u) * (j % 2 ? 46 : -46),
           y - s * 0.46,
@@ -441,7 +455,16 @@ export class Puzzle extends System {
           s * 0.92 * u,
         );
       }
-      text(g, 0, -280, f > 0.88 ? fruits[fruit] : "GUESS THE FRUIT", p[0], 27);
+      text(
+        g,
+        0,
+        -280,
+        f > 0.88
+          ? (this.cards[floor(this.cycle)] ?? fruits[fruit])
+          : "GUESS THE FRUIT",
+        p[0],
+        27,
+      );
     }
     g.restore();
   }

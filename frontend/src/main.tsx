@@ -25,7 +25,9 @@ import { useForm } from "react-hook-form";
 import "@fontsource-variable/inter/index.css";
 import "./style.css";
 import { type Scene, catalog, parse } from "../../packages/core";
+import contract from "../../packages/contract.json";
 import { Editor, Still } from "./editor";
+import { answers } from "../../packages/variation";
 import {
   api,
   base,
@@ -365,9 +367,24 @@ function Batch() {
     [query, search] = useState(""),
     nav = useNavigate(),
     [checked, check] = useState(0);
-  const { register, handleSubmit } = useForm({
+  const {
+    register,
+    handleSubmit,
+    watch,
+    formState: { isSubmitting },
+  } = useForm({
     defaultValues: {
       templates: [catalog[0].id],
+      vary: true,
+      unique: "Scenes",
+      avoid_history: false,
+      bodyRange: false,
+      region: "World",
+      distinct_flags: true,
+      difficulty: "All",
+      countries: "",
+      rounds: 2,
+      reveal: "Mixed",
       count: 5,
       seed: 42,
       min: 5,
@@ -392,12 +409,30 @@ function Batch() {
           check(0);
         }}
         onSubmit={handleSubmit(async (v) => {
-          const { min, max, duration, exclude, ...params } = v;
+          const {
+            min,
+            max,
+            duration,
+            exclude,
+            bodyRange,
+            region,
+            distinct_flags,
+            difficulty,
+            countries,
+            rounds,
+            reveal,
+            ...params
+          } = v;
+          const flags = v.templates.includes("flag")
+            ? { region, difficulty, countries, rounds, reveal, distinct_flags }
+            : {};
+          set([]);
           set(
             await api("simulations/generate", {
               ...params,
               exclude: exclude.split(",").filter(Boolean).map(Number),
-              ranges: { count: [min, max] },
+              ranges: bodyRange ? { count: [min, max] } : {},
+              flags,
               overrides: { duration },
             }),
           );
@@ -412,9 +447,70 @@ function Batch() {
           ))}
         </div>
         <div className="row flex-wrap">
+          <label>
+            <input type="checkbox" {...register("vary")} />
+            Vary template settings
+          </label>
+          <label>
+            <input type="checkbox" {...register("bodyRange")} />
+            Override body counts
+          </label>
+          <label>
+            Duplicates{" "}
+            <select {...register("unique")}>
+              <option value="Scenes">Avoid repeated scenes</option>
+              <option value="Questions">Avoid repeated questions</option>
+              <option value="Off">Allow repeats</option>
+            </select>
+          </label>
+          {watch("unique") !== "Off" && (
+            <label>
+              <input type="checkbox" {...register("avoid_history")} />
+              Check queue and library
+            </label>
+          )}
+        </div>
+        {watch("templates").includes("flag") && (
+          <div className="row flex-wrap">
+            <b>Flag Decoder</b>
+            <label>
+              <input type="checkbox" {...register("distinct_flags")} />
+              Distinct flag designs
+            </label>
+            {(["region", "difficulty", "reveal"] as const).map((k) => (
+              <label key={k}>
+                {k}{" "}
+                <select {...register(k)}>
+                  {contract.schema.properties[k].enum.map((value) => (
+                    <option key={value}>{value}</option>
+                  ))}
+                </select>
+              </label>
+            ))}
+            <label>
+              Flags per video
+              <input
+                type="number"
+                min="1"
+                max="18"
+                required
+                {...register("rounds", { valueAsNumber: true })}
+              />
+            </label>
+            <input
+              aria-label="Country codes"
+              placeholder="Optional codes, e.g. IE,DE"
+              {...register("countries")}
+            />
+          </div>
+        )}
+        <div className="row flex-wrap">
           {(["count", "seed", "min", "max", "duration"] as const).map(
             (k, i) => (
-              <label key={k}>
+              <label
+                key={k}
+                hidden={(k === "min" || k === "max") && !watch("bodyRange")}
+              >
                 {
                   [
                     "Variations",
@@ -436,7 +532,9 @@ function Batch() {
             placeholder="Exclude seeds, comma separated"
             {...register("exclude")}
           />
-          <button className="primary">Generate</button>
+          <button disabled={isSubmitting} className="primary">
+            {isSubmitting ? "Generating…" : "Generate"}
+          </button>
         </div>
       </form>
       {!!items.length && (
@@ -473,7 +571,14 @@ function Batch() {
               <article key={c.seed}>
                 <Still c={c} />
                 <div className="pad">
-                  {c.name} · {c.count} bodies
+                  {c.name}
+                  <p>
+                    {answers(c).join(" · ") ||
+                      catalog
+                        .find((t) => t.id === c.template)
+                        ?.parameters.map((k) => k + " " + c[k as keyof Scene])
+                        .join(" · ")}
+                  </p>
                 </div>
               </article>
             ))}

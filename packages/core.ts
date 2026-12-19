@@ -1,3 +1,4 @@
+import { questions } from "./variation";
 import { createSystem } from "./collection";
 import type { Simulation } from "./collection/system";
 import { mechanics, obstacles, type Mechanic } from "./mechanics";
@@ -16,6 +17,7 @@ export const parse = (input: unknown) => {
   );
   if (!valid(copy)) throw Error(JSON.stringify(valid.errors));
   const c = copy as Scene;
+  questions(c);
   if (c.width * c.height > 3686400) throw Error("Limit is 3.69 MP");
   return c;
 };

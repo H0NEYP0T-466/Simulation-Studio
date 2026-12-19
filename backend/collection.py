@@ -724,7 +724,7 @@ add(
     "One Stroke",
     "Puzzles",
     "B092 · B102 · A104 studio",
-    "Try drawing the house without retracing an edge. A single pen reveals the solution.",
+    "Trace the diagram without retracing an edge. A single pen reveals the solution.",
     rounds=2,
     radius=9,
 )
@@ -777,7 +777,7 @@ add(
     "Flag Decoder",
     "Reveal",
     "B098 · B108 · B118",
-    "Shutters slide away from a seeded tricolor flag. Guess the country before the answer appears.",
+    "Guess the flag before the reveal. Choose a region, difficulty or custom country pool.",
     tiles=12,
     rounds=2,
 )

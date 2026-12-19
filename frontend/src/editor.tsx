@@ -28,7 +28,9 @@ import { useNavigate } from "react-router-dom";
 import { World, catalog, type Scene } from "../../packages/core";
 import contract from "../../packages/contract.json";
 import { draw, colors } from "../../packages/draw";
-import { useStudio, api, json, save, client } from "./state";
+import { useStudio, api, json, save, client, notify } from "./state";
+import { preload } from "../../packages/flags";
+import { answers, flagPool, countries, remix } from "../../packages/variation";
 import { unlock, sound } from "./audio";
 type Key = keyof Scene;
 const fields: Record<
@@ -42,11 +44,24 @@ const fields: Record<
     maxLength?: number;
   }
 > = contract.schema.properties;
-export function Control({ field: k }: { field: Key }) {
+export function Control({
+  field: k,
+  vary = false,
+}: {
+  field: Key;
+  vary?: boolean;
+}) {
   const { c, edit } = useStudio(),
     v = c[k],
     p = fields[k];
-  const change = (val: unknown) => edit({ [k]: val });
+  const change = (val: unknown) => {
+    if (k === "seed" && typeof val === "number" && vary && val !== c.seed) {
+      edit({
+        ...remix(val, catalog.find((t) => t.id === c.template)!.axes),
+        seed: val,
+      });
+    } else edit({ [k]: val });
+  };
   const title = p.description || k[0].toUpperCase() + k.slice(1);
   const numeric = typeof v === "number";
   const step = ["width", "height"].includes(k)
@@ -123,7 +138,15 @@ export function Still({ c }: { c: Scene }) {
   useEffect(() => {
     const w = new World(c);
     w.advance(Math.min(c.duration * 0.26, w.system ? 2.6 : 0.64));
-    draw(ref.current!, w);
+    let alive = true;
+    preload(c)
+      .then(() => {
+        if (alive && ref.current) draw(ref.current, w);
+      })
+      .catch(() => notify("Flag preview unavailable"));
+    return () => {
+      alive = false;
+    };
   }, [c]);
   return <canvas ref={ref} width={500} height={500} />;
 }
@@ -178,6 +201,18 @@ function Monitor() {
   }
   useEffect(() => {
     seek(0);
+    let alive = true;
+    if (c.template === "flag")
+      preload(c)
+        .then(() => {
+          if (alive) seek(clock.current);
+        })
+        .catch(() =>
+          notify("Flag artwork unavailable. Check the local installation."),
+        );
+    return () => {
+      alive = false;
+    };
   }, [c]);
   useEffect(() => {
     let handle = 0,
@@ -351,12 +386,79 @@ function Monitor() {
     </section>
   );
 }
+function FlagPool() {
+  const { c, edit } = useStudio();
+  const [search, setSearch] = useState("");
+  const selected = c.countries
+    .toLowerCase()
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+  const members = countries.filter((row) =>
+    (row.name + " " + row.code)
+      .toLowerCase()
+      .includes(search.trim().toLowerCase()),
+  );
+  const choose = (code: string) => {
+    const next = selected.includes(code)
+      ? selected.filter((k) => k !== code)
+      : [...selected, code];
+    edit({
+      countries: next.join(","),
+      difficulty: "All",
+      region: "World",
+      rounds: Math.min(c.rounds, next.length || countries.length),
+    });
+  };
+  return (
+    <>
+      <Control field="region" />
+      <Control field="difficulty" />
+      <Control field="reveal" />
+      <Control field="distinct_flags" />
+      <details className="country-picker">
+        <summary>{flagPool(c).length} flags in pool</summary>
+        <input
+          type="search"
+          aria-label="Find country"
+          placeholder="Search country or code"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
+        <small>
+          Picking countries resets region and difficulty. Increase cycles after
+          building a small pool.
+        </small>
+        <div className="country-list">
+          {members.map((row) => (
+            <label key={row.code}>
+              <input
+                type="checkbox"
+                checked={selected.includes(row.code)}
+                onChange={() => choose(row.code)}
+              />
+              {row.name}
+            </label>
+          ))}
+        </div>
+        <button
+          disabled={!selected.length}
+          onClick={() => edit({ countries: "" })}
+        >
+          Clear selection ({selected.length})
+        </button>
+      </details>
+    </>
+  );
+}
 export function Editor() {
   const { c, edit, past, future, undo, dirty, open } = useStudio(),
     nav = useNavigate(),
     [left, L] = useState(true),
+    [vary, auto] = useState(true),
     [right, R] = useState(true);
   const t = catalog.find((t) => t.id === c.template)!;
+  const cards = answers(c);
   const bodyLayer = useMemo(
     () => !new World(t.defaults).system?.hideBodies,
     [t],
@@ -365,11 +467,7 @@ export function Editor() {
     [
       bodyLayer ? "Physics" : "Animation",
       SlidersHorizontal,
-      [
-        "seed",
-        ...(t.parameters as Key[]),
-        ...(bodyLayer ? ["radius" as const] : []),
-      ],
+      [...(t.parameters as Key[]), ...(bodyLayer ? ["radius" as const] : [])],
     ],
     [
       "Appearance",
@@ -540,6 +638,41 @@ export function Editor() {
                 ))}
               </div>
             </div>
+            <details open>
+              <summary>
+                <Dices />
+                Variation
+                <ChevronDown className="ml-auto" />
+              </summary>
+              <div className="pad">
+                <Control field="variation" />
+                <Control
+                  field="seed"
+                  vary={vary && c.variation === "Dynamic"}
+                />
+                {c.variation === "Dynamic" && (
+                  <>
+                    {!!t.axes.length && (
+                      <label className="field">
+                        Vary settings with seed
+                        <input
+                          type="checkbox"
+                          checked={vary}
+                          onChange={(e) => auto(e.target.checked)}
+                        />
+                      </label>
+                    )}
+                    {c.template === "flag" && <FlagPool />}
+                    {!!cards.length && (
+                      <div className="answer-list" aria-live="polite">
+                        <small>Round order</small>
+                        <div>{cards.join(" · ")}</div>
+                      </div>
+                    )}
+                  </>
+                )}
+              </div>
+            </details>
             {groups.map(([title, Icon, keys]) => (
               <details open key={title}>
                 <summary>

@@ -73,6 +73,15 @@ def generate(
     width: int = 1080,
     height: int = 1920,
     fps: int = 30,
+    vary: bool = True,
+    unique: str = "Scenes",
+    avoid_history: bool = False,
+    region: str = "World",
+    countries: str = "",
+    difficulty: str = "All",
+    reveal: str = "Mixed",
+    flags_per_video: int = 2,
+    distinct_flags: bool = True,
 ):
     """Provide comma-separated template IDs for round robin generation."""
     rows = call(
@@ -81,6 +90,17 @@ def generate(
             "templates": template.split(","),
             "count": count,
             "seed": seed,
+            "vary": vary,
+            "unique": unique,
+            "avoid_history": avoid_history,
+            "flags": {
+                "region": region,
+                "countries": countries,
+                "difficulty": difficulty,
+                "reveal": reveal,
+                "rounds": flags_per_video,
+                "distinct_flags": distinct_flags,
+            },
             "overrides": {
                 "duration": duration,
                 "width": width,

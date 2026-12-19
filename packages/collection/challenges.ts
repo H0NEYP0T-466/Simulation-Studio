@@ -132,11 +132,13 @@ export class Challenge extends System {
           540 *
           ((row % 2 ? cols - 1 - (i % cols) : i % cols) / max(1, cols - 1) -
             0.5);
-        b.y = 500 * (row / max(1, c.rows - 1) - 0.5);
+        b.y =
+          500 * (row / max(1, c.rows - 1) - 0.5) +
+          this.variant * 17 * sin(i * 0.53);
         b.lane = min(1, max(0, (((a * 0.23) % 1) * n - i) * 0.65));
         this.label = floor(((a * 0.23) % 1) * n) + " / " + n + " DOWN";
       } else if (k === "gold_star") {
-        const u = T * f + cycles * 1.32,
+        const u = T * f + cycles * (1.32 + this.variant * 0.49),
           r = 196 + 64 * sin(u * 3 + cycles);
         b.x = r * cos(u);
         b.y = r * sin(u);
@@ -175,13 +177,19 @@ export class Challenge extends System {
           q > 0.82 ? "LANE " + (this.marked + 1) : "WHICH BEAT DRIFTS?";
       } else if (k === "vault") {
         const u =
-          -PI / 2 + T * (q - 0.72) * c.rounds * (i + 1) * (i % 2 ? 1 : -1);
+          -PI / 2 +
+          T *
+            (q - 0.72 - this.variant * 0.17) *
+            c.rounds *
+            (i + 1) *
+            (i % 2 ? 1 : -1);
         const r = 80 + (205 * (i + 0.5)) / c.rings;
         b.hidden = i >= c.rings;
         b.x = min(305, r) * cos(u);
         b.y = min(305, r) * sin(u);
       } else {
-        b.x = 233 * sin(T * (i + 1) * (q - 0.72) * c.rounds);
+        b.x =
+          233 * sin(T * (i + 1) * (q - 0.72 - this.variant * 0.17) * c.rounds);
         b.y = 490 * (f - 0.5);
         if (k === "alignment")
           this.label = this.balls.every((p) => abs(p.x) < 34)
@@ -241,7 +249,8 @@ export class Challenge extends System {
       const m = c.tiles,
         s = 556 / m;
       for (let j = 0; j < m * m; j++) {
-        const u = 0.28 * sin(a) + (j === this.marked ? PI : 0);
+        const u =
+          0.28 * sin(a) + this.variant * PI + (j === this.marked ? PI : 0);
         ring(
           g,
           ((j % m) + 0.5 - m / 2) * s,
@@ -265,7 +274,9 @@ export class Challenge extends System {
           : "FIND THE REVERSED RING",
       );
     } else if (k === "breath") {
-      const f = (1 - cos(q * T * c.rounds)) * 0.5;
+      const cycle = q * T * c.rounds,
+        phase = cycle + this.variant * 0.65 * (cos(cycle) - 1);
+      const f = (1 - cos(phase)) * 0.5;
       for (let j = 0; j < c.arms; j++)
         ring(
           g,
@@ -275,12 +286,15 @@ export class Challenge extends System {
           p[j % p.length] + "82",
           c.radius / 2,
         );
-      text(g, 0, 0, sin(q * T * c.rounds) >= 0 ? "INHALE" : "EXHALE", p[0], 32);
+      text(g, 0, 0, sin(phase) >= 0 ? "INHALE" : "EXHALE", p[0], 32);
     } else if (k === "blink") {
       const step = q * c.rounds,
         j = floor(step),
         f = step - j,
-        side = (j * 7 + c.seed) % 3;
+        side =
+          c.variation === "Dynamic"
+            ? floor(this.balls[j % n].lane * 3)
+            : (j * 7 + c.seed) % 3;
       disk(g, 0, 40, 191, p[4] ?? "#feeaca");
       for (const dir of [-1, 1]) {
         const on = side === 2 || side === (dir === 1 ? 1 : 0);
@@ -317,7 +331,12 @@ export class Challenge extends System {
     if (k === "vault") {
       for (let j = 0; j < c.rings; j++) {
         const u =
-          -PI / 2 + T * (q - 0.72) * c.rounds * (j + 1) * (j % 2 ? 1 : -1);
+          -PI / 2 +
+          T *
+            (q - 0.72 - this.variant * 0.17) *
+            c.rounds *
+            (j + 1) *
+            (j % 2 ? 1 : -1);
         ring(
           g,
           0,

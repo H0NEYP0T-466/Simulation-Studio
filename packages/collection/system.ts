@@ -1,4 +1,5 @@
 import type { World, Body, Scene } from "../core";
+import { questions } from "../variation";
 
 export type Pen = CanvasRenderingContext2D;
 export type Marble = Body & {
@@ -75,9 +76,17 @@ export class System {
   balls: Marble[];
   label = "";
   hideBodies = false;
+  cards: string[];
+  // Independent of pool size and simulation event order. Zero preserves classic motion.
+  variant: number;
   constructor(w: World) {
     this.w = w;
     this.c = w.c;
+    this.cards = questions(w.c);
+    this.variant =
+      w.c.variation === "Dynamic"
+        ? ((Math.imul(w.c.seed, 2654435761) >>> 0) / 4294967296) * 2 - 1
+        : 0;
     this.kind = w.c.template;
     this.balls = w.bodies;
   }

@@ -6,6 +6,7 @@ from typing import Any, Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from .collection import entries, references
+from .variation import axes, flag_pool, questions
 
 ROOT = Path(__file__).resolve().parents[1]
 templates: dict[str, tuple[str, str, str, dict[str, Any]]] = {
@@ -50,6 +51,29 @@ class Strict(BaseModel):
 
 
 class Scene(Strict):
+    distinct_flags: bool = Field(False, description="Distinct flag designs")
+    question_order: str = Field(
+        "",
+        max_length=256,
+        pattern="^[a-zA-Z,]*$",
+        description="Explicit quiz answers in round order",
+    )
+    variation: Literal["Classic", "Dynamic"] = "Classic"
+    region: Literal[
+        "World",
+        "Africa",
+        "Asia",
+        "Europe",
+        "North America",
+        "South America",
+        "Oceania",
+        "Antarctica",
+    ] = "World"
+    difficulty: Literal["All", "Starter", "Challenge"] = "All"
+    countries: str = Field(
+        "", max_length=1000, pattern=r"^[a-zA-Z, ]*$", description="Country codes"
+    )
+    reveal: Literal["Mixed", "Shutters", "Blinds", "Tiles", "Iris"] = "Mixed"
     schema_version: Literal["1.0"] = "1.0"
     template: str = Field("escape_circle", json_schema_extra={"enum": list(templates)})
     arms: int = Field(4, ge=2, le=12, description="Arms / repeats")
@@ -95,6 +119,24 @@ class Scene(Strict):
     def budget(self):
         if self.template not in templates:
             raise ValueError("Unknown template")
+        if self.question_order:
+            questions(self.model_dump())
+        if (
+            self.template == "flag"
+            and self.variation == "Dynamic"
+            and (
+                len(
+                    flag_pool(
+                        self.region,
+                        self.difficulty,
+                        self.countries,
+                        self.distinct_flags,
+                    )
+                )
+                < self.rounds
+            )
+        ):
+            raise ValueError("Choose more countries or fewer rounds")
         if self.width * self.height > 3686400:
             raise ValueError("Maximum 3.69 megapixels")
         return self
@@ -102,6 +144,7 @@ class Scene(Strict):
 
 @lru_cache(maxsize=1)
 def registry():
+    fields = Scene.model_json_schema()["properties"]
     return [
         {
             "id": k,
@@ -110,8 +153,15 @@ def registry():
             "reference": references.get(k, ""),
             "description": d,
             "parameters": list(p),
+            "axes": axes(k, p, fields),
             "defaults": Scene.model_validate(
-                dict(template=k, name=n, **p)
+                dict(
+                    template=k,
+                    name=n,
+                    variation="Dynamic",
+                    distinct_flags=k == "flag",
+                    **p,
+                )
             ).model_dump(),
         }
         for k, (n, c, d, p) in templates.items()

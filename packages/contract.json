@@ -2,6 +2,74 @@
   "schema": {
     "additionalProperties": false,
     "properties": {
+      "distinct_flags": {
+        "default": false,
+        "description": "Distinct flag designs",
+        "title": "Distinct Flags",
+        "type": "boolean"
+      },
+      "question_order": {
+        "default": "",
+        "description": "Explicit quiz answers in round order",
+        "maxLength": 256,
+        "pattern": "^[a-zA-Z,]*$",
+        "title": "Question Order",
+        "type": "string"
+      },
+      "variation": {
+        "default": "Classic",
+        "enum": [
+          "Classic",
+          "Dynamic"
+        ],
+        "title": "Variation",
+        "type": "string"
+      },
+      "region": {
+        "default": "World",
+        "enum": [
+          "World",
+          "Africa",
+          "Asia",
+          "Europe",
+          "North America",
+          "South America",
+          "Oceania",
+          "Antarctica"
+        ],
+        "title": "Region",
+        "type": "string"
+      },
+      "difficulty": {
+        "default": "All",
+        "enum": [
+          "All",
+          "Starter",
+          "Challenge"
+        ],
+        "title": "Difficulty",
+        "type": "string"
+      },
+      "countries": {
+        "default": "",
+        "description": "Country codes",
+        "maxLength": 1000,
+        "pattern": "^[a-zA-Z, ]*$",
+        "title": "Countries",
+        "type": "string"
+      },
+      "reveal": {
+        "default": "Mixed",
+        "enum": [
+          "Mixed",
+          "Shutters",
+          "Blinds",
+          "Tiles",
+          "Iris"
+        ],
+        "title": "Reveal",
+        "type": "string"
+      },
       "schema_version": {
         "const": "1.0",
         "default": "1.0",
@@ -400,7 +468,46 @@
         "gravity",
         "bounce"
       ],
+      "axes": [
+        [
+          "count",
+          11,
+          21,
+          1
+        ],
+        [
+          "speed",
+          95,
+          185,
+          100
+        ],
+        [
+          "gap",
+          44,
+          84,
+          1
+        ],
+        [
+          "gravity",
+          163,
+          317,
+          1
+        ],
+        [
+          "bounce",
+          92,
+          100,
+          100
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "escape_circle",
         "arms": 4,
@@ -453,7 +560,40 @@
         "bounce",
         "rows"
       ],
+      "axes": [
+        [
+          "count",
+          12,
+          24,
+          1
+        ],
+        [
+          "gravity",
+          367,
+          700,
+          1
+        ],
+        [
+          "bounce",
+          75,
+          100,
+          100
+        ],
+        [
+          "rows",
+          5,
+          10,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "peg_race",
         "arms": 4,
@@ -505,7 +645,34 @@
         "speed",
         "spread"
       ],
+      "axes": [
+        [
+          "count",
+          15,
+          29,
+          1
+        ],
+        [
+          "speed",
+          82,
+          158,
+          100
+        ],
+        [
+          "spread",
+          48,
+          92,
+          100
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "pendulum",
         "arms": 4,
@@ -558,7 +725,40 @@
         "pull",
         "radius"
       ],
+      "axes": [
+        [
+          "count",
+          57,
+          100,
+          1
+        ],
+        [
+          "speed",
+          122,
+          238,
+          100
+        ],
+        [
+          "pull",
+          37,
+          73,
+          1
+        ],
+        [
+          "radius",
+          3,
+          7,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "vortex",
         "arms": 4,
@@ -610,7 +810,34 @@
         "speed",
         "tiles"
       ],
+      "axes": [
+        [
+          "count",
+          4,
+          8,
+          1
+        ],
+        [
+          "speed",
+          88,
+          172,
+          100
+        ],
+        [
+          "tiles",
+          11,
+          21,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "territory",
         "arms": 4,
@@ -665,7 +892,52 @@
         "gravity",
         "radius"
       ],
+      "axes": [
+        [
+          "count",
+          54,
+          100,
+          1
+        ],
+        [
+          "arms",
+          2,
+          4,
+          1
+        ],
+        [
+          "speed",
+          122,
+          238,
+          100
+        ],
+        [
+          "bend",
+          58,
+          112,
+          100
+        ],
+        [
+          "gravity",
+          126,
+          244,
+          1
+        ],
+        [
+          "radius",
+          5,
+          11,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "propeller",
         "arms": 2,
@@ -719,7 +991,46 @@
         "gravity",
         "bounce"
       ],
+      "axes": [
+        [
+          "count",
+          41,
+          79,
+          1
+        ],
+        [
+          "arms",
+          2,
+          5,
+          1
+        ],
+        [
+          "speed",
+          82,
+          158,
+          100
+        ],
+        [
+          "gravity",
+          170,
+          330,
+          1
+        ],
+        [
+          "bounce",
+          88,
+          100,
+          100
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "planetary",
         "arms": 3,
@@ -772,7 +1083,40 @@
         "speed",
         "gravity"
       ],
+      "axes": [
+        [
+          "count",
+          30,
+          58,
+          1
+        ],
+        [
+          "arms",
+          4,
+          8,
+          1
+        ],
+        [
+          "speed",
+          109,
+          211,
+          100
+        ],
+        [
+          "gravity",
+          122,
+          238,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "geneva",
         "arms": 6,
@@ -825,7 +1169,40 @@
         "speed",
         "gravity"
       ],
+      "axes": [
+        [
+          "count",
+          57,
+          100,
+          1
+        ],
+        [
+          "arms",
+          2,
+          5,
+          1
+        ],
+        [
+          "speed",
+          95,
+          185,
+          100
+        ],
+        [
+          "gravity",
+          190,
+          370,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "scissor",
         "arms": 3,
@@ -878,7 +1255,40 @@
         "stroke",
         "gravity"
       ],
+      "axes": [
+        [
+          "count",
+          60,
+          100,
+          1
+        ],
+        [
+          "speed",
+          88,
+          172,
+          100
+        ],
+        [
+          "stroke",
+          129,
+          212,
+          1
+        ],
+        [
+          "gravity",
+          150,
+          290,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "vice",
         "arms": 4,
@@ -932,7 +1342,46 @@
         "gravity",
         "bounce"
       ],
+      "axes": [
+        [
+          "count",
+          42,
+          82,
+          1
+        ],
+        [
+          "speed",
+          102,
+          198,
+          100
+        ],
+        [
+          "stroke",
+          136,
+          212,
+          1
+        ],
+        [
+          "gravity",
+          286,
+          554,
+          1
+        ],
+        [
+          "bounce",
+          86,
+          100,
+          100
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "anvil",
         "arms": 4,
@@ -985,7 +1434,40 @@
         "stroke",
         "gravity"
       ],
+      "axes": [
+        [
+          "count",
+          49,
+          95,
+          1
+        ],
+        [
+          "speed",
+          75,
+          145,
+          100
+        ],
+        [
+          "stroke",
+          98,
+          190,
+          1
+        ],
+        [
+          "gravity",
+          68,
+          132,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "cross_press",
         "arms": 4,
@@ -1038,7 +1520,40 @@
         "speed",
         "stroke"
       ],
+      "axes": [
+        [
+          "count",
+          45,
+          87,
+          1
+        ],
+        [
+          "arms",
+          4,
+          8,
+          1
+        ],
+        [
+          "speed",
+          75,
+          145,
+          100
+        ],
+        [
+          "stroke",
+          102,
+          198,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "iris",
         "arms": 6,
@@ -1091,7 +1606,40 @@
         "gravity",
         "bounce"
       ],
+      "axes": [
+        [
+          "count",
+          39,
+          77,
+          1
+        ],
+        [
+          "speed",
+          122,
+          238,
+          100
+        ],
+        [
+          "gravity",
+          255,
+          495,
+          1
+        ],
+        [
+          "bounce",
+          90,
+          100,
+          100
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "pendulum_hammer",
         "arms": 4,
@@ -1144,7 +1692,40 @@
         "stroke",
         "bounce"
       ],
+      "axes": [
+        [
+          "count",
+          33,
+          63,
+          1
+        ],
+        [
+          "speed",
+          85,
+          165,
+          100
+        ],
+        [
+          "stroke",
+          124,
+          212,
+          1
+        ],
+        [
+          "bounce",
+          90,
+          100,
+          100
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "shrink",
         "arms": 4,
@@ -1197,7 +1778,40 @@
         "speed",
         "radius"
       ],
+      "axes": [
+        [
+          "count",
+          44,
+          84,
+          1
+        ],
+        [
+          "pull",
+          68,
+          120,
+          1
+        ],
+        [
+          "speed",
+          51,
+          99,
+          100
+        ],
+        [
+          "radius",
+          3,
+          7,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "binary",
         "arms": 4,
@@ -1250,7 +1864,40 @@
         "speed",
         "radius"
       ],
+      "axes": [
+        [
+          "count",
+          49,
+          95,
+          1
+        ],
+        [
+          "pull",
+          51,
+          99,
+          1
+        ],
+        [
+          "speed",
+          50,
+          73,
+          100
+        ],
+        [
+          "radius",
+          3,
+          7,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "quadrupole",
         "arms": 4,
@@ -1303,7 +1950,40 @@
         "speed",
         "radius"
       ],
+      "axes": [
+        [
+          "count",
+          34,
+          66,
+          1
+        ],
+        [
+          "pull",
+          65,
+          120,
+          1
+        ],
+        [
+          "speed",
+          109,
+          211,
+          100
+        ],
+        [
+          "radius",
+          4,
+          8,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "repulsor",
         "arms": 4,
@@ -1357,7 +2037,46 @@
         "arms",
         "bounce"
       ],
+      "axes": [
+        [
+          "count",
+          44,
+          84,
+          1
+        ],
+        [
+          "gravity",
+          428,
+          700,
+          1
+        ],
+        [
+          "speed",
+          95,
+          185,
+          100
+        ],
+        [
+          "arms",
+          5,
+          11,
+          1
+        ],
+        [
+          "bounce",
+          82,
+          100,
+          100
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "gravity_clock",
         "arms": 8,
@@ -1409,7 +2128,34 @@
         "pull",
         "radius"
       ],
+      "axes": [
+        [
+          "count",
+          61,
+          100,
+          1
+        ],
+        [
+          "pull",
+          61,
+          119,
+          1
+        ],
+        [
+          "radius",
+          3,
+          6,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "accretion",
         "arms": 4,
@@ -1463,7 +2209,46 @@
         "gap",
         "gravity"
       ],
+      "axes": [
+        [
+          "count",
+          3,
+          6,
+          1
+        ],
+        [
+          "rings",
+          5,
+          9,
+          1
+        ],
+        [
+          "speed",
+          102,
+          198,
+          100
+        ],
+        [
+          "gap",
+          45,
+          87,
+          1
+        ],
+        [
+          "gravity",
+          105,
+          205,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "nested_escape",
         "arms": 4,
@@ -1517,7 +2302,46 @@
         "gap",
         "gravity"
       ],
+      "axes": [
+        [
+          "count",
+          29,
+          55,
+          1
+        ],
+        [
+          "arms",
+          2,
+          6,
+          1
+        ],
+        [
+          "speed",
+          88,
+          172,
+          100
+        ],
+        [
+          "gap",
+          27,
+          53,
+          1
+        ],
+        [
+          "gravity",
+          194,
+          376,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "sieve",
         "arms": 4,
@@ -1570,7 +2394,40 @@
         "gap",
         "gravity"
       ],
+      "axes": [
+        [
+          "count",
+          15,
+          29,
+          1
+        ],
+        [
+          "speed",
+          116,
+          224,
+          100
+        ],
+        [
+          "gap",
+          64,
+          120,
+          1
+        ],
+        [
+          "gravity",
+          150,
+          290,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "shutter",
         "arms": 4,
@@ -1624,7 +2481,46 @@
         "gravity",
         "speed"
       ],
+      "axes": [
+        [
+          "count",
+          6,
+          12,
+          1
+        ],
+        [
+          "rows",
+          4,
+          8,
+          1
+        ],
+        [
+          "gap",
+          72,
+          120,
+          1
+        ],
+        [
+          "gravity",
+          422,
+          700,
+          1
+        ],
+        [
+          "speed",
+          116,
+          224,
+          100
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "slalom",
         "arms": 4,
@@ -1678,7 +2574,40 @@
         "gravity",
         "speed"
       ],
+      "axes": [
+        [
+          "rows",
+          4,
+          7,
+          1
+        ],
+        [
+          "gap",
+          60,
+          116,
+          1
+        ],
+        [
+          "gravity",
+          367,
+          700,
+          1
+        ],
+        [
+          "speed",
+          95,
+          185,
+          100
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "duel",
         "arms": 4,
@@ -1732,7 +2661,46 @@
         "bounce",
         "radius"
       ],
+      "axes": [
+        [
+          "count",
+          16,
+          32,
+          1
+        ],
+        [
+          "rows",
+          4,
+          8,
+          1
+        ],
+        [
+          "gravity",
+          462,
+          700,
+          1
+        ],
+        [
+          "bounce",
+          75,
+          100,
+          100
+        ],
+        [
+          "radius",
+          5,
+          11,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "switchback",
         "arms": 4,
@@ -1785,7 +2753,40 @@
         "speed",
         "gravity"
       ],
+      "axes": [
+        [
+          "count",
+          19,
+          37,
+          1
+        ],
+        [
+          "rows",
+          4,
+          8,
+          1
+        ],
+        [
+          "speed",
+          136,
+          264,
+          100
+        ],
+        [
+          "gravity",
+          377,
+          700,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "pinball",
         "arms": 4,
@@ -1839,7 +2840,46 @@
         "bounce",
         "radius"
       ],
+      "axes": [
+        [
+          "count",
+          58,
+          100,
+          1
+        ],
+        [
+          "gravity",
+          326,
+          634,
+          1
+        ],
+        [
+          "gap",
+          37,
+          71,
+          1
+        ],
+        [
+          "bounce",
+          75,
+          100,
+          100
+        ],
+        [
+          "radius",
+          4,
+          8,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "hourglass",
         "arms": 4,
@@ -1892,7 +2932,40 @@
         "gravity",
         "radius"
       ],
+      "axes": [
+        [
+          "count",
+          65,
+          100,
+          1
+        ],
+        [
+          "rows",
+          4,
+          8,
+          1
+        ],
+        [
+          "gravity",
+          303,
+          587,
+          1
+        ],
+        [
+          "radius",
+          4,
+          8,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "multiplier",
         "arms": 4,
@@ -1944,7 +3017,34 @@
         "speed",
         "spread"
       ],
+      "axes": [
+        [
+          "count",
+          9,
+          17,
+          1
+        ],
+        [
+          "speed",
+          82,
+          158,
+          100
+        ],
+        [
+          "spread",
+          49,
+          95,
+          100
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "cascade",
         "arms": 4,
@@ -1996,7 +3096,34 @@
         "arms",
         "speed"
       ],
+      "axes": [
+        [
+          "count",
+          16,
+          32,
+          1
+        ],
+        [
+          "arms",
+          5,
+          11,
+          1
+        ],
+        [
+          "speed",
+          102,
+          198,
+          100
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "music_box",
         "arms": 8,
@@ -2049,7 +3176,40 @@
         "gravity",
         "bounce"
       ],
+      "axes": [
+        [
+          "count",
+          4,
+          8,
+          1
+        ],
+        [
+          "arms",
+          5,
+          11,
+          1
+        ],
+        [
+          "gravity",
+          71,
+          137,
+          1
+        ],
+        [
+          "bounce",
+          94,
+          100,
+          100
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "chime",
         "arms": 8,
@@ -2102,7 +3262,40 @@
         "speed",
         "radius"
       ],
+      "axes": [
+        [
+          "count",
+          44,
+          84,
+          1
+        ],
+        [
+          "tiles",
+          10,
+          18,
+          1
+        ],
+        [
+          "speed",
+          99,
+          191,
+          100
+        ],
+        [
+          "radius",
+          4,
+          8,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "brick",
         "arms": 4,
@@ -2155,7 +3348,40 @@
         "speed",
         "radius"
       ],
+      "axes": [
+        [
+          "count",
+          50,
+          98,
+          1
+        ],
+        [
+          "tiles",
+          10,
+          20,
+          1
+        ],
+        [
+          "speed",
+          102,
+          198,
+          100
+        ],
+        [
+          "radius",
+          4,
+          8,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "heart",
         "arms": 4,
@@ -2208,7 +3434,40 @@
         "speed",
         "radius"
       ],
+      "axes": [
+        [
+          "count",
+          39,
+          77,
+          1
+        ],
+        [
+          "tiles",
+          9,
+          17,
+          1
+        ],
+        [
+          "speed",
+          156,
+          304,
+          100
+        ],
+        [
+          "radius",
+          5,
+          9,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "diamond",
         "arms": 4,
@@ -2261,7 +3520,40 @@
         "speed",
         "radius"
       ],
+      "axes": [
+        [
+          "count",
+          29,
+          55,
+          1
+        ],
+        [
+          "rings",
+          2,
+          6,
+          1
+        ],
+        [
+          "speed",
+          129,
+          251,
+          100
+        ],
+        [
+          "radius",
+          4,
+          8,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "brick_orbit",
         "arms": 4,
@@ -2313,7 +3605,34 @@
         "speed",
         "cooldown"
       ],
+      "axes": [
+        [
+          "count",
+          58,
+          100,
+          1
+        ],
+        [
+          "speed",
+          85,
+          165,
+          100
+        ],
+        [
+          "cooldown",
+          31,
+          59,
+          100
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "infection",
         "arms": 4,
@@ -2365,7 +3684,34 @@
         "speed",
         "cooldown"
       ],
+      "axes": [
+        [
+          "count",
+          61,
+          100,
+          1
+        ],
+        [
+          "speed",
+          82,
+          158,
+          100
+        ],
+        [
+          "cooldown",
+          19,
+          37,
+          100
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "rps",
         "arms": 4,
@@ -2418,7 +3764,40 @@
         "bounce",
         "radius"
       ],
+      "axes": [
+        [
+          "count",
+          12,
+          24,
+          1
+        ],
+        [
+          "gravity",
+          354,
+          686,
+          1
+        ],
+        [
+          "bounce",
+          77,
+          100,
+          100
+        ],
+        [
+          "radius",
+          8,
+          15,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "fusion",
         "arms": 4,
@@ -2470,7 +3849,34 @@
         "speed",
         "radius"
       ],
+      "axes": [
+        [
+          "count",
+          37,
+          73,
+          1
+        ],
+        [
+          "speed",
+          102,
+          198,
+          100
+        ],
+        [
+          "radius",
+          5,
+          9,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "absorb",
         "arms": 4,
@@ -2523,7 +3929,40 @@
         "spread",
         "radius"
       ],
+      "axes": [
+        [
+          "count",
+          41,
+          79,
+          1
+        ],
+        [
+          "speed",
+          95,
+          185,
+          100
+        ],
+        [
+          "spread",
+          52,
+          100,
+          100
+        ],
+        [
+          "radius",
+          3,
+          6,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "ellipse",
         "arms": 4,
@@ -2575,7 +4014,34 @@
         "speed",
         "radius"
       ],
+      "axes": [
+        [
+          "count",
+          37,
+          73,
+          1
+        ],
+        [
+          "speed",
+          95,
+          185,
+          100
+        ],
+        [
+          "radius",
+          3,
+          6,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "parabola",
         "arms": 4,
@@ -2628,7 +4094,40 @@
         "spread",
         "radius"
       ],
+      "axes": [
+        [
+          "count",
+          29,
+          55,
+          1
+        ],
+        [
+          "speed",
+          109,
+          211,
+          100
+        ],
+        [
+          "spread",
+          54,
+          100,
+          100
+        ],
+        [
+          "radius",
+          3,
+          6,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "prism",
         "arms": 4,
@@ -2681,7 +4180,40 @@
         "speed",
         "radius"
       ],
+      "axes": [
+        [
+          "count",
+          3,
+          5,
+          1
+        ],
+        [
+          "arms",
+          4,
+          8,
+          1
+        ],
+        [
+          "speed",
+          95,
+          185,
+          100
+        ],
+        [
+          "radius",
+          3,
+          7,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "mirror",
         "arms": 6,
@@ -2734,7 +4266,40 @@
         "speed",
         "radius"
       ],
+      "axes": [
+        [
+          "count",
+          54,
+          100,
+          1
+        ],
+        [
+          "gravity",
+          364,
+          700,
+          1
+        ],
+        [
+          "speed",
+          143,
+          277,
+          100
+        ],
+        [
+          "radius",
+          3,
+          7,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "fountain",
         "arms": 4,
@@ -2787,7 +4352,40 @@
         "speed",
         "radius"
       ],
+      "axes": [
+        [
+          "count",
+          64,
+          100,
+          1
+        ],
+        [
+          "gravity",
+          105,
+          205,
+          1
+        ],
+        [
+          "speed",
+          82,
+          158,
+          100
+        ],
+        [
+          "radius",
+          3,
+          7,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "fireworks",
         "arms": 4,
@@ -2839,7 +4437,34 @@
         "speed",
         "radius"
       ],
+      "axes": [
+        [
+          "count",
+          65,
+          100,
+          1
+        ],
+        [
+          "speed",
+          88,
+          172,
+          100
+        ],
+        [
+          "radius",
+          3,
+          6,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "warp",
         "arms": 4,
@@ -2892,7 +4517,40 @@
         "arms",
         "radius"
       ],
+      "axes": [
+        [
+          "count",
+          60,
+          100,
+          1
+        ],
+        [
+          "speed",
+          122,
+          238,
+          100
+        ],
+        [
+          "arms",
+          2,
+          5,
+          1
+        ],
+        [
+          "radius",
+          3,
+          6,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "aurora",
         "arms": 3,
@@ -2944,7 +4602,34 @@
         "speed",
         "radius"
       ],
+      "axes": [
+        [
+          "count",
+          24,
+          48,
+          1
+        ],
+        [
+          "speed",
+          88,
+          172,
+          100
+        ],
+        [
+          "radius",
+          3,
+          6,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "lorenz",
         "arms": 4,
@@ -2997,7 +4682,40 @@
         "speed",
         "radius"
       ],
+      "axes": [
+        [
+          "count",
+          38,
+          74,
+          1
+        ],
+        [
+          "arms",
+          2,
+          5,
+          1
+        ],
+        [
+          "speed",
+          75,
+          145,
+          100
+        ],
+        [
+          "radius",
+          3,
+          6,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "lissajous",
         "arms": 3,
@@ -3050,7 +4768,40 @@
         "speed",
         "radius"
       ],
+      "axes": [
+        [
+          "count",
+          42,
+          82,
+          1
+        ],
+        [
+          "arms",
+          3,
+          7,
+          1
+        ],
+        [
+          "speed",
+          75,
+          145,
+          100
+        ],
+        [
+          "radius",
+          3,
+          7,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "bloom",
         "arms": 5,
@@ -3102,7 +4853,34 @@
         "speed",
         "radius"
       ],
+      "axes": [
+        [
+          "count",
+          54,
+          100,
+          1
+        ],
+        [
+          "speed",
+          109,
+          211,
+          100
+        ],
+        [
+          "radius",
+          3,
+          6,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "loom",
         "arms": 4,
@@ -3155,7 +4933,40 @@
         "speed",
         "radius"
       ],
+      "axes": [
+        [
+          "count",
+          54,
+          100,
+          1
+        ],
+        [
+          "arms",
+          2,
+          5,
+          1
+        ],
+        [
+          "speed",
+          116,
+          224,
+          100
+        ],
+        [
+          "radius",
+          4,
+          8,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "helix",
         "arms": 3,
@@ -3208,7 +5019,40 @@
         "speed",
         "radius"
       ],
+      "axes": [
+        [
+          "count",
+          68,
+          100,
+          1
+        ],
+        [
+          "rings",
+          5,
+          9,
+          1
+        ],
+        [
+          "speed",
+          95,
+          185,
+          100
+        ],
+        [
+          "radius",
+          4,
+          8,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "bead_wave",
         "arms": 4,
@@ -3261,7 +5105,40 @@
         "speed",
         "radius"
       ],
+      "axes": [
+        [
+          "count",
+          44,
+          84,
+          1
+        ],
+        [
+          "rings",
+          5,
+          9,
+          1
+        ],
+        [
+          "speed",
+          116,
+          224,
+          100
+        ],
+        [
+          "radius",
+          3,
+          6,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "heart_echo",
         "arms": 4,
@@ -3314,7 +5191,40 @@
         "speed",
         "radius"
       ],
+      "axes": [
+        [
+          "count",
+          51,
+          99,
+          1
+        ],
+        [
+          "arms",
+          3,
+          7,
+          1
+        ],
+        [
+          "speed",
+          88,
+          172,
+          100
+        ],
+        [
+          "radius",
+          3,
+          6,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "spiral",
         "arms": 5,
@@ -3367,7 +5277,40 @@
         "speed",
         "radius"
       ],
+      "axes": [
+        [
+          "count",
+          4,
+          8,
+          1
+        ],
+        [
+          "arms",
+          2,
+          6,
+          1
+        ],
+        [
+          "speed",
+          102,
+          198,
+          100
+        ],
+        [
+          "radius",
+          5,
+          11,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "orbit_race",
         "arms": 4,
@@ -3419,7 +5362,34 @@
         "speed",
         "radius"
       ],
+      "axes": [
+        [
+          "count",
+          3,
+          7,
+          1
+        ],
+        [
+          "speed",
+          109,
+          211,
+          100
+        ],
+        [
+          "radius",
+          7,
+          15,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "lift",
         "arms": 4,
@@ -3471,7 +5441,28 @@
         "speed",
         "radius"
       ],
+      "axes": [
+        [
+          "speed",
+          122,
+          238,
+          100
+        ],
+        [
+          "radius",
+          8,
+          15,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "sprint",
         "arms": 4,
@@ -3524,7 +5515,40 @@
         "arms",
         "radius"
       ],
+      "axes": [
+        [
+          "count",
+          4,
+          8,
+          1
+        ],
+        [
+          "speed",
+          82,
+          158,
+          100
+        ],
+        [
+          "arms",
+          2,
+          5,
+          1
+        ],
+        [
+          "radius",
+          8,
+          15,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "thread",
         "arms": 3,
@@ -3577,7 +5601,40 @@
         "speed",
         "radius"
       ],
+      "axes": [
+        [
+          "count",
+          45,
+          87,
+          1
+        ],
+        [
+          "rows",
+          4,
+          8,
+          1
+        ],
+        [
+          "speed",
+          88,
+          172,
+          100
+        ],
+        [
+          "radius",
+          3,
+          7,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "domino",
         "arms": 4,
@@ -3629,7 +5686,28 @@
         "rounds",
         "radius"
       ],
+      "axes": [
+        [
+          "count",
+          3,
+          6,
+          1
+        ],
+        [
+          "radius",
+          9,
+          15,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "shell_game",
         "arms": 4,
@@ -3681,7 +5759,28 @@
         "rounds",
         "radius"
       ],
+      "axes": [
+        [
+          "count",
+          11,
+          21,
+          1
+        ],
+        [
+          "radius",
+          6,
+          12,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "gold_star",
         "arms": 4,
@@ -3733,7 +5832,34 @@
         "speed",
         "radius"
       ],
+      "axes": [
+        [
+          "tiles",
+          8,
+          12,
+          1
+        ],
+        [
+          "speed",
+          75,
+          145,
+          100
+        ],
+        [
+          "radius",
+          5,
+          11,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "odd",
         "arms": 4,
@@ -3786,7 +5912,40 @@
         "spread",
         "radius"
       ],
+      "axes": [
+        [
+          "count",
+          3,
+          6,
+          1
+        ],
+        [
+          "speed",
+          116,
+          224,
+          100
+        ],
+        [
+          "spread",
+          44,
+          86,
+          100
+        ],
+        [
+          "radius",
+          10,
+          15,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "rhythm",
         "arms": 4,
@@ -3838,7 +5997,34 @@
         "speed",
         "radius"
       ],
+      "axes": [
+        [
+          "count",
+          16,
+          30,
+          1
+        ],
+        [
+          "speed",
+          82,
+          158,
+          100
+        ],
+        [
+          "radius",
+          4,
+          8,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "barcode",
         "arms": 4,
@@ -3889,7 +6075,22 @@
         "rounds",
         "radius"
       ],
+      "axes": [
+        [
+          "radius",
+          8,
+          15,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "blink",
         "arms": 4,
@@ -3941,7 +6142,28 @@
         "arms",
         "radius"
       ],
+      "axes": [
+        [
+          "arms",
+          6,
+          12,
+          1
+        ],
+        [
+          "radius",
+          4,
+          8,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "breath",
         "arms": 9,
@@ -3993,7 +6215,28 @@
         "rounds",
         "radius"
       ],
+      "axes": [
+        [
+          "rings",
+          2,
+          5,
+          1
+        ],
+        [
+          "radius",
+          6,
+          12,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "vault",
         "arms": 4,
@@ -4045,7 +6288,28 @@
         "rounds",
         "radius"
       ],
+      "axes": [
+        [
+          "count",
+          3,
+          6,
+          1
+        ],
+        [
+          "radius",
+          8,
+          15,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "alignment",
         "arms": 4,
@@ -4091,12 +6355,27 @@
       "name": "One Stroke",
       "category": "Puzzles",
       "reference": "B092 \u00b7 B102 \u00b7 A104 studio",
-      "description": "Try drawing the house without retracing an edge. A single pen reveals the solution.",
+      "description": "Trace the diagram without retracing an edge. A single pen reveals the solution.",
       "parameters": [
         "rounds",
         "radius"
       ],
+      "axes": [
+        [
+          "radius",
+          6,
+          12,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "one_line",
         "arms": 4,
@@ -4146,7 +6425,15 @@
       "parameters": [
         "rounds"
       ],
+      "axes": [],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "fit",
         "arms": 4,
@@ -4197,7 +6484,22 @@
         "rounds",
         "stroke"
       ],
+      "axes": [
+        [
+          "stroke",
+          109,
+          211,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "contrast",
         "arms": 4,
@@ -4248,7 +6550,22 @@
         "rows",
         "rounds"
       ],
+      "axes": [
+        [
+          "rows",
+          5,
+          10,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "parallel",
         "arms": 4,
@@ -4299,7 +6616,22 @@
         "arms",
         "rounds"
       ],
+      "axes": [
+        [
+          "arms",
+          4,
+          8,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "size_trick",
         "arms": 6,
@@ -4350,7 +6682,22 @@
         "tiles",
         "rounds"
       ],
+      "axes": [
+        [
+          "tiles",
+          8,
+          11,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "tile_count",
         "arms": 4,
@@ -4396,12 +6743,27 @@
       "name": "Flag Decoder",
       "category": "Reveal",
       "reference": "B098 \u00b7 B108 \u00b7 B118",
-      "description": "Shutters slide away from a seeded tricolor flag. Guess the country before the answer appears.",
+      "description": "Guess the flag before the reveal. Choose a region, difficulty or custom country pool.",
       "parameters": [
         "tiles",
         "rounds"
       ],
+      "axes": [
+        [
+          "tiles",
+          8,
+          16,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": true,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "flag",
         "arms": 4,
@@ -4452,7 +6814,22 @@
         "tiles",
         "rounds"
       ],
+      "axes": [
+        [
+          "tiles",
+          8,
+          11,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "memory",
         "arms": 4,
@@ -4503,7 +6880,22 @@
         "count",
         "rounds"
       ],
+      "axes": [
+        [
+          "count",
+          26,
+          50,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "landscape",
         "arms": 4,
@@ -4554,7 +6946,22 @@
         "tiles",
         "rounds"
       ],
+      "axes": [
+        [
+          "tiles",
+          10,
+          18,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "mosaic",
         "arms": 4,
@@ -4606,7 +7013,28 @@
         "rounds",
         "radius"
       ],
+      "axes": [
+        [
+          "arms",
+          5,
+          11,
+          1
+        ],
+        [
+          "radius",
+          6,
+          12,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "pair",
         "arms": 8,
@@ -4657,7 +7085,28 @@
         "rings",
         "speed"
       ],
+      "axes": [
+        [
+          "rings",
+          4,
+          8,
+          1
+        ],
+        [
+          "speed",
+          95,
+          185,
+          100
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "gasket",
         "arms": 4,
@@ -4709,7 +7158,34 @@
         "speed",
         "radius"
       ],
+      "axes": [
+        [
+          "arms",
+          4,
+          8,
+          1
+        ],
+        [
+          "speed",
+          95,
+          185,
+          100
+        ],
+        [
+          "radius",
+          6,
+          12,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "orrery",
         "arms": 6,
@@ -4760,7 +7236,22 @@
         "arms",
         "rounds"
       ],
+      "axes": [
+        [
+          "arms",
+          7,
+          12,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "eclipse",
         "arms": 10,
@@ -4812,7 +7303,28 @@
         "rings",
         "rounds"
       ],
+      "axes": [
+        [
+          "arms",
+          4,
+          8,
+          1
+        ],
+        [
+          "rings",
+          4,
+          8,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "snow",
         "arms": 6,
@@ -4863,7 +7375,22 @@
         "rounds",
         "tiles"
       ],
+      "axes": [
+        [
+          "tiles",
+          15,
+          24,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "zipper",
         "arms": 4,
@@ -4915,7 +7442,34 @@
         "gravity",
         "radius"
       ],
+      "axes": [
+        [
+          "count",
+          22,
+          42,
+          1
+        ],
+        [
+          "gravity",
+          401,
+          700,
+          1
+        ],
+        [
+          "radius",
+          8,
+          15,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "popcorn",
         "arms": 4,
@@ -4966,7 +7520,22 @@
         "count",
         "rounds"
       ],
+      "axes": [
+        [
+          "count",
+          56,
+          100,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "rain",
         "arms": 4,
@@ -5017,7 +7586,22 @@
         "rings",
         "rounds"
       ],
+      "axes": [
+        [
+          "rings",
+          6,
+          9,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "false_spiral",
         "arms": 4,
@@ -5068,7 +7652,22 @@
         "rounds",
         "arms"
       ],
+      "axes": [
+        [
+          "arms",
+          3,
+          7,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "beacon",
         "arms": 5,
@@ -5119,7 +7718,22 @@
         "tiles",
         "rounds"
       ],
+      "axes": [
+        [
+          "tiles",
+          12,
+          24,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "moire",
         "arms": 4,
@@ -5170,7 +7784,28 @@
         "arms",
         "rings"
       ],
+      "axes": [
+        [
+          "arms",
+          7,
+          12,
+          1
+        ],
+        [
+          "rings",
+          5,
+          9,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "web",
         "arms": 10,
@@ -5221,7 +7856,28 @@
         "speed",
         "stroke"
       ],
+      "axes": [
+        [
+          "speed",
+          116,
+          224,
+          100
+        ],
+        [
+          "stroke",
+          88,
+          172,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "tide",
         "arms": 4,
@@ -5272,7 +7928,22 @@
         "rings",
         "rounds"
       ],
+      "axes": [
+        [
+          "rings",
+          4,
+          8,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "doors",
         "arms": 4,
@@ -5323,7 +7994,22 @@
         "rounds",
         "gap"
       ],
+      "axes": [
+        [
+          "gap",
+          25,
+          37,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "zero",
         "arms": 4,
@@ -5374,7 +8060,22 @@
         "arms",
         "rounds"
       ],
+      "axes": [
+        [
+          "arms",
+          4,
+          8,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "straws",
         "arms": 6,
@@ -5426,7 +8127,34 @@
         "radius",
         "speed"
       ],
+      "axes": [
+        [
+          "count",
+          29,
+          55,
+          1
+        ],
+        [
+          "radius",
+          3,
+          7,
+          1
+        ],
+        [
+          "speed",
+          95,
+          185,
+          100
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "fireflies",
         "arms": 4,
@@ -5478,7 +8206,28 @@
         "rings",
         "rounds"
       ],
+      "axes": [
+        [
+          "arms",
+          5,
+          9,
+          1
+        ],
+        [
+          "rings",
+          5,
+          9,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "sound_flower",
         "arms": 7,
@@ -5529,7 +8278,22 @@
         "rounds",
         "speed"
       ],
+      "axes": [
+        [
+          "speed",
+          109,
+          211,
+          100
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "combination",
         "arms": 4,
@@ -5580,7 +8344,22 @@
         "tiles",
         "rounds"
       ],
+      "axes": [
+        [
+          "tiles",
+          8,
+          12,
+          1
+        ]
+      ],
       "defaults": {
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
         "schema_version": "1.0",
         "template": "wrap",
         "arms": 4,

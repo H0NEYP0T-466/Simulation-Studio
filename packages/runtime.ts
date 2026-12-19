@@ -1,11 +1,13 @@
+import { preload } from "./flags";
 import { World, parse, preflight } from "./core";
 import { draw } from "./draw";
 const canvas = document.createElement("canvas");
 let w: World;
 Object.assign(window, {
   check: (input: unknown) => preflight(parse(input)),
-  load: (input: unknown) => {
+  load: async (input: unknown) => {
     const c = parse(input);
+    await preload(c);
     w = new World(c);
     canvas.width = c.width;
     canvas.height = c.height;

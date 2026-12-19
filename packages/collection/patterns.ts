@@ -100,7 +100,7 @@ export class Pattern extends System {
         p = a + theta;
       const old = b.y;
       if (this.points.length) {
-        const s = mod(a * 0.34 + f);
+        const s = mod(a * 0.34 + f + this.variant * 0.42);
         path(b, this.points[i], s);
         if (s < speed * dt * 0.34) b.trail = [];
       } else if (k === "mirror") {
@@ -162,7 +162,10 @@ export class Pattern extends System {
         b.size = radius * (1 + 0.5 * cos(angle));
       } else if (k === "bead_wave") {
         const j = i % rings,
-          angle = (T * floor(i / rings)) / Math.ceil(count / rings) + a * 0.25;
+          angle =
+            (T * floor(i / rings)) / Math.ceil(count / rings) +
+            a * 0.25 +
+            this.variant * j;
         const r = 165 + 85 * cos(a * (1 + j * 0.095) + phi);
         b.x = r * cos(angle);
         b.y =
@@ -172,23 +175,24 @@ export class Pattern extends System {
         b.size = radius * (0.94 + 0.33 * sin(angle));
         b.tint = j;
       } else if (k === "heart_echo") {
-        const r = 14 + 2 * sin(a * 3);
+        const r = 14 + 2 * sin(a * 3 + this.variant * PI);
         b.x = r * 16 * sin(p) ** 3;
         b.y =
           -r * (13 * cos(p) - 5 * cos(2 * p) - 2 * cos(3 * p) - cos(4 * p)) -
           30;
       } else if (k === "spiral") {
-        const r = 17 + 274 * f;
+        const r = 17 + 274 * f ** (1 + 0.55 * this.variant);
         b.x = r * cos(theta * n + a);
         b.y = r * sin(theta * n + a);
         b.size = radius * (1.08 + 0.6 * cos(theta * 2 - a * 2));
       } else if (k === "cascade") {
-        const angle = (1 + (i * spread) / count) * a * 2.6;
+        const angle =
+          (1 + (i * spread) / count) * a * 2.6 + this.variant * i * 0.16;
         b.x = 552 * ((i + 0.5) / count - 0.5);
         b.y = 120 - 326 * abs(cos(angle));
         if (old < 119 && b.y >= 119) this.cue(b, scale[i % scale.length], true);
       } else if (k === "music_box") {
-        const s = mod(f + a * 0.19);
+        const s = mod(f + a * 0.19 + this.variant * b.lane);
         b.x = 540 * (((i % n) + 0.5) / n - 0.5);
         b.y = 405 * s - 252;
         if (s < dt * speed * 0.19) {

@@ -12,6 +12,7 @@ from PIL import Image
 from playwright.sync_api import sync_playwright
 
 from .schema import ROOT, Scene
+from .variation import FLAG_DIR, by_code
 
 
 @contextmanager
@@ -21,6 +22,19 @@ def runtime():
         try:
             page = browser.new_page()
             page.route("**/*", lambda route: route.abort())
+
+            def flag(route):
+                code = route.request.url.rsplit("/", 1)[-1].removesuffix(".svg")
+                if code not in by_code:
+                    route.abort()
+                    return
+                route.fulfill(
+                    path=FLAG_DIR / f"{code}.svg",
+                    content_type="image/svg+xml",
+                    headers={"Access-Control-Allow-Origin": "*"},
+                )
+
+            page.route("https://studio.invalid/api/v1/flags/*.svg", flag)
             page.add_script_tag(path=ROOT / "dist/runtime.js")
             yield page
         finally:

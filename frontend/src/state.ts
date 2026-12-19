@@ -78,6 +78,22 @@ export const useStudio = create<Store>((set, get) => ({
   edit(change) {
     const { c, past } = get();
     try {
+      if (
+        c.question_order &&
+        (
+          [
+            "template",
+            "variation",
+            "seed",
+            "region",
+            "distinct_flags",
+            "difficulty",
+            "rounds",
+            "countries",
+          ] as const
+        ).some((k) => k in change && c[k] !== change[k])
+      )
+        change = { ...change, question_order: "" };
       set({
         c: parse({ ...c, ...change }),
         past: [...past.slice(-79), c],

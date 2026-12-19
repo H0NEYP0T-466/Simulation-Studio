@@ -6,7 +6,7 @@ import random
 import tempfile
 import zipfile
 from threading import BoundedSemaphore
-from typing import Annotated, Any
+from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, Body, FastAPI, Header, HTTPException, Query, Request
 from fastapi.responses import FileResponse, JSONResponse, Response, StreamingResponse
@@ -18,6 +18,16 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from .db import DATA, engine, ident, initialize, jobs, projects, read, settings
 from .media import inspect, runtime
 from .schema import ROOT, Field, Scene, Strict, registry
+from .variation import (
+    FLAG_DIR,
+    by_code,
+    countries,
+    deal,
+    identity,
+    pool_for,
+    questions,
+    remix,
+)
 
 initialize()
 app = FastAPI(title="Simulation Studio", version="1.0")
@@ -50,6 +60,25 @@ def health():
 @api.get("/templates")
 def catalog():
     return registry()
+
+
+@api.get("/countries")
+def country_list():
+    return countries
+
+
+@api.get("/flags/{code}.svg")
+def flag_image(code: str):
+    if code not in by_code:
+        raise HTTPException(404, "unknown_flag")
+    return FileResponse(
+        FLAG_DIR / f"{code}.svg",
+        media_type="image/svg+xml",
+        headers={
+            "Cache-Control": "public, max-age=86400",
+            "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'",
+        },
+    )
 
 
 def find(k):
@@ -149,6 +178,10 @@ def validate(c: Scene):
 
 
 class Batch(Strict):
+    flags: dict[str, Any] = Field(default_factory=dict)
+    vary: bool = True
+    unique: Literal["Scenes", "Questions", "Off"] = "Scenes"
+    avoid_history: bool = False
     templates: list[str] = Field(min_length=1, max_length=150)
     seed: int = Field(42, ge=0, le=2147483000)
     count: int = Field(5, ge=1, le=200)
@@ -161,33 +194,115 @@ class Batch(Strict):
 
 @api.post("/simulations/generate")
 def generate(b: Batch):
-    rng = random.Random(b.seed)
-    result = []
+    if b.flags.keys() - {
+        "region",
+        "difficulty",
+        "reveal",
+        "countries",
+        "rounds",
+        "distinct_flags",
+    }:
+        raise HTTPException(422, "invalid_flag_options")
+    result: list[Scene] = []
     keys = [find(k) for k in b.templates]
+    lookup = {t["id"]: t for t in keys}
+    seen: set[tuple] = set()
+    distinct = b.flags.get("distinct_flags", b.overrides.get("distinct_flags", True))
+
+    def card_key(template, card):
+        return by_code[card]["design"] if template == "flag" and distinct else card
+
+    def identities(data):
+        if b.unique == "Off":
+            return set()
+        if cards := questions(data):
+            key = data["template"]
+            values = [card_key(key, card) for card in cards]
+            if b.unique == "Questions":
+                return {(key, card) for card in values}
+            return {(key, *sorted(values))}
+        return {identity(data, lookup[data["template"]]["parameters"])}
+
+    if b.avoid_history and b.unique != "Off":
+        with engine.connect() as db:
+            for data in db.scalars(
+                select(jobs.c.config).where(
+                    jobs.c.status.in_(["queued", "running", "paused", "completed"])
+                )
+            ):
+                if data["template"] in lookup:
+                    seen.update(identities(Scene.model_validate(data).model_dump()))
+    if {"seed", "template", "question_order"} & (b.ranges.keys() | b.overrides.keys()):
+        raise HTTPException(422, "use_batch_seed_and_templates")
+    fallback = b.seed + b.count
     for i in range(b.count):
         seed = b.seed + i
         if seed in b.exclude:
             continue
         t = keys[i % len(keys)]
-        data = {
-            **t["defaults"],
-            "seed": seed,
-            "name": t["name"] + " " + str(seed),
-            "palette": rng.choice(["Solar", "Aurora", "Sorbet", "Chrome"]),
-        }
-        try:
-            for field, pair in b.ranges.items():
-                lo, hi = pair
-                if field not in data or lo > hi or field == "seed":
-                    raise ValueError()
-                data[field] = (
-                    rng.randint(int(lo), int(hi))
-                    if type(data[field]) is int
-                    else round(rng.uniform(lo, hi), 2)
+        for attempt in range(2048):
+            if attempt:
+                seed = fallback % 2147483648
+                fallback += 1
+                if seed in b.exclude:
+                    continue
+            rng = random.Random(seed)
+            data = {
+                **t["defaults"],
+                **(remix(seed, t["axes"]) if b.vary else {}),
+                "seed": seed,
+                "name": f"{t['name']} {seed}",
+                "palette": rng.choice(["Solar", "Aurora", "Sorbet", "Chrome"]),
+            }
+            try:
+                for field, pair in b.ranges.items():
+                    lo, hi = pair
+                    if type(data.get(field)) not in (float, int) or lo > hi:
+                        raise ValueError()
+                    data[field] = (
+                        rng.randint(int(lo), int(hi))
+                        if type(data[field]) is int
+                        else round(rng.uniform(lo, hi), 2)
+                    )
+                scene = Scene(
+                    **(data | b.overrides | (b.flags if t["id"] == "flag" else {}))
                 )
-            result.append(Scene(**(data | b.overrides)))
-        except (ValueError, OverflowError):
-            raise HTTPException(422, "invalid_generation_parameters")
+            except (ValueError, OverflowError):
+                raise HTTPException(422, "invalid_generation_parameters")
+            if b.unique == "Questions" and (pool := pool_for(scene.model_dump())):
+                remaining = [
+                    k
+                    for k in pool
+                    if (scene.template, card_key(scene.template, k)) not in seen
+                ]
+                if len(remaining) < scene.rounds:
+                    raise HTTPException(
+                        409,
+                        {
+                            "code": "question_pool_exhausted",
+                            "template": scene.template,
+                            "remaining": len(remaining),
+                            "required": scene.rounds,
+                            "generated": len(result),
+                            "hint": "Expand the pool, lower the count, or allow repeated questions.",
+                        },
+                    )
+                scene.question_order = ",".join(deal(remaining, seed, scene.rounds))
+            signature = identities(scene.model_dump())
+            if seen.isdisjoint(signature):
+                seen.update(signature)
+                result.append(scene)
+                break
+        else:
+            raise HTTPException(
+                409,
+                {
+                    "code": "no_unique_match",
+                    "template": t["id"],
+                    "generated": len(result),
+                    "hint": "Expand the pool, lower the count, or relax duplicate protection.",
+                },
+            )
     return result
 
 

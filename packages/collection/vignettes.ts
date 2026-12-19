@@ -79,6 +79,25 @@ export class Vignette extends System {
   get secret() {
     return floor(this.noise[0] * 100) + floor(this.cycle);
   }
+  bubble(index: number) {
+    const m = this.c.tiles,
+      x = index % m,
+      y = floor(index / m);
+    switch (this.c.variation === "Dynamic" ? this.c.seed % 6 : 0) {
+      case 1:
+        return x * m + y;
+      case 2:
+        return y * m + (y % 2 ? m - 1 - x : x);
+      case 3:
+        return m * m - 1 - index;
+      case 4:
+        return x * m + m - 1 - y;
+      case 5:
+        return ((y + x) % m) * m + x;
+      default:
+        return index;
+    }
+  }
   step() {
     const k = this.kind,
       c = this.c,
@@ -132,7 +151,7 @@ export class Vignette extends System {
       this.beat = beat;
       const b = this.balls[0];
       if (k === "wrap") {
-        const j = (beat - 1) % c.tiles ** 2;
+        const j = this.bubble((beat - 1) % c.tiles ** 2);
         b.x = 510 * (((j % c.tiles) + 0.5) / c.tiles - 0.5);
         b.y = 510 * ((floor(j / c.tiles) + 0.5) / c.tiles - 0.5);
       } else if (k !== "fireflies") {
@@ -204,7 +223,7 @@ export class Vignette extends System {
         const r = 31 + (256 * (j + 1)) / c.rings,
           shade = hue(166 + j * 16);
         ring(g, 0, 0, r, shade, 2);
-        const segments = 24 + 4 * j;
+        const segments = 24 + 4 * j + 2 * Math.round(5 * this.variant);
         for (let i = 0; i < segments; i++) {
           const u = (T * i) / segments + j * 0.1;
           const tilt = (j % 2 ? -1 : 1) * 8 * (1 - ease((f - 0.48) * 3));
@@ -227,7 +246,9 @@ export class Vignette extends System {
       g.clip();
       for (const dir of [-1, 1]) {
         g.save();
-        g.rotate(dir * 0.27 * sin(T * f));
+        g.rotate(
+          dir * (0.27 + 0.18 * this.variant) * sin(T * f) + this.variant * 0.5,
+        );
         for (let j = -m * 2; j <= m * 2; j++) {
           const x = (j * 202) / m;
           line(g, x, -405, x, 405, dir < 0 ? p[0] + "b0" : p[2] + "ab", 80 / m);
@@ -251,7 +272,7 @@ export class Vignette extends System {
         y = 0;
       for (let i = 0; i < v; i++) {
         const a = ((i + 1) * T) / n,
-          r = (284 * (i + 1)) / (n * c.rings),
+          r = 284 * ((i + 1) / (n * c.rings)) ** (1 + 0.45 * this.variant),
           t = min(1, v - i);
         const u = x + (r * cos(a) - x) * t,
           w = y + (r * sin(a) - y) * t;
@@ -277,7 +298,7 @@ export class Vignette extends System {
       g.rect(-275, -275, 550, 550);
       g.clip();
       for (let j = 0; j <= c.rings; j++) {
-        const d = 280 * 0.61 ** (j - f);
+        const d = 280 * (0.61 + 0.14 * this.variant) ** (j - f);
         const left = (floor(q) + j) % 2 === 0;
         const width = j === 0 ? 2 * d * (1 - ease(f * 2)) : d * 2;
         g.fillStyle = p[(floor(q) + j) % p.length];
@@ -295,7 +316,7 @@ export class Vignette extends System {
       }
       g.restore();
     } else if (k === "zero") {
-      const a = 2.45 * cos(T * f);
+      const a = 2.45 * cos(T * f + this.variant * PI);
       ring(g, 0, 0, 244, p[1] + "77", 3, -PI / 2 - 2.45, -PI / 2 + 2.45);
       for (let j = -30; j <= 30; j++) {
         const u = (j * 2.45) / 30,
@@ -345,7 +366,8 @@ export class Vignette extends System {
       line(g, -253, 0, 253, 0, p[1], 15);
       text(g, 0, 115, f > 0.8 ? "NUMBER " + (target + 1) : "PICK THE SHORTEST");
     } else if (k === "combination") {
-      const word = words[this.secret % words.length];
+      const word =
+        this.cards[floor(this.cycle)] ?? words[this.secret % words.length];
       for (let i = 0; i < 4; i++) {
         const x = 131 * (i - 1.5),
           locked = f >= (i + 1) * 0.19;
@@ -365,8 +387,9 @@ export class Vignette extends System {
     } else if (k === "wrap") {
       const size = 510 / m;
       for (let j = 0; j < m * m; j++) {
-        const x = ((j % m) + 0.5 - m / 2) * size,
-          y = (floor(j / m) + 0.5 - m / 2) * size,
+        const index = this.bubble(j),
+          x = ((index % m) + 0.5 - m / 2) * size,
+          y = (floor(index / m) + 0.5 - m / 2) * size,
           age = (f / 0.94) * m * m - j - 1;
         if (age < 0) {
           disk(g, x, y, size * 0.45, p[1] + "97");
@@ -384,7 +407,12 @@ export class Vignette extends System {
         g.beginPath();
         for (let i = 0; i <= 360; i++) {
           const u = (T * i) / 360,
-            w = sin(u * n + j * 0.36 + T * q),
+            w = sin(
+              u * n +
+                j * (0.36 + 0.25 * this.variant) +
+                T * q +
+                this.variant * PI,
+            ),
             r = 163 + 84 * w + 22 * cos(3 * u + T * q);
           g.lineTo(
             (1 - morph) * (i - 180) * 1.56 + morph * r * cos(u),
@@ -479,7 +507,7 @@ export class Vignette extends System {
           [6, -20],
         );
     } else if (k === "beacon") {
-      const a = 0.55 + sin(f * T) * 0.64;
+      const a = 0.55 + sin(f * T + this.variant * PI) * 0.64;
       polygon(
         g,
         "#ffd66d66",
@@ -515,7 +543,7 @@ export class Vignette extends System {
     if (k !== "zipper") {
       const tide = k === "tide",
         time = tide ? this.a : this.t,
-        omega = tide ? 0.017 : 0.01 * c.arms;
+        omega = tide ? 0.017 + 0.006 * this.variant : 0.01 * c.arms;
       const height = tide ? c.stroke * 0.51 : 18;
       for (let j = 0; j < 3; j++) {
         const wave = (x: number) =>
