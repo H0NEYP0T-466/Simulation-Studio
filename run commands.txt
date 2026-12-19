@@ -1,0 +1,9 @@
+# Quick start (frontend, backend and render worker)
+cd /home/honeypot/Projects/FAST_API/Simulation-Studio
+make start
+# Open http://127.0.0.1:8118/
+
+# Or run separately from the project folder, one terminal each
+make backend
+make frontend
+make worker
