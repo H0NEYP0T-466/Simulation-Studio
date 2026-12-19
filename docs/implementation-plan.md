@@ -19,4 +19,4 @@ The first collection adds 95 recipes and a browsable archive reference field. Se
 
 ## Observable endings
 
-Nine machine recipes now share a collision multiplier and pressure release. Validate both a reachable goal and a failed attempt. The remaining archive review should record starting state, trigger, progression and ending for each mechanic. Prioritize unfinished races, survival and granular overflow. Keep intentional loops available.
+All 100 templates now have [documented ending rules](endings.md). Nine machines use Fill & burst and the other 91 use Finish. Preserve Continuous as an option. Continue checking generated settings for early and late resolutions. Future archive additions should record the trigger, progression, payoff and conditions for failure.

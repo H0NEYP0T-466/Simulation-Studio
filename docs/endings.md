@@ -1,0 +1,52 @@
+# How a scene ends
+
+Open a template, then use **Check ending** under Physics or Animation. The check runs the actual scene to the end. It can reveal a puzzle answer. Changing a setting clears the previous check. Turn on **Score & timer** to show the prompt and outcome in the video. On wide canvases a custom caption takes the place of the prompt.
+
+New scenes use **Finish** or **Fill & burst**. Old configurations without a goal still use **Continuous**. Select the other option in **Goal** to opt in, then save. Check again after a seed, duration or physics edit. Preflight can flag missed or late endings. A warning does not block the queue.
+
+## Physics and competition
+
+| Templates | What changes | How the outcome is determined |
+| --- | --- | --- |
+| escape_circle, sieve, shutter | Each escaping marble retires to an outer orbit. The openings widen late in the run. | All escape, or the gate closes and the result counts free and trapped marbles. |
+| nested_escape | Each successful passage removes one shared ring. | The last ring breaks. A short run can leave shells intact. |
+| shrink | Contractions progressively enable eliminations on wall impacts. | The last surviving ID wins. |
+| binary, quadrupole | Impacts score for the two attractive wells. Negative poles push particles away. | Higher hit count wins, with draws allowed. |
+| repulsor, gravity_clock, chime | Impacts wear down shield sectors, hit the active clock position or charge bells. A late attraction guides strikers toward unlit bells. | Every target must activate. |
+| accretion, vortex | Captures enlarge the event horizon or drain a final spiral. | The fed core erupts at the closing signal. The vortex releases after the final capture. |
+| peg_race, slalom, duel, switchback, pinball | Finishers leave the course in order. Slot courses steer toward openings and the switchback accelerates downhill. | First stripe crossing wins, by side in the duel. A race can time out. |
+| hourglass, multiplier | Beads enter in sequence or double at each gate until capacity. Arrivals assemble in a tray. | Collect every available marble. The multiplier target is the lesser of capacity and two raised to the gate count. |
+| brick, heart, diamond, brick_orbit | Breaking blocks releases projectiles. Damaged diamond blocks require a second strike. A late homing volley seeks stragglers. | A cleared shape returns as a pulsing pattern of lights. |
+| territory, infection, rps | Tile crossings or contact conversions change the balance. | Most tiles, remaining healthy count or largest faction at the closing signal. A complete takeover can resolve early. |
+| fusion, absorb | Equal ranks combine or the collector consumes individual particles. | Highest tile or surviving prey at the closing signal. Absorbing all prey ends the hunt immediately. |
+| thread | Crossing a tether removes a life. Eliminated competitors stop cutting. | Last survivor or most threads remaining, including draws. |
+| propeller, planetary, geneva, scissor, vice, cross_press, anvil, iris, pendulum_hammer | Moving parts split ready marbles until the chamber is packed. | [Fill and burst](variation.md) requires capacity and spatial coverage. |
+
+## Music, geometry and races
+
+| Templates | Progress and payoff |
+| --- | --- |
+| pendulum, bead_wave | Successive oscillations become coupled and settle into coordinated motion. |
+| cascade, music_box | Strikes light keys. Every key must sound. |
+| mirror | Every three wall strikes unlock another mirrored sector until full symmetry. |
+| ellipse, parabola, prism | More rays join the paths and converge at a focus or separate into a spectrum. |
+| fountain, fireworks, warp | The catch basin fills, a growing sequence of salvos ends with a full radial burst, or stars accelerate into a halo. |
+| aurora, lorenz, lissajous, bloom, loom, helix, heart_echo, spiral | Points, traces and chords accumulate to form the final geometry. |
+| orbit_race, lift, sprint | Seeded racers compete over three orbits or a straight track. The first finisher is highlighted. |
+| domino, barcode | One chain or scan advances to the last element. The domino wave is choreographed. |
+| vault, alignment, zero | Rotating notches, sliding dots or a needle settle at the target. |
+
+## Reveals and illustrated sequences
+
+| Templates | Progress and payoff |
+| --- | --- |
+| shell_game, gold_star, odd, rhythm, blink | Track a hidden object, locate an outlier or count double blinks. The answer comes from the same swaps, marks and beats as the preview. |
+| one_line, fit, contrast, parallel, size_trick | Complete the route, reveal the correct slot or remove the context creating the illusion. |
+| tile_count, memory, flag, landscape, mosaic, straws, combination | Count, remember or guess before the last round holds its reveal. |
+| pair, orrery, eclipse, fireflies | Pairs meet, orbits align, the moon covers the sun or the jar flashes in sync. |
+| gasket, snow, web, sound_flower | Plotted points, crystal branches, connecting strands or waves build a final figure. |
+| zipper, rain, beacon, tide, doors | Reveal a sunrise, clear the storm, locate the sail, reach the flag or find the exit. |
+| popcorn, wrap | Pop the last kernel or finish the final sheet of bubbles. |
+| false_spiral, moire, breath | Resolve the circles, align the gratings or finish the guided breathing cycles. |
+
+Scored contests reserve up to 1.25 seconds for the result. Some other templates resolve on a physical event, so the time varies. Timed reveals use normalized clip progress. The export always keeps the configured duration. A completed objective does not guarantee an interesting video. Inspect pacing and readability before publishing.

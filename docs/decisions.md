@@ -18,3 +18,7 @@ Keep the archives read-only. A reference is provenance metadata, never a path lo
 ## Contact-driven endings
 
 The A011 reference starts with one marble and ends with a shattered drum. A034 uses obstacle contact, a cooldown and a spatial saturation test. The previous Planetary Mill loaded a full pool at once and omitted that progression. Keep the studio's 100-body limit for local preview. Grow the discs with population to fill the available area. Preserve previous files with an additive Continuous default. New machine recipes opt in explicitly so other families can keep their respective objectives. Compare success and timing through preflight on the target renderer. Small floating-point differences between engines can change the collision sequence.
+
+## Outcomes across the catalog
+
+Use a finite default appropriate to the existing mechanic. Last place, a draw, survivors at the buzzer and partial escape counts can be valid contest results. Objectives that require all targets, such as a cleared brick field, can fail. Preserve explicit Continuous scenes and imports without a goal. Keep reveal answers, collision outcomes and event timing independent of painting. Some animations use timing, targeting assists or staged formations to produce a readable conclusion. See [ending rules](endings.md).
