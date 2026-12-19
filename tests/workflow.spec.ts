@@ -100,3 +100,89 @@ test("browse the collection and edit a reveal recipe", async ({ page }) => {
     rounds: 3,
   });
 });
+
+test("flag preview changes answers, narrows its pool and replays exported choices", async ({
+  page,
+}) => {
+  test.setTimeout(120000);
+  const base = process.env.STUDIO_URL || "http://127.0.0.1:8118";
+  await page.goto(base + "/#/templates");
+  await page.getByLabel("Search templates").fill("Flag Decoder");
+  await page.getByText("Customize", { exact: true }).click();
+  const order = page.locator(".answer-list");
+  await expect(order).toContainText("Vietnam · Seychelles");
+  const grid = page.getByRole("spinbutton", { name: "Grid size", exact: true });
+  const initialGrid = await grid.inputValue();
+  const seed = page.getByRole("spinbutton", { name: "Seed", exact: true });
+  await seed.fill("43");
+  await seed.press("Tab");
+  await expect(order).toContainText("Montenegro · Venezuela");
+  await expect(grid).not.toHaveValue(initialGrid);
+  await seed.fill("42");
+  await seed.press("Tab");
+  await expect(grid).toHaveValue(initialGrid);
+  await expect(order).toContainText("Vietnam · Seychelles");
+  await seed.fill("43");
+  await seed.press("Tab");
+  await expect(order).toContainText("Montenegro · Venezuela");
+  await page.locator(".country-picker summary").click();
+  const search = page.getByLabel("Find country");
+  await search.fill("Ireland");
+  await page.getByRole("checkbox", { name: "Ireland", exact: true }).check();
+  await search.fill("Germany");
+  const flag = page.waitForResponse(
+    (r) => r.url().endsWith("/flags/de.svg") && r.ok(),
+  );
+  await page.getByRole("checkbox", { name: "Germany", exact: true }).check();
+  const rounds = page.getByRole("spinbutton", { name: "Cycles", exact: true });
+  await rounds.fill("2");
+  await rounds.press("Tab");
+  await flag;
+  await expect(order).toContainText("Germany");
+  await expect(order).toContainText("Ireland");
+  await page.locator(".country-picker summary").click();
+  const scrub = page.locator(".track input");
+  await scrub.evaluate((el) => {
+    const field = el as HTMLInputElement;
+    Object.getOwnPropertyDescriptor(
+      HTMLInputElement.prototype,
+      "value",
+    )!.set!.call(field, "4.7");
+    field.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+  await page.screenshot({ path: "storage/flag-editor.png" });
+  const download = page.waitForEvent("download");
+  await page.getByTitle("Export JSON").click();
+  const file = await (await download).path();
+  const config = JSON.parse(readFileSync(file, "utf8"));
+  expect(config).toMatchObject({ countries: "ie,de", rounds: 2, seed: 43 });
+  await page.getByTitle("Undo").click();
+  await page.locator("input[type=file]").setInputFiles(file);
+  await expect(order).toContainText("Germany");
+  await expect(order).toContainText("Ireland");
+});
+
+test("batch choices are scoped to quiz templates", async ({ page }) => {
+  const base = process.env.STUDIO_URL || "http://127.0.0.1:8118";
+  await page.goto(base + "/#/batch");
+  await page.getByRole("checkbox", { name: "Flag Decoder" }).check();
+  await page.getByLabel("Duplicates").selectOption("Questions");
+  await page.getByLabel("Country codes").fill("IE, DE, JP, PK");
+  await page.getByLabel("Variations").fill("4");
+  const result = page.waitForResponse((r) =>
+    r.url().endsWith("/simulations/generate"),
+  );
+  await page.getByRole("button", { name: "Generate", exact: true }).click();
+  const response = await result;
+  expect(response.status()).toBe(200);
+  const configs = await response.json();
+  expect(configs[0].countries).toBe("");
+  expect(
+    [configs[1].question_order, configs[3].question_order]
+      .join(",")
+      .split(",")
+      .sort(),
+  ).toEqual(["de", "ie", "jp", "pk"]);
+  await expect(page.locator(".cards")).toContainText("Germany");
+  await page.screenshot({ path: "storage/flag-batch.png" });
+});

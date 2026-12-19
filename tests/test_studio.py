@@ -19,11 +19,16 @@ api = TestClient(app, base_url="http://testserver/api/v1/")
 
 
 def test_contract():
+    from backend.variation import remix
+
     assert json.loads((ROOT / "packages/contract.json").read_text()) == {
         "schema": Scene.model_json_schema(),
         "templates": registry(),
     }
     for t in registry():
+        defaults = t["defaults"]
+        varied = defaults | remix(43, t)
+        assert varied | remix(defaults["seed"], t) == defaults
         assert (
             api.get("templates/" + t["id"] + "/schema").json()["templateDefaults"]
             == t["defaults"]
@@ -97,3 +102,85 @@ def test_corrupt():
     f.write_bytes(b"bad")
     with pytest.raises(sp.CalledProcessError):
         inspect(f, Scene())
+
+
+def test_country_catalog_and_seed_decks():
+    from backend.variation import by_code, questions
+
+    rows = api.get("countries").json()
+    assert len(rows) == len(by_code) == 250
+    assert all(
+        (ROOT / "node_modules/flag-icons/flags/4x3" / (row["code"] + ".svg")).is_file()
+        for row in rows
+    )
+    assert api.get("flags/de.svg").headers["content-type"] == "image/svg+xml"
+    assert api.get("flags/zz.svg").status_code == 404
+    flag = next(t for t in registry() if t["id"] == "flag")["defaults"]
+    assert questions(flag) == ["vn", "sc"]
+    assert questions(flag | {"seed": 43}) == ["me", "ve"]
+    for bad in [
+        {"countries": "IE,YY"},
+        {"countries": "ie,IE"},
+        {"countries": "IE"},
+        {"question_order": "de,de"},
+        {"question_order": "de,xx"},
+        {"region": "Europe", "question_order": "de,jp"},
+    ]:
+        assert api.post("simulations/validate", json=flag | bad).status_code == 422
+
+
+def test_direct_allocation_across_an_entire_pool():
+    from backend.variation import by_code, questions
+
+    batch = {
+        "templates": ["flag"],
+        "count": 125,
+        "unique": "Questions",
+        "flags": {"distinct_flags": False},
+    }
+    result = api.post("simulations/generate", json=batch)
+    assert result.status_code == 200
+    rows = result.json()
+    assert rows == api.post("simulations/generate", json=batch).json()
+    assert len(rows) == 125
+    assert sorted(answer for c in rows for answer in questions(c)) == sorted(by_code)
+    r = api.post("simulations/generate", json=batch | {"count": 126})
+    assert r.status_code == 409 and r.json()["detail"]["remaining"] == 0
+    for name, size in [
+        ("fit", 12),
+        ("combination", 64),
+        ("mosaic", 12),
+        ("one_line", 8),
+    ]:
+        batch = {"templates": [name], "count": size // 2, "unique": "Questions"}
+        result = api.post("simulations/generate", json=batch)
+        assert len({v for c in result.json() for v in questions(c)}) == size
+
+
+def test_history_and_manual_controls():
+    from backend.variation import questions
+
+    params = {
+        "templates": ["flag"],
+        "unique": "Questions",
+        "flags": {"countries": "IE, DE, JP, PK"},
+        "count": 1,
+    }
+    a = api.post("simulations/generate", json=params).json()[0]
+    job = api.post("render/jobs", json=a).json()["id"]
+    try:
+        b = api.post(
+            "simulations/generate", json=params | {"avoid_history": True}
+        ).json()[0]
+        assert set(questions(a) + questions(b)) == {"ie", "de", "jp", "pk"}
+    finally:
+        assert api.post(f"render/jobs/{job}/cancel").is_success
+    assert api.post(
+        "simulations/generate", json=params | {"avoid_history": True}
+    ).json() == [a]
+    params = {"templates": ["propeller"], "count": 1, "seed": 43}
+    c = api.post("simulations/generate", json=params).json()[0]
+    assert (c["count"], c["arms"], c["bend"]) == (89, 3, 0.93)
+    params.update(ranges={"arms": [5, 5]}, overrides={"gravity": 405})
+    c = api.post("simulations/generate", json=params).json()[0]
+    assert (c["arms"], c["gravity"]) == (5, 405)

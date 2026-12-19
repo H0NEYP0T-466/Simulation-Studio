@@ -249,7 +249,7 @@ def generate(b: Batch):
             rng = random.Random(seed)
             data = {
                 **t["defaults"],
-                **(remix(seed, t["axes"]) if b.vary else {}),
+                **(remix(seed, t) if b.vary else {}),
                 "seed": seed,
                 "name": f"{t['name']} {seed}",
                 "palette": rng.choice(["Solar", "Aurora", "Sorbet", "Chrome"]),

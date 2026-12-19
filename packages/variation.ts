@@ -1,4 +1,4 @@
-import type { Scene } from "./core";
+import type { Scene, catalog } from "./core";
 import countries from "./countries.json";
 import decks from "./decks.json";
 export { countries, decks };
@@ -85,13 +85,16 @@ export function answers(c: Scene) {
 }
 export function remix(
   seed: number,
-  axes: (string | number)[][],
+  { axes, defaults }: (typeof catalog)[number],
 ): Partial<Scene> {
   let state = step(1 + (seed % 2147483646));
   const patch: Record<string, number> = {};
   for (const [key, lo, hi, scale] of axes) {
     state = step(state);
-    patch[key] = (+lo + (state % (+hi - +lo + 1))) / +scale;
+    patch[key] =
+      seed === defaults.seed
+        ? Number(defaults[key as keyof Scene])
+        : (+lo + (state % (+hi - +lo + 1))) / +scale;
   }
   return patch;
 }

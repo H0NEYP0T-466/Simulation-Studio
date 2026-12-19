@@ -57,7 +57,10 @@ export function Control({
   const change = (val: unknown) => {
     if (k === "seed" && typeof val === "number" && vary && val !== c.seed) {
       edit({
-        ...remix(val, catalog.find((t) => t.id === c.template)!.axes),
+        ...remix(
+          val,
+          catalog.find((t) => t.id === c.template)!,
+        ),
         seed: val,
       });
     } else edit({ [k]: val });

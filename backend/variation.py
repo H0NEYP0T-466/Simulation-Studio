@@ -109,7 +109,11 @@ def axes(key: str, params: dict[str, Any], fields: dict[str, Any]) -> list[list[
     return result
 
 
-def remix(seed: int, rules: list[list[Any]]) -> dict[str, Any]:
+def remix(seed: int, template: dict[str, Any]) -> dict[str, Any]:
+    rules = template["axes"]
+    defaults = template["defaults"]
+    if seed == defaults["seed"]:
+        return {key: defaults[key] for key, *_ in rules}
     state = step(1 + seed % 2147483646)
     changes = {}
     for key, lo, hi, scale in rules:
