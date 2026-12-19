@@ -47,3 +47,11 @@ Use `--no-distinct-flags` for all codes, `--region Europe` for a regional pool, 
 3. Strict allocation writes the explicit comma-separated keys into `question_order`. Imports validate membership, count and uniqueness. The editor clears that assignment on a seed, mode, filter or round-count change. API clients making similar changes should clear the field. Classic inputs use the previous scene behavior.
 4. Keep packages/variation.ts and backend/variation.py in sync. Run `make build test`. With the environment in .env loaded, run `python -m scripts.check_variations` to decode every flag in Chromium and compare short frame sequences for two seeds. The image sheet is written to storage/flags-review.jpg. Run browser and real render tests on a separate profile.
 5. The installed flag-icons version is pinned in package-lock.json. Keep the distribution in node_modules available to both server and worker. On a dependency update regenerate the index with `python -m scripts.flag_catalog`, inspect artwork and review aliases. Changing the pool order changes future draws, so preserve or version old catalogs before incompatible changes.
+
+## Start small and build to a burst
+
+Choose **Planetary Mill** from Templates. Under **Physics**, select **Fill & burst** if you opened an older file. Click **Check ending** to run the current scene without encoding a video. The result shows the simulated break time and split count. Try seed 42 with 96 marbles and ten seconds. Check each configuration before committing to a long render. Preflight in the batch generator lists unfinished scenes.
+
+The first marble splits when it hits a gear. Both descendants recharge before they can split again. **Marble capacity** caps the number in play. The collision radius grows from **Starting radius** as the population rises. The wall checks crowding throughout the arena before breaking. Very short clips or small pools can end with the wall intact. Increase the duration, restore the default capacity or try another seed. **Continuous** keeps the original loop.
+
+This goal is also available in S-Curve Splitter, Indexed Star, Scissor Storm, Twin Pistons, Stamping Bed, Cross Vice, Iris Lock and Wrecking Pendulum. These start with up to five marbles.

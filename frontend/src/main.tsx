@@ -7,7 +7,7 @@ import {
   useNavigate,
 } from "react-router-dom";
 import { QueryClientProvider } from "@tanstack/react-query";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Orbit,
   LayoutDashboard,
@@ -363,10 +363,13 @@ function Gallery({ compact = false }: { compact?: boolean } = {}) {
   );
 }
 function Batch() {
+  const revision = useRef(0);
   const [items, set] = useState<Scene[]>([]),
     [query, search] = useState(""),
     nav = useNavigate(),
-    [checked, check] = useState(0);
+    [checked, check] = useState(0),
+    [checking, setChecking] = useState(false),
+    [warnings, setWarnings] = useState<string[]>([]);
   const {
     register,
     handleSubmit,
@@ -405,10 +408,15 @@ function Batch() {
       />
       <form
         onChange={() => {
+          revision.current++;
           set([]);
           check(0);
+          setWarnings([]);
         }}
         onSubmit={handleSubmit(async (v) => {
+          revision.current++;
+          check(0);
+          setWarnings([]);
           const {
             min,
             max,
@@ -545,11 +553,32 @@ function Batch() {
               {items.reduce((n, c) => n + c.duration * c.fps, 0)} frames
             </h2>
             <button
+              disabled={checking}
               onClick={async () => {
-                let n = 0;
-                for (const c of items) {
-                  await api("simulations/preflight", c);
-                  check(++n);
+                setChecking(true);
+                const run = revision.current;
+                check(0);
+                setWarnings([]);
+                const problems: string[] = [];
+                try {
+                  for (let i = 0; i < items.length; i += 8) {
+                    const group = items.slice(i, i + 8);
+                    const reports = await api<{ warnings: string[] }[]>(
+                      "simulations/preflight-batch",
+                      group,
+                    );
+                    if (revision.current !== run) return;
+                    reports.forEach((report, j) => {
+                      if (report.warnings.length)
+                        problems.push(
+                          group[j].name + " · " + report.warnings.join(" · "),
+                        );
+                    });
+                    setWarnings([...problems]);
+                    check(i + group.length);
+                  }
+                } finally {
+                  setChecking(false);
                 }
               }}
             >
@@ -566,6 +595,14 @@ function Batch() {
               Queue batch
             </button>
           </div>
+          {!!warnings.length && (
+            <details open className="answer-list">
+              <summary>{warnings.length} scenes with warnings</summary>
+              {warnings.map((message) => (
+                <div key={message}>{message}</div>
+              ))}
+            </details>
+          )}
           <div className="cards">
             {items.slice(0, 10).map((c) => (
               <article key={c.seed}>

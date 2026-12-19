@@ -14,3 +14,7 @@ An absent variation field selects Classic so loading an existing project does no
 ## Archive-inspired catalog
 
 Keep the archives read-only. A reference is provenance metadata, never a path loaded by the browser or renderer. Select mechanics by an explicit factory in packages/collection/index.ts. Share movement, collision and drawing primitives across systems. Use bounded body pools for splitters and block destruction. Use analytic motion and seeded choices for visual puzzles, with the solution and reveal derived from simulation ticks. Both workers and browser consume the same scene. Keep the original recipe IDs and schema version with defaults for the new numeric fields. Paginate the gallery to bound the number of canvases.
+
+## Contact-driven endings
+
+The A011 reference starts with one marble and ends with a shattered drum. A034 uses obstacle contact, a cooldown and a spatial saturation test. The previous Planetary Mill loaded a full pool at once and omitted that progression. Keep the studio's 100-body limit for local preview. Grow the discs with population to fill the available area. Preserve previous files with an additive Continuous default. New machine recipes opt in explicitly so other families can keep their respective objectives. Compare success and timing through preflight on the target renderer. Small floating-point differences between engines can change the collision sequence.

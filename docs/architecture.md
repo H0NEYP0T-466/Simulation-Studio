@@ -29,3 +29,11 @@ A worker loads only the built JS bundle into a blank Chromium page with network 
 ## Collection systems
 
 backend/collection.py declares template metadata, reference IDs and defaults. The registry in backend/schema.py supplies both the API and generated TypeScript contract. World selects an installed system in packages/collection/index.ts. Each system can initialize a pool, advance per tick, emit cues and draw at any preview or export frame. Shared primitives live in system.ts. Challenges, puzzles and vignettes may paint their own elements and suppress the standard marble pass. Their duration-relative beats adapt to the length of the clip. The editor groups the template selector by category and caps gallery pages at twelve previews.
+
+## Machine goals
+
+Nine recipes select `goal: "Fill & burst"`. The Machine system delegates chamber state to packages/collection/chamber.ts. Planetary Mill starts with one active marble. Other chamber machines start with up to five. An approaching obstacle contact above the impact threshold can split one ready marble into two. The two discs inherit the next generation's color and receive diverging velocities. A seeded recharge period scales with the duration, expected doubling count and actual progress. Wall and marble contacts confine and redistribute the balls. They do not multiply them.
+
+The engine grows the collision radius as the chamber fills, estimates usable area from the obstacle shapes and separates disc pairs every tick. At capacity, it measures occupied samples on a 20-unit grid every six ticks. Samples inside obstacle capsules are excluded. At least 60% of free-area samples must be covered, each quadrant needs at least 14% of the covered samples, and at most 1% of the free-area samples can admit another full disc. Six consecutive passing samples release the wall. This is a geometric approximation. The final impact emits one burst cue. The 48 rim fragments and expanding wave use the time remaining in the clip. A failed fill leaves the wall in place and produces a preflight warning.
+
+The browser and worker synthesize a falling bass tone and metallic partials at the burst timestamp. Normal impact audio is rate limited. The burst takes precedence even when the last impact was under 40 ms earlier.

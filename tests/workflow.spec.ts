@@ -186,3 +186,55 @@ test("batch choices are scoped to quiz templates", async ({ page }) => {
   await expect(page.locator(".cards")).toContainText("Germany");
   await page.screenshot({ path: "storage/flag-batch.png" });
 });
+
+test("Planetary Mill previews an earned burst and reports unfinished scenes", async ({
+  page,
+}) => {
+  test.setTimeout(120000);
+  const base = process.env.STUDIO_URL || "http://127.0.0.1:8118";
+  await page.goto(base + "/#/templates");
+  await page.getByLabel("Search templates").fill("Planetary Mill");
+  await page.getByText("Customize", { exact: true }).click();
+  const goal = page.getByRole("combobox", { name: "Goal", exact: true });
+  await expect(goal).toHaveValue("Fill & burst");
+  const button = page.getByRole("button", { name: "Check ending" });
+  await button.click();
+  await expect(page.getByText(/Burst at .*95 splits/)).toBeVisible({
+    timeout: 30000,
+  });
+  await page.getByLabel("Seek").evaluate((el) => {
+    const slider = el as HTMLInputElement;
+    Object.getOwnPropertyDescriptor(
+      HTMLInputElement.prototype,
+      "value",
+    )!.set!.call(slider, "7.5");
+    slider.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+  await page.screenshot({ path: "storage/mill-editor.png" });
+  const duration = page.getByLabel("Duration", { exact: true });
+  await duration.fill("1");
+  await duration.press("Tab");
+  await button.click();
+  await expect(page.getByText(/Chamber did not burst/)).toBeVisible({
+    timeout: 30000,
+  });
+  await goal.selectOption("Continuous");
+  await expect(button).toHaveCount(0);
+});
+
+test("batch preflight warns about a clip too short to burst", async ({
+  page,
+}) => {
+  test.setTimeout(90000);
+  const base = process.env.STUDIO_URL || "http://127.0.0.1:8118";
+  await page.goto(base + "/#/batch");
+  await page.getByRole("checkbox", { name: "Orbit Break" }).uncheck();
+  await page.getByRole("checkbox", { name: "Planetary Mill" }).check();
+  await page.getByLabel("Variations").fill("1");
+  await page.getByLabel("Seconds").fill("1");
+  await page.getByRole("button", { name: "Generate", exact: true }).click();
+  await page.getByRole("button", { name: "Preflight 0/1" }).click();
+  await expect(
+    page.getByText(/Planetary Mill 42 .*Chamber did not burst/),
+  ).toBeVisible({ timeout: 30000 });
+});

@@ -43,3 +43,7 @@ To allocate all four flags to two scenes with no repeated answers, send this bod
 ```
 
 The `flags` object can also set `region`, `difficulty` and `distinct_flags`. It applies only to Flag Decoder. Duplicate modes are `Scenes` (default), `Questions` and `Off`. A 409 with `detail.code` of `question_pool_exhausted` or `no_unique_match` means generation could not fill the request. No partial list is returned. See [variation](variation.md) for filters, history and explicit answer orders. Use a template's complete defaults for new scenes. Direct validation of a partial scene without `variation` uses Classic.
+
+## Chamber goals
+
+Use the defaults from GET /templates/planetary and adjust seed or duration. Supported recipes list `goal` among their parameters. Values are `Fill & burst` and `Continuous`. Omitted values use Continuous for existing projects. In a chamber recipe, count is capacity and radius is the initial radius. A preflight report includes `chamber.active`, `chamber.splits`, `chamber.coverage` (sampled fraction) and `chamber.burstAt` (seconds or null). A completed job stores these under `report.simulation.chamber`. Check warnings before rendering a batch. A valid video may finish before the wall breaks.

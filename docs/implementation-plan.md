@@ -16,3 +16,7 @@ The first pass covers the 100 installed templates, including five finite questio
 ## Archive expansion
 
 The first collection adds 95 recipes and a browsable archive reference field. See [coverage and outstanding ideas](archive/README.md). Continue with per-cut motion and audio review, calibrated collision tuning, richer illustration libraries and additional representative full-duration exports. Do not infer exact coverage from the number of templates.
+
+## Observable endings
+
+Nine machine recipes now share a collision multiplier and pressure release. Validate both a reachable goal and a failed attempt. The remaining archive review should record starting state, trigger, progression and ending for each mechanic. Prioritize unfinished races, survival and granular overflow. Keep intentional loops available.

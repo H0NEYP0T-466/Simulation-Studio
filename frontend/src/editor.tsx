@@ -25,7 +25,12 @@ import {
 } from "lucide-react";
 import { Root as Label } from "@radix-ui/react-label";
 import { useNavigate } from "react-router-dom";
-import { World, catalog, type Scene } from "../../packages/core";
+import {
+  World,
+  catalog,
+  type Scene,
+  type preflight,
+} from "../../packages/core";
 import contract from "../../packages/contract.json";
 import { draw, colors } from "../../packages/draw";
 import { useStudio, api, json, save, client, notify } from "./state";
@@ -65,7 +70,12 @@ export function Control({
       });
     } else edit({ [k]: val });
   };
-  const title = p.description || k[0].toUpperCase() + k.slice(1);
+  const title =
+    c.goal === "Fill & burst" && k === "count"
+      ? "Marble capacity"
+      : c.goal === "Fill & burst" && k === "radius"
+        ? "Starting radius"
+        : p.description || k[0].toUpperCase() + k.slice(1);
   const numeric = typeof v === "number";
   const step = ["width", "height"].includes(k)
     ? 2
@@ -140,7 +150,11 @@ export function Still({ c }: { c: Scene }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const w = new World(c);
-    w.advance(Math.min(c.duration * 0.26, w.system ? 2.6 : 0.64));
+    w.advance(
+      c.goal === "Fill & burst"
+        ? Math.min(c.duration * 0.58, 6)
+        : Math.min(c.duration * 0.26, w.system ? 2.6 : 0.64),
+    );
     let alive = true;
     preload(c)
       .then(() => {
@@ -454,6 +468,49 @@ function FlagPool() {
     </>
   );
 }
+function EndingCheck({ c }: { c: Scene }) {
+  const [result, setResult] = useState<{ scene: Scene; message: string }>();
+  const [pending, setPending] = useState(false);
+  async function inspect() {
+    setPending(true);
+    try {
+      const { chamber, warnings } = await api<ReturnType<typeof preflight>>(
+        "simulations/preflight",
+        c,
+      );
+      if (!chamber)
+        throw Error("Rebuild and restart the renderer to check this goal.");
+      const { burstAt, splits } = chamber;
+      setResult({
+        scene: c,
+        message: [
+          burstAt === null
+            ? ""
+            : `Burst at ${burstAt.toFixed(2)}s · ${splits} splits`,
+          ...warnings,
+        ]
+          .filter(Boolean)
+          .join(" · "),
+      });
+    } catch (error) {
+      notify(String(error));
+    } finally {
+      setPending(false);
+    }
+  }
+  return (
+    <div className="answer-list">
+      <button onClick={inspect} disabled={pending}>
+        {pending ? "Simulating…" : "Check ending"}
+      </button>
+      <div aria-live="polite">
+        {result?.scene === c
+          ? result.message
+          : "Check when the chamber breaks before rendering."}
+      </div>
+    </div>
+  );
+}
 export function Editor() {
   const { c, edit, past, future, undo, dirty, open } = useStudio(),
     nav = useNavigate(),
@@ -570,7 +627,11 @@ export function Editor() {
                     </optgroup>
                   ))}
               </select>
-              <p>{t.description}</p>
+              <p>
+                {t.defaults.goal === "Fill & burst" && c.goal === "Continuous"
+                  ? "Continuous motion. Choose Fill & burst under Physics to add a collision-driven ending."
+                  : t.description}
+              </p>
               <h4>Layers</h4>
               <button onClick={() => edit({ hud: !c.hud })}>
                 {c.hud ? "●" : "○"} Score & timer
@@ -579,7 +640,9 @@ export function Editor() {
                 <>
                   <div className="row">
                     <i />
-                    {c.count} bodies
+                    {c.goal === "Fill & burst"
+                      ? "Up to " + c.count + " marbles"
+                      : c.count + " bodies"}
                   </div>
                   <button onClick={() => edit({ trails: !c.trails })}>
                     {c.trails ? "●" : "○"} Motion trails
@@ -687,6 +750,9 @@ export function Editor() {
                   {[...new Set(keys)].map((k) => (
                     <Control key={k} field={k} />
                   ))}
+                  {title === "Physics" && c.goal === "Fill & burst" && (
+                    <EndingCheck c={c} />
+                  )}
                 </div>
               </details>
             ))}
