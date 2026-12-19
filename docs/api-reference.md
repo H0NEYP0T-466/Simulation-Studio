@@ -5,6 +5,8 @@ Base URL http://127.0.0.1:8118/api/v1. Send JSON bodies directly. HTTP 200 is no
 | Method | Path | Input or result |
 |---|---|---|
 | GET | /health | Process status |
+| GET | /countries | Local codes, names, regions, starter membership and design groups |
+| GET | /flags/{code}.svg | Local artwork for a lowercase code, 404 for unknown codes |
 | GET | /templates, /templates/{id}, /templates/{id}/schema | Registry, recipe, JSON Schema plus templateDefaults |
 | GET, POST | /projects | List, create using a Scene |
 | GET, PATCH, DELETE | /projects/{id} | Read, replace with complete Scene, remove |
@@ -32,4 +34,12 @@ Example generation request body
 {"templates":["escape_circle","peg_race"],"count":10,"seed":40,"ranges":{"count":[8,24],"gravity":[200,500]},"exclude":[44],"overrides":{"duration":8,"fps":30}}
 ```
 
-Templates cycle in supplied order. The generator samples numeric ranges uniformly and chooses a seeded palette. Exclusions shorten the list. Overrides are applied last. Validate and preflight generated output before submission. Every worker repeats preflight. Warnings are advisory. To import a different seed into the UI use Import with a single complete JSON file. See AGENTS.md for the equivalent CLI workflow.
+Templates cycle in supplied order. Exclusions shorten the list. Seeded settings apply first, then numeric ranges, overrides and flag-specific fields. Use `vary: false` to skip the automatic numeric settings. The generator chooses a seeded palette in both cases. Validate and preflight generated output before submission. Every worker repeats preflight. Warnings are advisory.
+
+To allocate all four flags to two scenes with no repeated answers, send this body to POST /simulations/generate.
+
+```json
+{"templates":["flag"],"count":2,"seed":42,"unique":"Questions","avoid_history":false,"flags":{"countries":"IE,DE,PK,JP","rounds":2,"reveal":"Mixed"}}
+```
+
+The `flags` object can also set `region`, `difficulty` and `distinct_flags`. It applies only to Flag Decoder. Duplicate modes are `Scenes` (default), `Questions` and `Off`. A 409 with `detail.code` of `question_pool_exhausted` or `no_unique_match` means generation could not fill the request. No partial list is returned. See [variation](variation.md) for filters, history and explicit answer orders. Use a template's complete defaults for new scenes. Direct validation of a partial scene without `variation` uses Classic.

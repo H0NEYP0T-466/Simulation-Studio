@@ -4,6 +4,8 @@ Local physics video production in a browser. Edit a seeded scene, play or scrub 
 
 The gallery includes 100 templates. Filter by category or search the reference field for A101 studio or B305. See [archive coverage](docs/archive/README.md) for the inventory, method and open concepts.
 
+New templates open in **Dynamic** mode. Change the seed to draw new questions or vary motion and settings. For older projects, select **Variation → Dynamic** to opt in. See [creating a series without repeating answers](docs/variation.md) for the editor, CLI and batch controls.
+
 ## Start on Linux
 
 Use Node 22.12+ with npm, uv, Python 3.12, GNU Make, Bash, and FFmpeg with ffprobe, libx264, AAC, libvpx-vp9 and libopus. Chromium also requires its normal Linux shared libraries. The first installation needs network access or populated package caches. No system changes are made by Make.

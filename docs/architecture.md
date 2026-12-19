@@ -14,6 +14,12 @@ World advances at 240 steps per simulated second. Preview wall time controls the
 
 World dispatches lifecycle and impact notifications separately from rate-limited presentation cues. The browser plays short synthesized notes after user interaction. Offline, the worker schedules the same cue frequencies on a 48 kHz sample grid with decaying overtones, normalizes the mix, and muxes it separately. Live preview is approximate under load.
 
+## Seeded variation
+
+The registry publishes ordered parameter ranges with each recipe. The editor and Python generator derive numeric values from the seed using matching integer arithmetic. The resolved values travel with the scene. The simulation computes its answer sequence independently of physics using the scene seed, filters and shared JSON catalogs, or validates an explicit order supplied by the generator. See [variation](variation.md) for the allocation rules.
+
+Flag artwork is local. The API serves only indexed SVGs from the pinned flag-icons dependency. Playwright intercepts the private flag URL and fulfills it from the same directory. Other network requests remain blocked. The runtime waits for the selected assets to decode before rendering.
+
 ## Durable execution
 
 SQLAlchemy Core and Alembic manage SQLite WAL tables under storage/PROFILE. A filesystem lock serializes startup migrations. Jobs hold the full scene and double as content records after successful publication. Files and thumbnails live outside SQLite. Claims select the highest priority and oldest queued row in an atomic UPDATE RETURNING transaction. Progress writes compare worker, status and attempt. A supervisor checks children every half-second, kills cancelled or stalled process groups and drains on TERM. A lost lease is requeued after 90 seconds up to three claims. Ordinary failures wait for explicit retry. Recovery starts at frame zero.

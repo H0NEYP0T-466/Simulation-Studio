@@ -7,6 +7,10 @@ Read-only sample under ~/Obsidian/~Honeypot/{videos,videos2}/360. File counts in
 
 [Matter](https://brm.io/matter-js/docs/classes/Engine.html) offers JS body integration and constraints. [Rapier](https://rapier.rs/docs/user_guides/javascript/advanced_collision_detection/) offers rigid-body contacts and sensors via WASM. For analytic arcs with gaps and independent particles use custom 240 Hz integration with bounded speeds. Reconsider Rapier for stacking. [Pixi](https://pixijs.com/8.x/guides/components/application) supports accelerated presentation. Canvas paths simplify portable headless rendering. [Playwright evaluation](https://playwright.dev/python/docs/evaluating) transfers one serialized frame per request. JPEG lowers transport volume at a lossy intermediate cost.
 
+## Seed compatibility
+
+An absent variation field selects Classic so loading an existing project does not silently replace its quiz. New gallery and generator recipes explicitly select Dynamic. Keep answer selection independent of body counts and event consumption. A finite question pool can run out. Strict batches persist each assigned answer and report exhaustion instead of silently starting over. Group lookalike flags by default and offer the full catalog for geographic coverage. These editorial groups may change with the artwork. Keep the dataset pinned with the renderer.
+
 ## Archive-inspired catalog
 
 Keep the archives read-only. A reference is provenance metadata, never a path loaded by the browser or renderer. Select mechanics by an explicit factory in packages/collection/index.ts. Share movement, collision and drawing primitives across systems. Use bounded body pools for splitters and block destruction. Use analytic motion and seeded choices for visual puzzles, with the solution and reveal derived from simulation ticks. Both workers and browser consume the same scene. Keep the original recipe IDs and schema version with defaults for the new numeric fields. Paginate the gallery to bound the number of canvases.
