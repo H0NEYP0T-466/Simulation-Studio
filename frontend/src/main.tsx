@@ -26,6 +26,7 @@ import "@fontsource-variable/inter/index.css";
 import "./style.css";
 import { type Scene, catalog, parse } from "../../packages/core";
 import contract from "../../packages/contract.json";
+import review from "../../packages/review.json";
 import { Editor, Still } from "./editor";
 import { answers } from "../../packages/variation";
 import {
@@ -207,6 +208,9 @@ function matches(t: (typeof catalog)[number], search: string) {
       id <= Number(end),
   );
 }
+const reviewedCuts = new Map(
+  review.flatMap((row) => row.files.map((id) => [id, row] as const)),
+);
 function Gallery({ compact = false }: { compact?: boolean } = {}) {
   const [search, set] = useState(""),
     [category, group] = useState(""),
@@ -218,11 +222,13 @@ function Gallery({ compact = false }: { compact?: boolean } = {}) {
   const prefs = useRead<Prefs>("settings"),
     nav = useNavigate(),
     open = useStudio((s) => s.open);
+  const cutId = search.trim().toUpperCase();
+  const cut = reviewedCuts.get(cutId);
   const filtered = catalog.filter(
     (t) =>
       (!category || category === t.category) &&
       (!only || fav.includes(t.id)) &&
-      matches(t, search),
+      (cut ? t.id === cut.template : matches(t, search)),
   );
   const pageSize = compact ? 5 : 12;
   const pages = Math.max(1, Math.ceil(filtered.length / pageSize));
@@ -242,7 +248,7 @@ function Gallery({ compact = false }: { compact?: boolean } = {}) {
             <input
               aria-label="Search templates"
               className="grow"
-              placeholder="Search names, mechanics or archive IDs"
+              placeholder="Search names, mechanics or a cut such as A004-1"
               type="search"
               value={search}
               onChange={(e) => {
@@ -276,7 +282,7 @@ function Gallery({ compact = false }: { compact?: boolean } = {}) {
           </div>
           <div className="row mt-4">
             <small className="grow" aria-live="polite">
-              {filtered.length} results
+              {filtered.length} {filtered.length === 1 ? "result" : "results"}
             </small>
             {pages > 1 && (
               <>
@@ -295,6 +301,11 @@ function Gallery({ compact = false }: { compact?: boolean } = {}) {
               </>
             )}
           </div>
+          {cut && (
+            <p aria-live="polite">
+              <b>{cutId}</b> · {cut.observation}
+            </p>
+          )}
           {!filtered.length && (
             <div className="list">
               No matching templates.{" "}
@@ -306,6 +317,11 @@ function Gallery({ compact = false }: { compact?: boolean } = {}) {
       <div className="cards gallery">
         {filtered
           .slice(current * pageSize, (current + 1) * pageSize)
+          .map((t) =>
+            cut
+              ? { ...t, defaults: parse({ ...t.defaults, ...cut.settings }) }
+              : t,
+          )
           .map((t) => (
             <article key={t.id}>
               <Still c={t.defaults} />
@@ -323,6 +339,27 @@ function Gallery({ compact = false }: { compact?: boolean } = {}) {
                       {t.defaults.duration}s · All ratios
                     </p>
                     {t.reference && <small>Archive · {t.reference}</small>}
+                    {review.some((r) => r.template === t.id) && (
+                      <div className="row flex-wrap mt-2">
+                        {review
+                          .filter((r) => r.template === t.id)
+                          .flatMap((r) =>
+                            r.files.map((id) => (
+                              <button
+                                key={id}
+                                title={r.observation}
+                                aria-pressed={id === cutId}
+                                onClick={() => {
+                                  set(id === cutId ? t.id : id);
+                                  turn(0);
+                                }}
+                              >
+                                {id}
+                              </button>
+                            )),
+                          )}
+                      </div>
+                    )}
                   </>
                 )}
                 <div className="row">
