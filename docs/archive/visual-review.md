@@ -5,10 +5,10 @@ A denotes videos/360 and B denotes videos2/360 in the local archive. The three d
 The manually written [cut ledger](../../packages/review.json) records observations and recipes. Treat the older gallery references as discovery hints only. Only add a cut after looking at its footage. Multiple cuts may share one row when the observed rule is the same. A row documents an adaptation of visible behavior. Hidden rules cannot always be determined from pixels. Keep mechanics, seed-dependent settings and outcome checks separate. Never infer coverage from filenames, scripts, notes, or thumbnail similarity.
 
 * A001–005 and B001–005 were examined as reduced chronological frame tiles plus larger samples.
-* A006–035 and B006–035 were inspected via full-duration chronological strips at three frames per second, with larger samples for ambiguous details. These are visual samples. Audio and individual intervening frames still need verification. The scripts used to decode frames do not classify scenes.
+* A006–040 and B006–040 were inspected via full-duration chronological strips at three frames per second, with larger samples for ambiguous details. These are visual samples. Audio and individual intervening frames still need verification. The scripts used to decode frames do not classify scenes.
 * Each cut has its own ID. The second B cuts show similar action in a smaller viewport. The recipes focus on gameplay and omit alternate framing. Body counts, simulation duration, palettes, and trails are adapted. For instance the archive sifter reaches 440, while Studio's bounded chamber uses up to 100 growing marbles. The B006 adaptation vents both ways. The B009 blade motion is an interpretation of the intersection.
 
-Through A035 and B035 the suffix -1 identifies final.mp4 and -2 identifies instagram.mp4. The first 70 folders contain 105 cuts. These map to 58 Studio templates with distinct presets for changes like the number of tips or the direction of the jaws. Assumptions include treating the lines in B012 as a visual field and modeling the three wall linkages in B015–017 with the same reciprocating motion. A020 uses the compact spiral with a floor finish. Marbles in A017 hit narrow bare arms. The hub effects and individual trajectories differ from the source.
+Through A035 and B035 the suffix -1 identifies final.mp4 and -2 identifies instagram.mp4. The first 80 folders contain 130 cuts. These map to 85 recipes across 72 Studio templates with distinct presets for changes like the number of tips or the direction of the jaws. Assumptions include treating the lines in B012 as a visual field and modeling the three wall linkages in B015–017 with the same reciprocating motion. A020 uses the compact spiral with a floor finish. Marbles in A017 hit narrow bare arms. The hub effects and individual trajectories differ from the source.
 
 In Templates search for an exact cut ID, or select one of the cut buttons on a card. The observation describes the reference. The thumbnail, JSON download and Customize use the selected preset. The normal editor seed remix can change any unlocked numeric setting. For variants that retain the key settings use `produce --reference`.
 
@@ -23,3 +23,21 @@ The default output parent is storage/productions. Change it with `--output DIR`.
 The counters in B031 and B032 show +3 per exit and +5 per dual exit. The second recipe requires the same body to pass both openings. A one-way first slot and a counter-moving outer lane help bodies reach the second opening. B033 steps through half a port interval and reloads after awarding three. B034 shows +3 near 49° and +2 near 36°. Studio interpolates the observed rule by rounding the full width divided by 17°, with at least one child. The precise original thresholds remain unknown. New bodies stop at the scene capacity, including on a partially filled last award. B035 responds to crossing a moving line, with a recharge time between divisions. Peg rebounds cannot award children.
 
 A031 uses the existing counter-rotor with shorter inner arms. A032 and A033 set the bend and arm count of the propeller. A034 uses the three-planet recipe. A035 uses overlapping chords for the solid oval. Nearby marbles are retained by the oval when the outer boundary breaks. This is an interpretation of the group visible in the final frames.
+
+### Mixed folders 036–040
+
+Each of the five A folders has three cuts. The first shows a machine. The other two show a different activity with two framings. Each B folder has two cuts of the corresponding drum. All 25 were sampled separately. Use the complete ID to select a concept.
+
+| Folder | First A cut | Other A cuts | Both B cuts |
+| --- | --- | --- | --- |
+| 036 | Four-arm indexed wheel | Lightning bolt bricks | Spring launch through roof, +8 |
+| 037 | Hexagonal rotor and core | One ball, twelve gaps | Separate +1, +2 and +5 gates |
+| 038 | Single hook | Competitive ring demolition | Segmented spiral and +3 slots |
+| 039 | Rounded vanes | Star bricks | Dual outlet rocker, +3 |
+| 040 | Crank and rocker | Paddle and 16 stars | Bottom trapdoors, +6 |
+
+Studio's versions are interpretations. The four-arm preset uses an open hub and the shared chamber burst, including release of the full crowd. The hexagonal rotor inserts every third new marble at the core. The spiral uses offset segmented circular tracks. The roof and spring contact, drum bearings, hinges and petal contours are simplified. Aperture reload and the body cap can limit awards. Solo shell runs use steering toward the moving opening. Brick scenes use the existing late homing assist. Star Catch plans arrival spacing and a tracking paddle can still miss. Audio uses Studio cues.
+
+### Review local exports
+
+Run `./simstudio templates review-page --json` after `produce --reference`. Open the returned local HTML file in a browser that can play H.264. No API is needed for playback. The page takes the latest available passing export for each ledger row, ordered by manifest modification time. The two activities in A036 appear separately. It excludes failed, missing and template-only outputs. It links the scene and QA sidecars, lists skipped manifests, and preserves other files. A page can include earlier runtime versions. Use `--output DIR` for a separate production root.

@@ -386,6 +386,19 @@ export class Machine extends System {
       this.contain(b, radius);
       return;
     }
+    if (this.finite && multi && this.c.count === 1) {
+      // A guided solo run targets a moving gap. The actual angle and
+      // radial passage still decide whether the next ring breaks.
+      const due = (this.c.duration * (i + 1) * 0.7) / this.c.rings;
+      if (this.t > due - 0.16) {
+        const ahead = angle + (i % 2 ? -1 : 1) * this.c.speed * 0.045;
+        const reach = radius + 25;
+        b.vx +=
+          (min(940, max(-940, (reach * cos(ahead) - b.x) * 14)) - b.vx) * 0.17;
+        b.vy +=
+          (min(940, max(-940, (reach * sin(ahead) - b.y) * 14)) - b.vy) * 0.17;
+      }
+    }
     if (hypot(b.x, b.y) < radius - this.c.radius) return;
     if (
       cos((atan2(b.y, b.x) - angle) * amount) >

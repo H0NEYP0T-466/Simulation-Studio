@@ -81,7 +81,7 @@ class Scene(Strict):
     arms: int = Field(4, ge=2, le=12, description="Arms / repeats")
     rounds: int = Field(4, ge=1, le=18, description="Cycles")
     stroke: int = Field(175, ge=50, le=212, description="Travel")
-    rings: int = Field(5, ge=2, le=9, description="Layers")
+    rings: int = Field(5, ge=2, le=12, description="Layers")
     bend: float = Field(0.8, ge=0, le=1.7, description="Curvature")
     cooldown: float = Field(0.4, ge=0.1, le=1.5, description="Recharge time")
     version: Literal["1.0"] = "1.0"

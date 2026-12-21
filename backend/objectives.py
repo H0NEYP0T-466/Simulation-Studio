@@ -1,6 +1,10 @@
 """Viewer prompts for finite scenes. Keep answers out of these strings."""
 
 objectives = {
+    "bolt_break": "One new marble for each broken brick up to capacity",
+    "star_break": "Clear the star to trigger a supernova",
+    "tile_rivals": "Which side can claim more bricks?",
+    "star_catch": "Can the paddle catch every falling star?",
     "escape_circle": "How many can escape before the ring seals?",
     "peg_race": "Which marble crosses the stripe first?",
     "pendulum": "Watch the pendulums fall into sync",

@@ -1,3 +1,4 @@
+import { Collector } from "./collector";
 import { Vignette } from "./vignettes";
 import { Puzzle } from "./puzzles";
 import type { World } from "../core";
@@ -40,6 +41,8 @@ export function createSystem(w: World): Simulation | undefined {
     case "eclipse":
     case "snow":
       return new Puzzle(w);
+    case "star_catch":
+      return new Collector(w);
     case "elbow_wheel":
     case "springboard":
     case "shutter_mill":
@@ -57,6 +60,15 @@ export function createSystem(w: World): Simulation | undefined {
     case "chute_stamp":
     case "staged_jaws":
     case "spine_press":
+    case "sickle":
+    case "apex_spring":
+    case "tiered_drum":
+    case "spiral_drum":
+    case "rocker_drum":
+    case "trapdoor_drum":
+    case "polygon_lock":
+    case "petal_drive":
+    case "four_bar":
     case "oval_cam":
     case "laser_drum":
     case "aperture_swarm":
@@ -119,6 +131,9 @@ export function createSystem(w: World): Simulation | undefined {
     case "hourglass":
     case "multiplier":
       return new Course(w);
+    case "bolt_break":
+    case "star_break":
+    case "tile_rivals":
     case "brick":
     case "heart":
     case "diamond":

@@ -208,7 +208,7 @@ def test_machine_goals():
 def test_finite_defaults_and_legacy_validation():
     recipes = api.get("templates").json()
     finite = [t for t in recipes if t["defaults"]["goal"] == "Finish"]
-    assert len(finite) == 91
+    assert len(finite) == 95
     assert all("goal" in t["parameters"] and t["objective"] for t in finite)
     for scene in (
         {"template": "planetary", "goal": "Finish"},
@@ -259,3 +259,44 @@ def test_produce_blocks_unsuccessful_preflight(monkeypatch):
         cli.checked_scenes(
             [next(t["defaults"] for t in registry() if t["id"] == "pulse_die")]
         )
+
+
+def test_review_page_keeps_distinct_cuts_and_filters_failed_jobs(tmp_path):
+    from scripts.review_page import build
+
+    rows = json.loads((ROOT / "packages/review.json").read_text())
+    batch = tmp_path / ("produce-" + "a" * 64)
+    batch.mkdir()
+    scenes = []
+    jobs = []
+    for i, name in enumerate(["geneva", "bolt_break", "geneva"]):
+        scene = {"template": name, "seed": i, "name": f"<unsafe>{i}"}
+        scenes.append(scene)
+        job = str(i) * 32
+        jobs.append(job)
+        (batch / (job + ".json")).write_text(json.dumps(scene))
+        (batch / (job + ".mp4")).write_bytes(b"test media")
+        (batch / (job + ".qa.json")).write_text(json.dumps({"passed": i != 2}))
+    (batch / "manifest.json").write_text(
+        json.dumps(
+            {
+                "ids": jobs,
+                "scenes": scenes,
+                "references": ["A036-1", "A036-2"],
+                "preflight": [
+                    {"chamber": {"burstAt": 7}},
+                    {"result": {"label": "FULL CHARGE"}},
+                    {},
+                ],
+            }
+        )
+    )
+    assert build(tmp_path, rows)["clips"] == 2
+    html = (tmp_path / "review.html").read_text()
+    assert "A036-1" in html and "A036-2" in html
+    assert "<unsafe>" not in html and "&lt;unsafe&gt;1" in html
+    assert "FULL CHARGE" in html and "Burst at 7.00s" in html
+    assert jobs[2] not in html
+    (tmp_path / "review.html").write_text("other page")
+    with pytest.raises(ValueError, match="already in use"):
+        build(tmp_path, rows)

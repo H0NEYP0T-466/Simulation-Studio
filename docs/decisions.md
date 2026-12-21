@@ -26,3 +26,7 @@ Use a finite default appropriate to the existing mechanic. Last place, a draw, s
 ## Archive recipe selection
 
 Preserve separate cut IDs and record observations by hand. Use presets when a parameter expresses the observed difference, as with straight and bent propellers. Introduce a drive when the moving surface, contact rule or release requires new physics. Only expose explicit reviewed mappings via the CLI. Require clean preflight and passed encode QA for unattended production.
+
+## Multiple concepts in one directory
+
+Select a preset by complete file ID. Group files only after visually confirming their shared rule. A036–040 have separate machine and challenge cuts. A template can have several reviewed recipes. The local review page takes one passing export per recipe and reads older manifests with a cyclic list of inputs. Current manifests record one reference for each submitted scene. A shared preflight check should report a timeout against a particular template as the catalog grows.

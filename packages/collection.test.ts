@@ -13,6 +13,8 @@ test.each(catalog.filter((t) => t.reference))(
   (t) => {
     const c = parse(t.defaults);
     expect(new World(c).system?.kind).toBe(c.template);
+    if (c.goal === "Fill & burst")
+      expect(new World(c).system).toBeInstanceOf(Machine);
     expect(preflight(c).steps, c.template).toBe(c.duration * 240);
   },
   15000,
@@ -128,10 +130,13 @@ test("pool capacity alone cannot break an empty chamber", () => {
   expect(short.warnings.join()).toContain("did not burst");
 });
 
-test("each machine saturates, breaks once and resolves its load", () => {
-  const templates = catalog.filter((t) => t.defaults.goal === "Fill & burst");
-  expect(templates).toHaveLength(61);
-  for (const t of templates) {
+const chambers = catalog.filter((t) => t.defaults.goal === "Fill & burst");
+test("all chamber templates are registered", () => {
+  expect(chambers).toHaveLength(70);
+});
+test.each(chambers)(
+  "$id saturates, breaks once and resolves its load",
+  (t) => {
     const events: string[] = [];
     const w = new World(t.defaults, (e) => events.push(e.kind));
     const m = w.system as Machine;
@@ -151,8 +156,9 @@ test("each machine saturates, breaks once and resolves its load", () => {
     if (t.id === "pulse_die")
       expect(m.balls.every((b) => Math.hypot(b.x, b.y) <= m.wall)).toBe(true);
     else expect(m.balls.some((b) => Math.hypot(b.x, b.y) > m.wall)).toBe(true);
-  }
-}, 60000);
+  },
+  15000,
+);
 
 test("old mill configs retain continuous mode and chamber events replay", () => {
   const old = parse({
@@ -366,4 +372,47 @@ test("rim impacts alone do not split laser marbles", () => {
   w.step();
   expect(m.active).toBe(6);
   expect(w.score).toBe(1);
+});
+
+test("a closed trapdoor holds a marble while an open bottom door pays six", () => {
+  const w = new World(scene("trapdoor_drum")),
+    m = w.system as Machine,
+    gate = m.gates!;
+  const door = gate.rings[0],
+    b = m.balls[0];
+  door.angle = 0;
+  Object.assign(b, { x: door.radius + 1, y: 0 });
+  gate.contain(b);
+  expect(w.score).toBe(0);
+  Object.assign(b, { x: 0, y: door.radius + 1 });
+  gate.contain(b);
+  expect(w.score).toBe(6);
+  expect(gate.exits).toBe(1);
+});
+test("successive geared transfers pay one, two and five", () => {
+  const w = new World(scene("tiered_drum")),
+    m = w.system as Machine,
+    gate = m.gates!;
+  const b = m.balls[0];
+  for (const [i, { angle, radius }] of gate.rings.entries()) {
+    gate.reopen = 0;
+    b.x = (radius + 1) * Math.cos(angle);
+    b.y = (radius + 1) * Math.sin(angle);
+    gate.contain(b);
+    expect(w.score).toBe([1, 3, 8][i]);
+    expect(gate.exits).toBe(+(i === 2));
+  }
+  expect(gate.counts).toEqual([1, 1, 1]);
+});
+test("the crank rocker maintains both connecting rod lengths", () => {
+  const w = new World(scene("four_bar")),
+    m = w.system as Machine;
+  for (const t of [0.1, 0.38, 0.9, 1.45, 2]) {
+    w.advance(t);
+    const [, rocker, rod] = m.bars;
+    expect(Math.hypot(rocker.x - rocker.u, rocker.y - rocker.v)).toBeCloseTo(
+      158,
+    );
+    expect(Math.hypot(rod.x - rocker.u, rod.y - rocker.v)).toBeCloseTo(158);
+  }
 });

@@ -141,6 +141,14 @@ def review(search: str = ""):
     )
 
 
+@templates.command("review-page")
+def review_page(output: Path = Path("storage/productions")):
+    """Build an offline comparison page for local reviewed-reference exports."""
+    from scripts.review_page import build
+
+    emit(build(output, reviewed()))
+
+
 def checked_scenes(rows: list[dict]) -> list[dict]:
     reports: list[dict] = []
     # Bound wall time per HTTP call as well as respecting the server's work budget.
@@ -274,7 +282,9 @@ def produce(
             {
                 "runtime": bundle,
                 "ids": ids,
-                "references": refs,
+                "references": [refs[i % len(refs)] for i in range(count)]
+                if refs
+                else [],
                 "scenes": rows,
                 "preflight": reports,
             },

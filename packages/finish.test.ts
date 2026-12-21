@@ -16,7 +16,7 @@ function run(id: string) {
 
 test("every finite default resolves once before the last encoded frame without paint", () => {
   const finite = catalog.filter((t) => t.defaults.goal === "Finish");
-  expect(finite.length).toBe(91);
+  expect(finite.length).toBe(95);
   for (const t of finite) {
     const w = new World(parse(t.defaults));
     expect(w.result, t.id).toBeUndefined();
@@ -110,4 +110,24 @@ test("fast hammer crossings register even between ticks and the last catch is vi
     expect(report.result?.success, id).toBe(true);
     expect(report.warnings, id).toEqual([]);
   }
+});
+
+test("both competing colors score only their own broken tiles", () => {
+  const w = run("tile_rivals"),
+    m = w.system as Demolition;
+  const [left, right] = m.teams;
+  expect(left + right).toBe(m.initial);
+  expect(w.score).toBe(m.initial);
+  expect(w.winner).toBe(left === right ? undefined : left > right ? 0 : 1);
+  expect(m.active).toBe(Math.min(m.initial + 2, w.c.count));
+});
+test("a paddle can miss and a single guided marble must still clear all twelve gaps", () => {
+  const slow = new World({ ...scene("star_catch"), stroke: 50, speed: 0.3 });
+  slow.advance(10);
+  expect(slow.score).toBeLessThan(slow.c.count);
+  expect(slow.result?.success).toBe(false);
+  const w = new World({ ...scene("nested_escape"), rings: 12, count: 1 });
+  w.advance(10);
+  expect(w.score).toBe(12);
+  expect(w.result?.success).toBe(true);
 });

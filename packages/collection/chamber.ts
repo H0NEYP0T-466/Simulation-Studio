@@ -73,6 +73,10 @@ export class Chamber {
         b.x = (b.id - (m.active - 1) * 0.5) * 46;
       }
       if (m.gates) b.y = -82;
+      if (m.gates?.rings.length === 3) {
+        b.x *= 0.45;
+        b.y = -26;
+      }
       b.vx = 115 * (w.rng() - 0.5);
       b.vy = 350 + 85 * w.rng();
     }
@@ -128,6 +132,8 @@ export class Chamber {
       "rocker_jaw",
       "cam_drop",
       "oval_cam",
+      "sickle",
+      "four_bar",
     ].includes(m.kind)
       ? 0.68
       : m.kind === "planetary"
@@ -147,6 +153,11 @@ export class Chamber {
     other.vy = vy + nx * spread;
     b.vx = vx + ny * spread;
     b.vy = vy - nx * spread;
+    if (m.kind === "polygon_lock" && m.active % 3 === 0) {
+      const angle = w.rng() * T;
+      other.x = 78 * cos(angle);
+      other.y = 78 * sin(angle);
+    }
     w.dispatch("spawn", other.id);
     this.lastHit = t;
     const previous = w.events.length;
@@ -460,7 +471,7 @@ export class Chamber {
       }
       return;
     }
-    if (m.kind === "orbit_well" || m.gates) {
+    if (m.kind === "orbit_well" || (m.gates && !m.gates.collector)) {
       for (const b of m.balls) {
         b.size = this.radius * max(0.36, 1 - 2 * phase);
         b.x += delta * b.vx * 1.5;
@@ -489,6 +500,11 @@ export class Chamber {
         "diagonal_vice",
         "spine_press",
         "laser_drum",
+        "tiered_drum",
+        "rocker_drum",
+        "trapdoor_drum",
+        "apex_spring",
+        "spiral_drum",
       ].includes(m.kind)
     ) {
       this.radius = max(m.c.radius, this.radius * (1 - 2 * delta));

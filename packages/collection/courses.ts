@@ -314,6 +314,10 @@ type Brick = {
   tone: number;
 };
 export class Demolition extends System {
+  teams = [0, 0];
+  get falling() {
+    return ["bolt_break", "star_break", "tile_rivals"].includes(this.kind);
+  }
   blocks: Brick[] = [];
   shape: Brick[] = [];
   active = 1;
@@ -343,6 +347,20 @@ export class Demolition extends System {
         for (let j = 0; j < n; j++) {
           const x = ((i + 0.5 - n / 2) * 2) / n,
             y = ((j + 0.5 - n / 2) * 2) / n;
+          if (
+            k === "bolt_break" &&
+            (y < 0
+              ? x < -0.62 - 0.6 * y || x > 0.1 - 0.58 * y
+              : x < 0.05 - 0.68 * y || x > 0.7 - 1.22 * y)
+          )
+            continue;
+          if (k === "star_break") {
+            const t = ((Math.atan2(x, -y) + T * 2.1) % (T / 5)) - T / 10;
+            const d = hypot(x, y);
+            if (d * (cos(t) + 1.98 * abs(sin(t))) > 0.99) continue;
+          }
+          if (k === "tile_rivals" && (hypot(x, y) > 0.99 || hypot(x, y) < 0.4))
+            continue;
           if (k === "heart" && (x * x + y * y - 0.64) ** 3 + x * x * y ** 3 > 0)
             continue;
           if (k === "diamond" && abs(x) + abs(y) > 0.99) continue;
@@ -351,19 +369,30 @@ export class Demolition extends System {
             x: 263 * x,
             y: 200 * y - 78,
             hp: k === "diamond" ? 2 : 1,
-            tone: 300 - (j * 215) / n,
+            tone:
+              k === "bolt_break"
+                ? 58 - (52 * j) / n
+                : k === "star_break"
+                  ? 185 + (151 * j) / n
+                  : 300 - (j * 215) / n,
           });
         }
-    this.active = 1;
+    this.teams = [0, 0];
+    this.active = k === "tile_rivals" ? min(2, this.c.count) : 1;
     this.shape = this.blocks.slice();
     this.initial = this.blocks.length;
     for (const b of this.balls) {
-      b.hidden = b.id > 0;
+      b.hidden = b.id >= this.active;
       b.trail = [];
       b.x = 0;
       b.y = k === "brick_orbit" ? 0 : 236;
       b.vx = 145 + this.w.rng() * 120;
       b.vy = -330;
+      if (k === "tile_rivals") {
+        b.tint = b.id % 2;
+        b.x = b.id % 2 ? 275 : -275;
+        b.vx *= b.id % 2 ? -1 : 1;
+      }
     }
   }
   step() {
@@ -372,13 +401,36 @@ export class Demolition extends System {
     for (const b of this.balls) {
       if (b.hidden) continue;
       if (this.w.result) {
+        if (this.falling) {
+          b.vy += dt * 1050;
+          b.x += dt * b.vx;
+          b.y += dt * b.vy;
+          if (Math.abs(b.x) > 320) {
+            b.x = Math.sign(b.x) * 320;
+            b.vx *= -0.8;
+          }
+          if (b.y > 415) {
+            b.y = 415;
+            b.vy = -Math.abs(b.vy) * 0.3;
+            b.vx *= 0.93;
+          }
+          if (b.y < -420) {
+            b.y = -420;
+            b.vy = Math.abs(b.vy);
+          }
+          continue;
+        }
         const target = this.shape[floor((b.id * this.initial) / this.active)];
         const pulse = 1 + 0.05 * sin((this.t - this.w.result.at) * 5);
         b.x += (target.x * pulse - b.x) * 0.034;
         b.y += (target.y * pulse - b.y) * 0.034;
         continue;
       }
-      if (this.finite && this.progress > 0.52 && this.blocks.length) {
+      if (
+        this.finite &&
+        this.progress > (this.falling ? 0.63 : 0.52) &&
+        this.blocks.length
+      ) {
         // Distribute the homing volley over the remaining targets.
         const tile = this.blocks[b.id % this.blocks.length];
         const dx = tile.x - b.x,
@@ -389,10 +441,12 @@ export class Demolition extends System {
         b.vy += ((385 * dy) / d - b.vy) * steering;
       }
       const pace =
-        this.finite && this.kind !== "diamond"
-          ? (this.kind === "heart" ? 0.36 : 0.56) +
-            min(0.8, max(0, this.progress - 0.45) * 2)
-          : 1;
+        this.falling && this.finite
+          ? ((0.22 + max(0, this.progress - 0.47) * 2.4) * 10) / this.c.duration
+          : this.finite && this.kind !== "diamond"
+            ? (this.kind === "heart" ? 0.36 : 0.56) +
+              min(0.8, max(0, this.progress - 0.45) * 2)
+            : 1;
       b.x += dt * this.c.speed * b.vx * pace;
       b.y += dt * this.c.speed * b.vy * pace;
       if (radial ? this.contain(b) : this.box(b)) this.cue(b);
@@ -405,12 +459,18 @@ export class Demolition extends System {
         this.bounce(b, x / d, y / d, 0, 1);
         if (this.finite && this.t - (tile.lastHit ?? -1) < 0.06) continue;
         tile.lastHit = this.t;
+        if (this.falling && this.t < (b.ready ?? 0)) break;
         if (--tile.hp === 0) {
           this.blocks.splice(i, 1);
+          if (this.kind === "tile_rivals") this.teams[b.tint ?? 0]++;
           this.cue(b, i % 14, true);
+          if (this.falling && this.finite)
+            b.ready = this.t + this.c.duration * 0.024;
           if (this.active < this.c.count) {
             const child = this.balls[this.active++];
             child.hidden = false;
+            if (this.kind === "tile_rivals") child.tint = b.tint;
+            if (this.falling && this.finite) child.ready = b.ready;
             child.x = tile.x;
             child.y = tile.y;
             this.launch(child, 380);
@@ -423,14 +483,39 @@ export class Demolition extends System {
       b.vy *= 385 / d;
     }
     this.label = this.blocks.length + " / " + this.initial + " LEFT";
+    const [left, right] = this.teams;
+    if (this.kind === "tile_rivals")
+      this.label =
+        left + " VS " + right + "   •   " + this.blocks.length + " LEFT";
     if (!this.blocks.length) {
       if (!this.finite) this.reset();
       else if (!this.w.result) {
-        this.w.finish(this.initial + " BLOCKS CLEARED");
+        if (this.kind === "tile_rivals") {
+          if (left !== right) this.w.winner = left > right ? 0 : 1;
+          this.w.finish(
+            (left === right
+              ? "DRAW"
+              : left > right
+                ? "TEAM A WINS"
+                : "TEAM B WINS") +
+              "  " +
+              left +
+              " • " +
+              right,
+          );
+        } else
+          this.w.finish(
+            this.kind === "star_break"
+              ? "SUPERNOVA"
+              : this.kind === "bolt_break"
+                ? "FULL CHARGE"
+                : this.initial + " BLOCKS CLEARED",
+          );
       }
     }
   }
   paint(g: Pen) {
+    if (this.falling && this.w.result) return;
     const radial = this.kind === "brick_orbit";
     if (radial) ring(g, 0, 0, 306, "#bac7ef99");
     else {
@@ -446,7 +531,7 @@ export class Demolition extends System {
       }
     }
     for (const b of this.blocks) {
-      const col = hue(b.tone),
+      const col = this.kind === "tile_rivals" ? "#bbc5dc" : hue(b.tone),
         x = 250 / this.c.tiles,
         y = 185 / this.c.tiles;
       if (radial) disk(g, b.x, b.y, 10, col);

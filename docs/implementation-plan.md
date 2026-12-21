@@ -24,3 +24,5 @@ All 100 templates now have [documented ending rules](endings.md). Nine machines 
 ## Second visual pass
 
 Work through each root in numbered order, including every cut, then the unnumbered extras. Compare motion, causal contacts and endings to existing mechanisms. Maintain packages/review.json and docs/archive/visual-review.md. Verify new drives with simulation tests, real exports and visual comparisons. Keep full-playback coverage distinct from frame sampling.
+
+The first 80 folders now have 85 distinct reviewed recipes. Resume at A041 and B041, check all their cuts independently and preserve identifying parameters when adding new recipes. Track the unnumbered clips separately and compare sound and full playback in a follow-up pass.
