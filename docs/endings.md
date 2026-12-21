@@ -54,3 +54,5 @@ New scenes use **Finish** or **Fill & burst**. Old configurations without a goal
 | false_spiral, moire, breath | Resolve the circles, align the gratings or finish the guided breathing cycles. |
 
 Scored contests reserve up to 1.25 seconds for the result. Some other templates resolve on a physical event, so the time varies. Timed reveals use normalized clip progress. The export always keeps the configured duration. A completed objective does not guarantee an interesting video. Inspect pacing and readability before publishing.
+
+Hinged Star, Rebound Deck, Camera Iris, Anchor Escapement and Drop Stamp disperse the load when the occupied chamber breaks. Alternating Stamps, Rocking Crusher, Hub Squeeze and Diagonal Pinch release the load onto the floor. The split bed and rocking jaw measure the space inside their moving faces. The spring arm stores velocity from contacts and decays between impacts.

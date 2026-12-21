@@ -93,7 +93,7 @@ add(
     "cross_press",
     "Cross Vice",
     "Machines",
-    "B003 · B021",
+    "B003",
     "Four pistons split marbles and squeeze them toward the corners until the rim breaks.",
     goal="Fill & burst",
     count=72,
@@ -1167,7 +1167,7 @@ drive(
 drive(
     "tip_wheel",
     "Hammer Tips",
-    "A014 · A015 · A017",
+    "A014 · A015 · A017 · A021",
     "Short arms concentrate impacts near the hub. Curvature controls the size of the cloning heads.",
     arms=3,
     bend=1.1,
@@ -1272,4 +1272,86 @@ drive(
     stroke=192,
     speed=2.1,
     gravity=430,
+)
+drive(
+    "elbow_wheel",
+    "Hinged Star",
+    "A022",
+    "The outer links swing independently at the elbow of every rotating arm. Impacts split marbles.",
+    arms=5,
+    stroke=142,
+    bend=1.1,
+    speed=2.4,
+)
+drive(
+    "springboard",
+    "Rebound Deck",
+    "A023",
+    "Marble strikes depress a sprung platform between two sloping guides. The recoil kicks new pairs upward.",
+    stroke=107,
+    speed=1.6,
+    gravity=515,
+)
+drive(
+    "shutter_mill",
+    "Camera Iris",
+    "A024",
+    "A funnel feeds marbles into the moving leaves of a circular shutter. Closing blades split marbles.",
+    arms=9,
+    stroke=133,
+    speed=1.74,
+)
+drive(
+    "escapement",
+    "Anchor Escapement",
+    "A025",
+    "Two rocking pallets redirect incoming marbles onto a toothed wheel. Contact multiplies them.",
+    arms=10,
+    stroke=140,
+    speed=2.2,
+)
+drive(
+    "split_bed",
+    "Alternating Stamps",
+    "B021",
+    "Two floor plates rise in opposite phases. Their shared edge transfers and splits marbles between halves.",
+    stroke=138,
+    speed=2.2,
+    gravity=490,
+)
+drive(
+    "rocker_jaw",
+    "Rocking Crusher",
+    "B022",
+    "A hinged jaw pushes marbles against a stationary inclined face. Only space inside the hopper counts.",
+    stroke=136,
+    speed=2.35,
+    gravity=510,
+)
+drive(
+    "annulus",
+    "Hub Squeeze",
+    "B023",
+    "A piston ring squeezes marbles against a fixed hub. Contacts multiply them in the annular lane.",
+    stroke=157,
+    speed=2.3,
+    gravity=445,
+)
+drive(
+    "diagonal_vice",
+    "Diagonal Pinch",
+    "B024",
+    "An opposed pair of beveled hammers drives a growing load along a diagonal seam.",
+    stroke=170,
+    speed=2.2,
+    gravity=405,
+)
+drive(
+    "cam_drop",
+    "Drop Stamp",
+    "B025",
+    "A cam slowly lifts a stamp then drops it against a lower anvil. Each strike can split the load.",
+    stroke=165,
+    speed=2.15,
+    gravity=410,
 )

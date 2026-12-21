@@ -38,5 +38,15 @@
   {"files":["B017-1","B017-2"],"template":"toggle_press","settings":{"bend":1.4},"observation":"Diagonal links support two long ram faces that squeeze toward the centerline and refill from above."},
   {"files":["B018-1","B018-2"],"template":"funnel_press","observation":"A pointed top plunger forces the cluster through a stationary V throat and a pile grows below."},
   {"files":["B019-1","B019-2"],"template":"comb_press","observation":"A twin-shaft ram meets a row of teeth under a line of marbles. Each stroke sends a new group around the perimeter."},
-  {"files":["B020-1","B020-2"],"template":"pulse_ring","observation":"Concentric waves compress loose marbles into a dense ball, then release them repeatedly. After the shell breaks they fall to the floor."}
+  {"files":["B020-1","B020-2"],"template":"pulse_ring","observation":"Concentric waves compress loose marbles into a dense ball, then release them repeatedly. After the shell breaks they fall to the floor."},
+  {"files":["A021-1"],"template":"tip_wheel","settings":{"arms":4,"bend":0.36,"stroke":137},"observation":"Four thin straight arms with small terminal studs spin, multiplying the load. The central assembly disappears as the rim bursts."},
+  {"files":["A022-1"],"template":"elbow_wheel","settings":{"arms":5},"observation":"Five jointed spokes change their reach and bend angle as they spin. The outer tips scatter a growing pile before rupture."},
+  {"files":["A023-1"],"template":"springboard","observation":"A line of marbles lands on a spring-mounted platform between sloped guides. Successive rebounds scatter more marbles around the upper chamber."},
+  {"files":["A024-1"],"template":"shutter_mill","observation":"Top guides feed a shutter with an opening that contracts and spreads. Marbles multiply around the blades and fill the space outside."},
+  {"files":["A025-1"],"template":"escapement","observation":"Rocking arms above a toothed wheel take turns deflecting incoming marbles. The assembly clears as the filled chamber opens."},
+  {"files":["B021-1","B021-2"],"template":"split_bed","observation":"Left and right floor plates rise in opposite phases. The center seam feeds the growing crowd above both stamps until the bed breaks."},
+  {"files":["B022-1","B022-2"],"template":"rocker_jaw","observation":"A hinged jaw rocks against a fixed inclined face. The narrow hopper fills from the bottom and the jaws separate as the load bursts out."},
+  {"files":["B023-1","B023-2"],"template":"annulus","observation":"The outer ring squeezes inward around a stationary central anvil. The anvil remains while the released load rains down."},
+  {"files":["B024-1","B024-2"],"template":"diagonal_vice","observation":"Opposed wedges move on a diagonal shaft. Marbles spill across the seam, multiply and break the surrounding ring."},
+  {"files":["B025-1","B025-2"],"template":"cam_drop","observation":"An overhead cam lifts and drops a short stamp against a low bed. Marbles spill into the sides before the bed gives way."}
 ]

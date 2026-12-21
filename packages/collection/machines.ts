@@ -33,6 +33,7 @@ type Bar = {
 };
 export class Machine extends System {
   chamber?: Chamber;
+  spring = { position: 0, velocity: 0 };
   outcome() {
     if (this.chamber) {
       const { coverage, burstAt } = this.chamber;
@@ -271,6 +272,12 @@ export class Machine extends System {
         b.vx -= ny * spin * r * 0.44;
         b.vy += nx * spin * r * 0.44;
       }
+      if (this.kind === "springboard" && index === 0 && ny < -0.5) {
+        this.spring.velocity = min(
+          420,
+          this.spring.velocity + max(55, Math.abs(b.vy) * 0.23),
+        );
+      }
       if (this.kind === "rim_bells" && index > 0) {
         this.hits.set(index, this.w.tick);
         this.cue(b, (index * 7) % 19);
@@ -360,6 +367,16 @@ export class Machine extends System {
   step() {
     const k = this.kind,
       c = this.c;
+    if (k === "springboard") {
+      const spring = this.spring,
+        omega = c.speed * 7;
+      spring.velocity -=
+        dt * (omega * omega * spring.position + omega * 0.34 * spring.velocity);
+      spring.position = max(
+        -51,
+        min(51, spring.position + dt * spring.velocity),
+      );
+    }
     this.geometry();
     const chamber = this.chamber;
     if (chamber && chamber.burstAt !== null && k !== "pulse_die") {
@@ -452,7 +469,7 @@ export class Machine extends System {
         this.contain(
           b,
           this.wall,
-          k === "pulse_die" || k === "pulse_ring"
+          k === "pulse_die" || k === "pulse_ring" || k === "annulus"
             ? -0.64 * c.stroke * c.speed * sin(2 * this.a)
             : k === "shrink"
               ? -c.stroke * c.speed * sin(2 * this.a)
@@ -460,7 +477,7 @@ export class Machine extends System {
         )
       ) {
         if (
-          (k === "pulse_die" || k === "pulse_ring") &&
+          (k === "pulse_die" || k === "pulse_ring" || k === "annulus") &&
           chamber &&
           sin(2 * this.a) > 0
         ) {

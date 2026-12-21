@@ -56,3 +56,7 @@ Inspected chronological images from 30 cuts in A001–010 and B001–010. Added 
 ## Visual review through A020 and B020
 
 60 cut IDs mapped to 33 recipes. Expanded to 128 templates and added exact cut presets to the gallery, JSON download and editor. 12 pytest, 163 Vitest and 8 Playwright cases passed. Build and static checks passed. A 20-video batch and seven more MP4s exercised every recipe row through A020 and B020 across the first three runs. The cuts were inspected separately even where playback rules were shared. Checked one rendered frame per second. Corrected the return limits of the B011 cups and the travel of B013, tested extreme strokes, then inspected the revised exports. New MP4 checks used 270×480 at 24 fps. The additional two-scene production test confirmed identical job IDs and usable sidecars on a repeated command. Runtime changes now invalidate the CLI batch key. These checks do not establish full-resolution coverage.
+
+## Visual review through A025 and B025
+
+75 cut IDs across 50 folders. Added nine machines and one four-stud preset. All ten ten-second 270×480, 24 fps MP4s passed QA and their one-second samples were inspected. Build, static checks, 12 pytest and 174 Vitest cases passed, including impact-driven spring response, moving hinge bounds and pressure checks. B021 and B022 now measure the playable region above the plates and between the jaws. A024 uses a segmented iris and a simplified feed. B022 removes the jaws at rupture instead of animating their detachment.

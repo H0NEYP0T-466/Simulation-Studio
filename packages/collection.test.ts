@@ -128,7 +128,7 @@ test("pool capacity alone cannot break an empty chamber", () => {
 
 test("each machine saturates, breaks once and resolves its load", () => {
   const templates = catalog.filter((t) => t.defaults.goal === "Fill & burst");
-  expect(templates).toHaveLength(37);
+  expect(templates).toHaveLength(46);
   for (const t of templates) {
     const events: string[] = [];
     const w = new World(t.defaults, (e) => events.push(e.kind));
@@ -252,6 +252,36 @@ test("opposing cups stay separate and the stamp crosses the shelf throughout the
     for (const b of (cups.system as Machine).bars) {
       const side = b.index === 0 ? -1 : 1;
       expect(Math.min(side * b.x, side * b.u)).toBeGreaterThan(b.r);
+    }
+  }
+});
+
+test("a marble compresses a resting spring and the platform rebounds", () => {
+  const w = new World(scene("springboard")),
+    m = w.system as Machine;
+  expect(m.spring.velocity).toBe(0);
+  const b = m.balls[0];
+  Object.assign(b, { x: 0, y: 57, vy: 270, vx: 0 });
+  m.strike(b, m.bars[0]);
+  expect(b.vy).toBeLessThan(0);
+  expect(m.spring.velocity).toBeGreaterThan(0);
+  w.advance(0.04);
+  expect(m.spring.position).toBeGreaterThan(0);
+  w.advance(0.24);
+  expect(m.spring.velocity).toBeLessThan(0);
+});
+test("the rocking jaw pivots around a stationary hinge and confines the load", () => {
+  const w = new World(scene("rocker_jaw")),
+    m = w.system as Machine;
+  const first = m.bars[1];
+  for (const t of [0.3, 0.6, 1, 2, 3, 4]) {
+    w.advance(t);
+    const jaw = m.bars[1];
+    expect([jaw.x, jaw.y]).toEqual([first.x, first.y]);
+    expect(jaw.u).not.toBe(first.u);
+    for (const b of m.balls.filter((b) => !b.hidden)) {
+      const x = jaw.x + ((jaw.u - jaw.x) * (b.y - jaw.y)) / (jaw.v - jaw.y);
+      expect(b.x).toBeLessThan(x);
     }
   }
 });

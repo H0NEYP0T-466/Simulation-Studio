@@ -1,3 +1,4 @@
+import { clearance, constrain } from "./linkages";
 import type { Machine } from "./machines";
 import {
   type Marble,
@@ -23,6 +24,10 @@ export class Chamber {
   initial: number;
   radius: number;
   packedTicks = 0;
+  domainArea = 0;
+  get restricted() {
+    return this.m.kind === "split_bed" || this.m.kind === "rocker_jaw";
+  }
   released = false;
   lastHit = -1;
   constructor(readonly m: Machine) {
@@ -52,6 +57,13 @@ export class Chamber {
               ].includes(kind)
             ? 15
             : -253 + w.rng() * 28;
+      if (["springboard", "rocker_jaw", "split_bed", "cam_drop"].includes(kind))
+        b.y = -102;
+      if (kind === "annulus") b.y = -110;
+      if (kind === "shutter_mill") {
+        b.x *= 0.35;
+        b.y = -204;
+      }
       if (kind === "comb_press") {
         b.y = 117;
         b.x = (b.id - (m.active - 1) * 0.5) * 46;
@@ -101,6 +113,12 @@ export class Chamber {
       "turbine",
       "cup_press",
       "pulse_ring",
+      "springboard",
+      "escapement",
+      "elbow_wheel",
+      "split_bed",
+      "rocker_jaw",
+      "cam_drop",
     ].includes(m.kind)
       ? 0.68
       : m.kind === "planetary"
@@ -141,9 +159,22 @@ export class Chamber {
         (2 * b.r * hypot(b.u - b.x, b.v - b.y)) / PI;
     // The side guides isolate two unused slivers from the sifter.
     if (m.kind === "sieve_press") area -= 0.25 * m.wall ** 2;
+    if (this.restricted) {
+      if (!this.domainArea || m.w.tick % 6 === 0) {
+        let cells = 0;
+        for (let x = -300; x <= 300; x += 16)
+          for (let y = -300; y <= 300; y += 16)
+            if (x * x + y * y <= m.wall ** 2 && clearance(m, x, y) > 0) cells++;
+        this.domainArea = (cells * 256) / PI;
+      }
+      area = this.domainArea;
+    }
     const target = min(
       48,
-      Math.sqrt((max(0.51 * m.wall ** 2, area) * 0.8) / m.c.count),
+      Math.sqrt(
+        (max((this.restricted ? 0.1 : 0.51) * m.wall ** 2, area) * 0.8) /
+          m.c.count,
+      ),
     );
     const fill = (m.active - this.initial) / max(1, m.c.count - this.initial);
     this.radius = m.c.radius + max(0, target - m.c.radius) * Math.sqrt(fill);
@@ -212,6 +243,7 @@ export class Chamber {
           b.x = sign * (181 - this.radius);
           m.bounce(b, -sign, 0);
         }
+        if (this.restricted) constrain(m, b, this.radius);
         m.contain(b, m.wall);
       }
     }
@@ -223,7 +255,8 @@ export class Chamber {
     let available = 0,
       covered = 0,
       space = 0;
-    const quadrants = [0, 0, 0, 0];
+    const quadrants = [0, 0, 0, 0],
+      sectors = [0, 0, 0, 0];
     for (let x = -295; x <= 295; x += 20) {
       next: for (let y = -295; y <= 295; y += 20) {
         if (x * x + y * y > m.wall * m.wall) continue;
@@ -231,6 +264,10 @@ export class Chamber {
         if (m.kind === "sieve_press") {
           if (Math.abs(x) > 181) continue;
           gap = min(gap, 181 - Math.abs(x));
+        }
+        if (this.restricted) {
+          gap = min(gap, clearance(m, x, y));
+          if (gap <= 0) continue;
         }
         for (const o of m.bars) {
           const dx = o.u - o.x,
@@ -246,6 +283,7 @@ export class Chamber {
           if (gap <= 0) continue next;
         }
         available++;
+        sectors[+(x > 0) + 2 * +(y > 0)]++;
         for (let j = 0; j < m.active; j++) {
           const b = m.balls[j],
             dx = x - b.x,
@@ -265,7 +303,9 @@ export class Chamber {
     return (
       this.coverage >= 0.6 &&
       space <= available * 0.01 &&
-      quadrants.every((q) => q >= 0.14 * covered)
+      quadrants.every(
+        (q, i) => q >= (this.restricted ? 0.35 * sectors[i] : 0.14 * covered),
+      )
     );
   }
   finishTick() {
@@ -340,6 +380,10 @@ export class Chamber {
         "comb_press",
         "pulse_ring",
         "coil_press",
+        "rocker_jaw",
+        "split_bed",
+        "annulus",
+        "diagonal_vice",
       ].includes(m.kind)
     ) {
       this.radius = max(m.c.radius, this.radius * (1 - 2 * delta));
