@@ -128,9 +128,17 @@ def reviewed() -> list[dict]:
 
 
 @templates.command("reviewed")
-def review():
+def review(search: str = ""):
     """List visually inspected reference cuts and their playable recipes."""
-    emit(reviewed())
+    term = search.casefold()
+    emit(
+        [
+            r
+            for r in reviewed()
+            if term
+            in " ".join([r["template"], r["observation"], *r["files"]]).casefold()
+        ]
+    )
 
 
 def checked_scenes(rows: list[dict]) -> list[dict]:
@@ -243,9 +251,16 @@ def produce(
             if recipe["template"] != c["template"]:
                 raise ValueError("Unexpected template order")
             c.update(recipe.get("settings", {}))
+    bundle = call("health").get("runtime")
+    if not bundle:
+        raise ValueError(
+            "Missing runtime fingerprint. Build Studio and update the API before production."
+        )
     key = (
         "produce-"
-        + hashlib.sha256(json.dumps(rows, sort_keys=True).encode()).hexdigest()
+        + hashlib.sha256(
+            json.dumps([bundle, refs, rows], sort_keys=True).encode()
+        ).hexdigest()
     )
     folder = output / key
     folder.mkdir(parents=True, exist_ok=True)
@@ -256,7 +271,13 @@ def produce(
     manifest = folder / "manifest.json"
     manifest.write_text(
         json.dumps(
-            {"ids": ids, "references": refs, "scenes": rows, "preflight": reports},
+            {
+                "runtime": bundle,
+                "ids": ids,
+                "references": refs,
+                "scenes": rows,
+                "preflight": reports,
+            },
             indent=2,
         )
     )

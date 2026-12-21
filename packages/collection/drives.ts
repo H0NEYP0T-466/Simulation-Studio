@@ -34,6 +34,136 @@ export function drive(m: Machine, bar: Segment) {
     bar(start * x, start * y, end * x, end * y, r, i, 0, 0, omega);
   };
   switch (k) {
+    case "rim_bells":
+      for (let j = 0; j < n * 2; j++) {
+        const t = (j * PI) / n,
+          x = 278 * cos(t),
+          y = 278 * sin(t);
+        bar(x, y, x, y, 14, j + 1);
+      }
+      radial(-stroke, stroke, a, 7, 0, s);
+      break;
+    case "prism_striker": {
+      const sides = Math.max(n, 3);
+      bar(0, 0, 0, 0, stroke * cos(PI / sides), 0);
+      for (let j = 0; j < sides; j++) {
+        const t = a + (j * T) / sides,
+          l = t + T / sides;
+        bar(
+          stroke * cos(t),
+          stroke * sin(t),
+          stroke * cos(l),
+          stroke * sin(l),
+          6,
+          1,
+          0,
+          0,
+          s,
+        );
+      }
+      break;
+    }
+    case "tip_wheel":
+    case "flywheel":
+    case "pocket_wheel":
+    case "turbine": {
+      if (chamber?.burstAt != null) break;
+      if (k === "flywheel") bar(0, 0, 0, 0, stroke, 0);
+      for (let j = 0; j < n; j++) {
+        const t = a + (j * T) / n,
+          x = stroke * cos(t),
+          y = stroke * sin(t),
+          i = (j % 2) + 1;
+        if (k === "turbine") {
+          const h = t + min(PI / n, bend * 0.25);
+          bar(0, 0, x, y, 6, i, 0, 0, s);
+          bar(0, 0, stroke * cos(h), stroke * sin(h), 6, i, 0, 0, s);
+          bar(x, y, stroke * cos(h), stroke * sin(h), 6, i, 0, 0, s);
+        } else {
+          if (k !== "flywheel") radial(0, stroke, t, 6, i, s);
+          const head =
+            k === "flywheel" ? 19 : k === "tip_wheel" ? bend * 18 : 0;
+          if (head > 3) bar(x, y, x, y, head, i, -y * s, x * s);
+        }
+      }
+      break;
+    }
+    case "cup_press":
+      for (const side of [-1, 1]) {
+        // Keep the curved backs apart even at the longest stroke.
+        const travel = min(stroke, 270 - bend * 72);
+        const center = side * (283 - (travel * (1 - cos(phase))) / 2);
+        for (let j = 0; j < 10; j++) {
+          const t = -PI / 2 + (j * PI) / 10,
+            h = t + PI / 10;
+          bar(
+            center - side * bend * 72 * cos(t),
+            91 * sin(t),
+            center - side * bend * 72 * cos(h),
+            91 * sin(h),
+            9,
+            side + 1,
+            (side * rate * travel) / stroke,
+            0,
+          );
+        }
+      }
+      break;
+    case "coil_press":
+    case "toggle_press": {
+      const long = k === "toggle_press";
+      const w = long ? 149 + 40 * bend : 114;
+      const r =
+        (long ? 180 : 205) -
+        min(stroke, long ? 194 : 208) * (1 - cos(phase)) * 0.42;
+      for (const side of [-1, 1])
+        bar(
+          side * r,
+          -w,
+          side * r,
+          w,
+          long ? 14 : 24,
+          side + 1,
+          (side * 0.84 * rate * min(stroke, long ? 194 : 208)) / stroke,
+        );
+      break;
+    }
+    case "through_press": {
+      // Stroke controls travel on each side of the central shelf.
+      const y = -30 - stroke * 0.8 * cos(phase);
+      bar(-131, y, 131, y, 26, 0, 0, 1.6 * stroke * s * sin(phase));
+      bar(-160, -30, 160, -30, 9, 1);
+      break;
+    }
+    case "vent_press":
+      for (const side of [-1, 1]) {
+        bar(-118, side * d, 118, side * d, 12, side + 1, 0, side * rate);
+        for (const h of [-1, 1])
+          bar(side * 134, h * gap, side * 134, h * 161, 6, 1);
+      }
+      break;
+    case "funnel_press": {
+      const y = 70 - d;
+      for (const side of [-1, 1]) {
+        bar(side * 161, -153, side * gap * 0.5, 137, 8, 1);
+        bar(0, y, side * 68, y - 128, 13, 2, 0, -rate);
+      }
+      break;
+    }
+    case "comb_press": {
+      const y = 142 - d;
+      bar(-148, y, 148, y, 11, 0, 0, -rate);
+      bar(-148, 179, 148, 179, 10, 1);
+      for (let j = 0; j < n; j++) {
+        const x = -139 + ((j + 0.5) * 278) / n;
+        bar(x, y, x, y + 17, 6, 0, 0, -rate);
+        bar(x, 179, x, 161, 6, 1);
+      }
+      break;
+    }
+    case "pulse_ring":
+      m.wall = 302 - stroke * 0.32 * (1 - cos(phase));
+      break;
     case "scoop": {
       const half = (gap * PI) / 360;
       const point = (i: number) => {
@@ -83,8 +213,8 @@ export function drive(m: Machine, bar: Segment) {
           for (let j = 1; j <= 12; j++) {
             const f = j / 12,
               t = a + (i * T) / n + (1.7 + 1.6 * bend) * f;
-            const u = 244 * f * cos(t),
-              v = 244 * f * sin(t);
+            const u = min(262, stroke + 69) * f * cos(t),
+              v = min(262, stroke + 69) * f * sin(t);
             bar(x, y, u, v, 5, i, 0, 0, s);
             x = u;
             y = v;
@@ -228,6 +358,82 @@ export function drive(m: Machine, bar: Segment) {
 export function fixtures(m: Machine, g: Pen, p: string[]) {
   const { kind: k, bars, a, c } = m;
   const steel = "#52647d";
+  if (k === "pulse_ring" && m.chamber?.burstAt == null) {
+    for (let i = 0; i < 3; i++)
+      ring(
+        g,
+        0,
+        0,
+        m.wall + ((305 - m.wall) * i) / 3,
+        p[0] + (i === 0 ? "ff" : "66"),
+        i === 0 ? 4 : 2,
+      );
+  }
+  if (k === "prism_striker") {
+    g.beginPath();
+    for (const b of bars.slice(1)) g.lineTo(b.x, b.y);
+    g.closePath();
+    g.fillStyle =
+      m.chamber && m.t - m.chamber.lastHit < 0.085 ? "#eefaff" : "#37557f88";
+    g.fill();
+  }
+  if (k === "pocket_wheel" && bars.length) {
+    for (let j = 0; j < bars.length; j++) {
+      const b = bars[j],
+        next = bars[(j + 1) % bars.length];
+      line(g, b.u, b.v, next.u, next.v, p[2] + "66", 2);
+    }
+  }
+  if (
+    k === "comb_press" ||
+    k === "vent_press" ||
+    k === "through_press" ||
+    k === "funnel_press"
+  ) {
+    if (k === "vent_press") {
+      for (const f of [-1, 1])
+        line(g, 0, f * 315, 0, bars[+(f === 1) * 3].y, steel, 19);
+    } else if (k === "comb_press") {
+      for (const f of [-1, 1])
+        line(g, f * 78, -385, f * 78, bars[0].y, steel, 20);
+    } else
+      line(
+        g,
+        0,
+        -339,
+        0,
+        k === "funnel_press" ? bars[1].y : bars[0].y,
+        steel,
+        20,
+      );
+  }
+  if (k === "cup_press" || k === "toggle_press" || k === "coil_press") {
+    for (const f of [-1, 1]) {
+      const x =
+        k === "cup_press" ? bars[f === -1 ? 5 : 15].x : bars[+(f === 1)].x;
+      if (k === "toggle_press" && c.bend < 0.5) {
+        ring(g, 0, 0, 34, p[1], 2);
+        line(g, 0, 0, x, 0, steel, 5);
+      } else if (k === "toggle_press" && c.bend > 1.15) {
+        for (const side of [-1, 1])
+          line(g, f * 261, side * 229, x, side * 144, steel, 6);
+      } else if (k === "toggle_press") {
+        disk(g, f * 267, 0, 41, steel);
+        const t = 2 * a + (f === -1 ? PI : 0);
+        line(g, f * 267 + 29 * cos(t), 29 * sin(t), x, 0, p[1], 7);
+      } else line(g, f * 316, 0, x, 0, steel, 13);
+    }
+    if (k === "coil_press") {
+      for (let j = -3; j <= 3; j++) {
+        g.beginPath();
+        g.moveTo(bars[0].x, j * 21);
+        g.quadraticCurveTo(0, j * 12, bars[1].x, j * 21);
+        g.strokeStyle = p[0] + "77";
+        g.lineWidth = 2;
+        g.stroke();
+      }
+    }
+  }
   if (k === "pendulum_bank") {
     line(g, -152, -205, 152, -205, steel, 9);
     for (const b of bars)

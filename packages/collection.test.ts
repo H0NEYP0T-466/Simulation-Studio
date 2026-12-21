@@ -126,9 +126,9 @@ test("pool capacity alone cannot break an empty chamber", () => {
   expect(short.warnings.join()).toContain("did not burst");
 });
 
-test("each machine goal saturates, breaks once and ejects marbles", () => {
+test("each machine saturates, breaks once and resolves its load", () => {
   const templates = catalog.filter((t) => t.defaults.goal === "Fill & burst");
-  expect(templates).toHaveLength(23);
+  expect(templates).toHaveLength(37);
   for (const t of templates) {
     const events: string[] = [];
     const w = new World(t.defaults, (e) => events.push(e.kind));
@@ -205,4 +205,53 @@ test("pressure and a moving boundary survive replay after a die's shell breaks",
     m.balls.every((b) => !b.hidden && Math.hypot(b.x, b.y) <= m.wall),
   ).toBe(true);
   expect(World.restore(w.serialize()).snapshot()).toEqual(w.snapshot());
+});
+
+test("stud wheel keeps its center closed while an open wheel admits marbles", () => {
+  const solid = new World(scene("flywheel"));
+  const open = new World(scene("pocket_wheel"));
+  const closed = solid.system as Machine,
+    pockets = open.system as Machine;
+  expect(closed.bars[0].r).toBe(solid.c.stroke);
+  expect(pockets.bars).toHaveLength(open.c.arms);
+  const entered = (m: Machine) =>
+    m.balls.some((b) => !b.hidden && Math.hypot(b.x, b.y) < m.c.stroke * 0.8);
+  let inside = false;
+  for (let i = 1; i <= 40; i++) {
+    open.advance(i * 0.1);
+    solid.advance(i * 0.1);
+    inside ||= entered(pockets);
+    expect(entered(closed)).toBe(false);
+  }
+  expect(inside).toBe(true);
+});
+
+test("a pulse ring releases its load and the marbles settle after rupture", () => {
+  const w = new World(scene("pulse_ring"));
+  const m = w.system as Machine;
+  const initial = m.wall;
+  w.advance(0.5);
+  expect(m.wall).toBeLessThan(initial);
+  w.advance(10);
+  expect(m.balls.every((b) => !b.hidden)).toBe(true);
+  expect(m.balls.filter((b) => b.y > 310).length).toBeGreaterThan(40);
+});
+
+test("opposing cups stay separate and the stamp crosses the shelf throughout the travel range", () => {
+  for (const stroke of [50, 152, 212]) {
+    const cups = new World({ ...scene("cup_press"), bend: 1.7, stroke });
+    const stamp = new World({ ...scene("through_press"), stroke });
+    const position = () => {
+      const [die, shelf] = (stamp.system as Machine).bars;
+      return die.y - shelf.y;
+    };
+    expect(position()).toBeLessThan(-35);
+    cups.advance(Math.PI / (2 * cups.c.speed));
+    stamp.advance(Math.PI / (2 * stamp.c.speed));
+    expect(position()).toBeGreaterThan(35);
+    for (const b of (cups.system as Machine).bars) {
+      const side = b.index === 0 ? -1 : 1;
+      expect(Math.min(side * b.x, side * b.u)).toBeGreaterThan(b.r);
+    }
+  }
 });

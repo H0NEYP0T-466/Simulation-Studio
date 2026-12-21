@@ -68,7 +68,7 @@ add(
     "vice",
     "Twin Pistons",
     "Machines",
-    "B001 · B012 · B016",
+    "B001",
     "Marbles split on the opposing jaws. Pack all four quadrants to rupture the drum.",
     goal="Fill & burst",
     count=88,
@@ -80,7 +80,7 @@ add(
     "anvil",
     "Stamping Bed",
     "Machines",
-    "B019 · A305",
+    "A305",
     "Impacts on the ram and anvil split marbles until the packed chamber bursts.",
     goal="Fill & burst",
     count=62,
@@ -162,7 +162,7 @@ add(
     "repulsor",
     "Pulse Magnet",
     "Fields",
-    "A015 · A065 · A081",
+    "A065 · A081",
     "A pulsing repulsive charge sweeps the drum and kicks nearby bodies outward.",
     count=50,
     pull=95,
@@ -437,7 +437,7 @@ add(
     "prism",
     "Prism Fan",
     "Optics",
-    "A013 · A261 · A123 studio",
+    "A261 · A123 studio",
     "A narrow beam separates into a fan of spectral paths at the exit face.",
     count=42,
     speed=1.6,
@@ -1045,11 +1045,12 @@ drive(
 drive(
     "spiral_mill",
     "Whirlpool Mill",
-    "A005",
+    "A005 · A020",
     "Coiled vanes split marbles along spiral channels and retract at capacity.",
     arms=6,
     bend=1.4,
     speed=1.45,
+    stroke=175,
 )
 drive(
     "eccentric",
@@ -1142,4 +1143,133 @@ drive(
     stroke=132,
     speed=1.92,
     radius=5,
+)
+
+drive(
+    "rim_bells",
+    "Bell Carousel",
+    "A012",
+    "A spinning bat ricochets marbles into a ring of musical cloning bumpers.",
+    arms=8,
+    stroke=116,
+    gravity=20,
+    speed=2.8,
+)
+drive(
+    "prism_striker",
+    "Prism Striker",
+    "A013",
+    "The faces of a solid spinning polygon flash and split marbles on impact.",
+    arms=3,
+    stroke=119,
+    speed=2.4,
+)
+drive(
+    "tip_wheel",
+    "Hammer Tips",
+    "A014 · A015 · A017",
+    "Short arms concentrate impacts near the hub. Curvature controls the size of the cloning heads.",
+    arms=3,
+    bend=1.1,
+    stroke=118,
+    speed=2.9,
+    gravity=410,
+)
+drive(
+    "flywheel",
+    "Rim Rider",
+    "A016",
+    "Clone marbles in the outer lane as raised studs sweep the edge of a closed wheel.",
+    arms=4,
+    stroke=132,
+    speed=2.7,
+)
+drive(
+    "pocket_wheel",
+    "Pocket Wheel",
+    "A018",
+    "The open sectors between spokes catch marbles and split them against the next spoke.",
+    arms=6,
+    stroke=135,
+    speed=2.3,
+)
+drive(
+    "turbine",
+    "Turbine Fan",
+    "A019",
+    "A fan of flared paddles scoops the load with its wide tips. Each hit can split a marble.",
+    arms=8,
+    stroke=134,
+    bend=1.2,
+    speed=2.6,
+)
+drive(
+    "cup_press",
+    "Back-to-Back Cups",
+    "B011",
+    "Moving concave pockets compress the load against the outside wall on the return stroke.",
+    stroke=152,
+    bend=1.25,
+)
+drive(
+    "coil_press",
+    "Coil Press",
+    "B012",
+    "Closing plates focus marbles into two jets through the poles. Hits split the load.",
+    stroke=197,
+    speed=1.35,
+    gravity=440,
+)
+drive(
+    "through_press",
+    "Through Stamp",
+    "B013",
+    "A moving die crosses the central splitting shelf and recirculates marbles on the return stroke.",
+    stroke=191,
+    speed=1.35,
+)
+drive(
+    "vent_press",
+    "Side Vent Press",
+    "B014",
+    "Twin rams split and expel marbles through side slots into the outer lane.",
+    stroke=199,
+    gap=68,
+)
+drive(
+    "toggle_press",
+    "Toggle Press",
+    "B015 · B016 · B017",
+    "Long walls on reciprocating linkages split and squeeze the load through both ends before dropping it to the floor.",
+    stroke=153,
+    bend=0.8,
+    speed=1.52,
+    gravity=490,
+)
+drive(
+    "funnel_press",
+    "Funnel Driver",
+    "B018",
+    "A descending wedge pushes marbles down two inclined rails. Contacts split the stream at the throat.",
+    stroke=195,
+    gap=71,
+    speed=1.56,
+)
+drive(
+    "comb_press",
+    "Comb Stamp",
+    "B019",
+    "A toothed ram meets a comb bed. Their teeth split a row of marbles into side streams.",
+    stroke=197,
+    arms=9,
+    gravity=435,
+)
+drive(
+    "pulse_ring",
+    "Pulse Chamber",
+    "B020",
+    "Inward waves multiply marbles at a contracting boundary. The final pulse releases the load onto the floor.",
+    stroke=192,
+    speed=2.1,
+    gravity=430,
 )

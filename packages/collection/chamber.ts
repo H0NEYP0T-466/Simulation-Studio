@@ -42,9 +42,20 @@ export class Chamber {
       b.y =
         kind === "pulse_die"
           ? -122
-          : kind === "anvil" || kind === "bowl_press"
+          : [
+                "anvil",
+                "bowl_press",
+                "comb_press",
+                "vent_press",
+                "funnel_press",
+                "pulse_ring",
+              ].includes(kind)
             ? 15
             : -253 + w.rng() * 28;
+      if (kind === "comb_press") {
+        b.y = 117;
+        b.x = (b.id - (m.active - 1) * 0.5) * 46;
+      }
       b.vx = 115 * (w.rng() - 0.5);
       b.vy = 350 + 85 * w.rng();
     }
@@ -79,7 +90,18 @@ export class Chamber {
     const generations = max(1, Math.log2(c.count / initial));
     const lead =
       (0.72 * c.duration * Math.log2(m.active / initial)) / generations - t;
-    const flight = ["propeller", "vice", "pendulum_hammer"].includes(m.kind)
+    const flight = [
+      "propeller",
+      "vice",
+      "pendulum_hammer",
+      "prism_striker",
+      "flywheel",
+      "tip_wheel",
+      "pocket_wheel",
+      "turbine",
+      "cup_press",
+      "pulse_ring",
+    ].includes(m.kind)
       ? 0.68
       : m.kind === "planetary"
         ? 0.34
@@ -277,7 +299,9 @@ export class Chamber {
       if (
         m.kind === "wave_press" ||
         m.kind === "sieve_press" ||
-        m.kind === "stack_press"
+        m.kind === "stack_press" ||
+        m.kind === "through_press" ||
+        m.kind === "vent_press"
       ) {
         const axis =
           m.kind === "wave_press" ? ((m.c.gap - 90) * PI) / 120 : -PI / 2;
@@ -311,6 +335,11 @@ export class Chamber {
         "eccentric",
         "pendulum_bank",
         "crank_slice",
+        "toggle_press",
+        "funnel_press",
+        "comb_press",
+        "pulse_ring",
+        "coil_press",
       ].includes(m.kind)
     ) {
       this.radius = max(m.c.radius, this.radius * (1 - 2 * delta));

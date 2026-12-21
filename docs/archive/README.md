@@ -1,5 +1,7 @@
 # Archive review and template coverage
 
+For the current cut-by-cut visual pass and the production CLI, see [visual review](visual-review.md). The historical inventory below excluded some alternate cuts. Its ID scheme differs from the exact cut IDs used by `produce`.
+
 The [inventory](files.txt) records 1,282 paths relative to the two supplied 360 directories. Each line starts with an ID followed by one space and the full relative path. A means `videos/360`. B means `videos2/360`. Numbered IDs identify the 720 main deliveries. Hyphenated IDs give separate entries to additional files, including multiple cuts in the same folder. The B delivery paths follow its review index because several folder names describe an earlier idea.
 
 | Collection | Main deliveries | Additional files | Could sample | Could not decode |

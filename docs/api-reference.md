@@ -4,7 +4,7 @@ Base URL http://127.0.0.1:8118/api/v1. Send JSON bodies directly. HTTP 200 is no
 
 | Method | Path | Input or result |
 |---|---|---|
-| GET | /health | Process status |
+| GET | /health | Process status, API version and SHA-256 of the compiled simulation runtime, or null if the bundle is absent |
 | GET | /countries | Local codes, names, regions, starter membership and design groups |
 | GET | /flags/{code}.svg | Local artwork for a lowercase code, 404 for unknown codes |
 | GET | /templates, /templates/{id}, /templates/{id}/schema | Registry, recipe, JSON Schema plus templateDefaults |

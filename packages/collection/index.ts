@@ -40,6 +40,20 @@ export function createSystem(w: World): Simulation | undefined {
     case "eclipse":
     case "snow":
       return new Puzzle(w);
+    case "rim_bells":
+    case "prism_striker":
+    case "tip_wheel":
+    case "flywheel":
+    case "pocket_wheel":
+    case "turbine":
+    case "cup_press":
+    case "coil_press":
+    case "through_press":
+    case "vent_press":
+    case "toggle_press":
+    case "funnel_press":
+    case "comb_press":
+    case "pulse_ring":
     case "scoop":
     case "twin_gears":
     case "spiral_mill":

@@ -20,6 +20,10 @@ New scenes use **Finish** or **Fill & burst**. Old configurations without a goal
 | territory, infection, rps | Tile crossings or contact conversions change the balance. | Most tiles, remaining healthy count or largest faction at the closing signal. A complete takeover can resolve early. |
 | fusion, absorb | Equal ranks combine or the collector consumes individual particles. | Highest tile or surviving prey at the closing signal. Absorbing all prey ends the hunt immediately. |
 | thread | Crossing a tether removes a life. Eliminated competitors stop cutting. | Last survivor or most threads remaining, including draws. |
+| scoop, twin_gears, spiral_mill, eccentric, pendulum_bank, bowl_press, crank_slice, toggle_press, coil_press, funnel_press, comb_press, pulse_ring | Moving contacts multiply the load. The contracting rim itself is the contact surface in Pulse Chamber. | The shell opens under pressure and the load falls onto the floor. |
+| pulse_die | The inner boundary clones marbles on inward strokes. | The outer shell shatters and the die keeps cycling around the marbles. |
+| wave_press, stack_press, sieve_press, vent_press, through_press | Presses and their internal surfaces split marbles on impact. | Directional jets escape when the chamber fills. |
+| screw_lift, split_rotor, wedge_press, rim_bells, prism_striker, tip_wheel, flywheel, pocket_wheel, turbine, cup_press | Flights, blades, moving faces or rim contacts split the load. | A full chamber ejects the marbles radially. |
 | propeller, planetary, geneva, scissor, vice, cross_press, anvil, iris, pendulum_hammer | Moving parts split ready marbles until the chamber is packed. | [Fill and burst](variation.md) requires capacity and spatial coverage. |
 
 ## Music, geometry and races

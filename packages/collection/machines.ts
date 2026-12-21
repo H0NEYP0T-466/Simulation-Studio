@@ -271,6 +271,10 @@ export class Machine extends System {
         b.vx -= ny * spin * r * 0.44;
         b.vy += nx * spin * r * 0.44;
       }
+      if (this.kind === "rim_bells" && index > 0) {
+        this.hits.set(index, this.w.tick);
+        this.cue(b, (index * 7) % 19);
+      }
       if (this.chamber) {
         if (this.chamber.split(b, nx, ny)) return;
       } else this.split(b);
@@ -448,14 +452,18 @@ export class Machine extends System {
         this.contain(
           b,
           this.wall,
-          k === "pulse_die"
+          k === "pulse_die" || k === "pulse_ring"
             ? -0.64 * c.stroke * c.speed * sin(2 * this.a)
             : k === "shrink"
               ? -c.stroke * c.speed * sin(2 * this.a)
               : 0,
         )
       ) {
-        if (k === "pulse_die" && chamber && sin(2 * this.a) > 0) {
+        if (
+          (k === "pulse_die" || k === "pulse_ring") &&
+          chamber &&
+          sin(2 * this.a) > 0
+        ) {
           const r = hypot(b.x, b.y) || 1;
           chamber.split(b, -b.x / r, -b.y / r);
         }
@@ -649,6 +657,11 @@ export class Machine extends System {
               9,
             );
           }
+        if (
+          k === "rim_bells" &&
+          this.w.tick - (this.hits.get(index) ?? -100) < 30
+        )
+          ring(g, x, y, r + 6, "#fff3a9", 6);
         if (this.finite && k === "chime")
           ring(
             g,

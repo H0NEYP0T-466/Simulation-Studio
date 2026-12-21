@@ -265,3 +265,27 @@ test("finite physics and puzzle results use the current scene", async ({
   });
   await page.screenshot({ path: "storage/finite-editor.png" });
 });
+
+test("reviewed cut presets apply to gallery download and editor", async ({
+  page,
+}) => {
+  const base = process.env.STUDIO_URL || "http://127.0.0.1:8118";
+  await page.goto(base + "/#/templates");
+  await page.getByLabel("Search templates").fill("a004-1");
+  await expect(page.locator(".gallery article")).toHaveCount(1);
+  await expect(page.getByText(/Four straight vanes/)).toBeVisible();
+  const file = page.waitForEvent("download");
+  await page.getByRole("button", { name: "JSON", exact: true }).click();
+  expect(
+    JSON.parse(readFileSync(await (await file).path(), "utf8")),
+  ).toMatchObject({ template: "propeller", arms: 4, bend: 0 });
+  await page.getByRole("button", { name: "A003-1" }).click();
+  await expect(page.getByText(/Three curved continuous/)).toBeVisible();
+  await page.screenshot({ path: "storage/cut-preset.png" });
+  await page.getByText("Customize", { exact: true }).click();
+  const exported = page.waitForEvent("download");
+  await page.getByTitle("Export JSON").click();
+  expect(
+    JSON.parse(readFileSync(await (await exported).path(), "utf8")),
+  ).toMatchObject({ template: "propeller", arms: 3, bend: 1.4 });
+});

@@ -54,7 +54,14 @@ async def local(request: Request, call_next):
 
 @api.get("/health")
 def health():
-    return {"ok": True, "version": "1.0"}
+    bundle = ROOT / "dist/runtime.js"
+    return {
+        "ok": True,
+        "version": "1.0",
+        "runtime": hashlib.sha256(bundle.read_bytes()).hexdigest()
+        if bundle.is_file()
+        else None,
+    }
 
 
 @api.get("/templates")

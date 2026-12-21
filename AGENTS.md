@@ -47,9 +47,9 @@ See docs/archive/README.md for source IDs and review limits. The templates endpo
 With the API and worker running in the same profile, use the following from the repository root.
 
 ```sh
-./simstudio templates reviewed --json
+./simstudio templates reviewed --search press --json
 ./simstudio produce --reference B010-1 --seed 42 --json
 ./simstudio produce --template scoop,twin_gears --count 4 --seed 125 --json
 ```
 
-The first command lists only visually inspected cuts with playable recipes. Use the exact cut ID including its suffix. The last two commands each run a full production. Defaults are ten seconds of vertical 1080×1920 MP4 at 30 fps. For quick checks add `--width 270 --height 480 --fps 24`. Choose either a reference list or template list. Inputs rotate in order for the requested total count. A reference pins identifying settings while the seed varies the remaining axes. The command checks every scene before queueing, then waits for worker QA and saves MP4s, scene JSON, QA JSON and a manifest under storage/productions. Inspect the returned paths and any warnings. See [the reference guide](docs/archive/visual-review.md) for limits and recovery.
+The first command filters visually inspected cuts with playable recipes. Drop --search press to see the full ledger. Use the exact cut ID including its suffix. The last two commands each run a full production. Defaults are ten seconds of vertical 1080×1920 MP4 at 30 fps. For quick checks add `--width 270 --height 480 --fps 24`. Choose either a reference list or template list. Inputs rotate in order for the requested total count. A reference pins identifying settings while the seed varies the remaining axes. The command checks every scene before queueing, then waits for worker QA and saves MP4s, scene JSON, QA JSON and a manifest under storage/productions. Inspect the returned paths and any warnings. See [the reference guide](docs/archive/visual-review.md) for limits and recovery.
