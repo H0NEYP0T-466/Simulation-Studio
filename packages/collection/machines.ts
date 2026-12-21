@@ -33,6 +33,12 @@ type Bar = {
 };
 export class Machine extends System {
   chamber?: Chamber;
+  bin?: { width: number; height: number };
+  override contain(b: Marble, r = 305, speed = 0) {
+    return this.bin
+      ? this.box(b, this.bin.width, this.bin.height)
+      : super.contain(b, r, speed);
+  }
   spring = { position: 0, velocity: 0 };
   outcome() {
     if (this.chamber) {
@@ -441,6 +447,12 @@ export class Machine extends System {
           b.vx += dx * f;
           b.vy += dy * f;
         }
+      if (k === "orbit_well") {
+        const distance = max(45, hypot(b.x, b.y));
+        const force = (c.pull * dt) / distance;
+        b.vx -= force * (b.x + 0.25 * b.y);
+        b.vy += force * (0.25 * b.x - b.y);
+      }
       this.move(
         b,
         [
@@ -613,7 +625,7 @@ export class Machine extends System {
     if (this.chamber) {
       this.chamber.paint(g, p);
       if (k === "planetary") ring(g, 0, 0, 178, "#acd4ff30", 1.5);
-    } else ring(g, 0, 0, this.wall, "#b2cae683", 3);
+    } else if (!this.bin) ring(g, 0, 0, this.wall, "#b2cae683", 3);
     if (this.finite && (k === "repulsor" || k === "gravity_clock")) {
       const a = T / this.segments;
       for (let i = 0; i < this.segments; i++) {

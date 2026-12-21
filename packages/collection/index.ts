@@ -49,6 +49,15 @@ export function createSystem(w: World): Simulation | undefined {
     case "annulus":
     case "diagonal_vice":
     case "cam_drop":
+    case "feed_mill":
+    case "hopper_gears":
+    case "deflector":
+    case "binary_bat":
+    case "bellows":
+    case "chute_stamp":
+    case "staged_jaws":
+    case "spine_press":
+    case "orbit_well":
     case "rim_bells":
     case "prism_striker":
     case "tip_wheel":

@@ -48,5 +48,15 @@
   {"files":["B022-1","B022-2"],"template":"rocker_jaw","observation":"A hinged jaw rocks against a fixed inclined face. The narrow hopper fills from the bottom and the jaws separate as the load bursts out."},
   {"files":["B023-1","B023-2"],"template":"annulus","observation":"The outer ring squeezes inward around a stationary central anvil. The anvil remains while the released load rains down."},
   {"files":["B024-1","B024-2"],"template":"diagonal_vice","observation":"Opposed wedges move on a diagonal shaft. Marbles spill across the seam, multiply and break the surrounding ring."},
-  {"files":["B025-1","B025-2"],"template":"cam_drop","observation":"An overhead cam lifts and drops a short stamp against a low bed. Marbles spill into the sides before the bed gives way."}
+  {"files":["B025-1","B025-2"],"template":"cam_drop","observation":"An overhead cam lifts and drops a short stamp against a low bed. Marbles spill into the sides before the bed gives way."},
+  {"files":["A026-1"],"template":"feed_mill","settings":{"arms":4,"bend":0.66},"observation":"Two rows of guide lips drop marbles onto a small four-arm bent rotor. Contact scatters the growing stream into both side lanes."},
+  {"files":["A027-1"],"template":"feed_mill","settings":{"arms":6,"bend":0},"observation":"The upper funnel feeds six straight spokes between lower lips. Successive strikes spray marbles across the top half and then fill the drum."},
+  {"files":["A028-1"],"template":"hopper_gears","settings":{"arms":3},"observation":"Three carried gears rotate past a hopper and paired lower guide rails. The rails route groups away from the carrier. The entire assembly disappears at rupture."},
+  {"files":["A029-1"],"template":"deflector","observation":"A central bat spins above a triangle between two bent guides. Rebounds climb the outer return lanes before filling the middle."},
+  {"files":["A030-1"],"template":"binary_bat","observation":"Two round colored heads sweep opposite ends of an axle with four peripheral angled bumpers. The axle survives the burst."},
+  {"files":["B026-1","B026-2"],"template":"bellows","observation":"Scissor linkages drive the full sidewalls together. The trapped column fills a changing rectangular slot and vents upward and downward."},
+  {"files":["B027-1","B027-2"],"template":"chute_stamp","observation":"A ram pushes the feed between sloped guides onto a triangular splitter. The load climbs both sides, then drops through the floor while the ram cycles."},
+  {"files":["B028-1","B028-2"],"template":"staged_jaws","settings":{"arms":3},"observation":"Three pairs of independently timed jaws pinch a descending column. The bottom fills first. The jaws retract and the entire load drains."},
+  {"files":["B029-1","B029-2"],"template":"spine_press","observation":"Two tall paddles close on a narrow central spine. Groups fill both inner corridors and the outer lanes before the tank breaks and marbles settle."},
+  {"files":["B030-1","B030-2"],"template":"orbit_well","observation":"Two curved gates sweep an orbiting load around a dark center. The packed circle bursts and loose marbles keep bouncing around the screen."}
 ]

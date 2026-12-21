@@ -128,7 +128,7 @@ test("pool capacity alone cannot break an empty chamber", () => {
 
 test("each machine saturates, breaks once and resolves its load", () => {
   const templates = catalog.filter((t) => t.defaults.goal === "Fill & burst");
-  expect(templates).toHaveLength(46);
+  expect(templates).toHaveLength(55);
   for (const t of templates) {
     const events: string[] = [];
     const w = new World(t.defaults, (e) => events.push(e.kind));
@@ -283,5 +283,29 @@ test("the rocking jaw pivots around a stationary hinge and confines the load", (
       const x = jaw.x + ((jaw.u - jaw.x) * (b.y - jaw.y)) / (jaw.v - jaw.y);
       expect(b.x).toBeLessThan(x);
     }
+  }
+});
+
+test("the rectangular press counts only the moving slot and keeps the load inside", () => {
+  const w = new World(scene("bellows")),
+    m = w.system as Machine;
+  const width = m.bin!.width;
+  w.advance(0.68);
+  expect(m.bin!.width).toBeLessThan(width);
+  for (const b of m.balls.filter((b) => !b.hidden)) {
+    expect(Math.abs(b.x)).toBeLessThanOrEqual(m.bin!.width);
+    expect(Math.abs(b.y)).toBeLessThanOrEqual(m.bin!.height);
+  }
+});
+test("a full cascade drains below the base, and the orbit well keeps bouncing", () => {
+  for (const id of ["staged_jaws", "chute_stamp", "orbit_well"]) {
+    const w = new World(scene(id)),
+      m = w.system as Machine;
+    w.advance(w.c.duration);
+    if (id === "orbit_well") expect(m.balls.every((b) => !b.hidden)).toBe(true);
+    else
+      expect(
+        m.balls.filter((b) => b.hidden && b.y === 505).length,
+      ).toBeGreaterThan(0.75 * w.c.count);
   }
 });

@@ -59,6 +59,10 @@ export class Chamber {
             : -253 + w.rng() * 28;
       if (["springboard", "rocker_jaw", "split_bed", "cam_drop"].includes(kind))
         b.y = -102;
+      if (["feed_mill", "hopper_gears", "chute_stamp"].includes(kind)) {
+        b.x *= 0.43;
+        b.y = -178;
+      }
       if (kind === "annulus") b.y = -110;
       if (kind === "shutter_mill") {
         b.x *= 0.35;
@@ -157,6 +161,12 @@ export class Chamber {
       area -=
         (m.kind === "spiral_mill" || m.kind === "wave_press" ? 0 : b.r * b.r) +
         (2 * b.r * hypot(b.u - b.x, b.v - b.y)) / PI;
+    if (m.bin) {
+      area = (m.bin.width * m.bin.height * 4) / PI;
+      if (m.kind !== "bellows")
+        for (const b of m.bars)
+          area -= b.r * b.r + (2 * b.r * hypot(b.u - b.x, b.v - b.y)) / PI;
+    }
     // The side guides isolate two unused slivers from the sifter.
     if (m.kind === "sieve_press") area -= 0.25 * m.wall ** 2;
     if (this.restricted) {
@@ -172,7 +182,8 @@ export class Chamber {
     const target = min(
       48,
       Math.sqrt(
-        (max((this.restricted ? 0.1 : 0.51) * m.wall ** 2, area) * 0.8) /
+        (max((this.restricted || m.bin ? 0.1 : 0.51) * m.wall ** 2, area) *
+          0.8) /
           m.c.count,
       ),
     );
@@ -257,10 +268,14 @@ export class Chamber {
       space = 0;
     const quadrants = [0, 0, 0, 0],
       sectors = [0, 0, 0, 0];
-    for (let x = -295; x <= 295; x += 20) {
-      next: for (let y = -295; y <= 295; y += 20) {
-        if (x * x + y * y > m.wall * m.wall) continue;
-        let gap = m.wall - hypot(x, y);
+    const w = m.bin?.width ?? 295,
+      h = m.bin?.height ?? 295;
+    for (let x = m.bin ? -w + 10 : -295; x <= w; x += 20) {
+      next: for (let y = m.bin ? -h + 10 : -295; y <= h; y += 20) {
+        let gap = m.bin
+          ? min(w - Math.abs(x), h - Math.abs(y))
+          : m.wall - hypot(x, y);
+        if (gap < 0) continue;
         if (m.kind === "sieve_press") {
           if (Math.abs(x) > 181) continue;
           gap = min(gap, 181 - Math.abs(x));
@@ -341,7 +356,8 @@ export class Chamber {
         m.kind === "sieve_press" ||
         m.kind === "stack_press" ||
         m.kind === "through_press" ||
-        m.kind === "vent_press"
+        m.kind === "vent_press" ||
+        m.kind === "bellows"
       ) {
         const axis =
           m.kind === "wave_press" ? ((m.c.gap - 90) * PI) / 120 : -PI / 2;
@@ -366,6 +382,38 @@ export class Chamber {
   disperse() {
     const { m, phase } = this;
     const delta = dt / max(dt, m.c.duration - this.burstAt!);
+    if (m.bin && (m.kind === "staged_jaws" || m.kind === "chute_stamp")) {
+      for (const b of m.balls) {
+        if (b.hidden) continue;
+        b.vy += delta * 2200;
+        b.y += delta * b.vy;
+        b.x += delta * b.vx;
+        const x = m.bin.width - this.radius;
+        if (Math.abs(b.x) > x) {
+          b.x = Math.sign(b.x) * x;
+          b.vx *= -0.6;
+        }
+        if (b.y < -m.bin.height) {
+          b.y = -m.bin.height;
+          b.vy = Math.abs(b.vy) * 0.3;
+        }
+        if (b.y > 505) {
+          b.y = 505;
+          b.hidden = true;
+          b.trail = [];
+        }
+      }
+      return;
+    }
+    if (m.kind === "orbit_well") {
+      for (const b of m.balls) {
+        b.size = this.radius * max(0.36, 1 - 2 * phase);
+        b.x += delta * b.vx * 1.5;
+        b.y += delta * b.vy * 1.5;
+        m.box(b, 317, 435);
+      }
+      return;
+    }
     if (
       [
         "bowl_press",
@@ -384,6 +432,7 @@ export class Chamber {
         "split_bed",
         "annulus",
         "diagonal_vice",
+        "spine_press",
       ].includes(m.kind)
     ) {
       this.radius = max(m.c.radius, this.radius * (1 - 2 * delta));
@@ -418,6 +467,18 @@ export class Chamber {
   }
   paint(g: Pen, p: string[]) {
     const { m } = this;
+    if (m.bin) {
+      if (this.burstAt !== null && this.phase < 0.09) {
+        g.fillStyle = "#ffdd8840";
+        g.fillRect(
+          -m.bin.width,
+          -m.bin.height,
+          2 * m.bin.width,
+          2 * m.bin.height,
+        );
+      }
+      return;
+    }
     if (this.burstAt === null) {
       const pulse = max(0, 1 - (m.t - this.lastHit) * 6);
       const charge = m.active / m.c.count;

@@ -1355,3 +1355,88 @@ drive(
     speed=2.15,
     gravity=410,
 )
+drive(
+    "feed_mill",
+    "Gravity Feeder",
+    "A026 · A027",
+    "A hopper drops marbles through a double lip onto a compact rotor. Each strike sends a pair back into the stream.",
+    arms=4,
+    bend=0.66,
+    stroke=92,
+    speed=2.7,
+    gravity=460,
+)
+drive(
+    "hopper_gears",
+    "Gear Distributor",
+    "A028",
+    "Carried gears sweep beneath a feed chute. The carrier throws split marbles along two exit ramps.",
+    arms=3,
+    speed=1.65,
+    gravity=380,
+)
+drive(
+    "deflector",
+    "Diamond Diverter",
+    "A029",
+    "A short spinning bat sends marbles against a triangular divider. Impacts split them into two return lanes.",
+    stroke=63,
+    speed=2.9,
+    gravity=330,
+)
+drive(
+    "binary_bat",
+    "Polar Swing",
+    "A030",
+    "Two weighted ends throw marbles against four angled return bumpers. Contact splits feed the next swing.",
+    stroke=121,
+    speed=2.6,
+    gravity=280,
+)
+drive(
+    "bellows",
+    "Bellows Press",
+    "B026",
+    "Linked walls squeeze a rectangular slot. Contact doubles ready marbles until the packed column vents through both ends.",
+    stroke=155,
+    speed=2.25,
+    gravity=420,
+)
+drive(
+    "chute_stamp",
+    "Chute Splitter",
+    "B027",
+    "A plunger drives marbles through a neck onto a triangular splitter. The full tank drops its floor.",
+    stroke=192,
+    speed=2.12,
+    gravity=410,
+)
+drive(
+    "staged_jaws",
+    "Cascade Pinch",
+    "B028",
+    "Staggered pairs of sliding jaws divide the falling stream at successive heights. A packed tower drains through its base.",
+    arms=3,
+    stroke=108,
+    speed=1.9,
+    gravity=475,
+)
+drive(
+    "spine_press",
+    "Double Corridor",
+    "B029",
+    "Two paddles close around a fixed spine. Marbles multiply on both sides and spill onto the floor when the tank opens.",
+    stroke=165,
+    speed=1.88,
+    gravity=480,
+)
+drive(
+    "orbit_well",
+    "Orbital Sluice",
+    "B030",
+    "Opposite curved gates drive marbles around a gravity well. Contact splits feed the orbit until the rim bursts.",
+    gap=92,
+    pull=93,
+    speed=2.36,
+    gravity=0,
+)

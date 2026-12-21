@@ -1,3 +1,4 @@
+import { feed, drawFeed } from "./feed";
 import { linkage, drawLinkage } from "./linkages";
 import type { Machine } from "./machines";
 import { type Pen, PI, T, cos, sin, min, line, disk, ring } from "./system";
@@ -351,7 +352,7 @@ export function drive(m: Machine, bar: Segment) {
       m.wall = 207 - stroke * 0.32 * (1 - cos(phase));
       break;
     default:
-      return linkage(m, bar);
+      return linkage(m, bar) || feed(m, bar);
   }
   return true;
 }
@@ -360,6 +361,7 @@ export function fixtures(m: Machine, g: Pen, p: string[]) {
   const { kind: k, bars, a, c } = m;
   const steel = "#52647d";
   drawLinkage(m, g, p);
+  drawFeed(m, g, p);
   if (k === "pulse_ring" && m.chamber?.burstAt == null) {
     for (let i = 0; i < 3; i++)
       ring(

@@ -60,3 +60,7 @@ Inspected chronological images from 30 cuts in A001–010 and B001–010. Added 
 ## Visual review through A025 and B025
 
 75 cut IDs across 50 folders. Added nine machines and one four-stud preset. All ten ten-second 270×480, 24 fps MP4s passed QA and their one-second samples were inspected. Build, static checks, 12 pytest and 174 Vitest cases passed, including impact-driven spring response, moving hinge bounds and pressure checks. B021 and B022 now measure the playable region above the plates and between the jaws. A024 uses a segmented iris and a simplified feed. B022 removes the jaws at rupture instead of animating their detachment.
+
+## Visual review through A030 and B030
+
+The gallery now has 146 templates. Visually sampled 90 MP4s across 60 numbered folders, including both B cuts. The new feeds, dual hammers, rectangular presses and drainage rules passed the production build, static checks, 12 pytest, 185 Vitest and 8 Playwright tests. Inspected one frame per second across the last ten CLI exports and checked playback and filtering in Chromium. The local, Git-ignored storage/productions/review.html collects one passing ten-second 270×480, 24 fps MP4 per reviewed folder with links to the actual QA and scene files. These checks cover 51 template IDs and 60 recipes. They do not establish full-resolution performance or full playback review. The next folders are A031 and B031.

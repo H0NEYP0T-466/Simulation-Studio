@@ -17,3 +17,5 @@ The default scenes have been checked. Short clips, small populations, extreme se
 ## Archive review
 
 The second pass is partial. See [visual review](archive/visual-review.md) for sampling depth, unverified details and recovery. A review recipe captures the main visible rules with a smaller body budget. Technical QA cannot confirm that an adaptation matches the reference. Legacy references outside the ledger still require inspection.
+
+Through A030 and B030 the cut ledger covers 90 of 2,094 local MP4 paths. The next numbered folders to inspect are A031 and B031. Alternate B cuts share physical presets with the same motion. Known visual simplifications include the cam shape, iris and linkage drawings, lower population limits, smaller debris fields and the timing of the final drop. Reference audio matching and full-speed playback review remain open. The reviewed presets retain the Studio audio engine.

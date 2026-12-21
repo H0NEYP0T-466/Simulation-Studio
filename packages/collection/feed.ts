@@ -1,0 +1,229 @@
+import type { Machine } from "./machines";
+import type { Segment } from "./drives";
+import {
+  type Pen,
+  PI,
+  T,
+  sin,
+  cos,
+  min,
+  max,
+  line,
+  ring,
+  disk,
+} from "./system";
+
+export function feed(m: Machine, bar: Segment) {
+  const { kind: k, c, a } = m;
+  const { speed: s, stroke: h, arms: n } = c;
+  const broken = m.chamber?.burstAt != null;
+  const sides = [-1, 1];
+  switch (k) {
+    case "feed_mill":
+    case "hopper_gears": {
+      if (broken) break;
+      const gears = k === "hopper_gears";
+      for (const side of sides) {
+        bar(96 * side, -271, 50 * side, -116, 7, 1);
+        if (gears) bar(69 * side, 18, 163 * side, 95, 7, 1);
+        else bar(41 * side, -68, 148 * side, -106, 7, 1);
+      }
+      const count = gears ? min(n, 6) : n;
+      for (let j = 0; j < count; j++) {
+        const t = a + (T * j) / count,
+          x = cos(t),
+          y = sin(t);
+        if (!gears) {
+          const l = t + c.bend;
+          bar(0, 23, h * 0.55 * x, 23 + h * 0.55 * y, 6, j, 23 * s, 0, s);
+          bar(
+            h * 0.55 * x,
+            23 + h * 0.55 * y,
+            h * cos(l),
+            23 + h * sin(l),
+            8,
+            j,
+            23 * s,
+            0,
+            s,
+          );
+        } else {
+          const u = 124 * x,
+            v = 124 * y;
+          bar(0, 0, u, v, 12, j, 0, 0, s);
+          bar(u, v, u, v, 37, j, -s * v, s * u);
+          for (let i = 0; i < 8; i++) {
+            const angle = (i * T) / 8 - 2 * a;
+            bar(
+              u + 34 * cos(angle),
+              v + 34 * sin(angle),
+              u + 44 * cos(angle),
+              v + 44 * sin(angle),
+              7,
+              j,
+              -3 * s * v,
+              3 * s * u,
+              -2 * s,
+            );
+          }
+        }
+      }
+      bar(0, gears ? 0 : 23, 0, gears ? 0 : 23, gears ? 53 : 18, 0);
+      break;
+    }
+    case "deflector":
+      if (!broken) {
+        for (const f of sides) {
+          bar(f * 165, -172, f * 94, -72, 8, 1);
+          bar(f * 94, -72, f * 201, 126, 8, 1);
+          bar(0, 48, f * 116, 135, 10, 2);
+        }
+        bar(
+          -h * cos(a),
+          -25 - h * sin(a),
+          h * cos(a),
+          -25 + h * sin(a),
+          9,
+          0,
+          -25 * s,
+          0,
+          s,
+        );
+      }
+      break;
+    case "binary_bat":
+      for (const f of sides) {
+        const x = f * h * cos(a),
+          y = f * h * sin(a);
+        bar(0, 0, x, y, 8, 0, 0, 0, s);
+        bar(x, y, x, y, 36, 1 + f, -s * y, s * x);
+        for (const l of sides) bar(f * 138, l * 224, f * 222, l * 155, 7, 1);
+      }
+      break;
+    case "orbit_well": {
+      bar(0, 0, 0, 0, 31, 1);
+      if (!broken)
+        for (let j = 0; j < 2; j++)
+          for (let i = 0; i < 8; i++) {
+            const dt = (c.gap * PI) / 1440,
+              t = j * PI + a + i * dt;
+            bar(
+              128 * cos(t),
+              128 * sin(t),
+              128 * cos(t + dt),
+              128 * sin(t + dt),
+              11,
+              j + 1,
+              0,
+              0,
+              s,
+            );
+          }
+      break;
+    }
+    case "bellows": {
+      const w = 234 - min(h, 177) * 0.5 * (1 - cos(2 * a));
+      m.bin = { width: w, height: 300 };
+      if (!broken)
+        for (const f of sides)
+          bar(
+            f * (w + 7),
+            -300,
+            f * (w + 7),
+            300,
+            8,
+            f + 1,
+            -f * min(h, 177) * s * sin(2 * a),
+          );
+      break;
+    }
+    case "chute_stamp": {
+      m.bin = { width: 223, height: 325 };
+      const y = -237 + h * 0.61 * (1 - cos(2 * a));
+      bar(-48, y, 48, y, 14, 1, 0, h * 1.22 * s * sin(2 * a));
+      for (const f of sides) {
+        bar(f * 167, -181, f * 81, -103, 8, 0);
+        bar(f * 81, -103, f * 81, 3, 8, 0);
+        bar(0, 25, f * 35, 82, 9, 2);
+        bar(f * 172, 9, f * 172, 156, 7, 0);
+      }
+      break;
+    }
+    case "staged_jaws": {
+      m.bin = { width: 162, height: 330 };
+      const stages = min(n, 6);
+      if (!broken)
+        for (let j = 0; j < stages; j++) {
+          const phase = 2 * a - (j * T) / stages,
+            reach = min(130, h);
+          const d = 145 - reach * 0.5 * (1 - cos(phase)),
+            y = 420 * (j / (stages - 1) - 0.5);
+          for (const f of sides) {
+            bar(162 * f, y, d * f, y, 9, j, -f * reach * s * sin(phase));
+            bar(
+              d * f,
+              y - 12,
+              d * f,
+              y + 12,
+              13,
+              j,
+              -f * reach * s * sin(phase),
+            );
+          }
+        }
+      break;
+    }
+    case "spine_press": {
+      m.bin = { width: 256, height: 301 };
+      if (!broken) {
+        bar(0, -135, 0, 186, 11, 1);
+        for (const f of sides) {
+          const d = 211 - min(172, h) * 0.5 * (1 - cos(2 * a));
+          bar(
+            d * f,
+            -139,
+            d * f,
+            174,
+            21,
+            1 + f,
+            -f * min(172, h) * s * sin(2 * a),
+          );
+        }
+      }
+      break;
+    }
+    default:
+      return false;
+  }
+  return true;
+}
+export function drawFeed(m: Machine, g: Pen, p: string[]) {
+  const { kind: k, bars, bin } = m;
+  if (k === "feed_mill" && bars.length)
+    ring(g, 0, 23, m.c.stroke + 9, p[1] + "60", 2);
+  if (k === "orbit_well") ring(g, 0, 0, 41, p[0], 2);
+  if (!bin) return;
+  const { width: w, height: h } = bin;
+  const broken = m.chamber?.burstAt != null;
+  const floorOpens = k === "staged_jaws" || k === "chute_stamp";
+  if (!broken || floorOpens || k === "bellows") {
+    const width = k === "bellows" ? 285 : w;
+    for (const f of [-1, 1]) {
+      line(g, f * width, -h, f * width, h, "#65768b", 8);
+      if (!broken || f === -1 || !floorOpens)
+        line(g, -width, f * h, width, f * h, "#65768b", 8);
+      if (!broken && k === "bellows")
+        for (let j = -225; j <= 225; j += 150) {
+          line(g, f * width, j - 48, f * w, j + 48, p[1] + "aa", 4);
+          line(g, f * width, j + 48, f * w, j - 48, p[1] + "aa", 4);
+          disk(g, f * (width + w) * 0.5, j, 7, p[0]);
+        }
+    }
+  }
+  if (k === "chute_stamp") line(g, 0, -380, 0, bars[0].y, "#8ca7b9", 17);
+  if (!broken) {
+    const load = m.active / max(1, m.c.count);
+    line(g, -w, -h - 13, w, -h - 13, "#374258", 5);
+    line(g, -w, -h - 13, 2 * w * load - w, -h - 13, p[0], 5);
+  }
+}
