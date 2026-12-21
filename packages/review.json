@@ -58,5 +58,15 @@
   {"files":["B027-1","B027-2"],"template":"chute_stamp","observation":"A ram pushes the feed between sloped guides onto a triangular splitter. The load climbs both sides, then drops through the floor while the ram cycles."},
   {"files":["B028-1","B028-2"],"template":"staged_jaws","settings":{"arms":3},"observation":"Three pairs of independently timed jaws pinch a descending column. The bottom fills first. The jaws retract and the entire load drains."},
   {"files":["B029-1","B029-2"],"template":"spine_press","observation":"Two tall paddles close on a narrow central spine. Groups fill both inner corridors and the outer lanes before the tank breaks and marbles settle."},
-  {"files":["B030-1","B030-2"],"template":"orbit_well","observation":"Two curved gates sweep an orbiting load around a dark center. The packed circle bursts and loose marbles keep bouncing around the screen."}
+  {"files":["B030-1","B030-2"],"template":"orbit_well","observation":"Two curved gates sweep an orbiting load around a dark center. The packed circle bursts and loose marbles keep bouncing around the screen."},
+  {"files":["A031-1"],"template":"scissor","settings":{"arms":3},"observation":"Two three-spoke assemblies cross and line up repeatedly. Marbles multiply between converging arms, blow the rim away and leave the spokes turning."},
+  {"files":["A032-1"],"template":"propeller","settings":{"arms":3,"bend":0.74},"observation":"Three gently hooked vanes fling marbles into the outer lane. The growing load bursts outward and the rotor keeps turning."},
+  {"files":["A033-1"],"template":"propeller","settings":{"arms":4,"bend":0},"observation":"Four straight arms sweep a cross through the growing crowd. Marbles leave the open drum while the cross keeps spinning."},
+  {"files":["A034-1"],"template":"planetary","settings":{"arms":3},"observation":"Three toothed planets orbit a larger sun. The gaps between the planets and rim fill before the burst. The gears survive."},
+  {"files":["A035-1"],"template":"oval_cam","observation":"A spinning ellipse sits above and right of center. The lower crescent fills late. A cluster stays in the oval after the circular shell bursts."},
+  {"files":["B031-1","B031-2"],"template":"aperture_swarm","observation":"A single rotating gap discharges into a tapered tray. Each exit adds three marbles inside. Both enclosures break."},
+  {"files":["B032-1","B032-2"],"template":"vernier_lock","observation":"Marbles cross a first revolving slot into a second race. Only clearing both slots pays five new marbles. The lower tray catches the escapees."},
+  {"files":["B033-1","B033-2"],"template":"index_gate","settings":{"arms":3},"observation":"Three ports alternate between a sixty degree snap and a locked dwell. Each outward exit awards three. Both sides of the ring fill and burst."},
+  {"files":["B034-1","B034-2"],"template":"variable_gate","observation":"A moving iris pays different amounts as it changes width. The display shows +3 at 49 degrees and +2 at 36. The inner and outer crowds fill the shell."},
+  {"files":["B035-1","B035-2"],"template":"laser_drum","settings":{"arms":6},"observation":"A diametric laser rotates past six short rim pegs. Individual crossings split marbles in two. The full shell breaks and the load falls."}
 ]

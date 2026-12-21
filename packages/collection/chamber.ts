@@ -72,6 +72,7 @@ export class Chamber {
         b.y = 117;
         b.x = (b.id - (m.active - 1) * 0.5) * 46;
       }
+      if (m.gates) b.y = -82;
       b.vx = 115 * (w.rng() - 0.5);
       b.vy = 350 + 85 * w.rng();
     }
@@ -86,7 +87,10 @@ export class Chamber {
           " / " +
           m.c.count +
           "  •  " +
-          (m.active === m.c.count ? "PRESSURE" : "HIT TO SPLIT");
+          (m.active === m.c.count
+            ? "PRESSURE"
+            : (m.gates?.label ??
+              (m.kind === "laser_drum" ? "CROSS TO SPLIT" : "HIT TO SPLIT")));
   }
   split(b: Marble, nx: number, ny: number) {
     const { m, initial } = this,
@@ -123,6 +127,7 @@ export class Chamber {
       "split_bed",
       "rocker_jaw",
       "cam_drop",
+      "oval_cam",
     ].includes(m.kind)
       ? 0.68
       : m.kind === "planetary"
@@ -161,6 +166,9 @@ export class Chamber {
       area -=
         (m.kind === "spiral_mill" || m.kind === "wave_press" ? 0 : b.r * b.r) +
         (2 * b.r * hypot(b.u - b.x, b.v - b.y)) / PI;
+    if (m.kind === "oval_cam")
+      area = m.wall ** 2 - 140 * (133 * m.c.spread + 7);
+    if (m.gates?.tray) area *= m.active / max(1, m.active - m.gates.exits);
     if (m.bin) {
       area = (m.bin.width * m.bin.height * 4) / PI;
       if (m.kind !== "bellows")
@@ -200,6 +208,18 @@ export class Chamber {
       if (b.ready && b.ready > m.t) b.ready -= dt * boost;
       // Circulate settled balls back through the mechanism.
       const speed = hypot(b.vx, b.vy);
+      if (m.gates?.tray && b.lane === m.gates.rings.length) continue;
+      if (m.kind === "vernier_lock" && b.lane === 1) {
+        const d = max(1, hypot(b.x, b.y));
+        const out = (b.x * b.vx + b.y * b.vy) / d;
+        const tangent = (b.x * b.vy - b.y * b.vx) / d;
+        // Outer race conveyor runs against the rotating slot.
+        b.vx +=
+          (dt * (b.x * max(0, 360 - out) + b.y * (420 + tangent) * 2.5)) / d;
+        b.vy +=
+          (dt * (b.y * max(0, 360 - out) - b.x * (420 + tangent) * 2.5)) / d;
+        continue;
+      }
       if (speed < 225) {
         const a = Math.atan2(-b.y, -b.x) + (i % 2 ? 0.38 : -0.38);
         b.vx = 350 * cos(a);
@@ -319,7 +339,11 @@ export class Chamber {
       this.coverage >= 0.6 &&
       space <= available * 0.01 &&
       quadrants.every(
-        (q, i) => q >= (this.restricted ? 0.35 * sectors[i] : 0.14 * covered),
+        (q, i) =>
+          q >=
+          (this.restricted || m.kind === "oval_cam"
+            ? 0.35 * sectors[i]
+            : 0.14 * covered),
       )
     );
   }
@@ -350,6 +374,11 @@ export class Chamber {
     this.burstAt = m.t;
     for (const b of m.balls) {
       if (m.kind === "pulse_die") continue;
+      if (
+        m.kind === "oval_cam" &&
+        hypot(b.x - m.c.stroke * 0.54, b.y + m.c.stroke * 0.468) < 179
+      )
+        b.lane = 3;
       let a = Math.atan2(b.y, b.x) + (m.w.rng() - 0.5) * 0.45;
       if (
         m.kind === "wave_press" ||
@@ -405,7 +434,33 @@ export class Chamber {
       }
       return;
     }
-    if (m.kind === "orbit_well") {
+    if (m.kind === "oval_cam") {
+      const x = m.c.stroke * 0.54,
+        y = -m.c.stroke * 0.468;
+      for (const b of m.balls) {
+        b.size = this.radius * max(0.35, 1 - 2 * phase);
+        b.x += delta * b.vx * 1.6;
+        b.y += delta * b.vy * 1.6;
+        if (b.lane === 3) {
+          const dx = b.x - x,
+            dy = b.y - y,
+            u = dx * cos(m.a) + dy * sin(m.a),
+            v = dy * cos(m.a) - dx * sin(m.a);
+          const q = hypot(
+            u / (140 - b.size),
+            v / max(8, 133 * m.c.spread + 7 - b.size),
+          );
+          if (q > 1) {
+            b.x = x + dx / q;
+            b.y = y + dy / q;
+            const l = hypot(dx, dy) || 1;
+            m.bounce(b, -dx / l, -dy / l);
+          }
+        } else m.box(b, 321, 418);
+      }
+      return;
+    }
+    if (m.kind === "orbit_well" || m.gates) {
       for (const b of m.balls) {
         b.size = this.radius * max(0.36, 1 - 2 * phase);
         b.x += delta * b.vx * 1.5;
@@ -433,6 +488,7 @@ export class Chamber {
         "annulus",
         "diagonal_vice",
         "spine_press",
+        "laser_drum",
       ].includes(m.kind)
     ) {
       this.radius = max(m.c.radius, this.radius * (1 - 2 * delta));
@@ -479,6 +535,7 @@ export class Chamber {
       }
       return;
     }
+    if (this.burstAt === null && m.gates) return;
     if (this.burstAt === null) {
       const pulse = max(0, 1 - (m.t - this.lastHit) * 6);
       const charge = m.active / m.c.count;

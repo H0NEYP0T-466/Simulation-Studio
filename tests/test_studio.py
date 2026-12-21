@@ -64,7 +64,9 @@ def test_generate():
         "templates": [t["id"] for t in registry()],
         "ranges": {"count": [2, 10]},
     }
-    a = api.post("simulations/generate", json=b).json()
+    response = api.post("simulations/generate", json=b)
+    assert response.status_code == 200, response.text
+    a = response.json()
     assert a == api.post("simulations/generate", json=b).json()
     assert len({c["seed"] for c in a}) == 100
     assert all(2 <= c["count"] <= 10 for c in a)

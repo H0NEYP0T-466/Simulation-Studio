@@ -189,7 +189,7 @@ class Batch(Strict):
     vary: bool = True
     unique: Literal["Scenes", "Questions", "Off"] = "Scenes"
     avoid_history: bool = False
-    templates: list[str] = Field(min_length=1, max_length=150)
+    templates: list[str] = Field(min_length=1, max_length=max(200, len(registry())))
     seed: int = Field(42, ge=0, le=2147483000)
     count: int = Field(5, ge=1, le=200)
     ranges: dict[str, tuple[float, float]] | dict[str, list[float]] = Field(

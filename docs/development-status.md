@@ -64,3 +64,7 @@ Inspected chronological images from 30 cuts in A001–010 and B001–010. Added 
 ## Visual review through A030 and B030
 
 The gallery now has 146 templates. Visually sampled 90 MP4s across 60 numbered folders, including both B cuts. The new feeds, dual hammers, rectangular presses and drainage rules passed the production build, static checks, 12 pytest, 185 Vitest and 8 Playwright tests. Inspected one frame per second across the last ten CLI exports and checked playback and filtering in Chromium. The local, Git-ignored storage/productions/review.html collects one passing ten-second 270×480, 24 fps MP4 per reviewed folder with links to the actual QA and scene files. These checks cover 51 template IDs and 60 recipes. They do not establish full-resolution performance or full playback review. The next folders are A031 and B031.
+
+## Visual review through A035 and B035
+
+105 sampled cuts across 70 folders map to 58 template IDs in a catalog of 152. Ten new ten-second MP4s passed technical QA and one-second samples were inspected. Two gate exports burst early. The build, 12 pytest cases, lint and type checks passed. Selecting the full catalog for the 100-scene regression exposed a hard-coded 150-ID limit. The request limit now accommodates the installed catalog. The aggregate Vitest trajectory test ran over its time budget during rendering. Split that check into individually timed tests for every template. Full rerun pending in the next checkpoint.

@@ -1,3 +1,4 @@
+import { Gates, gated, drawLaser, sweepLaser } from "./gates";
 import type { World } from "../core";
 import { drive, fixtures } from "./drives";
 import { Chamber } from "./chamber";
@@ -33,8 +34,10 @@ type Bar = {
 };
 export class Machine extends System {
   chamber?: Chamber;
+  gates?: Gates;
   bin?: { width: number; height: number };
   override contain(b: Marble, r = 305, speed = 0) {
+    if (this.gates) return this.gates.contain(b);
     return this.bin
       ? this.box(b, this.bin.width, this.bin.height)
       : super.contain(b, r, speed);
@@ -83,6 +86,7 @@ export class Machine extends System {
         b.y *= 0.29;
       }
     }
+    if (gated.has(this.kind)) this.gates = new Gates(this);
     this.geometry();
     if (this.c.goal === "Fill & burst") this.chamber = new Chamber(this);
   }
@@ -92,6 +96,7 @@ export class Machine extends System {
       a = this.a,
       t = this.t;
     this.bars = [];
+    this.gates?.update();
     const bar = (
       x: number,
       y: number,
@@ -103,6 +108,39 @@ export class Machine extends System {
       vy = 0,
       spin = 0,
     ) => this.bars.push({ x, y, u, v, r, index, vx, vy, spin });
+    if (this.gates) return;
+    if (k === "laser_drum") {
+      if (this.chamber?.burstAt == null)
+        for (let i = 0; i < n; i++) {
+          const t = (i * T) / n + this.variant * 0.25;
+          bar(278 * cos(t), 278 * sin(t), 302 * cos(t), 302 * sin(t), 6, 1);
+        }
+      return;
+    }
+    if (k === "oval_cam") {
+      const d = stroke * 0.72;
+      const x = d * 0.75,
+        y = -d * 0.65;
+      const rx = 133,
+        ry = rx * this.c.spread;
+      // Overlapping parallel chords form a solid convex rotor.
+      for (let j = -10; j <= 10; j++) {
+        const v = (ry * j) / 10,
+          u = rx * Math.sqrt(1 - (j / 10) ** 2);
+        bar(
+          x - u * cos(a) - v * sin(a),
+          y - u * sin(a) + v * cos(a),
+          x + u * cos(a) - v * sin(a),
+          y + u * sin(a) + v * cos(a),
+          7,
+          0,
+          y * speed,
+          -x * speed,
+          speed,
+        );
+      }
+      return;
+    }
     if (drive(this, bar)) return;
     const piston = (
       angle: number,
@@ -289,7 +327,7 @@ export class Machine extends System {
         this.cue(b, (index * 7) % 19);
       }
       if (this.chamber) {
-        if (this.chamber.split(b, nx, ny)) return;
+        if (this.kind !== "laser_drum" && this.chamber.split(b, nx, ny)) return;
       } else this.split(b);
       if (this.kind === "chime") {
         b.tint = index;
@@ -453,6 +491,8 @@ export class Machine extends System {
         b.vx -= force * (b.x + 0.25 * b.y);
         b.vy += force * (0.25 * b.x - b.y);
       }
+      const oldX = b.x,
+        oldY = b.y;
       this.move(
         b,
         [
@@ -476,6 +516,7 @@ export class Machine extends System {
         this.escape(b);
         continue;
       }
+      if (k === "laser_drum") sweepLaser(this, b, oldX, oldY);
       for (const bar of this.bars) this.strike(b, bar);
       if (
         this.contain(
@@ -667,6 +708,30 @@ export class Machine extends System {
       ring(g, 0, 0, 38, p[2], 6);
       ring(g, 0, 0, 53, p[p.length - 1] + "97", 3);
       g.restore();
+    }
+    if (this.gates) {
+      if (this.chamber?.burstAt == null) this.gates.paint(g, p);
+      return;
+    }
+    if (k === "laser_drum" && this.chamber?.burstAt == null)
+      drawLaser(this, g, p);
+    if (k === "oval_cam") {
+      const x = this.c.stroke * 0.54,
+        y = -this.c.stroke * 0.468;
+      g.save();
+      g.translate(x, y);
+      g.rotate(this.a);
+      g.beginPath();
+      g.ellipse(0, 0, 140, 133 * this.c.spread + 7, 0, 0, T);
+      g.fillStyle = p[1] + "42";
+      g.fill();
+      g.strokeStyle = p[0];
+      g.lineWidth = 5;
+      g.stroke();
+      for (let j = -4; j <= 4; j++) disk(g, 26 * j, 0, j === 0 ? 11 : 3, p[0]);
+      ring(g, 0, 0, 16, "white", 2);
+      g.restore();
+      return;
     }
     fixtures(this, g, p);
     for (const o of this.bars) {

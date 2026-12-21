@@ -8,13 +8,15 @@ import { Puzzle } from "./collection/puzzles";
 function scene(id: string) {
   return parse(catalog.find((t) => t.id === id)!.defaults);
 }
-test("every archive recipe has a system and stays inside the trajectory budget", () => {
-  for (const t of catalog.filter((t) => t.reference)) {
+test.each(catalog.filter((t) => t.reference))(
+  "$id has a system and stays inside the trajectory budget",
+  (t) => {
     const c = parse(t.defaults);
     expect(new World(c).system?.kind).toBe(c.template);
     expect(preflight(c).steps, c.template).toBe(c.duration * 240);
-  }
-}, 90000);
+  },
+  15000,
+);
 
 test("contact splitters enable pooled marbles up to the configured limit", () => {
   for (const id of ["propeller", "scissor", "vice"]) {
@@ -128,7 +130,7 @@ test("pool capacity alone cannot break an empty chamber", () => {
 
 test("each machine saturates, breaks once and resolves its load", () => {
   const templates = catalog.filter((t) => t.defaults.goal === "Fill & burst");
-  expect(templates).toHaveLength(55);
+  expect(templates).toHaveLength(61);
   for (const t of templates) {
     const events: string[] = [];
     const w = new World(t.defaults, (e) => events.push(e.kind));
@@ -308,4 +310,60 @@ test("a full cascade drains below the base, and the orbit well keeps bouncing", 
         m.balls.filter((b) => b.hidden && b.y === 505).length,
       ).toBeGreaterThan(0.75 * w.c.count);
   }
+});
+
+test("only a complete outward transit earns the vernier award", () => {
+  const w = new World(scene("vernier_lock")),
+    m = w.system as Machine;
+  const b = m.balls[0],
+    gates = m.gates!;
+  const [inner, outer] = gates.rings;
+  function place(radius: number, angle: number) {
+    b.x = radius * Math.cos(angle);
+    b.y = radius * Math.sin(angle);
+    gates.contain(b);
+  }
+  place(inner.radius + 1, inner.angle + Math.PI);
+  expect(b.lane).toBe(0);
+  expect(m.active).toBe(5);
+  place(inner.radius + 1, inner.angle);
+  expect(b.lane).toBe(1);
+  expect(m.active).toBe(5);
+  place(outer.radius + 1, outer.angle);
+  expect(b.lane).toBe(2);
+  expect(m.active).toBe(10);
+  expect(w.score).toBe(5);
+  place(outer.radius + 1, outer.angle);
+  expect(m.active).toBe(10);
+  expect(gates.exits).toBe(1);
+});
+test("width determines iris payout and a three-port gate holds after a sixty degree step", () => {
+  const m = new World(scene("variable_gate")).system as Machine;
+  const gate = m.gates!;
+  gate.rings[0].half = (49 * Math.PI) / 360;
+  expect(gate.reward).toBe(3);
+  gate.rings[0].half = (36 * Math.PI) / 360;
+  expect(gate.reward).toBe(2);
+  const w = new World(scene("index_gate")),
+    g = (w.system as Machine).gates!;
+  const start = g.rings[0].angle;
+  w.advance(0.25);
+  expect(g.rings[0].angle - start).toBeCloseTo(Math.PI / 3);
+  w.advance(0.58);
+  expect(g.rings[0].angle - start).toBeCloseTo(Math.PI / 3);
+});
+test("rim impacts alone do not split laser marbles", () => {
+  const w = new World(scene("laser_drum")),
+    m = w.system as Machine;
+  const b = m.balls[0],
+    peg = m.bars[0];
+  const x = peg.x / 278,
+    y = peg.y / 278;
+  Object.assign(b, { x: x * 271, y: y * 271, vx: x * 300, vy: y * 300 });
+  m.strike(b, peg);
+  expect(m.active).toBe(5);
+  Object.assign(b, { x: 96, y: -0.25, vx: 0, vy: 460 });
+  w.step();
+  expect(m.active).toBe(6);
+  expect(w.score).toBe(1);
 });

@@ -57,6 +57,12 @@ export function createSystem(w: World): Simulation | undefined {
     case "chute_stamp":
     case "staged_jaws":
     case "spine_press":
+    case "oval_cam":
+    case "laser_drum":
+    case "aperture_swarm":
+    case "vernier_lock":
+    case "index_gate":
+    case "variable_gate":
     case "orbit_well":
     case "rim_bells":
     case "prism_striker":
