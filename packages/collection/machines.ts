@@ -1,4 +1,5 @@
 import type { World } from "../core";
+import { drive, fixtures } from "./drives";
 import { Chamber } from "./chamber";
 import {
   System,
@@ -95,6 +96,7 @@ export class Machine extends System {
       vy = 0,
       spin = 0,
     ) => this.bars.push({ x, y, u, v, r, index, vx, vy, spin });
+    if (drive(this, bar)) return;
     const piston = (
       angle: number,
       phase: number,
@@ -223,6 +225,15 @@ export class Machine extends System {
   }
   strike(b: Marble, bar: Bar) {
     const { x, y, u, v, r, vx, vy, spin, index } = bar;
+    const span =
+      r + (b.size ?? this.c.radius) + (this.kind === "planetary" ? 10 : 0);
+    if (
+      b.x < min(x, u) - span ||
+      b.x > max(x, u) + span ||
+      b.y < min(y, v) - span ||
+      b.y > max(y, v) + span
+    )
+      return;
     const dx = u - x,
       dy = v - y,
       proj = max(
@@ -347,7 +358,7 @@ export class Machine extends System {
       c = this.c;
     this.geometry();
     const chamber = this.chamber;
-    if (chamber && chamber.burstAt !== null) {
+    if (chamber && chamber.burstAt !== null && k !== "pulse_die") {
       chamber.disperse();
       return;
     }
@@ -437,9 +448,17 @@ export class Machine extends System {
         this.contain(
           b,
           this.wall,
-          k === "shrink" ? -c.stroke * c.speed * sin(2 * this.a) : 0,
+          k === "pulse_die"
+            ? -0.64 * c.stroke * c.speed * sin(2 * this.a)
+            : k === "shrink"
+              ? -c.stroke * c.speed * sin(2 * this.a)
+              : 0,
         )
       ) {
+        if (k === "pulse_die" && chamber && sin(2 * this.a) > 0) {
+          const r = hypot(b.x, b.y) || 1;
+          chamber.split(b, -b.x / r, -b.y / r);
+        }
         if (
           this.finite &&
           k === "shrink" &&
@@ -612,6 +631,7 @@ export class Machine extends System {
       ring(g, 0, 0, 53, p[p.length - 1] + "97", 3);
       g.restore();
     }
+    fixtures(this, g, p);
     for (const o of this.bars) {
       const { x, y, u, v, r, index } = o,
         col = p[index % p.length];
@@ -668,6 +688,7 @@ export class Machine extends System {
         line(g, x, y, u, v, col, r);
       }
     }
+    if (k === "eccentric" && this.bars.length) disk(g, 0, 0, 12, p[0]);
     if (["propeller", "geneva", "scissor"].includes(k)) {
       disk(g, 0, 0, 28, "#282e41");
       ring(g, 0, 0, 23, p[0], 3);

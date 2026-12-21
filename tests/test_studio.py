@@ -222,3 +222,38 @@ def test_finite_defaults_and_legacy_validation():
         json={"templates": ["brick", "flag", "thread"], "count": 6},
     )
     assert [scene["goal"] for scene in batch.json()] == ["Finish"] * 6
+
+
+def test_reviewed_recipes():
+    result = sp.run(
+        [ROOT / "simstudio", "templates", "reviewed", "--json"],
+        capture_output=True,
+        check=True,
+    )
+    rows = json.loads(result.stdout)
+    cuts = [k for row in rows for k in row["files"]]
+    assert len(cuts) == len(set(cuts))
+    templates = {t["id"]: t for t in registry()}
+    for row in rows:
+        t = templates[row["template"]]
+        assert row["observation"]
+        assert set(row.get("settings", {})).issubset(t["parameters"])
+        Scene.model_validate(t["defaults"] | row.get("settings", {}))
+    r = sp.run(
+        [ROOT / "simstudio", "produce", "--reference", "A999-1", "--json"],
+        check=False,
+        capture_output=True,
+    )
+    assert r.returncode == 1 and "No reviewed recipe" in json.loads(r.stdout)["error"]
+
+
+def test_produce_blocks_unsuccessful_preflight(monkeypatch):
+    import cli
+
+    monkeypatch.setattr(
+        cli, "call", lambda path, rows: [{"chamber": {"burstAt": None}, "warnings": []}]
+    )
+    with pytest.raises(ValueError, match="Preflight rejected"):
+        cli.checked_scenes(
+            [next(t["defaults"] for t in registry() if t["id"] == "pulse_die")]
+        )

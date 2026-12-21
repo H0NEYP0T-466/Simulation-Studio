@@ -1,0 +1,22 @@
+[
+  {"files":["A001-1"],"template":"scoop","observation":"Open cup lifts a cluster and drops it over the lip. The wheel keeps turning as the pile falls."},
+  {"files":["A002-1"],"template":"twin_gears","observation":"Two toothed wheels on fixed side-by-side shafts counterrotate as the load grows. Loose marbles settle below."},
+  {"files":["A003-1"],"template":"propeller","settings":{"arms":3,"bend":1.4},"observation":"Three curved continuous vanes divide the swirling load into sectors before release."},
+  {"files":["A004-1"],"template":"propeller","settings":{"arms":4,"bend":0},"observation":"Four straight vanes rotate through filling quadrants. White flash and dispersal."},
+  {"files":["A005-1"],"template":"spiral_mill","settings":{"arms":6},"observation":"One yellow starter fills six winding channels. The blades vanish before the rim and the load falls."},
+  {"files":["A006-1"],"template":"eccentric","observation":"An off-center disk sweeps a crescent of marbles into an annulus. The disk clears before the burst."},
+  {"files":["A007-1"],"template":"geneva","settings":{"arms":6},"observation":"Six indexed arms collect and release groups of marbles as their number rises."},
+  {"files":["A008-1"],"template":"screw_lift","observation":"Short angled flights rise in a central channel. Marbles stream out at the ends and down the sides."},
+  {"files":["A009-1"],"template":"split_rotor","observation":"Inner bars rotate against separated outer blades. Marbles pass through a free annular lane."},
+  {"files":["A010-1"],"template":"pendulum_bank","settings":{"arms":7},"observation":"Seven suspended heads drift out of phase as the load grows. The bobs keep swinging after rupture."},
+  {"files":["B001-1","B001-2"],"template":"vice","observation":"Opposing horizontal pistons meet and part. Successive strikes fill the circle."},
+  {"files":["B002-1","B002-2"],"template":"bowl_press","observation":"A descending plunger pushes marbles into a concave basin that holds some after rupture."},
+  {"files":["B003-1","B003-2"],"template":"cross_press","observation":"Four orthogonal rams compress a growing load toward the core. The shafts remain visible after release."},
+  {"files":["B004-1","B004-2"],"template":"wedge_press","settings":{"arms":3},"observation":"Three pointed jaws on fixed radial axes push marbles along inclined faces toward the center."},
+  {"files":["B005-1","B005-2"],"template":"wave_press","settings":{"gap":90},"observation":"Top and bottom ridges force a bead chain into side pockets. Marbles vent sideways."},
+  {"files":["B006-1","B006-2"],"template":"wave_press","settings":{"gap":30},"observation":"Left and right ridged faces send marbles around the perimeter. A stream escapes toward the upper right."},
+  {"files":["B007-1","B007-2"],"template":"stack_press","observation":"Short horizontal shelves between vertical presses divide the load into layers. Jets escape above and below."},
+  {"files":["B008-1","B008-2"],"template":"sieve_press","observation":"A broad upper plate and narrow lower ram work across a perforated shelf. The side guides channel the release upward."},
+  {"files":["B009-1","B009-2"],"template":"crank_slice","observation":"Marbles roll along a diagonal edge and scatter near its intersection with a crank-linked vertical cutter."},
+  {"files":["B010-1","B010-2"],"template":"pulse_die","observation":"The circular aperture in a hexagonal die repeatedly contracts. The outer shell pops while the inner load remains confined."}
+]

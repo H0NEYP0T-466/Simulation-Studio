@@ -41,3 +41,15 @@ Poll `./simstudio jobs status ID --json` for queued/running/completed/failed. Us
 If jobs stay queued check worker profile and storage. For failed renders inspect error, FFmpeg codecs and Chromium path. See docs/operations.md for startup, backup and security.
 
 See docs/archive/README.md for source IDs and review limits. The templates endpoint includes a reference field. Test a subset on an isolated profile with `STUDIO_TEMPLATE_IDS=propeller,zipper,wrap make integration`. The full integration target renders the whole catalog and writes a QA report in storage/results.json.
+
+## Produce a finished video without editing code
+
+With the API and worker running in the same profile, use the following from the repository root.
+
+```sh
+./simstudio templates reviewed --json
+./simstudio produce --reference B010-1 --seed 42 --json
+./simstudio produce --template scoop,twin_gears --count 4 --seed 125 --json
+```
+
+The first command lists only visually inspected cuts with playable recipes. Use the exact cut ID including its suffix. The last two commands each run a full production. Defaults are ten seconds of vertical 1080×1920 MP4 at 30 fps. For quick checks add `--width 270 --height 480 --fps 24`. Choose either a reference list or template list. Inputs rotate in order for the requested total count. A reference pins identifying settings while the seed varies the remaining axes. The command checks every scene before queueing, then waits for worker QA and saves MP4s, scene JSON, QA JSON and a manifest under storage/productions. Inspect the returned paths and any warnings. See [the reference guide](docs/archive/visual-review.md) for limits and recovery.

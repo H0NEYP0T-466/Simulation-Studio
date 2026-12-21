@@ -13,3 +13,7 @@ Local foundational release. Public deployment is blocked by the missing security
 ## Ending limits
 
 The default scenes have been checked. Short clips, small populations, extreme settings and other seeds can still time out or resolve early. Timed formations, guided movement and the domino wave are designed effects. Tray placement and victory formations do not model physical packing. Some results hold until the requested duration. Check ending reports preflight results, including spoilers. See [ending rules](endings.md).
+
+## Archive review
+
+The second pass is partial. See [visual review](archive/visual-review.md) for sampling depth, unverified details and recovery. A review recipe captures the main visible rules with a smaller body budget. Technical QA cannot confirm that an adaptation matches the reference. Legacy references outside the ledger still require inspection.

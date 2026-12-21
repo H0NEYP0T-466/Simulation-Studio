@@ -23,10 +23,14 @@ export class Chamber {
   initial: number;
   radius: number;
   packedTicks = 0;
+  released = false;
   lastHit = -1;
   constructor(readonly m: Machine) {
     const { kind, c, balls, w } = m;
-    this.initial = m.active = min(c.count, kind === "planetary" ? 1 : 5);
+    this.initial = m.active = min(
+      c.count,
+      ["planetary", "spiral_mill", "eccentric"].includes(kind) ? 1 : 5,
+    );
     this.radius = c.radius;
     for (const b of balls) {
       b.hidden = b.id >= m.active;
@@ -35,7 +39,12 @@ export class Chamber {
       b.level = 0;
       b.tint = 0;
       b.x = (b.id - (m.active - 1) * 0.5) * 38 + (w.rng() - 0.5) * 28;
-      b.y = kind === "anvil" ? 15 : -253 + w.rng() * 28;
+      b.y =
+        kind === "pulse_die"
+          ? -122
+          : kind === "anvil" || kind === "bowl_press"
+            ? 15
+            : -253 + w.rng() * 28;
       b.vx = 115 * (w.rng() - 0.5);
       b.vy = 350 + 85 * w.rng();
     }
@@ -105,7 +114,11 @@ export class Chamber {
     // Grow discs as the population rises so a bounded pool can fill the drum.
     let area = m.wall ** 2;
     for (const b of m.bars)
-      area -= b.r * b.r + (2 * b.r * hypot(b.u - b.x, b.v - b.y)) / PI;
+      area -=
+        (m.kind === "spiral_mill" || m.kind === "wave_press" ? 0 : b.r * b.r) +
+        (2 * b.r * hypot(b.u - b.x, b.v - b.y)) / PI;
+    // The side guides isolate two unused slivers from the sifter.
+    if (m.kind === "sieve_press") area -= 0.25 * m.wall ** 2;
     const target = min(
       48,
       Math.sqrt((max(0.51 * m.wall ** 2, area) * 0.8) / m.c.count),
@@ -130,7 +143,7 @@ export class Chamber {
       }
     }
   }
-  separate() {
+  separate(settling = false) {
     const { m } = this,
       diameter = 2 * this.radius;
     for (let i = 0; i < m.active; i++) {
@@ -156,7 +169,29 @@ export class Chamber {
         o.vx += impulse * nx;
         o.vy += impulse * ny;
       }
-      m.contain(b, m.wall);
+      if (settling) {
+        if (b.y > 420 - this.radius) {
+          b.y = 420 - this.radius;
+          b.vy = -Math.abs(b.vy) * 0.28;
+          b.vx *= 0.91;
+        }
+        if (b.y < -420) {
+          b.y = -420;
+          b.vy = Math.abs(b.vy) * 0.32;
+        }
+        if (Math.abs(b.x) > 330 - this.radius) {
+          const sign = Math.sign(b.x);
+          b.x = sign * (330 - this.radius);
+          b.vx = -sign * Math.abs(b.vx) * 0.48;
+        }
+      } else {
+        if (m.kind === "sieve_press" && Math.abs(b.x) > 181 - this.radius) {
+          const sign = Math.sign(b.x);
+          b.x = sign * (181 - this.radius);
+          m.bounce(b, -sign, 0);
+        }
+        m.contain(b, m.wall);
+      }
     }
   }
   // Sample the free area, excluding the actual obstacle capsules. A few
@@ -171,6 +206,10 @@ export class Chamber {
       next: for (let y = -295; y <= 295; y += 20) {
         if (x * x + y * y > m.wall * m.wall) continue;
         let gap = m.wall - hypot(x, y);
+        if (m.kind === "sieve_press") {
+          if (Math.abs(x) > 181) continue;
+          gap = min(gap, 181 - Math.abs(x));
+        }
         for (const o of m.bars) {
           const dx = o.u - o.x,
             dy = o.v - o.y;
@@ -210,6 +249,19 @@ export class Chamber {
   finishTick() {
     const { m } = this;
     this.separate();
+    if (this.burstAt !== null) return;
+    if (
+      m.active === m.c.count &&
+      !this.released &&
+      (m.kind === "spiral_mill" || m.kind === "eccentric")
+    ) {
+      this.released = true;
+      for (const b of m.balls) {
+        b.vx -= b.y * m.c.speed;
+        b.vy += b.x * m.c.speed;
+      }
+      return;
+    }
     if (m.active === m.c.count && m.w.tick % 6 === 0) {
       this.packedTicks = this.packed() ? this.packedTicks + 6 : 0;
       if (this.packedTicks >= 36) this.rupture();
@@ -220,7 +272,22 @@ export class Chamber {
     const { m } = this;
     this.burstAt = m.t;
     for (const b of m.balls) {
-      const a = Math.atan2(b.y, b.x) + (m.w.rng() - 0.5) * 0.45;
+      if (m.kind === "pulse_die") continue;
+      let a = Math.atan2(b.y, b.x) + (m.w.rng() - 0.5) * 0.45;
+      if (
+        m.kind === "wave_press" ||
+        m.kind === "sieve_press" ||
+        m.kind === "stack_press"
+      ) {
+        const axis =
+          m.kind === "wave_press" ? ((m.c.gap - 90) * PI) / 120 : -PI / 2;
+        a =
+          axis +
+          (m.kind !== "sieve_press" && b.x * cos(axis) + b.y * sin(axis) < 0
+            ? PI
+            : 0) +
+          0.6 * (m.w.rng() - 0.5);
+      }
       const velocity = 230 + 600 * m.w.rng();
       b.vx = velocity * cos(a);
       b.vy = velocity * sin(a);
@@ -235,6 +302,29 @@ export class Chamber {
   disperse() {
     const { m, phase } = this;
     const delta = dt / max(dt, m.c.duration - this.burstAt!);
+    if (
+      [
+        "bowl_press",
+        "twin_gears",
+        "scoop",
+        "spiral_mill",
+        "eccentric",
+        "pendulum_bank",
+        "crank_slice",
+      ].includes(m.kind)
+    ) {
+      this.radius = max(m.c.radius, this.radius * (1 - 2 * delta));
+      for (const b of m.balls) {
+        b.size = this.radius;
+        b.x += b.vx * delta * 2;
+        b.y += b.vy * delta * 2;
+        b.vy += delta * 2700;
+        if (m.kind === "bowl_press")
+          for (const bar of m.bars) if (bar.index === 0) m.strike(b, bar);
+      }
+      this.separate(true);
+      return;
+    }
     for (const b of m.balls) {
       if (b.hidden) continue;
       b.x += b.vx * delta;
@@ -259,17 +349,8 @@ export class Chamber {
       const pulse = max(0, 1 - (m.t - this.lastHit) * 6);
       const charge = m.active / m.c.count;
       const col = charge > 0.85 ? "#ffb951" : p[0];
-      ring(g, 0, 0, m.wall, "#9ac1ed88", 3);
-      ring(
-        g,
-        0,
-        0,
-        m.wall + 9,
-        col,
-        3 + 2 * pulse,
-        -PI / 2,
-        T * charge - PI / 2,
-      );
+      ring(g, 0, 0, 305, "#9ac1ed88", 3);
+      ring(g, 0, 0, 314, col, 3 + 2 * pulse, -PI / 2, T * charge - PI / 2);
       for (let j = 0; j < 48; j++) {
         const a = (T * j) / 48;
         line(

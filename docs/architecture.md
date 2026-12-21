@@ -41,3 +41,7 @@ The browser and worker synthesize a falling bass tone and metallic partials at t
 ## Finite scenes
 
 For the other 91 templates, the registry supplies a viewer prompt from backend/objectives.py and defaults to Finish. Both validators accept Continuous or that template's own goal. The renderer reads the result from World. Systems resolve it during fixed simulation steps so a worker can evaluate it without painting. World.finish records the first result only, timestamps it in simulation seconds and emits a finish tone for success. A missed goal receives a timeout or a specific failure and a preflight warning. The preflight result is saved with the job's simulation report. See [ending rules](endings.md).
+
+## Archive drives
+
+The machine system asks packages/collection/drives.ts for moving capsule geometry and velocities at each physics tick. Rendering and the contact solver share these segments. Chamber handles spawn cooldowns, pair separation, measured usable area and rupture. Pressure excludes the side compartments of the sifter. The die uses a moving circular contact boundary inside a separate sacrificial shell. The manually reviewed cut ledger resolves CLI presets without access to the archive at runtime.

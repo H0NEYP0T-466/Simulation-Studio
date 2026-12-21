@@ -1,0 +1,15 @@
+# Visual review and production
+
+A denotes videos/360 and B denotes videos2/360 in the local archive. The three digits are the numbered directory. The one-based suffix identifies the corresponding MP4 in sorted path order within it. The local inventory in storage/footage/list.json freezes this mapping for the working copy. Keep private paths out of Git. The two roots contain 2,094 MP4s at inventory time, 2,028 in the 720 numbered folders. Retain all cuts for comparison.
+
+The manually written [cut ledger](../../packages/review.json) records observations and recipes. Treat the older gallery references as discovery hints only. Only add a cut after looking at its footage. Multiple cuts may share one row when the observed rule is the same. A row documents an adaptation of visible behavior. Hidden rules cannot always be determined from pixels. Keep mechanics, seed-dependent settings and outcome checks separate. Never infer coverage from filenames, scripts, notes, or thumbnail similarity.
+
+* A001–005 and B001–005 were examined as reduced chronological frame tiles plus larger samples.
+* A006–010 and B006–010 were inspected via full-duration chronological strips at three frames per second, with larger samples for ambiguous details. These are visual samples. Audio and individual intervening frames still need verification. The scripts used to decode frames do not classify scenes.
+* Each cut has its own ID. The second B cuts show similar action in a smaller viewport. The recipes focus on gameplay and omit alternate framing. Body counts, simulation duration, palettes, and trails are adapted. For instance the archive sifter reaches 440, while Studio's bounded chamber uses up to 100 growing marbles. The B006 adaptation vents both ways. The B009 blade motion is an interpretation of the intersection.
+
+## Agent recovery
+
+Run `./simstudio templates reviewed --json` for the playable mapping. Use `./simstudio produce --reference A003-1,A004-1 --count 2 --seed 42 --json` with the local service and worker active. For several variants set a larger total count up to 200. Unknown references fail before submission. The production command rejects preflight warnings, including missed or late goals. Change seed or increase duration if blocked.
+
+The default output parent is storage/productions. Change it with `--output DIR`. Each ordered batch has a stable key based on the full scenes. Identical requests reuse those jobs. After submission the manifest lists job IDs, scenes and preflight results. Timeout defaults to 3,600 seconds and stops waiting only. Increase `--timeout` for long batches. If interrupted, repeat the command with the same inputs and Studio version. For worker failures inspect `./simstudio jobs status ID --json`, fix the reported issue and run `./simstudio jobs retry ID` before repeating. A nonzero exit can leave other queued jobs running. Successful output includes the manifest path, each local MP4 path and QA warnings. Each MP4 has matching scene and QA sidecars. To get a publishing pack use `./simstudio content export ID --output storage/pack.zip --json`.

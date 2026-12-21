@@ -17,7 +17,7 @@ add(
     "propeller",
     "S-Curve Splitter",
     "Machines",
-    "A001 · A003 · A005",
+    "A003 · A004",
     "The curved impeller splits each ready marble it strikes. Pack the chamber to break the rim.",
     goal="Fill & burst",
     count=80,
@@ -31,7 +31,7 @@ add(
     "planetary",
     "Planetary Mill",
     "Machines",
-    "A002 · A011 · A034",
+    "A011 · A034",
     "One marble starts the chain. Gear hits split it into two. Fill the chamber to shatter the rim.",
     goal="Fill & burst",
     count=96,
@@ -56,7 +56,7 @@ add(
     "scissor",
     "Scissor Storm",
     "Machines",
-    "A009 · A050 · A328",
+    "A050 · A328",
     "Counter-rotating blades split passing marbles until the packed arena bursts.",
     goal="Fill & burst",
     count=84,
@@ -80,7 +80,7 @@ add(
     "anvil",
     "Stamping Bed",
     "Machines",
-    "B002 · B019 · A305",
+    "B019 · A305",
     "Impacts on the ram and anvil split marbles until the packed chamber bursts.",
     goal="Fill & burst",
     count=62,
@@ -105,7 +105,7 @@ add(
     "iris",
     "Iris Lock",
     "Machines",
-    "B004 · B010 · A046 · A308",
+    "A046 · A308",
     "Radial pistons clone marbles on impact. Fill the chamber to break the ring.",
     goal="Fill & burst",
     count=66,
@@ -117,7 +117,7 @@ add(
     "pendulum_hammer",
     "Wrecking Pendulum",
     "Machines",
-    "A010 · A178 · A314",
+    "A178 · A314",
     "Each strike of the swinging hammer can split a marble. Fill the basin to shatter its rim.",
     goal="Fill & burst",
     count=58,
@@ -1003,4 +1003,143 @@ add(
     "A traveling pop front empties a sheet of bubbles. Each collapse sounds its own note.",
     tiles=9,
     rounds=2,
+)
+
+
+# The drive sets the contact geometry. Chamber owns splitting and pressure.
+def drive(key: str, name: str, ref: str, rule: str, **params: Any):
+    add(
+        key,
+        name,
+        "Machines",
+        ref,
+        rule + " Pack the chamber to shatter the rim.",
+        **dict(
+            {
+                "goal": "Fill & burst",
+                "count": 84,
+                "speed": 1.65,
+                "gravity": 240,
+                "radius": 8,
+            },
+            **params,
+        ),
+    )
+
+
+drive(
+    "scoop",
+    "Bucket Wheel",
+    "A001",
+    "A rotating open cup lifts, splits and spills marbles.",
+    gap=76,
+    speed=1.35,
+)
+drive(
+    "twin_gears",
+    "Meshing Twins",
+    "A002",
+    "Two fixed shafts turn in opposite directions. Tooth strikes multiply the load.",
+    arms=10,
+)
+drive(
+    "spiral_mill",
+    "Whirlpool Mill",
+    "A005",
+    "Coiled vanes split marbles along spiral channels and retract at capacity.",
+    arms=6,
+    bend=1.4,
+    speed=1.45,
+)
+drive(
+    "eccentric",
+    "Cam Crusher",
+    "A006",
+    "An off-axis disc multiplies marbles in a narrowing crescent before withdrawing.",
+    stroke=154,
+    speed=2.15,
+)
+drive(
+    "screw_lift",
+    "Auger Elevator",
+    "A008",
+    "Slanted flights lift and split marbles through a vertical shaft with open ends.",
+    arms=5,
+    bend=0.65,
+)
+drive(
+    "split_rotor",
+    "Double Orbit",
+    "A009",
+    "A clear lane separates two opposing sets of cloning blades.",
+    arms=3,
+    stroke=110,
+)
+drive(
+    "pendulum_bank",
+    "Pendulum Cascade",
+    "A010",
+    "A row of different-length bobs drifts out of sync. Each head can split a marble.",
+    arms=7,
+    stroke=152,
+    speed=2.35,
+)
+drive(
+    "bowl_press",
+    "Mortar Press",
+    "B002",
+    "A plunger splits marbles against a curved bowl that catches falling debris.",
+    stroke=204,
+    gravity=400,
+)
+drive(
+    "wedge_press",
+    "Triangular Vise",
+    "B004",
+    "Pointed radial jaws split the crowd along their sloping faces.",
+    arms=3,
+    stroke=164,
+)
+drive(
+    "wave_press",
+    "Ripple Jaws",
+    "B005 · B006",
+    "Scalloped jaws multiply marbles and vent them along the seam. Opening angle sets the axis.",
+    arms=4,
+    bend=1.1,
+    stroke=185,
+    gap=90,
+)
+drive(
+    "stack_press",
+    "Accordion Press",
+    "B007",
+    "A tier of moving shelves between two plates splits the load into layers.",
+    arms=3,
+    stroke=144,
+)
+drive(
+    "sieve_press",
+    "Sifter Piston",
+    "B008",
+    "Two unequal pistons split marbles above and below a slotted floor. The chute vents upward.",
+    arms=5,
+    stroke=163,
+)
+drive(
+    "crank_slice",
+    "Crank Cutter",
+    "B009",
+    "A crank drives a sliding blade through an inclined chute. Hits on either edge multiply marbles.",
+    stroke=148,
+    bend=0.65,
+)
+drive(
+    "pulse_die",
+    "Breathing Die",
+    "B010",
+    "The contracting aperture clones marbles. The inner die keeps pumping after the outer shell breaks.",
+    stroke=132,
+    speed=1.92,
+    radius=5,
 )

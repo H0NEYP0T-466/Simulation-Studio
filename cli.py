@@ -1,8 +1,11 @@
 """Structured local client. All mutations go through the versioned API."""
 
+import hashlib
 import json
 import os
+import re
 import sys
+import time
 from pathlib import Path
 from typing import Annotated
 
@@ -117,6 +120,162 @@ def generate(
         with p.open("x") as f:
             json.dump(c, f, indent=2)
     emit({"count": len(rows), "path": str(output)})
+
+
+def reviewed() -> list[dict]:
+    path = Path(__file__).resolve().parent / "packages" / "review.json"
+    return json.loads(path.read_text())
+
+
+@templates.command("reviewed")
+def review():
+    """List visually inspected reference cuts and their playable recipes."""
+    emit(reviewed())
+
+
+def checked_scenes(rows: list[dict]) -> list[dict]:
+    reports: list[dict] = []
+    # Bound wall time per HTTP call as well as respecting the server's work budget.
+    while len(reports) < len(rows):
+        batch: list[dict] = []
+        total = 0
+        for c in rows[len(reports) :]:
+            cost = c["count"] * c["duration"]
+            if batch and (total + cost > 16000 or len(batch) >= 20):
+                break
+            total += cost
+            batch.append(c)
+        result = call("simulations/preflight-batch", batch)
+        if len(result) != len(batch):
+            raise ValueError("Incomplete preflight response")
+        reports.extend(result)
+    for c, r in zip(rows, reports, strict=True):
+        if (
+            c["goal"] == "Fill & burst"
+            and r.get("chamber", {}).get("burstAt") is None
+            or c["goal"] == "Finish"
+            and not r.get("result", {}).get("success")
+            or r["warnings"]
+        ):
+            raise ValueError(
+                f"Preflight rejected {c['template']} seed {c['seed']}. {r['warnings']} Try a different seed or a longer duration."
+            )
+    return reports
+
+
+def collect(job_id: str, folder: Path, scene: dict) -> dict:
+    job = call("render/jobs/" + job_id)
+    status = job["status"]
+    if status in ("failed", "cancelled"):
+        raise ValueError(f"{job_id} {status}. {job.get('error') or ''}")
+    if status != "completed":
+        return {}
+    if job["config"] != scene or not job["report"]["passed"]:
+        raise ValueError(f"Configuration mismatch or failed QA for {job_id}")
+    target = folder / (job_id + ".mp4")
+    part = target.with_suffix(".part")
+    if not target.exists():
+        with client.stream("GET", f"content/{job_id}/download") as r:
+            if r.is_error:
+                r.read()
+            r.raise_for_status()
+            with part.open("wb") as f:
+                for chunk in r.iter_bytes():
+                    f.write(chunk)
+        if part.stat().st_size != job["size"]:
+            raise ValueError(f"Short download for {job_id}")
+        part.replace(target)
+    if target.stat().st_size != job["size"]:
+        raise ValueError(f"File size mismatch for {job_id}")
+    target.with_suffix(".json").write_text(json.dumps(scene, indent=2))
+    target.with_suffix(".qa.json").write_text(json.dumps(job["report"], indent=2))
+    return {
+        "id": job_id,
+        "path": str(target),
+        "bytes": job["size"],
+        "warnings": job["report"]["warnings"],
+    }
+
+
+@app.command()
+def produce(
+    template: str = "",
+    reference: str = "",
+    count: Annotated[int, typer.Option(min=1, max=200)] = 1,
+    seed: int = 42,
+    duration: int = 10,
+    width: int = 1080,
+    height: int = 1920,
+    fps: int = 30,
+    output: Path = Path("storage/productions"),
+    timeout: Annotated[int, typer.Option(min=1)] = 3600,
+):
+    """Generate, check, queue, wait and save MP4s. Repeat the same command to resume."""
+    if bool(template) == bool(reference):
+        raise ValueError("Choose --template or --reference")
+    cuts = {key: r for r in reviewed() for key in r["files"]}
+    refs = reference.split(",") if reference else []
+    for key in refs:
+        if key not in cuts:
+            raise ValueError(f"No reviewed recipe for {key}. See templates reviewed")
+    names = [cuts[key]["template"] for key in refs] if refs else template.split(",")
+    if len(names) > count:
+        raise ValueError("Set --count at least as high as the number of inputs")
+    opts = {
+        "templates": names,
+        "seed": seed,
+        "count": count,
+        "vary": True,
+        "overrides": {
+            "width": width,
+            "height": height,
+            "fps": fps,
+            "duration": duration,
+            "format": "mp4",
+        },
+    }
+    rows = call("simulations/generate", opts)
+    if len(rows) != count:
+        raise ValueError("Incomplete generation response")
+    if refs:
+        for i, c in enumerate(rows):
+            recipe = cuts[refs[i % len(refs)]]
+            if recipe["template"] != c["template"]:
+                raise ValueError("Unexpected template order")
+            c.update(recipe.get("settings", {}))
+    key = (
+        "produce-"
+        + hashlib.sha256(json.dumps(rows, sort_keys=True).encode()).hexdigest()
+    )
+    folder = output / key
+    folder.mkdir(parents=True, exist_ok=True)
+    reports = checked_scenes(rows)
+    ids = call("render/batch", rows, key=key)["ids"]
+    if len(ids) != count or any(not re.fullmatch("[a-f0-9]{32}", i) for i in ids):
+        raise ValueError("Invalid batch response")
+    manifest = folder / "manifest.json"
+    manifest.write_text(
+        json.dumps(
+            {"ids": ids, "references": refs, "scenes": rows, "preflight": reports},
+            indent=2,
+        )
+    )
+    pending = dict(zip(ids, rows, strict=True))
+    results = {}
+    deadline = time.monotonic() + timeout
+    while pending:
+        if time.monotonic() >= deadline:
+            raise ValueError(
+                f"Timed out. Jobs remain in queue. Repeat this command to resume. See {manifest}"
+            )
+        for job_id, scene in list(pending.items()):
+            result = collect(job_id, folder, scene)
+            if result:
+                results[job_id] = result
+                del pending[job_id]
+        if pending:
+            time.sleep(min(5, 1 + len(pending) / 25))
+    emit({"manifest": str(manifest), "videos": [results[i] for i in ids]})
 
 
 @app.command()

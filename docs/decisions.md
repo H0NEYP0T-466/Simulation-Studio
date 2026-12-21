@@ -22,3 +22,7 @@ The A011 reference starts with one marble and ends with a shattered drum. A034 u
 ## Outcomes across the catalog
 
 Use a finite default appropriate to the existing mechanic. Last place, a draw, survivors at the buzzer and partial escape counts can be valid contest results. Objectives that require all targets, such as a cleared brick field, can fail. Preserve explicit Continuous scenes and imports without a goal. Keep reveal answers, collision outcomes and event timing independent of painting. Some animations use timing, targeting assists or staged formations to produce a readable conclusion. See [ending rules](endings.md).
+
+## Archive recipe selection
+
+Preserve separate cut IDs and record observations by hand. Use presets when a parameter expresses the observed difference, as with straight and bent propellers. Introduce a drive when the moving surface, contact rule or release requires new physics. Only expose explicit reviewed mappings via the CLI. Require clean preflight and passed encode QA for unattended production.

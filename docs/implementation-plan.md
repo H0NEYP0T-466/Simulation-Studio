@@ -20,3 +20,7 @@ The first collection adds 95 recipes and a browsable archive reference field. Se
 ## Observable endings
 
 All 100 templates now have [documented ending rules](endings.md). Nine machines use Fill & burst and the other 91 use Finish. Preserve Continuous as an option. Continue checking generated settings for early and late resolutions. Future archive additions should record the trigger, progression, payoff and conditions for failure.
+
+## Second visual pass
+
+Work through each root in numbered order, including every cut, then the unnumbered extras. Compare motion, causal contacts and endings to existing mechanisms. Maintain packages/review.json and docs/archive/visual-review.md. Verify new drives with simulation tests, real exports and visual comparisons. Keep full-playback coverage distinct from frame sampling.

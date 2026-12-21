@@ -128,7 +128,7 @@ test("pool capacity alone cannot break an empty chamber", () => {
 
 test("each machine goal saturates, breaks once and ejects marbles", () => {
   const templates = catalog.filter((t) => t.defaults.goal === "Fill & burst");
-  expect(templates).toHaveLength(9);
+  expect(templates).toHaveLength(23);
   for (const t of templates) {
     const events: string[] = [];
     const w = new World(t.defaults, (e) => events.push(e.kind));
@@ -146,7 +146,9 @@ test("each machine goal saturates, breaks once and ejects marbles", () => {
     expect(
       w.events.filter((e) => e.kind === "burst").map((e) => e.time),
     ).toEqual([result.burstAt]);
-    expect(m.balls.some((b) => Math.hypot(b.x, b.y) > m.wall)).toBe(true);
+    if (t.id === "pulse_die")
+      expect(m.balls.every((b) => Math.hypot(b.x, b.y) <= m.wall)).toBe(true);
+    else expect(m.balls.some((b) => Math.hypot(b.x, b.y) > m.wall)).toBe(true);
   }
 }, 60000);
 
@@ -168,3 +170,39 @@ test("old mill configs retain continuous mode and chamber events replay", () => 
   expect(restored.system?.outcome?.()).toEqual(w.system?.outcome?.());
   expect(restored.snapshot()).toEqual(w.snapshot());
 }, 30000);
+
+test("fixed gear shafts mesh in opposite directions while the teeth move", () => {
+  const w = new World(scene("twin_gears"));
+  const m = w.system as Machine;
+  const centers = () => m.bars.filter((b) => b.r > 80).map((b) => b.x);
+  expect(centers()).toEqual([-106, 106]);
+  const tooth = m.bars[1];
+  w.advance(0.3);
+  expect(centers()).toEqual([-106, 106]);
+  expect(m.bars[1].y).not.toBe(tooth.y);
+  expect(m.bars[1].spin).toBe(-m.bars.at(-1)!.spin);
+});
+test("spiral vanes retract only at capacity before the rim opens", () => {
+  const w = new World(scene("spiral_mill"));
+  const m = w.system as Machine;
+  expect(m.active).toBe(1);
+  expect(m.bars.length).toBeGreaterThan(6);
+  while (m.active < w.c.count && w.time < w.c.duration) w.step();
+  w.step();
+  expect(m.active).toBe(w.c.count);
+  expect(m.bars).toHaveLength(0);
+  expect(m.chamber!.burstAt).toBeNull();
+});
+test("pressure and a moving boundary survive replay after a die's shell breaks", () => {
+  const w = new World(scene("pulse_die"));
+  const m = w.system as Machine;
+  w.advance(9.5);
+  const wall = m.wall;
+  expect(m.chamber!.burstAt).not.toBeNull();
+  w.advance(10);
+  expect(m.wall).not.toBe(wall);
+  expect(
+    m.balls.every((b) => !b.hidden && Math.hypot(b.x, b.y) <= m.wall),
+  ).toBe(true);
+  expect(World.restore(w.serialize()).snapshot()).toEqual(w.snapshot());
+});
