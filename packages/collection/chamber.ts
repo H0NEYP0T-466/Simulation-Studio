@@ -1,4 +1,4 @@
-import { carousels, capsuleGap, loadAt } from "./carousels";
+import { isCapsule, carousels, capsuleGap, loadAt } from "./carousels";
 import { contour, rippled, insideFan } from "./sifters";
 import { clearance, constrain } from "./linkages";
 import type { Machine } from "./machines";
@@ -36,7 +36,13 @@ export class Chamber {
     const { kind, c, balls, w } = m;
     this.initial = m.active = min(
       c.count,
-      ["planetary", "spiral_mill", "eccentric", "bumper_capsule"].includes(kind)
+      [
+        "planetary",
+        "spiral_mill",
+        "eccentric",
+        "bumper_capsule",
+        "flip_capsule",
+      ].includes(kind)
         ? 1
         : kind === "blade_bloom"
           ? 4
@@ -74,7 +80,11 @@ export class Chamber {
         b.y = 0;
       }
       if (kind === "portal_iris") b.y = -50;
-      if (kind === "spring_jaws" || kind === "snail_sluice") {
+      if (
+        kind === "spring_jaws" ||
+        kind === "snail_sluice" ||
+        kind === "air_curtain"
+      ) {
         b.x *= 0.38;
         b.y = -45;
       }
@@ -151,56 +161,61 @@ export class Chamber {
     const generations = max(1, Math.log2(c.count / initial));
     const lead =
       (0.72 * c.duration * Math.log2(m.active / initial)) / generations - t;
-    const flight = carousels.has(m.kind)
-      ? m.kind === "bumper_capsule"
-        ? 0.37
-        : 0.52
-      : [
-            "propeller",
-            "vice",
-            "pendulum_hammer",
-            "prism_striker",
-            "flywheel",
-            "tip_wheel",
-            "pocket_wheel",
-            "turbine",
-            "cup_press",
-            "pulse_ring",
-            "springboard",
-            "escapement",
-            "elbow_wheel",
-            "split_bed",
-            "rocker_jaw",
-            "cam_drop",
-            "oval_cam",
-            "sickle",
-            "four_bar",
-            "curl_iris",
-            "tri_rotor",
-            "anvil_rocker",
-            "orbit_cross",
-            "piston_cross",
-            "sector_trap",
-            "flex_bar",
-            "chroma_shift",
-            "wobble_piston",
-            "pole_motor",
-            "portal_iris",
-            "hub_sweep",
-            "gear_cluster",
-            "slot_star",
-            "twin_cams",
-            "clover_cam",
-            "square_spiral",
-          ].includes(m.kind)
-        ? m.kind === "chroma_shift"
-          ? 1.38
-          : m.kind === "portal_iris" || m.kind === "flex_bar"
-            ? 1.05
-            : 0.68
-        : m.kind === "planetary"
-          ? 0.34
-          : 0.24;
+    const flight =
+      m.kind === "flip_capsule"
+        ? 0.87
+        : m.kind === "air_curtain"
+          ? 1.59
+          : carousels.has(m.kind)
+            ? isCapsule(m.kind)
+              ? 0.37
+              : 0.52
+            : [
+                  "propeller",
+                  "vice",
+                  "pendulum_hammer",
+                  "prism_striker",
+                  "flywheel",
+                  "tip_wheel",
+                  "pocket_wheel",
+                  "turbine",
+                  "cup_press",
+                  "pulse_ring",
+                  "springboard",
+                  "escapement",
+                  "elbow_wheel",
+                  "split_bed",
+                  "rocker_jaw",
+                  "cam_drop",
+                  "oval_cam",
+                  "sickle",
+                  "four_bar",
+                  "curl_iris",
+                  "tri_rotor",
+                  "anvil_rocker",
+                  "orbit_cross",
+                  "piston_cross",
+                  "sector_trap",
+                  "flex_bar",
+                  "chroma_shift",
+                  "wobble_piston",
+                  "pole_motor",
+                  "portal_iris",
+                  "hub_sweep",
+                  "gear_cluster",
+                  "slot_star",
+                  "twin_cams",
+                  "clover_cam",
+                  "square_spiral",
+                ].includes(m.kind)
+              ? m.kind === "chroma_shift"
+                ? 1.38
+                : m.kind === "portal_iris" || m.kind === "flex_bar"
+                  ? 1.05
+                  : 0.68
+              : m.kind === "planetary"
+                ? 0.34
+                : 0.24;
     const delay = max(
       0.07,
       (0.64 * c.duration) / generations - flight + 0.32 * lead,
@@ -239,8 +254,7 @@ export class Chamber {
       area -=
         (m.kind === "spiral_mill" || m.kind === "wave_press" ? 0 : b.r * b.r) +
         (2 * b.r * hypot(b.u - b.x, b.v - b.y)) / PI;
-    if (m.kind === "bumper_capsule")
-      area += 258 ** 2 + (4 * 258 * 82) / PI - m.wall ** 2;
+    if (isCapsule(m.kind)) area += 258 ** 2 + (4 * 258 * 82) / PI - m.wall ** 2;
     if (m.kind === "wave_rollers")
       area = m.wall ** 2 - 65 ** 2 - m.c.arms * 30 ** 2;
     if (m.kind === "sector_trap")
@@ -320,6 +334,7 @@ export class Chamber {
           (dt * (b.y * max(0, 360 - out) - b.x * (420 + tangent) * 2.5)) / d;
         continue;
       }
+      if (m.kind === "flip_capsule") continue;
       if (speed < 225) {
         const a = Math.atan2(-b.y, -b.x) + (i % 2 ? 0.38 : -0.38);
         b.vx = 350 * cos(a);
@@ -396,7 +411,7 @@ export class Chamber {
       space = 0;
     const quadrants = [0, 0, 0, 0],
       sectors = [0, 0, 0, 0];
-    const capsule = m.kind === "bumper_capsule";
+    const capsule = isCapsule(m.kind);
     const w = m.bin?.width ?? 295,
       h = m.bin?.height ?? (capsule ? 335 : 295);
     for (let x = m.bin ? -w + 10 : -295; x <= w; x += 20) {
@@ -607,6 +622,8 @@ export class Chamber {
         "laser_drum",
         "anvil_rocker",
         "chroma_shift",
+        "flip_capsule",
+        "air_curtain",
         "bumper_capsule",
         "spring_jaws",
         "snail_sluice",
@@ -685,7 +702,7 @@ export class Chamber {
       const pulse = max(0, 1 - (m.t - this.lastHit) * 6);
       const charge = m.active / m.c.count;
       const col = charge > 0.85 ? "#ffb951" : p[0];
-      if (m.kind === "bumper_capsule") {
+      if (isCapsule(m.kind)) {
         for (const sign of [-1, 1]) {
           line(g, 258 * sign, -82, 258 * sign, 82, col, 5);
           const start = sign === 1 ? 0 : PI;

@@ -13,9 +13,14 @@ import {
   text,
   line,
   type Pen,
+  type Marble,
+  dt,
 } from "./system";
 
 export const carousels = new Set([
+  "flip_capsule",
+  "air_curtain",
+  "twin_satellites",
   "crown_rotors",
   "bumper_capsule",
   "spring_jaws",
@@ -50,7 +55,47 @@ export function carousel(m: Machine, bar: Segment) {
   ) => {
     bar(r * cos(t), r * sin(t), d * cos(u), d * sin(u), 5, i, 0, 0, spin);
   };
-  if (k === "bumper_capsule") {
+  if (k === "flip_capsule") return true;
+  if (k === "twin_satellites") {
+    for (const side of [0, PI]) {
+      const t = a + side,
+        x = stroke * cos(t),
+        y = stroke * sin(t),
+        spin = -1.5 * s;
+      const reach = min(115, 289 - stroke);
+      for (let i = 0; i < n; i++) {
+        const u = side - 1.5 * a + (T * i) / n;
+        bar(
+          x,
+          y,
+          x + reach * cos(u),
+          y + reach * sin(u),
+          6,
+          side ? 1 : 0,
+          y * (spin - s),
+          x * (s - spin),
+          spin,
+        );
+      }
+      bar(x, y, x, y, 19, side ? 1 : 0, -s * y, s * x);
+    }
+    bar(0, 0, 0, 0, 32, 2);
+  } else if (k === "air_curtain") {
+    const { angle, omega } = curtain(a, s);
+    for (const side of [0, PI]) {
+      const t = angle + side,
+        r = c.gap / 2,
+        x = r * cos(t),
+        y = r * sin(t);
+      const u = t + (side ? 1 : -1) * 0.32,
+        reach = stroke * 0.74;
+      bar(x, y, x + reach * cos(u), y + reach * sin(u), 8, 1, 0, 0, omega);
+    }
+    for (let j = 0; j < 8; j++) {
+      const t = (T * j) / 8 - a * 0.42;
+      arc(t, t, 282, 300, 2, -s * 0.42);
+    }
+  } else if (k === "bumper_capsule") {
     point(0, 0, 30, n);
     for (let j = 0; j < n; j++) point(a + (T * j) / n, stroke, 29, j);
   } else if (k === "crown_rotors") {
@@ -159,9 +204,80 @@ export function carousel(m: Machine, bar: Segment) {
   return true;
 }
 
+export const isCapsule = (k: string) =>
+  k === "bumper_capsule" || k === "flip_capsule";
+export const direction = (a: number) => (Math.cos(a * 2.2) >= 0 ? 1 : -1);
+function curtain(a: number, s: number) {
+  return { angle: 0.48 * sin(a), omega: 0.48 * s * cos(a) };
+}
+export function stream(m: Machine, b: Marble, x: number, y: number) {
+  const { a, c } = m;
+  const old = curtain(a - dt * c.speed, c.speed).angle;
+  const { angle } = curtain(a, c.speed);
+  const along = b.x * cos(angle) + b.y * sin(angle);
+  const across = b.y * cos(angle) - b.x * sin(angle);
+  if (Math.abs(along) > c.gap / 2 || Math.abs(across) > 145) return;
+  b.vx += 1700 * dt * sin(angle);
+  b.vy -= 1700 * dt * cos(angle);
+  const from = y * cos(old) - x * sin(old);
+  const entering =
+    Math.abs(x * cos(old) + y * sin(old)) > c.gap / 2 || Math.abs(from) > 145;
+  if (entering || from < 0 !== across < 0)
+    m.chamber?.split(b, sin(angle), -cos(angle));
+}
 export function drawCarousel(m: Machine, g: Pen, p: string[]) {
   const { kind: k, a, c } = m;
   if (!carousels.has(k) || m.chamber?.burstAt != null) return;
+  if (k === "twin_satellites") {
+    for (const sign of [-1, 1])
+      line(
+        g,
+        0,
+        0,
+        sign * c.stroke * cos(a),
+        sign * c.stroke * sin(a),
+        "#a7cce877",
+        7,
+      );
+    ring(g, 0, 0, 43, p[2], 4);
+  }
+  if (k === "air_curtain") {
+    const { angle } = curtain(a, c.speed);
+    g.save();
+    g.rotate(angle);
+    line(g, 0, -143, 0, 143, "#58e5ff39", c.gap);
+    line(g, -c.gap / 2, 0, c.gap / 2, 0, p[0], 4);
+    for (let j = 0; j < 12; j++) {
+      const y = 138 - ((a * 128 + j * 23) % 276);
+      const x = sin(7 * j) * c.gap * 0.28;
+      line(g, x, y, x, y - 15, "#adf4ff94", 3);
+    }
+    g.restore();
+  }
+  if (k === "flip_capsule") {
+    for (const sign of [-1, 1]) {
+      const angle = (sign * PI) / 2,
+        h = (c.gap * T) / 720;
+      ring(
+        g,
+        0,
+        sign * 82,
+        258,
+        sign > 0 ? "#ff966b" : "#52efff",
+        11,
+        angle - h,
+        angle + h,
+      );
+      for (let j = -3; j <= 3; j++) {
+        const x = sign * 287,
+          dy = direction(a) * 10,
+          y = 54 * j,
+          col = dy > 0 ? "#ff966b" : "#52efff";
+        line(g, x - 10, y, x, y + dy, col, 4);
+        line(g, x + 10, y, x, y + dy, col, 4);
+      }
+    }
+  }
   if (k === "bumper_capsule") {
     for (const b of m.bars) {
       const age = m.w.tick - (m.hits.get(b.index) ?? -100);

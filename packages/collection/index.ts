@@ -1,3 +1,4 @@
+import { Harvest, PressureColumn } from "./harvest";
 import { ShearTower, CupVote } from "./tower";
 import { SilkLoop, SunReel, MergeGrid } from "./folds";
 import { Resonator } from "./resonator";
@@ -82,10 +83,17 @@ export function createSystem(w: World): Simulation | undefined {
     case "cherry_fuse":
       return new Fuse(w);
     case "sector_trap":
+    case "orbit_harvest":
+      return new Harvest(w);
+    case "pressure_column":
+      return new PressureColumn(w);
     case "shear_tower":
       return new ShearTower(w);
     case "cup_vote":
       return new CupVote(w);
+    case "flip_capsule":
+    case "air_curtain":
+    case "twin_satellites":
     case "crown_rotors":
     case "bumper_capsule":
     case "spring_jaws":

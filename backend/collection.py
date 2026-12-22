@@ -2169,3 +2169,56 @@ drive(
     speed=2.5,
     gravity=320,
 )
+
+add(
+    "orbit_harvest",
+    "Saturn Shuffle",
+    "Arcade",
+    "A058-1 · A058-2",
+    "Sweep nested elliptical orbits from the outside in. Each orb joins a central coil until the last pickup scatters the collection.",
+    count=82,
+    rings=4,
+    spread=0.82,
+    radius=10,
+)
+drive(
+    "twin_satellites",
+    "Twin Satellites",
+    "A058-3",
+    "A carrier orbits two three-arm rotors. The shafts counter-rotate around their own pins and split marbles on contact.",
+    arms=3,
+    stroke=174,
+    speed=2.5,
+    gravity=230,
+)
+drive(
+    "flip_capsule",
+    "Gravity Flip",
+    "B058-1 · B058-2",
+    "Gravity reverses between two lit ends. Only hits on a lit end create a twin.",
+    gravity=675,
+    speed=1.2,
+    gap=82,
+    bounce=0.84,
+)
+add(
+    "pressure_column",
+    "Pressure Column",
+    "Machines",
+    "B058-3 · B058-4",
+    "A central jet drives marbles into a pressure plate. Strikes split the load. Open the dome at half capacity and vent the column when full.",
+    count=100,
+    speed=1.5,
+    gravity=510,
+    radius=12,
+)
+drive(
+    "air_curtain",
+    "Air Curtain",
+    "B058-5",
+    "A tilted air stream passes between two hinged guides. Crossing the throat splits a charged marble.",
+    stroke=154,
+    speed=2.54,
+    gravity=330,
+    gap=90,
+)

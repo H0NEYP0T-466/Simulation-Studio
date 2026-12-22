@@ -103,3 +103,36 @@ test.each([...carousels])(
   },
   20000,
 );
+
+test("the collector visits the outermost orbit first and releases the entire coil", () => {
+  const w = new World(scene("orbit_harvest"));
+  expect(w.bodies).toHaveLength(82);
+  w.advance(4);
+  expect(w.score).toBeGreaterThan(30);
+  expect(Math.hypot(w.bodies[0].x, w.bodies[0].y)).toBeLessThan(20);
+  expect(w.result).toBeUndefined();
+  w.advance(10);
+  expect(w.score).toBe(82);
+  expect(w.result?.label).toBe("82 / 82");
+});
+test("pressure plate produces children before venting at capacity", () => {
+  const w = new World(scene("pressure_column"));
+  w.advance(3);
+  expect(w.score).toBeGreaterThan(0);
+  expect(w.score).toBeLessThan(93);
+  w.advance(10);
+  expect(w.score).toBe(93);
+  expect(w.events.filter((e) => e.kind === "burst")).toHaveLength(1);
+  expect(w.result?.success).toBe(true);
+});
+test("side impacts in the flipping capsule never divide the marble", () => {
+  const w = new World(scene("flip_capsule")),
+    s = w.system as Machine,
+    b = w.bodies[0];
+  Object.assign(b, { x: 260, y: 0, vx: 320, vy: 0 });
+  s.contain(b);
+  expect(w.score).toBe(0);
+  Object.assign(b, { x: 0, y: 344, vx: 0, vy: 320 });
+  s.contain(b);
+  expect(w.score).toBe(1);
+});

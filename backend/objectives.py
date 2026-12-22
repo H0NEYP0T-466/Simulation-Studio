@@ -1,6 +1,8 @@
 """Viewer prompts for finite scenes. Keep answers out of these strings."""
 
 objectives = {
+    "orbit_harvest": "Collect every orbit",
+    "pressure_column": "Fill the dome to vent the column",
     "shear_tower": "Only supported blocks survive",
     "cup_vote": "Which cup catches the most?",
     "silk_loop": "Can one thread touch every pin?",

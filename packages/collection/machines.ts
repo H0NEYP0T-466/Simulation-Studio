@@ -1,4 +1,11 @@
-import { carousel, drawCarousel, capsuleOffset } from "./carousels";
+import {
+  isCapsule,
+  direction,
+  stream,
+  carousel,
+  drawCarousel,
+  capsuleOffset,
+} from "./carousels";
 import {
   contour,
   rippled,
@@ -49,7 +56,7 @@ export class Machine extends System {
   gates?: Gates;
   bin?: { width: number; height: number };
   override contain(b: Marble, r = 305, speed = 0) {
-    if (this.kind === "bumper_capsule") {
+    if (isCapsule(this.kind)) {
       const dy = capsuleOffset(b.y),
         d = hypot(b.x, dy),
         limit = 258 - (b.size ?? this.c.radius);
@@ -58,7 +65,16 @@ export class Machine extends System {
         ny = dy / d;
       b.x -= (d - limit) * nx;
       b.y -= (d - limit) * ny;
-      return this.bounce(b, -nx, -ny);
+      const hit = this.bounce(b, -nx, -ny);
+      if (
+        hit &&
+        this.kind === "flip_capsule" &&
+        Math.abs(ny) > cos((this.c.gap * T) / 720) &&
+        this.chamber?.split(b, -nx, -ny)
+      ) {
+        this.balls[this.active - 1].tint = b.tint = ny < 0 ? 0 : 1;
+      }
+      return hit;
     }
     if (rippled(this.kind)) {
       const t = atan2(b.y, b.x),
@@ -426,6 +442,8 @@ export class Machine extends System {
       if (this.chamber) {
         if (
           !(this.kind === "anvil_rocker" && index === 2) &&
+          this.kind !== "air_curtain" &&
+          !(this.kind === "twin_satellites" && index === 2) &&
           !(this.kind === "snail_sluice" && index === 1) &&
           !this.gates &&
           this.kind !== "laser_drum" &&
@@ -639,27 +657,30 @@ export class Machine extends System {
         oldY = b.y;
       this.move(
         b,
-        [
-          "iris",
-          "gravity_clock",
-          "shrink",
-          "accretion",
-          "binary",
-          "quadrupole",
-          "repulsor",
-          "cross_press",
-        ].includes(k)
-          ? k === "cross_press"
-            ? c.gravity
-            : 0
-          : chamber
-            ? c.gravity * (1 - this.active / c.count)
-            : c.gravity,
+        k === "flip_capsule"
+          ? c.gravity * direction(this.a) * 2.1
+          : [
+                "iris",
+                "gravity_clock",
+                "shrink",
+                "accretion",
+                "binary",
+                "quadrupole",
+                "repulsor",
+                "cross_press",
+              ].includes(k)
+            ? k === "cross_press"
+              ? c.gravity
+              : 0
+            : chamber
+              ? c.gravity * (1 - this.active / c.count)
+              : c.gravity,
       );
       if (["ring_points", "nested_escape", "sieve", "shutter"].includes(k)) {
         this.escape(b);
         continue;
       }
+      if (k === "air_curtain") stream(this, b, oldX, oldY);
       if (k === "portal_iris") portal(this, b, oldX, oldY);
       if (k === "laser_drum") sweepLaser(this, b, oldX, oldY);
       for (const bar of this.bars) this.strike(b, bar);

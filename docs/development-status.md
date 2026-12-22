@@ -129,3 +129,9 @@ Re-rendered the two orbital clips and checked the flash clears in the last sampl
 ## Visual review through A057 and B057
 
 Twelve additional sampled cuts map to eight recipes. The ledger now covers 219 MP4 paths from 114 numbered folders, 139 recipes and 124 template IDs. Studio has 215 templates, with 118 Finish and 97 Fill & burst. All eight new 270×480, 24 fps, ten-second exports passed QA and their encoded audio correlated with the cue mixes at 0.99884–0.99982. Inspected one frame per second from each. Moved the tower base up for caption clearance. The 12 focused physics and scoring tests passed. Lucky Seven completed without warnings at seeds 40–59 and 123 with the pinned recipe after the late drop adjustment.
+
+## Visual review through A058 and B058
+
+Eight sampled MP4 paths added, including both pressure-column cuts. All five new recipes produced passing ten-second clips at 270×480 and 24 fps in the isolated Hermes run. Inspected one frame per second per clip and checked encoded audio against simulation cues. The updated gallery includes 144 recipes from 129 templates. There are 220 catalog templates. The ledger covers 227 paths in 116 numbered folders.
+
+Early tests exposed missed splits on capsule contacts during overlap recovery and on entry into the air stream. Corrected those contacts, adjusted recharge and pinned widths. Other speeds and opening angles can still produce late or missed endings. Check every variation before committing to expensive renders.
