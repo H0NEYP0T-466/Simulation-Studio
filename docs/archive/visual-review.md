@@ -5,10 +5,10 @@ A denotes videos/360 and B denotes videos2/360 in the local archive. The three d
 The manually written [cut ledger](../../packages/review.json) records observations and recipes. Treat the older gallery references as discovery hints only. Only add a cut after looking at its footage. Multiple cuts may share one row when the observed rule is the same. A row documents an adaptation of visible behavior. Hidden rules cannot always be determined from pixels. Keep mechanics, seed-dependent settings and outcome checks separate. Never infer coverage from filenames, scripts, notes, or thumbnail similarity.
 
 * A001–005 and B001–005 were examined as reduced chronological frame tiles plus larger samples.
-* A006–040 and B006–040 were inspected via full-duration chronological strips at three frames per second, with larger samples for ambiguous details. These are visual samples. Audio and individual intervening frames still need verification. The scripts used to decode frames do not classify scenes.
+* A006–045 and B006–045 were inspected via full-duration chronological strips at three frames per second, with larger samples for ambiguous details. These are visual samples. Audio and individual intervening frames still need verification. The scripts used to decode frames do not classify scenes.
 * Each cut has its own ID. The second B cuts show similar action in a smaller viewport. The recipes focus on gameplay and omit alternate framing. Body counts, simulation duration, palettes, and trails are adapted. For instance the archive sifter reaches 440, while Studio's bounded chamber uses up to 100 growing marbles. The B006 adaptation vents both ways. The B009 blade motion is an interpretation of the intersection.
 
-Through A035 and B035 the suffix -1 identifies final.mp4 and -2 identifies instagram.mp4. The first 80 folders contain 130 cuts. These map to 85 recipes across 72 Studio templates with distinct presets for changes like the number of tips or the direction of the jaws. Assumptions include treating the lines in B012 as a visual field and modeling the three wall linkages in B015–017 with the same reciprocating motion. A020 uses the compact spiral with a floor finish. Marbles in A017 hit narrow bare arms. The hub effects and individual trajectories differ from the source.
+Through A035 and B035 the suffix -1 identifies final.mp4 and -2 identifies instagram.mp4. The first 90 folders contain 157 cuts. These map to 101 recipes across 87 Studio templates with distinct presets for changes like the number of tips or the direction of the jaws. Assumptions include treating the lines in B012 as a visual field and modeling the three wall linkages in B015–017 with the same reciprocating motion. A020 uses the compact spiral with a floor finish. Marbles in A017 hit narrow bare arms. The hub effects and individual trajectories differ from the source.
 
 In Templates search for an exact cut ID, or select one of the cut buttons on a card. The observation describes the reference. The thumbnail, JSON download and Customize use the selected preset. The normal editor seed remix can change any unlocked numeric setting. For variants that retain the key settings use `produce --reference`.
 
@@ -41,3 +41,28 @@ Studio's versions are interpretations. The four-arm preset uses an open hub and 
 ### Review local exports
 
 Run `./simstudio templates review-page --json` after `produce --reference`. Open the returned local HTML file in a browser that can play H.264. No API is needed for playback. The page takes the latest available passing export for each ledger row, ordered by manifest modification time. The two activities in A036 appear separately. It excludes failed, missing and template-only outputs. It links the scene and QA sidecars, lists skipped manifests, and preserves other files. A page can include earlier runtime versions. Use `--output DIR` for a separate production root.
+
+### Mixed folders 041–045
+
+27 MP4s were sampled separately. The five A045 cuts cover three activities. Select by suffix even when the folder number is unambiguous.
+
+| Folder | A cuts and rules | Both B cuts |
+| --- | --- | --- |
+| 041 | 1 counterturning triangular cams, 2–3 four entrants on twelve rows of pegs | Four grades, three marbles per exit |
+| 042 | 1 three linked-looking rotors, 2–3 race for shared rings with double points for gold | Wheel with eight tipping cups, three marbles per spill |
+| 043 | 1 two-lobe cams, 2–3 two hits per skull tile | Alignment of nested rotating apertures, five per node |
+| 044 | 1 curved vanes in a rounded square, 2–3 free the spiral beads | Flippers launch toward moving ports, two per exit |
+| 045 | 1–2 cherry fuse, 3 clover cam, 4–5 hit the sun through shields | Spiral track with multiplier hoops |
+
+The two cam profiles share a drive. The peg race extends the base template's row limit to twelve. The ring contest uses nine rings and three double payouts. A late steering assist targets a nearby opening. The ice and bead games use guided late volleys. Cherry Fuse propagates along adjacent tiles from the first contact. Its starting side varies with the seed. Studio keeps the most recent falling beads when the pool is full.
+
+The grades are implemented as color-matched ports with different marble sizes. Suction assists the grading and flipper exits when discharge falls behind. Wheel pickups use three slots per cup and tip near the crown. The gyro pays on alignment when the inner race is occupied. The chute transfers each exit to the top of a projected track with alternating single and double payouts. These choices interpret the visible motion and counters. Exact payout logic and hidden parameters in the originals are unverified.
+
+For example, run all three A045 activities without editing configuration files.
+
+```sh
+./simstudio templates reviewed --search A045 --json
+./simstudio produce --reference A045-1,A045-3,A045-4 --count 3 --seed 42 --json
+```
+
+The shorter equivalent with the same seed is `./simstudio produce --folder A045 --json`. Comma-separated folder IDs expand in input order. The first matching cut per ledger row is used once. This deliberately keeps distinct presets of a shared template. Unknown folders are rejected before submission. Use `--preflight-only` with any production selector for a machine-readable dry run with the same checks. The production command repeats those checks when actually submitting.

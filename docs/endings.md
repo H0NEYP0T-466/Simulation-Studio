@@ -62,3 +62,7 @@ Gravity Feeder, Gear Distributor, Diamond Diverter and Polar Swing use moving co
 Offset Ellipse keeps a rotating pocket of marbles when the drum opens. Aperture Swarm, Vernier Lock, Index Gate and Breathing Gate award marbles for completed outward crossings. Laser Drum splits on beam crossings and the released load drops to the floor. The same spatial pressure test governs all six endings.
 
 Hex Lock, Crescent Sweeper, Lobed Rotor and Rocker Link use impact splits and packing. Apex Geyser and the four transfer drums use slot crossings to grow the load and release it to a floor. Full Charge and Nova Break require an empty board. Claim the Ring awards a point to the team that removes each tile and compares the final totals. Star Catch checks the paddle against each arrival and reports the actual number of catches.
+
+Gold Ring Rally awards the first entrant through each opening one point or two for every third ring. A shared high score gives a tie. Frost Fracture needs two impacts per tile. Spiral Break requires all beads to be freed. Solar Flare needs a hit on the central target. Cherry Fuse requires every connected tile to ignite. Ferris Foundry overloads after a spill reaches capacity.
+
+Cam Twins, Triple Mixer, Spiral Cushion and Clover Press split on rotor impacts. Grading Drum and Pinball Drum pay on eligible exits. Gyro Cascade pays once per loaded alignment. Spiral Jackpot pays at four switches after entry. All eight use the chamber pressure check for release.

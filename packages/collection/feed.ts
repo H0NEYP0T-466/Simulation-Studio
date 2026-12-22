@@ -202,7 +202,7 @@ export function drawFeed(m: Machine, g: Pen, p: string[]) {
   if (k === "feed_mill" && bars.length)
     ring(g, 0, 23, m.c.stroke + 9, p[1] + "60", 2);
   if (k === "orbit_well") ring(g, 0, 0, 41, p[0], 2);
-  if (!bin) return;
+  if (!bin || m.rounded) return;
   const { width: w, height: h } = bin;
   const broken = m.chamber?.burstAt != null;
   const floorOpens = k === "staged_jaws" || k === "chute_stamp";

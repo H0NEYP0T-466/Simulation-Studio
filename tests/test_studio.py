@@ -208,7 +208,7 @@ def test_machine_goals():
 def test_finite_defaults_and_legacy_validation():
     recipes = api.get("templates").json()
     finite = [t for t in recipes if t["defaults"]["goal"] == "Finish"]
-    assert len(finite) == 95
+    assert len(finite) == 101
     assert all("goal" in t["parameters"] and t["objective"] for t in finite)
     for scene in (
         {"template": "planetary", "goal": "Finish"},
@@ -300,3 +300,50 @@ def test_review_page_keeps_distinct_cuts_and_filters_failed_jobs(tmp_path):
     (tmp_path / "review.html").write_text("other page")
     with pytest.raises(ValueError, match="already in use"):
         build(tmp_path, rows)
+
+
+def test_folder_production_selects_rules_without_duplicate_framings():
+    import cli
+
+    recipes = cli.reviewed()
+    assert cli.folder_references("a045,A041,A045", recipes) == [
+        "A045-1",
+        "A045-3",
+        "A045-4",
+        "A041-1",
+        "A041-2",
+    ]
+    with pytest.raises(ValueError, match="No reviewed recipe"):
+        cli.folder_references("A045,B999", recipes)
+    with pytest.raises(ValueError, match="numbered folders"):
+        cli.folder_references("../A045", recipes)
+
+
+def test_folder_preflight_only_keeps_settings_without_queue_or_disk(
+    monkeypatch, tmp_path, capsys
+):
+    import cli
+
+    def service(path, data=None):
+        if path == "health":
+            return {"runtime": "test"}
+        if path == "simulations/generate":
+            assert data["count"] == 2
+            return [
+                next(t["defaults"] for t in registry() if t["id"] == k) | {"count": 18}
+                for k in data["templates"]
+            ]
+        assert path == "simulations/preflight-batch"
+        return [
+            {"chamber": {"burstAt": 7}, "warnings": []},
+            {"result": {"success": True}, "warnings": []},
+        ]
+
+    monkeypatch.setattr(cli, "call", service)
+    path = tmp_path / "production"
+    cli.produce(folder="A041", preflight_only=True, output=path)
+    result = json.loads(capsys.readouterr().out)
+    assert result["references"] == ["A041-1", "A041-2"]
+    assert result["scenes"][1]["count"] == 4
+    assert result["scenes"][1]["rows"] == 12
+    assert not path.exists()

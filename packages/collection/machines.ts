@@ -37,6 +37,19 @@ export class Machine extends System {
   gates?: Gates;
   bin?: { width: number; height: number };
   override contain(b: Marble, r = 305, speed = 0) {
+    if (this.rounded) {
+      const center = this.edge - 128,
+        dx = max(0, Math.abs(b.x) - center),
+        dy = max(0, Math.abs(b.y) - center),
+        d = hypot(dx, dy),
+        over = d + (b.size ?? this.c.radius) - 128;
+      if (over <= 0) return false;
+      const nx = (Math.sign(b.x) * dx) / d,
+        ny = (Math.sign(b.y) * dy) / d;
+      b.x -= nx * over;
+      b.y -= ny * over;
+      return this.bounce(b, -nx, -ny, -16 * this.c.speed * cos(this.a * 2));
+    }
     if (this.gates) return this.gates.contain(b);
     return this.bin
       ? this.box(b, this.bin.width, this.bin.height)
@@ -53,6 +66,23 @@ export class Machine extends System {
   active = 0;
   wall = 305;
   openings = 0;
+  points: number[] = [];
+  get rally() {
+    return this.kind === "ring_points";
+  }
+  get nested() {
+    return this.kind === "nested_escape" || this.rally;
+  }
+  bonus(i: number) {
+    return this.rally && i % 3 === 2;
+  }
+  get rounded() {
+    return this.kind === "clover_cam" || this.kind === "square_spiral";
+  }
+  get edge() {
+    return 282 + 8 * sin(2 * this.a);
+  }
+
   lit = new Set<number>();
   hits = new Map<number, number>();
   get strength() {
@@ -81,7 +111,11 @@ export class Machine extends System {
     this.active = this.multiplying ? min(5, this.c.count) : this.c.count;
     for (const b of this.balls) {
       b.hidden = b.id >= this.active;
-      if (this.kind === "nested_escape") {
+      if (this.rally) {
+        this.points.push(0);
+        b.mark = String(b.id + 1);
+      }
+      if (this.nested) {
         b.x *= 0.29;
         b.y *= 0.29;
       }
@@ -108,7 +142,10 @@ export class Machine extends System {
       vy = 0,
       spin = 0,
     ) => this.bars.push({ x, y, u, v, r, index, vx, vy, spin });
-    if (this.gates) return;
+    if (this.gates) {
+      if (k === "flipper_drum") this.bars = this.gates.flippers();
+      return;
+    }
     if (k === "laser_drum") {
       if (this.chamber?.burstAt == null)
         for (let i = 0; i < n; i++) {
@@ -327,7 +364,12 @@ export class Machine extends System {
         this.cue(b, (index * 7) % 19);
       }
       if (this.chamber) {
-        if (this.kind !== "laser_drum" && this.chamber.split(b, nx, ny)) return;
+        if (
+          !this.gates &&
+          this.kind !== "laser_drum" &&
+          this.chamber.split(b, nx, ny)
+        )
+          return;
       } else this.split(b);
       if (this.kind === "chime") {
         b.tint = index;
@@ -353,8 +395,7 @@ export class Machine extends System {
     return {
       angle:
         k === "shutter" ? floor(a) * PI * 0.58 : a * (i % 2 ? -1 : 1) + i * 1.7,
-      radius:
-        k === "nested_escape" ? 75 + (215 * i) / max(1, this.c.rings - 1) : 292,
+      radius: this.nested ? 75 + (215 * i) / max(1, this.c.rings - 1) : 292,
       gap:
         min(this.w.hole, (PI / amount) * 0.78) *
         (k === "shutter" ? 0.5 + 0.5 * cos(T * a) : 1),
@@ -362,7 +403,7 @@ export class Machine extends System {
     };
   }
   escape(b: Marble) {
-    const multi = this.kind === "nested_escape",
+    const multi = this.nested,
       i = multi ? this.openings : 0;
     if (this.finite && multi && i >= this.c.rings) {
       this.contain(b);
@@ -386,11 +427,16 @@ export class Machine extends System {
       this.contain(b, radius);
       return;
     }
-    if (this.finite && multi && this.c.count === 1) {
+    if (this.finite && multi && (this.c.count === 1 || this.rally)) {
       // A guided solo run targets a moving gap. The actual angle and
       // radial passage still decide whether the next ring breaks.
       const due = (this.c.duration * (i + 1) * 0.7) / this.c.rings;
-      if (this.t > due - 0.16) {
+      const distance = (o: Marble) =>
+        hypot(radius * cos(angle) - o.x, radius * sin(angle) - o.y);
+      if (
+        this.t > due - 0.16 &&
+        (!this.rally || !this.balls.some((o) => distance(o) < distance(b)))
+      ) {
         const ahead = angle + (i % 2 ? -1 : 1) * this.c.speed * 0.045;
         const reach = radius + 25;
         b.vx +=
@@ -406,7 +452,24 @@ export class Machine extends System {
     ) {
       this.cue(b, 2 * i, true);
       if (multi) {
+        if (this.rally) this.points[b.id] += this.bonus(i) ? 2 : 1;
         if (++this.openings === this.c.rings) {
+          if (this.rally && this.finite) {
+            const high = max(...this.points),
+              winner = this.points.indexOf(high);
+            if (this.points.lastIndexOf(high) === winner)
+              this.w.winner = winner;
+            this.w.finish(
+              (this.w.winner === undefined
+                ? "TIE"
+                : "#" + (winner + 1) + " WINS") +
+                "  •  " +
+                high +
+                " PTS",
+            );
+            return;
+          }
+          if (this.rally) this.points.fill(0);
           if (this.finite) {
             this.w.finish(this.openings + " RINGS BROKEN", true, b);
             return;
@@ -445,6 +508,8 @@ export class Machine extends System {
     for (let i = 0; i < end; i++) {
       const b = this.balls[i];
       if (b.hidden) continue;
+      if (k === "chute_drum" && this.gates?.ride(b)) continue;
+      if (k === "grade_drum" || k === "flipper_drum") this.gates?.assist(b);
       if (
         this.finite &&
         k === "chime" &&
@@ -525,7 +590,7 @@ export class Machine extends System {
             ? c.gravity * (1 - this.active / c.count)
             : c.gravity,
       );
-      if (["nested_escape", "sieve", "shutter"].includes(k)) {
+      if (["ring_points", "nested_escape", "sieve", "shutter"].includes(k)) {
         this.escape(b);
         continue;
       }
@@ -631,6 +696,11 @@ export class Machine extends System {
           w.score > 0,
         );
       if (w.score === n) w.finish("ALL " + n + " ESCAPED");
+    } else if (this.rally) {
+      this.label =
+        this.points.length <= 5
+          ? this.points.map((v, i) => "#" + (i + 1) + " " + v).join("   ")
+          : "LEADER  " + max(...this.points) + " PTS";
     } else if (k === "nested_escape") {
       this.label = this.openings + " / " + this.c.rings + " BROKEN";
     } else {
@@ -651,16 +721,12 @@ export class Machine extends System {
   }
   paint(g: Pen, p: string[]) {
     const k = this.kind;
-    if (["nested_escape", "sieve", "shutter"].includes(k)) {
-      if (this.w.result && k !== "nested_escape") {
+    if (["ring_points", "nested_escape", "sieve", "shutter"].includes(k)) {
+      if (this.w.result && !this.nested) {
         ring(g, 0, 0, 292, p[0], 4);
         return;
       }
-      for (
-        let i = this.openings;
-        i < (k === "nested_escape" ? this.c.rings : 1);
-        i++
-      ) {
+      for (let i = this.openings; i < (this.nested ? this.c.rings : 1); i++) {
         const { angle, radius, gap, amount } = this.gate(i);
         for (let j = 0; j < amount; j++)
           ring(
@@ -668,8 +734,12 @@ export class Machine extends System {
             0,
             0,
             radius,
-            p[(i + j) % p.length],
-            5,
+            this.rally
+              ? this.bonus(i)
+                ? "#ffd348"
+                : "#92ccff"
+              : p[(i + j) % p.length],
+            this.bonus(i) ? 10 : 5,
             angle + (T * j) / amount + gap,
             angle + (T * (j + 1)) / amount - gap,
           );
@@ -747,6 +817,7 @@ export class Machine extends System {
       return;
     }
     fixtures(this, g, p);
+    if (k === "clover_cam" || k === "twin_cams") return;
     for (const o of this.bars) {
       const { x, y, u, v, r, index } = o,
         col = p[index % p.length];

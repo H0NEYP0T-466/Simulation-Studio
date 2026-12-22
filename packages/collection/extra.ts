@@ -17,7 +17,39 @@ export function extra(m: Machine, bar: Segment) {
   const { kind: k, c, a } = m;
   const n = c.arms,
     s = c.speed;
-  if (k === "sickle") {
+  if (k === "tri_rotor" || k === "twin_cams" || k === "clover_cam") {
+    const hubs = k === "tri_rotor" ? 3 : k === "twin_cams" ? 2 : 1;
+    if (m.rounded) m.bin = { width: m.edge, height: m.edge };
+    for (let i = 0; i < hubs; i++) {
+      const x =
+          hubs === 3 ? [0, -123, 123][i] : hubs === 2 ? (i ? 124 : -124) : 0,
+        y = hubs === 3 ? (i ? 77 : -135) : 0,
+        direction = i ? 1 : -1,
+        spin = direction * s,
+        length =
+          hubs === 3
+            ? min(116, c.stroke)
+            : hubs === 2
+              ? 36 + c.stroke * 0.21
+              : 60 + c.stroke * 0.32,
+        r = hubs === 3 ? 6 : hubs === 2 ? 53 : 82;
+      for (let j = 0; j < n; j++) {
+        const t = a * direction + ((j + (i ? 0.5 : 0)) * T) / n;
+        bar(
+          x,
+          y,
+          x + length * cos(t),
+          y + length * sin(t),
+          r,
+          i,
+          y * spin,
+          -x * spin,
+          spin,
+        );
+      }
+      if (hubs === 3) bar(x, y, x, y, 16, i);
+    }
+  } else if (k === "sickle") {
     let u = 0,
       v = 0;
     for (let i = 1; i <= 15; i++) {
@@ -113,6 +145,35 @@ export function extra(m: Machine, bar: Segment) {
 }
 
 export function drawExtra(m: Machine, g: Pen, p: string[]) {
+  if (m.rounded && m.chamber?.burstAt == null) {
+    const e = m.edge;
+    g.beginPath();
+    g.roundRect(-e, -e, e * 2, e * 2, 128);
+    g.strokeStyle = p[0];
+    g.lineWidth = 5;
+    g.stroke();
+  }
+  if (m.kind === "twin_cams" || m.kind === "clover_cam") {
+    g.save();
+    g.lineCap = "round";
+    for (const width of [6, 0])
+      for (const b of m.bars)
+        line(
+          g,
+          b.x,
+          b.y,
+          b.u,
+          b.v,
+          width ? p[b.index] : "#18293c",
+          2 * b.r + width,
+        );
+    for (const b of m.bars) {
+      disk(g, b.u, b.v, 4, p[b.index]);
+      disk(g, b.x, b.y, 11, p[b.index]);
+      ring(g, b.x, b.y, 18, "#adc7df", 2);
+    }
+    g.restore();
+  }
   if (m.kind === "four_bar") {
     line(g, -65, 50, 65, 50, "#465168", 10);
     for (const b of m.bars) {

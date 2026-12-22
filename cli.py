@@ -213,11 +213,46 @@ def collect(job_id: str, folder: Path, scene: dict) -> dict:
     }
 
 
+def folder_references(folders: str, recipes: list[dict]) -> list[str]:
+    """Choose one exact cut per reviewed rule, retaining input folder order."""
+    result: list[str] = []
+    seen: set[int] = set()
+    for folder in folders.upper().split(","):
+        if not re.fullmatch("[AB][0-9]{3}", folder):
+            raise ValueError("Choose numbered folders such as A045,B041")
+        matched = False
+        for i, row in enumerate(recipes):
+            cut = next((k for k in row["files"] if k.startswith(folder + "-")), None)
+            if cut is None:
+                continue
+            matched = True
+            if i not in seen:
+                seen.add(i)
+                result.append(cut)
+        if not matched:
+            raise ValueError(f"No reviewed recipe for {folder}")
+    if len(result) > 200:
+        raise ValueError("Split the selection into batches of up to 200 recipes")
+    return result
+
+
 @app.command()
 def produce(
     template: str = "",
     reference: str = "",
-    count: Annotated[int, typer.Option(min=1, max=200)] = 1,
+    folder: Annotated[
+        str,
+        typer.Option(
+            help="Reviewed folders, e.g. A045,B041. One cut per distinct recipe."
+        ),
+    ] = "",
+    preflight_only: Annotated[
+        bool,
+        typer.Option(
+            "--preflight-only", help="Return checked scenes without submitting jobs."
+        ),
+    ] = False,
+    count: Annotated[int | None, typer.Option(min=1, max=200)] = None,
     seed: int = 42,
     duration: int = 10,
     width: int = 1080,
@@ -227,14 +262,23 @@ def produce(
     timeout: Annotated[int, typer.Option(min=1)] = 3600,
 ):
     """Generate, check, queue, wait and save MP4s. Repeat the same command to resume."""
-    if bool(template) == bool(reference):
-        raise ValueError("Choose --template or --reference")
-    cuts = {key: r for r in reviewed() for key in r["files"]}
-    refs = reference.split(",") if reference else []
+    if sum(map(bool, (template, reference, folder))) != 1:
+        raise ValueError("Choose exactly one of --template, --reference or --folder")
+    recipes = reviewed()
+    cuts = {key: r for r in recipes for key in r["files"]}
+    refs = (
+        folder_references(folder, recipes)
+        if folder
+        else reference.split(",")
+        if reference
+        else []
+    )
     for key in refs:
         if key not in cuts:
             raise ValueError(f"No reviewed recipe for {key}. See templates reviewed")
     names = [cuts[key]["template"] for key in refs] if refs else template.split(",")
+    if count is None:
+        count = len(names) if folder else 1
     if len(names) > count:
         raise ValueError("Set --count at least as high as the number of inputs")
     opts = {
@@ -270,13 +314,25 @@ def produce(
             json.dumps([bundle, refs, rows], sort_keys=True).encode()
         ).hexdigest()
     )
-    folder = output / key
-    folder.mkdir(parents=True, exist_ok=True)
     reports = checked_scenes(rows)
+    if preflight_only:
+        emit(
+            {
+                "runtime": bundle,
+                "references": [refs[i % len(refs)] for i in range(count)]
+                if refs
+                else [],
+                "scenes": rows,
+                "preflight": reports,
+            }
+        )
+        return
+    destination = output / key
+    destination.mkdir(parents=True, exist_ok=True)
     ids = call("render/batch", rows, key=key)["ids"]
     if len(ids) != count or any(not re.fullmatch("[a-f0-9]{32}", i) for i in ids):
         raise ValueError("Invalid batch response")
-    manifest = folder / "manifest.json"
+    manifest = destination / "manifest.json"
     manifest.write_text(
         json.dumps(
             {
@@ -300,7 +356,7 @@ def produce(
                 f"Timed out. Jobs remain in queue. Repeat this command to resume. See {manifest}"
             )
         for job_id, scene in list(pending.items()):
-            result = collect(job_id, folder, scene)
+            result = collect(job_id, destination, scene)
             if result:
                 results[job_id] = result
                 del pending[job_id]

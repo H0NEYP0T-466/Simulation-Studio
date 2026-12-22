@@ -2,7 +2,7 @@
 
 Local physics video production in a browser. Edit a seeded scene, play or scrub it, save a project, and submit a job to a separate Python worker. The studio runs without a model or cloud account.
 
-The gallery includes 165 templates. Enter a reviewed cut ID such as A004-1 to apply its settings, or run `./simstudio produce --reference A004-1 --json` with the service and worker running. See [visual review](docs/archive/visual-review.md) for coverage and CLI production. Filter by category or search the reference field for A101 studio or B305. See [archive coverage](docs/archive/README.md) for the inventory, method and open concepts.
+The gallery includes 179 templates. Enter a reviewed cut ID such as A004-1 to apply its settings, or run `./simstudio produce --reference A004-1 --json` with the service and worker running. See [visual review](docs/archive/visual-review.md) for coverage and CLI production. Filter by category or search the reference field for A101 studio or B305. See [archive coverage](docs/archive/README.md) for the inventory, method and open concepts.
 
 New templates open in **Dynamic** mode. Change the seed to draw new questions or vary motion and settings. For older projects, select **Variation → Dynamic** to opt in. See [creating a series without repeating answers](docs/variation.md) for the editor, CLI and batch controls.
 
@@ -58,3 +58,7 @@ make benchmark
 The browser and integration suites submit real jobs and retain media on the running server. To isolate them, launch with `STUDIO_PROFILE=verification make start` on a free port. Unit tests use separate test profiles. Benchmark needs Chromium and FFmpeg but no server.
 
 Read [architecture](docs/architecture.md), [decisions and source audit](docs/decisions.md), [release gates](docs/implementation-plan.md), [verification](docs/development-status.md), [limitations](docs/known-issues.md), [operation and security](docs/operations.md), [licensing](docs/licensing.md) and [API notes](docs/api-reference.md). Single-user localhost only.
+
+### Render a reviewed folder
+
+With `make start` running, `./simstudio produce --folder A045 --json` makes three videos from five reviewed cuts. It selects one preset per distinct activity. For a small test use `--width 270 --height 480 --fps 24`. Add `--preflight-only` to inspect the exact settings and goals before spending time on video encoding. See [the cut ledger guide](docs/archive/visual-review.md).

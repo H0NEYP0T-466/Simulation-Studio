@@ -208,7 +208,9 @@ export function drive(m: Machine, bar: Segment) {
       }
       break;
     }
+    case "square_spiral":
     case "spiral_mill":
+      if (m.rounded) m.bin = { width: m.edge, height: m.edge };
       if (!chamber?.released) {
         for (let i = 0; i < n; i++) {
           let x = 0,

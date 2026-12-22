@@ -289,3 +289,29 @@ test("reviewed cut presets apply to gallery download and editor", async ({
     JSON.parse(readFileSync(await (await exported).path(), "utf8")),
   ).toMatchObject({ template: "propeller", arms: 3, bend: 1.4 });
 });
+
+test("a folder search finds all cut mechanics including a base-template preset", async ({
+  page,
+}) => {
+  const base = process.env.STUDIO_URL || "http://127.0.0.1:8118";
+  await page.goto(base + "/#/templates");
+  const search = page.getByLabel("Search templates");
+  await search.fill("A041");
+  await expect(
+    page.getByRole("button", { name: "A041-2", exact: true }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "A041-2", exact: true }).click();
+  const file = page.waitForEvent("download");
+  await page.getByRole("button", { name: "JSON", exact: true }).click();
+  expect(
+    JSON.parse(readFileSync(await (await file).path(), "utf8")),
+  ).toMatchObject({ template: "peg_race", count: 4, rows: 12 });
+  await search.fill("A045");
+  for (const cut of [1, 2, 3, 4, 5])
+    await expect(
+      page.getByRole("button", { name: "A045-" + cut, exact: true }),
+    ).toBeVisible();
+  await page.getByRole("button", { name: "A045-5", exact: true }).click();
+  await expect(page.locator(".gallery article")).toHaveCount(1);
+  await expect(page.getByText("Solar Flare", { exact: true })).toBeVisible();
+});

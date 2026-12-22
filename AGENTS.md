@@ -57,3 +57,14 @@ The first command filters visually inspected cuts with playable recipes. Drop --
 A folder can contain distinct mechanics. For example, `./simstudio produce --reference A036-1,A036-2 --count 2 --seed 42 --json` produces an indexed wheel and a brick breaker. Run `./simstudio templates review-page --json` to refresh the local comparison page after production. Its input consists of downloaded manifests and sidecars, so this last command also works offline with the server stopped.
 
 For production checks, use the API-backed `preflight` or `produce` command. Numerical differences between Node and Chromium can change collision order and burst timing. The preflight inside `produce` uses the Chromium renderer. Keep a copy of the runtime and browser version with important projects.
+
+## Produce every reviewed concept in a folder
+
+For a request like “make the videos from A045”, use the following after starting Studio. No source edits, archive reads or filename guesses are needed.
+
+```sh
+./simstudio templates reviewed --search A045 --json
+./simstudio produce --folder A045 --seed 42 --json
+```
+
+The second command selects one representative of each reviewed rule and runs generation, preflight, render, QA and download. A045 selects the fuse, clover and solar challenge. Duplicate framings share a rule. Omit count to get one per recipe or use a larger total for additional variations. A comma-separated folder list keeps input order. Only reviewed folders are accepted. For a dry run append `--preflight-only` to get the exact scenes and reports without creating output directories or queuing jobs. Keep the same arguments, runtime and service for production. Use `--reference` to choose a particular cut instead.

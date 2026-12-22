@@ -1,3 +1,4 @@
+import { Ferris, Fuse } from "./transport";
 import { Collector } from "./collector";
 import { Vignette } from "./vignettes";
 import { Puzzle } from "./puzzles";
@@ -43,6 +44,19 @@ export function createSystem(w: World): Simulation | undefined {
       return new Puzzle(w);
     case "star_catch":
       return new Collector(w);
+    case "ferris_lift":
+      return new Ferris(w);
+    case "cherry_fuse":
+      return new Fuse(w);
+    case "twin_cams":
+    case "tri_rotor":
+    case "square_spiral":
+    case "clover_cam":
+    case "grade_drum":
+    case "gyro_nodes":
+    case "flipper_drum":
+    case "chute_drum":
+    case "ring_points":
     case "elbow_wheel":
     case "springboard":
     case "shutter_mill":
@@ -131,6 +145,9 @@ export function createSystem(w: World): Simulation | undefined {
     case "hourglass":
     case "multiplier":
       return new Course(w);
+    case "solar_shield":
+    case "ice_skull":
+    case "orb_spiral":
     case "bolt_break":
     case "star_break":
     case "tile_rivals":

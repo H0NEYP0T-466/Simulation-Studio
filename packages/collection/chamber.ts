@@ -73,7 +73,7 @@ export class Chamber {
         b.x = (b.id - (m.active - 1) * 0.5) * 46;
       }
       if (m.gates) b.y = -82;
-      if (m.gates?.rings.length === 3) {
+      if (m.gates?.gyro || m.gates?.rings.length === 3) {
         b.x *= 0.45;
         b.y = -26;
       }
@@ -134,6 +134,10 @@ export class Chamber {
       "oval_cam",
       "sickle",
       "four_bar",
+      "tri_rotor",
+      "twin_cams",
+      "clover_cam",
+      "square_spiral",
     ].includes(m.kind)
       ? 0.68
       : m.kind === "planetary"
@@ -198,6 +202,19 @@ export class Chamber {
       }
       area = this.domainArea;
     }
+    // Rigid cam lobes overlap near the axle. Measure their union once rather
+    // than subtracting the same space once per lobe.
+    if (m.kind === "clover_cam" || m.kind === "twin_cams") {
+      if (!this.domainArea) {
+        for (let x = -300; x <= 300; x += 10)
+          for (let y = -300; y <= 300; y += 10)
+            if (m.bars.some((b) => barDistance(b, x, y) <= 0))
+              this.domainArea += 100;
+      }
+      area =
+        (m.rounded ? (4 * m.edge ** 2) / PI : m.wall ** 2) -
+        this.domainArea / PI;
+    }
     const target = min(
       48,
       Math.sqrt(
@@ -216,6 +233,14 @@ export class Chamber {
     for (let i = 0; i < m.active; i++) {
       const b = m.balls[i];
       b.size = this.radius;
+      if (m.kind === "grade_drum") {
+        b.tint = b.id % 4;
+        b.size = this.radius * (0.87 + 0.09 * b.tint);
+      }
+      if (m.gates?.track.has(i)) {
+        b.size = 10;
+        continue;
+      }
       if (b.ready && b.ready > m.t) b.ready -= dt * boost;
       // Circulate settled balls back through the mechanism.
       const speed = hypot(b.vx, b.vy);
@@ -240,20 +265,27 @@ export class Chamber {
   }
   separate(settling = false) {
     const { m } = this,
-      diameter = 2 * this.radius;
+      diameter = 2 * this.radius,
+      riders = !settling && m.gates?.track.size ? m.gates.track : undefined,
+      graded = !settling && m.kind === "grade_drum";
     for (let i = 0; i < m.active; i++) {
       const b = m.balls[i];
+      if (riders?.has(i)) continue;
       for (let j = i + 1; j < m.active; j++) {
+        if (riders?.has(j)) continue;
         const o = m.balls[j],
-          dx = o.x - b.x;
-        if (Math.abs(dx) >= diameter) continue;
+          dx = o.x - b.x,
+          contact = graded
+            ? (b.size ?? this.radius) + (o.size ?? this.radius)
+            : diameter;
+        if (Math.abs(dx) >= contact) continue;
         const dy = o.y - b.y,
           squared = dx * dx + dy * dy;
-        if (squared >= diameter * diameter) continue;
+        if (squared >= contact * contact) continue;
         const d = Math.sqrt(squared),
           nx = d ? dx / d : 1,
           ny = d ? dy / d : 0;
-        const overlap = (diameter - d) * 0.5;
+        const overlap = (contact - d) * 0.5;
         b.x -= nx * overlap;
         b.y -= ny * overlap;
         o.x += nx * overlap;
@@ -306,6 +338,15 @@ export class Chamber {
         let gap = m.bin
           ? min(w - Math.abs(x), h - Math.abs(y))
           : m.wall - hypot(x, y);
+        if (m.rounded)
+          gap = min(
+            gap,
+            128 -
+              hypot(
+                max(0, Math.abs(x) - w + 128),
+                max(0, Math.abs(y) - h + 128),
+              ),
+          );
         if (gap < 0) continue;
         if (m.kind === "sieve_press") {
           if (Math.abs(x) > 181) continue;
@@ -316,31 +357,24 @@ export class Chamber {
           if (gap <= 0) continue;
         }
         for (const o of m.bars) {
-          const dx = o.u - o.x,
-            dy = o.v - o.y;
-          const h = max(
-            0,
-            min(
-              1,
-              ((x - o.x) * dx + (y - o.y) * dy) / (dx * dx + dy * dy || 1),
-            ),
-          );
-          gap = min(gap, hypot(x - o.x - h * dx, y - o.y - h * dy) - o.r);
+          gap = min(gap, barDistance(o, x, y));
           if (gap <= 0) continue next;
         }
         available++;
         sectors[+(x > 0) + 2 * +(y > 0)]++;
         for (let j = 0; j < m.active; j++) {
+          if (m.gates?.track.has(j)) continue;
           const b = m.balls[j],
             dx = x - b.x,
             dy = y - b.y,
-            d = dx * dx + dy * dy;
-          if (d < r * r) {
+            d = dx * dx + dy * dy,
+            size = m.kind === "grade_drum" ? (b.size ?? r) : r;
+          if (d < size * size) {
             covered++;
             quadrants[+(x > 0) + 2 * +(y > 0)]++;
             continue next;
           }
-          if (d < 4 * r * r) gap = 0;
+          if (d < (size + r) ** 2) gap = 0;
         }
         if (gap >= r) space++;
       }
@@ -500,6 +534,9 @@ export class Chamber {
         "diagonal_vice",
         "spine_press",
         "laser_drum",
+        "flipper_drum",
+        "grade_drum",
+        "chute_drum",
         "tiered_drum",
         "rocker_drum",
         "trapdoor_drum",
@@ -596,4 +633,14 @@ export class Chamber {
     }
     g.restore();
   }
+}
+
+function barDistance(o: Machine["bars"][number], x: number, y: number) {
+  const dx = o.u - o.x,
+    dy = o.v - o.y,
+    h = max(
+      0,
+      min(1, ((x - o.x) * dx + (y - o.y) * dy) / (dx * dx + dy * dy || 1)),
+    );
+  return hypot(x - o.x - h * dx, y - o.y - h * dy) - o.r;
 }

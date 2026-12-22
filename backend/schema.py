@@ -91,7 +91,7 @@ class Scene(Strict):
     seed: int = Field(42, ge=0, le=2147483647)
     count: int = Field(16, ge=1, le=100, description="Active bodies")
     radius: int = Field(9, ge=3, le=15, description="Body radius")
-    rows: int = Field(8, ge=4, le=10, description="Peg rows")
+    rows: int = Field(8, ge=4, le=12, description="Peg rows")
     tiles: int = Field(16, ge=8, le=24, description="Grid size")
     spread: float = Field(0.7, ge=0.2, le=1, description="Length spread")
     pull: int = Field(55, ge=15, le=120, description="Inward pull")

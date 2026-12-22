@@ -1,6 +1,12 @@
 """Viewer prompts for finite scenes. Keep answers out of these strings."""
 
 objectives = {
+    "ring_points": "Most points wins • Gold rings pay double",
+    "ice_skull": "Two hits break each ice tile",
+    "orb_spiral": "Can the spiral free every orb?",
+    "cherry_fuse": "Follow the white fuse",
+    "solar_shield": "Break through and touch the sun",
+    "ferris_lift": "Three new marbles per spill • Overload the wheel",
     "bolt_break": "One new marble for each broken brick up to capacity",
     "star_break": "Clear the star to trigger a supernova",
     "tile_rivals": "Which side can claim more bricks?",

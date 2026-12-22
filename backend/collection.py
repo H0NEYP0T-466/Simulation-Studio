@@ -1633,3 +1633,150 @@ drive(
     gravity=560,
     count=95,
 )
+
+drive(
+    "twin_cams",
+    "Cam Twins",
+    "A041 · A043",
+    "Opposed lobed cams squeeze marbles through a moving nip. Adjust the lobe count and throw.",
+    arms=3,
+    stroke=146,
+    speed=2.2,
+)
+drive(
+    "tri_rotor",
+    "Triple Mixer",
+    "A042",
+    "Three fixed spindles sweep the load. The upper spindle runs against the lower pair.",
+    arms=3,
+    stroke=105,
+    speed=2.15,
+)
+drive(
+    "square_spiral",
+    "Spiral Cushion",
+    "A044",
+    "Curled vanes multiply marbles against a flexing rounded square. The vanes survive the release.",
+    arms=4,
+    stroke=143,
+    bend=0.43,
+)
+drive(
+    "clover_cam",
+    "Clover Press",
+    "A045-3",
+    "A solid lobed cam sweeps the outer lane of a flexing square.",
+    arms=4,
+    stroke=173,
+    speed=1.6,
+)
+add(
+    "ring_points",
+    "Gold Ring Rally",
+    "Competition",
+    "A042-2 · A042-3",
+    "Race through shared spinning gaps. The first marble through claims the ring. Every third ring pays double.",
+    count=3,
+    rings=9,
+    radius=13,
+    gap=73,
+    speed=1.5,
+    gravity=260,
+)
+add(
+    "ice_skull",
+    "Frost Fracture",
+    "Demolition",
+    "A043-2 · A043-3",
+    "Crack each ice tile twice. Every shattered tile releases a marble up to capacity. Clear the skull to drop the floor.",
+    tiles=15,
+    count=100,
+    speed=2,
+    radius=7,
+)
+add(
+    "orb_spiral",
+    "Spiral Break",
+    "Demolition",
+    "A044-2 · A044-3",
+    "Free the beads of one continuous rainbow spiral from its center. Freed beads join the attack up to capacity.",
+    rings=3,
+    count=100,
+    speed=2,
+    radius=7,
+)
+add(
+    "cherry_fuse",
+    "Cherry Fuse",
+    "Demolition",
+    "A045-1 · A045-2",
+    "Follow the white spark through the connected fruit and stems. Each burning tile lights its neighbors and drops a bead.",
+    tiles=19,
+    count=100,
+    speed=1.8,
+    radius=8,
+)
+add(
+    "solar_shield",
+    "Solar Flare",
+    "Demolition",
+    "A045-4 · A045-5",
+    "Break through the bead shields from outside. A direct strike on the sun blasts away every remaining shield.",
+    rings=4,
+    count=100,
+    speed=2,
+    radius=7,
+)
+drive(
+    "grade_drum",
+    "Grading Drum",
+    "B041",
+    "Four grades pass only through matching slots. Each escape delivers three marbles.",
+    gap=30,
+    speed=1.55,
+    count=95,
+    gravity=510,
+)
+add(
+    "ferris_lift",
+    "Ferris Foundry",
+    "Machines",
+    "B042",
+    "Upright cups scoop marbles at the foot of the wheel. Each spill at the top makes three more until the wheel overloads.",
+    arms=8,
+    count=82,
+    speed=2.12,
+    gravity=640,
+    radius=10,
+)
+drive(
+    "gyro_nodes",
+    "Gyro Cascade",
+    "B043",
+    "Counter-rotating inner and outer ports line up. Each alignment with a loaded inner race sends five new marbles out along the spokes.",
+    arms=4,
+    gap=36,
+    speed=1.55,
+    count=95,
+    gravity=390,
+)
+drive(
+    "flipper_drum",
+    "Pinball Drum",
+    "B044",
+    "Twin flippers kick the lower pool toward two moving exits. Each exit releases two new marbles.",
+    gap=39,
+    speed=2.1,
+    count=95,
+    gravity=560,
+)
+drive(
+    "chute_drum",
+    "Spiral Jackpot",
+    "B045",
+    "A rotating outlet feeds a descending spiral. Passing the multiplier hoops scores points and replenishes the drum.",
+    gap=60,
+    speed=2.05,
+    count=95,
+    gravity=530,
+)

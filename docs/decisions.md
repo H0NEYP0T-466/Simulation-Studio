@@ -30,3 +30,7 @@ Preserve separate cut IDs and record observations by hand. Use presets when a pa
 ## Multiple concepts in one directory
 
 Select a preset by complete file ID. Group files only after visually confirming their shared rule. A036–040 have separate machine and challenge cuts. A template can have several reviewed recipes. The local review page takes one passing export per recipe and reads older manifests with a cyclic list of inputs. Current manifests record one reference for each submitted scene. A shared preflight check should report a timeout against a particular template as the catalog grows.
+
+## Reuse by visible rule
+
+The two and three-lobe counterturning machines use the same drive with different arm counts. A041's peg race only changes participant and row counts. The ring contest needs separate scorekeeping because clearing a ring removes it for all contestants. The sun challenge ends on a strike even when other targets remain. A fixed time cannot substitute for any of these contacts. See the cut table in docs/archive/visual-review.md for assumptions.

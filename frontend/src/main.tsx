@@ -200,6 +200,14 @@ function matches(t: (typeof catalog)[number], search: string) {
   )
     return true;
   if (!/^[ab]\d{3}$/.test(term)) return false;
+  if (
+    review.some(
+      (row) =>
+        row.template === t.id &&
+        row.files.some((id) => id.startsWith(term.toUpperCase() + "-")),
+    )
+  )
+    return true;
   const id = Number(term.slice(1));
   return Array.from(t.reference.matchAll(/([AB])(\d{3})–(\d{3})/g)).some(
     ([, letter, start, end]) =>

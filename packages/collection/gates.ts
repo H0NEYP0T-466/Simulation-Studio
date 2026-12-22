@@ -20,6 +20,10 @@ import {
 
 type Opening = { angle: number; radius: number; half: number; ports: number };
 export const gated = new Set([
+  "grade_drum",
+  "flipper_drum",
+  "gyro_nodes",
+  "chute_drum",
   "apex_spring",
   "tiered_drum",
   "spiral_drum",
@@ -35,6 +39,66 @@ export const gated = new Set([
 // through a solid arc cannot earn an exit, nor can a return through the gap.
 export class Gates {
   exits = 0;
+  aligned = false;
+  nodes = 0;
+  jackpot = 0;
+  track = new Map<number, number>();
+  get gyro() {
+    return this.m.kind === "gyro_nodes";
+  }
+  get chute() {
+    return this.m.kind === "chute_drum";
+  }
+  grade(b: Marble) {
+    return b.id % 4;
+  }
+  colorPort(j: number) {
+    return ((j % 4) + 4) % 4;
+  }
+  route(z: number) {
+    return { x: 288 * sin(z * 2 * T), y: z * 635 - 303 + 44 * sin(z * 4 * T) };
+  }
+  ride(b: Marble) {
+    const start = this.track.get(b.id);
+    if (start === undefined) return false;
+    const z = (this.m.t - start) * this.m.c.speed * 0.37;
+    const v = this.route(z);
+    Object.assign(b, v, { vx: 0, vy: 0 });
+    // The four switches are one-way and each crossing can pay only once.
+    const i = b.level ?? 0;
+    if (i < 4 && z >= (i + 1) / 5) {
+      b.level = i + 1;
+      const points = i % 2 ? 2 : 1;
+      this.jackpot += points * 100;
+      this.m.cue(b, 4 * i);
+      this.rewardLoad(b, points);
+    }
+    if (z >= 1) {
+      this.track.delete(b.id);
+      b.vy = 300;
+    }
+    return true;
+  }
+  flippers() {
+    const { a, c } = this.m;
+    return [-1, 1].map((side) => {
+      const angle = 0.13 + 0.63 * sin(4 * a + side * 0.5),
+        spin = -side * 2.52 * c.speed * cos(4 * a + side * 0.5);
+      const x = side * 103,
+        y = 146;
+      return {
+        x,
+        y,
+        u: x - side * 84 * cos(angle),
+        v: y + 84 * sin(angle),
+        r: 9,
+        index: 0,
+        vx: y * spin,
+        vy: -x * spin,
+        spin,
+      };
+    });
+  }
   counts = [0, 0, 0];
   get collector() {
     return (
@@ -67,7 +131,42 @@ export class Gates {
     const { kind: k, c, a, wall, variant } = this.m;
     const phase = a + variant * 0.38,
       half = (c.gap * PI) / 360;
-    if (k === "tiered_drum") {
+    if (this.gyro) {
+      const ports = c.arms;
+      this.rings = [
+        {
+          angle: phase * 1.7,
+          half: min(half, 2.3 / ports),
+          radius: 115,
+          ports,
+        },
+        { angle: -phase, half: min(half, 2.3 / ports), radius: wall, ports },
+      ];
+      const aligned =
+        cos(ports * phase * 2.7) > cos(ports * this.rings[0].half * 0.44);
+      if (
+        aligned &&
+        !this.aligned &&
+        this.m.chamber &&
+        this.m.active < c.count
+      ) {
+        const load = this.m.balls.find((b) => !b.hidden && !b.lane);
+        if (load) {
+          this.nodes++;
+          this.rewardLoad(load, 5);
+        }
+      }
+      this.aligned = aligned;
+    } else if (k === "grade_drum" || k === "flipper_drum" || this.chute) {
+      this.rings = [
+        {
+          angle: phase,
+          radius: wall,
+          half: k === "grade_drum" ? min(0.34, half) : half,
+          ports: k === "grade_drum" ? 8 : 2,
+        },
+      ];
+    } else if (k === "tiered_drum") {
       this.rings = [90, 171, wall].map((radius, i) => ({
         angle: phase * (3 - i) * (i === 1 ? -1 : 1) + i,
         half,
@@ -132,6 +231,8 @@ export class Gates {
   }
   get reward() {
     switch (this.m.kind) {
+      case "flipper_drum":
+        return 2;
       case "tiered_drum":
         return 5;
       case "trapdoor_drum":
@@ -147,6 +248,11 @@ export class Gates {
     }
   }
   get label() {
+    if (this.gyro) return this.nodes + " ALIGNS  +5";
+    if (this.chute)
+      return this.track.size + " RIDING  •  " + this.jackpot + " PTS";
+    if (this.m.kind === "grade_drum") return this.exits + " OUT  •  4 GRADES";
+
     if (this.m.kind === "tiered_drum")
       return "GATES " + this.counts.join(" · ");
     if (this.m.kind === "rocker_drum")
@@ -163,8 +269,26 @@ export class Gates {
         ? 1
         : stage;
     this.counts[port]++;
-    const award = m.kind === "tiered_drum" ? [1, 2, 5][stage] : this.reward;
-    if (m.kind === "index_gate" || m.progress < (0.65 * m.active) / m.c.count) {
+    if (this.chute) {
+      this.track.set(b.id, m.t);
+      b.level = 0;
+      b.trail = [];
+      this.reopen = m.t + m.c.duration * 0.025;
+      return;
+    }
+    this.rewardLoad(
+      b,
+      m.kind === "tiered_drum" ? [1, 2, 5][stage] : this.reward,
+    );
+  }
+  rewardLoad(b: Marble, award: number) {
+    const { m } = this;
+    if (!m.chamber || m.active >= m.c.count) return;
+
+    if (
+      !this.chute &&
+      (m.kind === "index_gate" || m.progress < (0.65 * m.active) / m.c.count)
+    ) {
       const interval = (m.c.duration * 0.52 * award) / m.c.count;
       this.reopen =
         m.t +
@@ -189,15 +313,43 @@ export class Gates {
         child.x *= 0.42;
         child.y = -25;
       }
+      if (this.gyro) {
+        const t = this.rings[0].angle + (T * (this.nodes + i)) / m.c.arms;
+        child.x = 161 * cos(t);
+        child.y = 161 * sin(t);
+        child.lane = 1;
+      }
       child.tint = this.exits;
       child.trail = [];
       m.w.dispatch("spawn", child.id);
       m.w.emit("split", b);
     }
   }
+  assist(b: Marble) {
+    const { m } = this;
+    if (b.lane || this.locked || !m.chamber) return;
+    const lag = m.progress - (0.64 * (m.active - 5)) / m.c.count;
+    if (lag < 0.055) return;
+    // An outward draft entrains the nearest eligible marble stream when
+    // discharge falls behind. Only an actual port crossing pays.
+    const { angle, ports } = this.rings[0];
+    let a = angle + (m.kind === "grade_drum" ? (this.grade(b) * T) / ports : 0);
+    if (b.x * cos(a) + b.y * sin(a) < 0) a += PI;
+    const strength = min(0.105, (lag - 0.055) * 1.6);
+    const u = cos(a),
+      v = sin(a),
+      omega = m.c.speed;
+    b.vx +=
+      (min(810, max(-810, 9 * (294 * u - b.x))) - omega * b.y - b.vx) *
+      strength;
+    b.vy +=
+      (min(810, max(-810, 9 * (294 * v - b.y))) + omega * b.x - b.vy) *
+      strength;
+  }
   contain(b: Marble) {
     const { m } = this,
       r = b.size ?? m.c.radius;
+    if (this.track.has(b.id)) return false;
     if (
       m.kind === "apex_spring" &&
       b.lane === 0 &&
@@ -228,6 +380,10 @@ export class Gates {
       const port =
         angle + (Math.round(((theta - angle) * ports) / T) * T) / ports;
       const open =
+        (m.kind !== "grade_drum" ||
+          this.colorPort(Math.round(((theta - angle) * ports) / T)) ===
+            this.grade(b)) &&
+        (!this.gyro || i === 0) &&
         !(
           this.locked &&
           (i === this.rings.length - 1 ||
@@ -245,7 +401,9 @@ export class Gates {
       } else if (b.lane === i + 1 && d < radius + r + 4) {
         if (
           open &&
-          (!this.tray || (i < this.rings.length - 1 && m.active === m.c.count))
+          (!this.tray ||
+            (i < this.rings.length - 1 &&
+              (this.gyro || m.active === m.c.count)))
         ) {
           if (d < radius) b.lane--;
         } else stop(radius + r + 4, 1);
@@ -281,7 +439,41 @@ export class Gates {
     return false;
   }
   paint(g: Pen, p: string[]) {
-    if (this.tray) {
+    if (this.chute) {
+      for (let i = 0; i < 140; i++) {
+        const a = this.route(i / 140),
+          b = this.route((i + 1) / 140);
+        for (const side of [-10, 10])
+          line(g, a.x, a.y + side, b.x, b.y + side, "#76d9f7a0", 2);
+      }
+      for (let i = 1; i <= 4; i++) {
+        const { x, y } = this.route(i / 5);
+        ring(g, x, y, 19, i % 2 ? p[0] : "#ffd352", 4);
+        text(g, x, y - 34, i % 2 ? "1×" : "2×", "white", 17);
+      }
+    }
+    if (this.m.kind === "flipper_drum")
+      for (const { x, y, u, v } of this.m.bars) {
+        line(g, x, y, u, v, "#aecae2", 17);
+        disk(g, x, y, 15, p[1]);
+        disk(g, x, y, 8, "#152339");
+      }
+    if (this.gyro && this.aligned) {
+      const { angle, ports } = this.rings[0];
+      for (let i = 0; i < ports; i++) {
+        const a = angle + (T * i) / ports;
+        line(
+          g,
+          81 * cos(a),
+          81 * sin(a),
+          280 * cos(a),
+          280 * sin(a),
+          "#ffda5d",
+          6,
+        );
+      }
+    }
+    if (this.tray && !this.gyro) {
       const stroke = "#6e9cb8";
       if (this.m.kind === "apex_spring") {
         for (const f of [-1, 1]) line(g, 0, -390, 327 * f, -246, stroke, 5);
@@ -312,7 +504,7 @@ export class Gates {
         );
         line(g, 327 * f, 250, 209 * f, 407, stroke, 5);
       }
-    } else ring(g, 0, 0, this.m.wall, "#b6eaff", 5);
+    } else if (!this.gyro) ring(g, 0, 0, this.m.wall, "#b6eaff", 5);
     for (const [i, { angle, half, radius, ports }] of this.rings.entries()) {
       const col = p[i % p.length];
       if (this.locked && i === this.rings.length - 1)
@@ -343,7 +535,13 @@ export class Gates {
         ring(g, 0, 0, radius + 5, col, 3, a + half, end);
         for (const side of [-1, 1]) {
           const t = a + side * half;
-          disk(g, radius * cos(t), radius * sin(t), 7, "#fff0b7");
+          disk(
+            g,
+            radius * cos(t),
+            radius * sin(t),
+            7,
+            this.m.kind === "grade_drum" ? (p[j % 4] ?? "#ffad4c") : "#fff0b7",
+          );
         }
       }
     }

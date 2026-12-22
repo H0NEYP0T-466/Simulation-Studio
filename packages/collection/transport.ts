@@ -1,0 +1,282 @@
+import type { World } from "../core";
+import {
+  System,
+  type Pen,
+  type Marble,
+  T,
+  dt,
+  cos,
+  sin,
+  min,
+  max,
+  abs,
+  hypot,
+  line,
+  disk,
+  ring,
+} from "./system";
+
+type Tile = { x: number; y: number; tint: number; due: number; gone: boolean };
+export class Fuse extends System {
+  tiles: Tile[] = [];
+  remaining = 0;
+  get pitch() {
+    return 505 / this.c.tiles;
+  }
+  constructor(w: World) {
+    super(w);
+    this.reset();
+  }
+  reset() {
+    this.tiles = [];
+    const n = this.c.tiles;
+    for (let i = 0; i < n; i++)
+      for (let j = 0; j < n; j++) {
+        const x = ((i + 0.5) / n) * 2 - 1,
+          y = ((j + 0.5) / n) * 2 - 1,
+          a = abs(x);
+        const fruit = hypot(a - 0.51, y - 0.48) < 0.47;
+        const stem =
+          y < 0.12 && y > -0.96 && abs(a - max(0, (y + 0.7) * 0.64)) < 1.18 / n;
+        const leaf = hypot((x - 0.26) * 0.65, (y + 0.71 + 0.38 * x) * 2) < 0.21;
+        if (!fruit && !stem && !leaf) continue;
+        this.tiles.push({
+          x: x * 252.5,
+          y: y * 252.5,
+          tint: fruit ? (hypot(a - 0.58, y - 0.34) < 0.13 ? 2 : 0) : 1,
+          due: Infinity,
+          gone: false,
+        });
+      }
+    this.remaining = this.tiles.length;
+    for (const b of this.balls) b.hidden = true;
+    const b = this.balls[0];
+    Object.assign(b, {
+      hidden: false,
+      tint: 2,
+      x: (this.variant > 0 ? 1 : -1) * 141,
+      y: 391,
+      vx: 0,
+      vy: -490,
+      trail: [],
+    });
+  }
+  step() {
+    const b = this.balls[0],
+      pace = (7.1 + this.c.speed * 2.25) / this.c.duration;
+    if (this.remaining === this.tiles.length) {
+      b.y += b.vy * dt * pace;
+      for (const cell of this.tiles)
+        if (
+          hypot(cell.x - b.x, cell.y - b.y) <
+          this.pitch * 0.76 + this.c.radius
+        ) {
+          cell.due = this.t;
+          b.vy = 120;
+          break;
+        }
+    }
+    for (const cell of this.tiles) {
+      if (cell.gone || cell.due > this.t) continue;
+      cell.gone = true;
+      const marble =
+        this.balls[(this.tiles.length - this.remaining) % this.balls.length];
+      this.remaining--;
+      Object.assign(marble, {
+        hidden: false,
+        x: cell.x,
+        y: cell.y,
+        tint: cell.tint,
+        trail: [],
+        vx: (this.w.rng() - 0.5) * 330,
+        vy: -145 * this.w.rng(),
+      });
+      this.cue(marble, cell.tint * 4, true);
+      // Only neighbors of an ignited cell can light up. Reuse the oldest falling bead at capacity.
+      for (const next of this.tiles) {
+        // At coarse resolutions the two fruits can share a pixel edge.
+        // Keep the fuse on its own branch until it reaches the stem.
+        if (next.gone || (next.x * cell.x < 0 && next.y > -100)) continue;
+        const d = hypot(next.x - cell.x, next.y - cell.y) / this.pitch;
+        if (d <= 1.5)
+          next.due = min(
+            next.due,
+            this.t +
+              (d * (0.72 + 0.58 * this.w.rng()) * 4.25) / (this.c.tiles * pace),
+          );
+      }
+    }
+    this.label = this.remaining + " TILES LEFT";
+    if (!this.remaining && !this.w.result) {
+      if (!this.finite) {
+        this.reset();
+        return;
+      }
+      this.w.finish("CHAIN COMPLETE", true, b);
+    }
+    if (this.remaining < this.tiles.length)
+      for (const o of this.balls)
+        if (!o.hidden) {
+          this.move(o, 680);
+          if (o.y > 430) {
+            o.y = 430;
+            o.vy = -abs(o.vy) * 0.33;
+            o.vx *= 0.94;
+          }
+          if (abs(o.x) > 323) {
+            o.x = Math.sign(o.x) * 323;
+            o.vx *= -0.7;
+          }
+        }
+  }
+  paint(g: Pen) {
+    const r = this.pitch * 0.43;
+    for (const cell of this.tiles) {
+      if (cell.gone) continue;
+      const lit = cell.due < Infinity;
+      g.fillStyle = lit
+        ? "white"
+        : ["#f42856", "#b3ec42", "#fff3bf"][cell.tint];
+      g.beginPath();
+      g.roundRect(cell.x - r, cell.y - r, r * 2, r * 2, 3);
+      g.fill();
+      line(
+        g,
+        cell.x - r * 0.65,
+        cell.y - r * 0.65,
+        cell.x + r * 0.65,
+        cell.y - r * 0.65,
+        "#ffffff7d",
+        2,
+      );
+    }
+  }
+}
+
+export class Ferris extends System {
+  active = 0;
+  dumps = 0;
+  get angle() {
+    return this.a + this.variant;
+  }
+  cup(i: number) {
+    const a = this.angle + (T * i) / this.c.arms;
+    return {
+      x: 239 * cos(a),
+      y: 239 * sin(a),
+      tilt: -max(0, 1 - abs(cos(a)) * 3) * 2.3 * +(sin(a) < 0),
+    };
+  }
+  constructor(w: World) {
+    super(w);
+    this.reset();
+  }
+  reset() {
+    this.active = min(13, this.c.count);
+    for (const b of this.balls)
+      Object.assign(b, {
+        hidden: b.id >= this.active,
+        x: 560 * (this.w.rng() - 0.5),
+        y: 250 - this.w.rng() * 62,
+        vx: 80,
+        vy: 0,
+        lane: 0,
+        trail: [],
+      });
+    this.dumps = 0;
+  }
+  spill(b: Marble) {
+    b.lane = 0;
+    b.vx = -260 + this.w.rng() * 70;
+    b.vy = -175;
+    this.dumps++;
+    this.cue(b, 12, true);
+    for (let j = 0; j < 3 && this.active < this.c.count; j++) {
+      const child = this.balls[this.active++];
+      Object.assign(child, {
+        x: b.x,
+        y: b.y,
+        vx: 470 * (this.w.rng() - 0.5),
+        vy: -125 * this.w.rng(),
+        hidden: false,
+      });
+    }
+  }
+  step() {
+    if (this.w.result) {
+      for (const b of this.balls) {
+        this.move(b, 900);
+        this.box(b, 325, 409);
+      }
+      return;
+    }
+    const cups = Array.from({ length: this.c.arms }, (_, i) => this.cup(i));
+    const load = cups.map(() => 0);
+    for (const b of this.balls) if (b.lane) load[b.lane - 1]++;
+    for (const b of this.balls) {
+      if (b.hidden) continue;
+      if (b.lane) {
+        const cup = cups[b.lane - 1];
+        b.x = cup.x + (b.level! - 1) * this.c.radius * 1.45;
+        b.y = cup.y + 6;
+        if (cup.tilt < -1.28) this.spill(b);
+        continue;
+      }
+      this.move(b, this.c.gravity);
+      const floor = 269 - this.c.radius;
+      if (b.y >= floor) {
+        b.y = floor;
+        b.vy = -abs(b.vy) * 0.31;
+        b.vx += (-b.x * 1.62 - b.vx) * 0.045;
+      }
+      if (abs(b.x) > 310) {
+        b.x = Math.sign(b.x) * 310;
+        b.vx *= -0.67;
+      }
+      for (const [j, cup] of cups.entries())
+        if (
+          cup.y > 214 &&
+          abs(cup.x - b.x) < 31 &&
+          abs(cup.y - b.y) < 33 &&
+          load[j] < 3
+        ) {
+          b.lane = j + 1;
+          b.level = load[j]++;
+          b.trail = [];
+          this.cue(b, 4);
+          break;
+        }
+    }
+    this.label =
+      this.dumps + " SPILLS   •   " + this.active + " / " + this.c.count;
+    if (this.active === this.c.count && this.dumps) {
+      if (!this.finite) {
+        this.reset();
+        return;
+      }
+      this.w.finish("WHEEL OVERLOAD");
+      this.w.emit("burst", this.balls[0]);
+      for (const b of this.balls) this.launch(b, 550);
+    }
+  }
+  paint(g: Pen, p: string[]) {
+    if (this.w.result) return;
+    line(g, -319, 270, 319, 270, p[0], 6);
+    ring(g, 0, 0, 239, "#88adc4", 5);
+    for (let i = 0; i < this.c.arms; i++) {
+      const { x, y, tilt } = this.cup(i);
+      line(g, 0, 0, x, y, "#7294ab77", 3);
+      g.save();
+      g.translate(x, y);
+      g.rotate(tilt);
+      g.fillStyle = "#192c47";
+      g.fillRect(-31, -23, 62, 46);
+      line(g, -31, 23, 31, 23, p[1], 5);
+      for (const side of [-31, 31]) line(g, side, -23, side, 23, p[1], 5);
+      g.restore();
+    }
+    disk(g, 0, 0, 24, "#223949");
+    ring(g, 0, 0, 24, p[0], 4);
+    disk(g, 0, 0, 7, "white");
+  }
+}
