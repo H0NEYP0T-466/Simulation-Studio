@@ -267,7 +267,9 @@
           "ferris_lift",
           "gyro_nodes",
           "flipper_drum",
-          "chute_drum"
+          "chute_drum",
+          "curl_iris",
+          "cam_door"
         ],
         "title": "Template",
         "type": "string"
@@ -1637,7 +1639,7 @@
       "id": "iris",
       "name": "Iris Lock",
       "category": "Machines",
-      "reference": "A046 \u00b7 A308",
+      "reference": "A308",
       "description": "Radial pistons clone marbles on impact. Fill the chamber to break the ring.",
       "objective": "Radial pistons clone marbles on impact. Fill the chamber to break the ring.",
       "parameters": [
@@ -16633,6 +16635,212 @@
         "gravity": 530,
         "speed": 2.05,
         "gap": 60,
+        "bounce": 0.98,
+        "palette": "Aurora",
+        "background": "#090d1b",
+        "trails": true,
+        "glow": true,
+        "sparks": true,
+        "hud": true,
+        "caption": "",
+        "zoom": 1,
+        "audio": true,
+        "volume": 0.65,
+        "pitch": 0,
+        "width": 1080,
+        "height": 1920,
+        "fps": 30,
+        "duration": 10,
+        "quality": 19,
+        "format": "mp4"
+      }
+    },
+    {
+      "id": "curl_iris",
+      "name": "Folding Iris",
+      "category": "Machines",
+      "reference": "A046-3",
+      "description": "Curved leaves turn on moving pivots. The pocket pinches the center load and lets marbles spill into the outer lane. Pack the chamber to shatter the rim.",
+      "objective": "Curved leaves turn on moving pivots. The pocket pinches the center load and lets marbles spill into the outer lane. Pack the chamber to shatter the rim.",
+      "parameters": [
+        "goal",
+        "count",
+        "speed",
+        "gravity",
+        "radius",
+        "arms",
+        "stroke",
+        "bend"
+      ],
+      "axes": [
+        [
+          "count",
+          63,
+          100,
+          1
+        ],
+        [
+          "speed",
+          123,
+          239,
+          100
+        ],
+        [
+          "gravity",
+          51,
+          99,
+          1
+        ],
+        [
+          "radius",
+          5,
+          11,
+          1
+        ],
+        [
+          "arms",
+          4,
+          8,
+          1
+        ],
+        [
+          "stroke",
+          129,
+          212,
+          1
+        ],
+        [
+          "bend",
+          52,
+          102,
+          100
+        ]
+      ],
+      "defaults": {
+        "goal": "Fill & burst",
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
+        "schema_version": "1.0",
+        "template": "curl_iris",
+        "arms": 6,
+        "rounds": 4,
+        "stroke": 189,
+        "rings": 5,
+        "bend": 0.77,
+        "cooldown": 0.4,
+        "version": "1.0",
+        "name": "Folding Iris",
+        "seed": 42,
+        "count": 92,
+        "radius": 8,
+        "rows": 8,
+        "tiles": 16,
+        "spread": 0.7,
+        "pull": 55,
+        "gravity": 75,
+        "speed": 1.81,
+        "gap": 64,
+        "bounce": 0.98,
+        "palette": "Aurora",
+        "background": "#090d1b",
+        "trails": true,
+        "glow": true,
+        "sparks": true,
+        "hud": true,
+        "caption": "",
+        "zoom": 1,
+        "audio": true,
+        "volume": 0.65,
+        "pitch": 0,
+        "width": 1080,
+        "height": 1920,
+        "fps": 30,
+        "duration": 10,
+        "quality": 19,
+        "format": "mp4"
+      }
+    },
+    {
+      "id": "cam_door",
+      "name": "Cam Discharge",
+      "category": "Machines",
+      "reference": "B046",
+      "description": "A cam opens one fixed outlet. Each escape earns 300 points and adds three marbles. The first load beyond capacity ruptures the drum.",
+      "objective": "Each exit adds three \u2022 Overflow breaks the drum",
+      "parameters": [
+        "goal",
+        "count",
+        "speed",
+        "gravity",
+        "gap",
+        "radius"
+      ],
+      "axes": [
+        [
+          "count",
+          65,
+          100,
+          1
+        ],
+        [
+          "speed",
+          180,
+          350,
+          100
+        ],
+        [
+          "gravity",
+          435,
+          700,
+          1
+        ],
+        [
+          "gap",
+          44,
+          86,
+          1
+        ],
+        [
+          "radius",
+          7,
+          15,
+          1
+        ]
+      ],
+      "defaults": {
+        "goal": "Finish",
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
+        "schema_version": "1.0",
+        "template": "cam_door",
+        "arms": 4,
+        "rounds": 4,
+        "stroke": 175,
+        "rings": 5,
+        "bend": 0.8,
+        "cooldown": 0.4,
+        "version": "1.0",
+        "name": "Cam Discharge",
+        "seed": 42,
+        "count": 96,
+        "radius": 11,
+        "rows": 8,
+        "tiles": 16,
+        "spread": 0.7,
+        "pull": 55,
+        "gravity": 640,
+        "speed": 2.65,
+        "gap": 65,
         "bounce": 0.98,
         "palette": "Aurora",
         "background": "#090d1b",

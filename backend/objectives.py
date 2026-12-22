@@ -1,6 +1,7 @@
 """Viewer prompts for finite scenes. Keep answers out of these strings."""
 
 objectives = {
+    "cam_door": "Each exit adds three • Overflow breaks the drum",
     "ring_points": "Most points wins • Gold rings pay double",
     "ice_skull": "Two hits break each ice tile",
     "orb_spiral": "Can the spiral free every orb?",

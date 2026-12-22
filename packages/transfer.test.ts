@@ -1,7 +1,8 @@
+import { Challenge } from "./collection/challenges";
 import { test, expect } from "vitest";
 import { World, catalog, parse } from "./core";
 import { Machine } from "./collection/machines";
-import { Ferris, Fuse } from "./collection/transport";
+import { Ferris, Fuse, CamDoor } from "./collection/transport";
 import { Demolition } from "./collection/courses";
 function create(id: string) {
   return new World(parse(catalog.find((t) => t.id === id)!.defaults));
@@ -167,4 +168,73 @@ test("cams, opposing spindles and persistent vanes use distinct moving contact g
     s.geometry();
     expect(s.bars.length).toBe(id === "clover_cam" ? 4 : 48);
   }
+});
+
+test("race dots record completed laps and the first third lap earns the win", () => {
+  const w = new World({ ...create("orbit_race").c, count: 3 });
+  const s = w.system as Challenge;
+  w.advance(4);
+  expect(s.laps).toHaveLength(3);
+  expect(Math.max(...s.laps)).toBeLessThan(3);
+  while (!w.result && w.tick < 2400) w.step();
+  expect(s.laps[w.winner!]).toBe(3);
+});
+test("iris pivots ride a fixed radius and the leaf tips change the pocket size", () => {
+  const w = create("curl_iris"),
+    m = w.system as Machine;
+  const radius = () => Math.hypot(m.bars[7].u, m.bars[7].v);
+  const initial = radius();
+  w.advance(Math.PI / 2 / w.c.speed);
+  expect(Math.hypot(m.bars[0].x, m.bars[0].y)).toBeCloseTo(221);
+  expect(radius()).toBeLessThan(initial * 0.4);
+  expect(m.active).toBeGreaterThan(5);
+  m.chamber!.rupture();
+  m.geometry();
+  expect(m.bars).toHaveLength(0);
+});
+test("only a crossing through the open fixed arc pays, with a cap on each opening", () => {
+  const w = create("cam_door"),
+    s = w.system as CamDoor,
+    initial = s.active;
+  const hit = (i: number, a = s.axis) => {
+    const b = s.balls[i];
+    Object.assign(b, { x: 262 * Math.cos(a), y: 262 * Math.sin(a) });
+    s.outlet(b);
+  };
+  hit(0);
+  expect(s.exits).toBe(0);
+  w.tick = Math.round(((Math.PI - s.variant) * 240) / (2 * w.c.speed));
+  expect(s.open).toBe(true);
+  hit(1, s.axis + Math.PI);
+  expect(s.exits).toBe(0);
+  hit(0);
+  hit(0);
+  expect(s.exits).toBe(1);
+  expect(s.active).toBe(initial + 3);
+  for (let i = 1; i <= s.limit; i++) hit(i);
+  expect(s.exits).toBe(s.limit);
+  expect(s.open).toBe(false);
+});
+test("a sealed cam cannot trigger an unearned breakout", () => {
+  const w = new World({ ...create("cam_door").c, speed: 0.3, duration: 1 });
+  w.advance(1);
+  expect(w.result?.success).toBe(false);
+  expect(w.events.some((e) => e.kind === "burst")).toBe(false);
+});
+test("capacity itself holds until the next three-marble payout overflows it", () => {
+  const w = new World({ ...create("cam_door").c, count: 17 }),
+    s = w.system as CamDoor;
+  const strike = () => {
+    const b = s.balls[s.exits];
+    Object.assign(b, { x: 262 * Math.cos(s.axis), y: 262 * Math.sin(s.axis) });
+    w.step();
+  };
+  w.tick = Math.round(((Math.PI - s.variant) * 240) / (2 * w.c.speed));
+  strike();
+  expect(s.active).toBe(17);
+  expect(w.result).toBeUndefined();
+  w.tick += Math.round((Math.PI * 240) / w.c.speed);
+  strike();
+  expect(s.active).toBe(17);
+  expect(w.result?.label).toBe("OVERFLOW 20  •  600 PTS");
 });

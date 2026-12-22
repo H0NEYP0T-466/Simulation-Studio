@@ -20,6 +20,7 @@ import type { World } from "../core";
 const months = "JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split(" ");
 export class Challenge extends System {
   slots: number[] = [];
+  laps: number[] = [];
   swaps: number[][] = [];
   marked: number;
   last = -1;
@@ -123,6 +124,7 @@ export class Challenge extends System {
           this.cue(b, 24, true);
         }
         if (k === "orbit_race") {
+          this.laps[i] = max(this.laps[i] ?? 0, floor(3 * progress));
           const u = -PI / 2 + T * progress * 3,
             r = 150 + 124 * f + 23 * cos(u * c.arms);
           b.x = r * cos(u);
@@ -139,6 +141,11 @@ export class Challenge extends System {
             (k === "sprint" && n === 12
               ? months[this.w.winner]
               : "#" + (1 + this.w.winner));
+        else if (k === "orbit_race" && n === 3)
+          this.label =
+            max(...this.laps) >= 2
+              ? "FINAL LAP"
+              : "LAP " + (1 + max(...this.laps)) + " / 3";
         else this.label = "FINISH   " + Math.round(q * 100) + "%";
       } else if (k === "thread") {
         if (b.hidden) continue;
@@ -396,18 +403,43 @@ export class Challenge extends System {
       text(g, 0, 280, "BEAT  " + min(j + 1, c.rounds) + " / " + c.rounds);
     } else if (k === "thread") ring(g, 0, 0, 303, "#ffffff77");
     else if (k === "orbit_race") {
-      for (let i = 0; i <= n; i++) {
+      const lanes = n === 3;
+      for (let i = 0; i < (lanes ? n : n + 1); i++) {
         g.beginPath();
         for (let j = 0; j <= 180; j++) {
           const u = (T * j) / 180,
-            r = 150 + (124 * i) / n + 23 * cos(u * c.arms);
+            r = 150 + (124 * (lanes ? i + 0.5 : i)) / n + 23 * cos(u * c.arms);
           g.lineTo(r * cos(u), r * sin(u));
         }
-        g.strokeStyle = "#ffffff44";
-        g.lineWidth = 1.5;
+        if (lanes) {
+          g.strokeStyle = p[i] + "24";
+          g.lineWidth = 20;
+          g.stroke();
+        }
+        g.strokeStyle = lanes ? p[i] + "9a" : "#ffffff44";
+        g.lineWidth = lanes ? 3 : 1.5;
         g.stroke();
+        if (lanes)
+          for (let j = 0; j < 12; j++) {
+            const u = (T * j) / 12 - PI / 2,
+              r = 150 + (124 * (i + 0.5)) / n + 23 * cos(u * c.arms);
+            disk(
+              g,
+              r * cos(u),
+              r * sin(u),
+              j === 0 ? 6 : 4,
+              j === 0 ? "white" : p[i],
+            );
+          }
       }
       line(g, 0, -115, 0, -304, "white", 5);
+      if (n === 3)
+        for (let i = 0; i < n; i++) {
+          const y = (i - 1) * 34;
+          text(g, -51, y, "#" + (i + 1), p[i], 20);
+          for (let j = 0; j < 3; j++)
+            disk(g, -8 + j * 29, y, 9, j < this.laps[i] ? p[i] : "#344459");
+        }
     } else if (k === "sprint" || k === "lift") {
       const finish = k === "lift" ? -250 : 250;
       for (let j = 0; j < 40; j++)

@@ -34,3 +34,7 @@ Select a preset by complete file ID. Group files only after visually confirming 
 ## Reuse by visible rule
 
 The two and three-lobe counterturning machines use the same drive with different arm counts. A041's peg race only changes participant and row counts. The ring contest needs separate scorekeeping because clearing a ring removes it for all contestants. The sun challenge ends on a strike even when other targets remain. A fixed time cannot substitute for any of these contacts. See the cut table in docs/archive/visual-review.md for assumptions.
+
+## Folding Iris and Cam Discharge
+
+Replace the old A046 hint on the radial piston template with exact cut links to the three-lap preset and the curved blade system. An initial interpretation of B046 tied the shock wave to a score threshold. Enlarged frames around the release showed the word overflow and 301 marbles. The revised rule uses the attempted load, including the final award, and keeps the score as a separate counter. The number of simulated bodies stays within the configured limit.

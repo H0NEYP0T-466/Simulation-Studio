@@ -105,7 +105,7 @@ add(
     "iris",
     "Iris Lock",
     "Machines",
-    "A046 · A308",
+    "A308",
     "Radial pistons clone marbles on impact. Fill the chamber to break the ring.",
     goal="Fill & burst",
     count=66,
@@ -1779,4 +1779,29 @@ drive(
     speed=2.05,
     count=95,
     gravity=530,
+)
+
+drive(
+    "curl_iris",
+    "Folding Iris",
+    "A046-3",
+    "Curved leaves turn on moving pivots. The pocket pinches the center load and lets marbles spill into the outer lane.",
+    arms=6,
+    stroke=189,
+    speed=1.81,
+    bend=0.77,
+    gravity=75,
+    count=92,
+)
+add(
+    "cam_door",
+    "Cam Discharge",
+    "Machines",
+    "B046",
+    "A cam opens one fixed outlet. Each escape earns 300 points and adds three marbles. The first load beyond capacity ruptures the drum.",
+    count=96,
+    speed=2.65,
+    gravity=640,
+    gap=65,
+    radius=11,
 )

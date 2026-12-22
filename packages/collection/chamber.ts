@@ -63,6 +63,10 @@ export class Chamber {
         b.x *= 0.43;
         b.y = -178;
       }
+      if (kind === "curl_iris") {
+        b.x *= 0.42;
+        b.y = 0;
+      }
       if (kind === "annulus") b.y = -110;
       if (kind === "shutter_mill") {
         b.x *= 0.35;
@@ -134,6 +138,7 @@ export class Chamber {
       "oval_cam",
       "sickle",
       "four_bar",
+      "curl_iris",
       "tri_rotor",
       "twin_cams",
       "clover_cam",

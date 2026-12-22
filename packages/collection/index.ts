@@ -1,4 +1,4 @@
-import { Ferris, Fuse } from "./transport";
+import { Ferris, Fuse, CamDoor } from "./transport";
 import { Collector } from "./collector";
 import { Vignette } from "./vignettes";
 import { Puzzle } from "./puzzles";
@@ -44,10 +44,13 @@ export function createSystem(w: World): Simulation | undefined {
       return new Puzzle(w);
     case "star_catch":
       return new Collector(w);
+    case "cam_door":
+      return new CamDoor(w);
     case "ferris_lift":
       return new Ferris(w);
     case "cherry_fuse":
       return new Fuse(w);
+    case "curl_iris":
     case "twin_cams":
     case "tri_rotor":
     case "square_spiral":

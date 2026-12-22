@@ -17,7 +17,30 @@ export function extra(m: Machine, bar: Segment) {
   const { kind: k, c, a } = m;
   const n = c.arms,
     s = c.speed;
-  if (k === "tri_rotor" || k === "twin_cams" || k === "clover_cam") {
+  if (k === "curl_iris") {
+    if (m.chamber?.burstAt != null) return true;
+    // Each leaf rotates about a pivot carried around the drum. Split the
+    // bowed profile into rigid segments, all with the same angular velocity.
+    const carrier = s * 0.53,
+      swing = 0.55 * (1 + cos(2 * a)),
+      hinge = -1.1 * s * sin(2 * a);
+    for (let i = 0; i < n; i++) {
+      const t = a * 0.53 + (i * T) / n,
+        px = 221 * cos(t),
+        py = 221 * sin(t);
+      let x = px,
+        y = py;
+      for (let j = 1; j <= 8; j++) {
+        const f = j / 8,
+          theta = t + swing + c.bend * (f - 0.5) * 0.66;
+        const u = x - (c.stroke / 8) * cos(theta),
+          v = y - (c.stroke / 8) * sin(theta);
+        bar(x, y, u, v, 4, i, py * hinge, -px * hinge, carrier + hinge);
+        x = u;
+        y = v;
+      }
+    }
+  } else if (k === "tri_rotor" || k === "twin_cams" || k === "clover_cam") {
     const hubs = k === "tri_rotor" ? 3 : k === "twin_cams" ? 2 : 1;
     if (m.rounded) m.bin = { width: m.edge, height: m.edge };
     for (let i = 0; i < hubs; i++) {
@@ -145,6 +168,13 @@ export function extra(m: Machine, bar: Segment) {
 }
 
 export function drawExtra(m: Machine, g: Pen, p: string[]) {
+  if (m.kind === "curl_iris" && m.bars.length) {
+    ring(g, 0, 0, 221, "#86b8cc55", 2);
+    for (let j = 0; j < m.bars.length; j += 8) {
+      const { x, y } = m.bars[j];
+      disk(g, x, y, 11, p[0]);
+    }
+  }
   if (m.rounded && m.chamber?.burstAt == null) {
     const e = m.edge;
     g.beginPath();

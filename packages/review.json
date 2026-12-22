@@ -99,5 +99,8 @@
   {"files":["B042-1","B042-2"],"template":"ferris_lift","settings":{"arms":8},"observation":"Eight upright cups scoop marbles at the base of a wheel. Cups tip at the crown. Spills add three, then the wheel bursts and drops the load."},
   {"files":["B043-1","B043-2"],"template":"gyro_nodes","settings":{"arms":4},"observation":"Radial gold spokes meet segmented inner and outer rings. Alignment nodes pay five. Marbles transfer to the outer race until the assembly bursts."},
   {"files":["B044-1","B044-2"],"template":"flipper_drum","observation":"Two pinball flippers kick the lower pool toward two rotating slots. Each escape awards two, with a lower catch tray and a final burst."},
-  {"files":["B045-1","B045-2"],"template":"chute_drum","observation":"A rotating drum spills onto a descending helical track. Marbles travel through colored multiplier hoops and accumulate points before falling into a tray."}
+  {"files":["B045-1","B045-2"],"template":"chute_drum","observation":"A rotating drum spills onto a descending helical track. Marbles travel through colored multiplier hoops and accumulate points before falling into a tray."},
+  {"files":["A046-1","A046-2"],"template":"orbit_race","settings":{"count":3},"observation":"Three marbles race in separate concentric lanes. Central dots count each completed lap and the first around three times wins."},
+  {"files":["A046-3"],"template":"curl_iris","settings":{"arms":6},"observation":"Six bowed blades rotate on a common carrier. Their tips converge around a crowded center, then spring apart to shed marbles into the outer ring. The entire iris bursts."},
+  {"files":["B046-1","B046-2"],"template":"cam_door","observation":"One fixed lower-right arc alternates between open and shut on a cam cycle. Escapes drop to the tray and pay three new marbles and 300 points per exit. The counter reads overflow at 301 marbles, 153 escapes and 12 cam trips. A shock wave releases the remaining load."}
 ]

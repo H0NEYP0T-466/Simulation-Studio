@@ -87,3 +87,11 @@ The ledger matches every MP4 path in the first 90 numbered folders. 157 sampled 
 - Verified the production build, Ruff, mypy, ESLint, TypeScript, 15 pytest cases, 488 Vitest cases and nine Playwright workflows. The combined test process was interrupted during Vitest. A separate full run with two Vitest workers passed. FastAPI's test client reported an httpx deprecation warning. Vite reported chunks exceeding its size advisory.
 - Preflighted all three A045 activities using the CLI dry run. Tested folder-based recovery of an interrupted 16-video production. The original reference list and expanded folder list resolved to the same manifest. All 16 ten-second clips passed technical QA at 270×480 and 24 fps. Inspected decoded one-second samples from every export. No new full-resolution claims.
 - The local comparison page contained 101 passing exports. Verified folder filtering and clover playback in Chromium. All 101 saved scenes reproduced their recorded score, burst time, outcome and warnings in the rebuilt Chromium runtime.
+
+## Visual review through A046 and B046
+
+Sampled five additional MP4s, including all three A cuts. All 162 MP4 paths in 92 folders have an entry. The 104 recipes use 90 template IDs. The catalog now has 181 templates, 102 with Finish and 79 with Fill & burst. 1,932 inventory paths remain unsampled in this pass. Resume at A047 and B047.
+
+A closer look at the B046 counter revealed an overflow message. Replaced the provisional score goal with the attempted load rule, then tested a load exactly at capacity followed by overflow. Inspected one-second samples of the revised race, folding iris and cam discharge. All three passed QA at 270×480, 24 fps, ten seconds. The race shows a three-lane lap board with brighter colored lanes. In the final batch seed 44 reached a requested load of 101 at 8,700 points while respecting the physical pool limit. The larger archive load and exact timing remain approximations.
+
+Verified the production build, type checks, lint, 15 pytest and 498 Vitest cases, local playback of A046-1 and replay of all 104 gallery outcome summaries in Chromium. Gallery examples span multiple builds. The nine editor and queue browser workflows were last run at the previous 045 milestone.
