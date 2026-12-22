@@ -1,3 +1,5 @@
+import { HydroLoop } from "./hydro";
+import { ForkTree, StarMaze, RingDuel } from "./paths";
 import { Ferris, Fuse, CamDoor } from "./transport";
 import { Collector } from "./collector";
 import { Vignette } from "./vignettes";
@@ -42,6 +44,14 @@ export function createSystem(w: World): Simulation | undefined {
     case "eclipse":
     case "snow":
       return new Puzzle(w);
+    case "hydro_loop":
+      return new HydroLoop(w);
+    case "star_maze":
+      return new StarMaze(w);
+    case "ring_duel":
+      return new RingDuel(w);
+    case "fork_tree":
+      return new ForkTree(w);
     case "star_catch":
       return new Collector(w);
     case "cam_door":
@@ -50,6 +60,12 @@ export function createSystem(w: World): Simulation | undefined {
       return new Ferris(w);
     case "cherry_fuse":
       return new Fuse(w);
+    case "hub_sweep":
+    case "slot_star":
+    case "gear_cluster":
+    case "pole_motor":
+    case "portal_iris":
+    case "wobble_piston":
     case "curl_iris":
     case "twin_cams":
     case "tri_rotor":
@@ -148,6 +164,7 @@ export function createSystem(w: World): Simulation | undefined {
     case "hourglass":
     case "multiplier":
       return new Course(w);
+    case "melon_break":
     case "solar_shield":
     case "ice_skull":
     case "orb_spiral":

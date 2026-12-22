@@ -67,6 +67,7 @@ export class Chamber {
         b.x *= 0.42;
         b.y = 0;
       }
+      if (kind === "portal_iris") b.y = -50;
       if (kind === "annulus") b.y = -110;
       if (kind === "shutter_mill") {
         b.x *= 0.35;
@@ -98,7 +99,13 @@ export class Chamber {
           (m.active === m.c.count
             ? "PRESSURE"
             : (m.gates?.label ??
-              (m.kind === "laser_drum" ? "CROSS TO SPLIT" : "HIT TO SPLIT")));
+              (m.kind === "portal_iris"
+                ? "CROSS A PORTAL"
+                : m.kind === "wobble_piston"
+                  ? "HIT A LIT ARC"
+                  : m.kind === "laser_drum"
+                    ? "CROSS TO SPLIT"
+                    : "HIT TO SPLIT")));
   }
   split(b: Marble, nx: number, ny: number) {
     const { m, initial } = this,
@@ -140,11 +147,19 @@ export class Chamber {
       "four_bar",
       "curl_iris",
       "tri_rotor",
+      "wobble_piston",
+      "pole_motor",
+      "portal_iris",
+      "hub_sweep",
+      "gear_cluster",
+      "slot_star",
       "twin_cams",
       "clover_cam",
       "square_spiral",
     ].includes(m.kind)
-      ? 0.68
+      ? m.kind === "portal_iris"
+        ? 1.05
+        : 0.68
       : m.kind === "planetary"
         ? 0.34
         : 0.24;
@@ -539,6 +554,9 @@ export class Chamber {
         "diagonal_vice",
         "spine_press",
         "laser_drum",
+        "wobble_piston",
+        "pole_motor",
+        "portal_iris",
         "flipper_drum",
         "grade_drum",
         "chute_drum",

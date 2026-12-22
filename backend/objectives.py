@@ -1,6 +1,11 @@
 """Viewer prompts for finite scenes. Keep answers out of these strings."""
 
 objectives = {
+    "fork_tree": "Each fork doubles the light",
+    "ring_duel": "Which team breaks free first?",
+    "star_maze": "First to the star wins",
+    "melon_break": "Break the melon • Each brick joins the attack",
+    "hydro_loop": "Each escape adds four • Watch the turbine speed",
     "cam_door": "Each exit adds three • Overflow breaks the drum",
     "ring_points": "Most points wins • Gold rings pay double",
     "ice_skull": "Two hits break each ice tile",

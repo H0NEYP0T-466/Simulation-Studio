@@ -306,6 +306,7 @@ export class Course extends System {
   }
 }
 
+export const melon = ["#ff365a", "#91e549", "#fffdd2", "#71468f"];
 type Brick = {
   lastHit?: number;
   x: number;
@@ -317,6 +318,7 @@ export class Demolition extends System {
   teams = [0, 0];
   get falling() {
     return [
+      "melon_break",
       "orb_spiral",
       "solar_shield",
       "ice_skull",
@@ -395,6 +397,18 @@ export class Demolition extends System {
               : x < 0.05 - 0.68 * y || x > 0.7 - 1.22 * y)
           )
             continue;
+          if (k === "melon_break") {
+            const d = hypot(x, y);
+            if (y < 0 || d > 1) continue;
+            const seed = d > 0.18 && d < 0.67 && this.w.rng() < 0.17;
+            this.blocks.push({
+              x: 263 * x,
+              y: 200 * y - 78,
+              hp: 1,
+              tone: d > 0.84 ? 1 : d > 0.72 ? 2 : seed ? 3 : 0,
+            });
+            continue;
+          }
           if (k === "star_break") {
             const t = ((Math.atan2(x, -y) + T * 2.1) % (T / 5)) - T / 10;
             const d = hypot(x, y);
@@ -556,6 +570,7 @@ export class Demolition extends System {
             const child = this.balls[this.active++];
             child.hidden = false;
             if (this.kind === "tile_rivals") child.tint = b.tint;
+            if (this.kind === "melon_break") child.tint = tile.tone;
             if (this.falling && this.finite) child.ready = b.ready;
             child.x = tile.x;
             child.y = tile.y;
@@ -595,15 +610,17 @@ export class Demolition extends System {
           );
         } else
           this.w.finish(
-            this.kind === "ice_skull"
-              ? "FROST BROKEN"
-              : this.kind === "orb_spiral"
-                ? "SPIRAL CLEARED"
-                : this.kind === "star_break"
-                  ? "SUPERNOVA"
-                  : this.kind === "bolt_break"
-                    ? "FULL CHARGE"
-                    : this.initial + " BLOCKS CLEARED",
+            this.kind === "melon_break"
+              ? "MELON JUICE"
+              : this.kind === "ice_skull"
+                ? "FROST BROKEN"
+                : this.kind === "orb_spiral"
+                  ? "SPIRAL CLEARED"
+                  : this.kind === "star_break"
+                    ? "SUPERNOVA"
+                    : this.kind === "bolt_break"
+                      ? "FULL CHARGE"
+                      : this.initial + " BLOCKS CLEARED",
           );
       }
     }
@@ -631,7 +648,12 @@ export class Demolition extends System {
       disk(g, -7, -7, 14, "#ffef9d");
     }
     for (const b of this.blocks) {
-      const col = this.kind === "tile_rivals" ? "#bbc5dc" : hue(b.tone),
+      const col =
+          this.kind === "melon_break"
+            ? melon[b.tone]
+            : this.kind === "tile_rivals"
+              ? "#bbc5dc"
+              : hue(b.tone),
         x = 250 / this.c.tiles,
         y = 185 / this.c.tiles;
       if (radial) {
@@ -640,6 +662,16 @@ export class Demolition extends System {
       } else {
         g.fillStyle = col;
         g.fillRect(b.x - x, b.y - y, 2 * x, 2 * y);
+        if (this.kind === "melon_break")
+          line(
+            g,
+            b.x - x + 1,
+            b.y - y + 2,
+            b.x + x - 1,
+            b.y - y + 2,
+            "#ffffff80",
+            3,
+          );
         if (this.kind === "ice_skull") {
           line(g, b.x - x, b.y - y, b.x + x, b.y - y, "#e6faff", 2);
           if (b.hp === 1) {

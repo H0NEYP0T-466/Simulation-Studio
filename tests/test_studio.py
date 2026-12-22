@@ -208,7 +208,7 @@ def test_machine_goals():
 def test_finite_defaults_and_legacy_validation():
     recipes = api.get("templates").json()
     finite = [t for t in recipes if t["defaults"]["goal"] == "Finish"]
-    assert len(finite) == 102
+    assert len(finite) == 107
     assert all("goal" in t["parameters"] and t["objective"] for t in finite)
     for scene in (
         {"template": "planetary", "goal": "Finish"},
@@ -347,3 +347,23 @@ def test_folder_preflight_only_keeps_settings_without_queue_or_disk(
     assert result["scenes"][1]["count"] == 4
     assert result["scenes"][1]["rows"] == 12
     assert not path.exists()
+
+
+def test_reviewed_folders_resolve_unique_cuts_with_valid_pins():
+    import cli
+
+    templates = {t["id"]: t for t in registry()}
+    cuts = set()
+    for recipe in cli.reviewed():
+        template = templates[recipe["template"]]
+        pins = recipe.get("settings", {})
+        assert set(pins) <= set(template["parameters"])
+        Scene.model_validate(template["defaults"] | pins)
+        for key in recipe["files"]:
+            assert key not in cuts
+            cuts.add(key)
+    assert cli.folder_references("A050,B047", cli.reviewed()) == [
+        "A050-1",
+        "A050-3",
+        "B047-1",
+    ]

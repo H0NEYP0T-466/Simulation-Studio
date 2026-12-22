@@ -1,3 +1,4 @@
+import { rotors, magnet, portal, arcImpact, drawRotors } from "./rotors";
 import { Gates, gated, drawLaser, sweepLaser } from "./gates";
 import type { World } from "../core";
 import { drive, fixtures } from "./drives";
@@ -77,7 +78,12 @@ export class Machine extends System {
     return this.rally && i % 3 === 2;
   }
   get rounded() {
-    return this.kind === "clover_cam" || this.kind === "square_spiral";
+    return (
+      ["clover_cam", "square_spiral", "slot_star", "gear_cluster"].includes(
+        this.kind,
+      ) ||
+      (this.kind === "scissor" && this.c.housing === "Rounded square")
+    );
   }
   get edge() {
     return 282 + 8 * sin(2 * this.a);
@@ -178,7 +184,8 @@ export class Machine extends System {
       }
       return;
     }
-    if (drive(this, bar)) return;
+    if (this.rounded) this.bin = { width: this.edge, height: this.edge };
+    if (rotors(this, bar) || drive(this, bar)) return;
     const piston = (
       angle: number,
       phase: number,
@@ -367,6 +374,9 @@ export class Machine extends System {
         if (
           !this.gates &&
           this.kind !== "laser_drum" &&
+          this.kind !== "wobble_piston" &&
+          this.kind !== "portal_iris" &&
+          !(this.kind === "pole_motor" && index === 2) &&
           this.chamber.split(b, nx, ny)
         )
           return;
@@ -569,6 +579,7 @@ export class Machine extends System {
         b.vx -= force * (b.x + 0.25 * b.y);
         b.vy += force * (0.25 * b.x - b.y);
       }
+      if (k === "pole_motor") magnet(this, b);
       const oldX = b.x,
         oldY = b.y;
       this.move(
@@ -594,6 +605,7 @@ export class Machine extends System {
         this.escape(b);
         continue;
       }
+      if (k === "portal_iris") portal(this, b, oldX, oldY);
       if (k === "laser_drum") sweepLaser(this, b, oldX, oldY);
       for (const bar of this.bars) this.strike(b, bar);
       if (
@@ -607,6 +619,7 @@ export class Machine extends System {
               : 0,
         )
       ) {
+        if (k === "wobble_piston") arcImpact(this, b);
         if (
           (k === "pulse_die" || k === "pulse_ring" || k === "annulus") &&
           chamber &&
@@ -880,6 +893,7 @@ export class Machine extends System {
         line(g, x, y, u, v, col, r);
       }
     }
+    drawRotors(this, g, p);
     if (k === "eccentric" && this.bars.length) disk(g, 0, 0, 12, p[0]);
     if (["propeller", "geneva", "scissor"].includes(k)) {
       disk(g, 0, 0, 28, "#282e41");

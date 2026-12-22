@@ -38,3 +38,9 @@ The two and three-lobe counterturning machines use the same drive with different
 ## Folding Iris and Cam Discharge
 
 Replace the old A046 hint on the radial piston template with exact cut links to the three-lap preset and the curved blade system. An initial interpretation of B046 tied the shock wave to a score threshold. Enlarged frames around the release showed the word overflow and 301 marbles. The revised rule uses the attempted load, including the final award, and keeps the score as a separate counter. The number of simulated bodies stays within the configured limit.
+
+## Archive folders 047–050
+
+Extend Scissor Storm with a choice of housing. The existing counterrotation already implements the crossing action. Old scenes default to a round shell. Use the existing demolition solver for Melon Smash with its own tile mask and matching projectile colors. A rotating gate race needs independent stacks to let the trailing player overtake at the last gate. An ordinary cloning bar cannot represent a portal crossing, so the inner iris pays only on a sign change inside a lit sector.
+
+The first carousel reached capacity with empty pockets between spokes. Retracting the tips under load lets those pockets exchange marbles. The portal ring now sweeps a wider radial range. Both keep the existing sustained pressure and free-space checks.

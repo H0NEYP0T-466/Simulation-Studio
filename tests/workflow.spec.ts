@@ -231,7 +231,9 @@ test("batch preflight warns about a clip too short to burst", async ({
   await page.getByRole("checkbox", { name: "Orbit Break" }).uncheck();
   await page.getByRole("checkbox", { name: "Planetary Mill" }).check();
   await page.getByLabel("Variations").fill("1");
-  await page.getByLabel("Seconds").fill("1");
+  await page
+    .getByRole("spinbutton", { name: "Seconds", exact: true })
+    .fill("1");
   await page.getByRole("button", { name: "Generate", exact: true }).click();
   await page.getByRole("button", { name: "Preflight 0/1" }).click();
   await expect(
@@ -314,4 +316,25 @@ test("a folder search finds all cut mechanics including a base-template preset",
   await page.getByRole("button", { name: "A045-5", exact: true }).click();
   await expect(page.locator(".gallery article")).toHaveCount(1);
   await expect(page.getByText("Solar Flare", { exact: true })).toBeVisible();
+});
+
+test("A050 selects either the maze or the counter-rotating pair with its own housing", async ({
+  page,
+}) => {
+  const base = process.env.STUDIO_URL || "http://127.0.0.1:8118";
+  await page.goto(base + "/#/templates");
+  const search = page.getByLabel("Search templates");
+  await search.fill("A050");
+  await expect(page.locator(".gallery article")).toHaveCount(2);
+  await expect(page.getByText("Star Labyrinth", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "A050-3", exact: true }).click();
+  await page.getByText("Customize", { exact: true }).click();
+  const housing = page.getByRole("combobox", { name: "Housing", exact: true });
+  await expect(housing).toHaveValue("Rounded square");
+  await housing.selectOption("Round");
+  const file = page.waitForEvent("download");
+  await page.getByTitle("Export JSON").click();
+  expect(
+    JSON.parse(readFileSync(await (await file).path(), "utf8")),
+  ).toMatchObject({ template: "scissor", arms: 2, housing: "Round" });
 });

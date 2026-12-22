@@ -65,3 +65,9 @@ A shared ring stores a per-marble score and a single index for the next claimabl
 The folding shutter sums carrier rotation and local hinge rotation for contact velocities. Each curved leaf consists of eight attached segments. Cam Discharge keeps separate drum and tray contact groups until release. Only an outward crossing of the unlatched outlet changes group and earns points.
 
 Spiral Jackpot maintains separate crossing counts for each of the four hoops. The count of completed trips plus the number of current riders equals the number of exits. The final score depends on completed trips. Rupture leaves the chute intact and removes the drum collider.
+
+### Paths, rotor contacts and turbine transport
+
+`packages/collection/paths.ts` handles the binary tree and two races. The tree divides a contiguous range of leaves at each fork, so even an odd requested capacity uses every body exactly once. The maze generates a connected graph, adds shortcuts and traverses legal edges from each start to a common target. The ring race keeps separate gate angles, counters and miss histories per team.
+
+`rotors.ts` supplies contact geometry to Machine and shares the chamber's pool and free-space tests. The polarity force follows body ID. Wobble Churn tests angular position at wall impact. Pulse Portals compares signed radial distances before and after a step, using the ring radius at each instant. `hydro.ts` separates free marbles from riders moving with the shaft and marbles returning through pipes. Rupture returns everyone to one collision group.

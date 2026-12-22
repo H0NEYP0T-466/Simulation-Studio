@@ -87,7 +87,11 @@ def axes(key: str, params: dict[str, Any], fields: dict[str, Any]) -> list[list[
     """Bounded neighborhoods of authored defaults. Preserve question counts and team identities."""
     result = []
     for name, value in params.items():
-        if name == "rounds" or name == "count" and key in ("sprint", "duel"):
+        if (
+            name == "rounds"
+            or name == "count"
+            and key in ("sprint", "duel", "ring_duel", "star_maze")
+        ):
             continue
         if type(value) not in (float, int):
             continue

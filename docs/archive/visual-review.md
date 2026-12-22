@@ -5,10 +5,10 @@ A denotes videos/360 and B denotes videos2/360 in the local archive. The three d
 The manually written [cut ledger](../../packages/review.json) records observations and recipes. Treat the older gallery references as discovery hints only. Only add a cut after looking at its footage. Multiple cuts may share one row when the observed rule is the same. A row documents an adaptation of visible behavior. Hidden rules cannot always be determined from pixels. Keep mechanics, seed-dependent settings and outcome checks separate. Never infer coverage from filenames, scripts, notes, or thumbnail similarity.
 
 * A001–005 and B001–005 were examined as reduced chronological frame tiles plus larger samples.
-* A006–046 and B006–046 were inspected via full-duration chronological strips at three frames per second, with larger samples for ambiguous details. These are visual samples. Audio and individual intervening frames still need verification. The scripts used to decode frames do not classify scenes.
+* A006–050 and B006–050 were inspected via full-duration chronological strips at three frames per second, with larger samples for ambiguous details. These are visual samples. Audio and individual intervening frames still need verification. The scripts used to decode frames do not classify scenes.
 * Each cut has its own ID. The second B cuts show similar action in a smaller viewport. The recipes focus on gameplay and omit alternate framing. Body counts, simulation duration, palettes, and trails are adapted. For instance the archive sifter reaches 440, while Studio's bounded chamber uses up to 100 growing marbles. The B006 adaptation vents both ways. The B009 blade motion is an interpretation of the intersection.
 
-Through A035 and B035 the suffix -1 identifies final.mp4 and -2 identifies instagram.mp4. The first 92 folders contain 162 cuts. These map to 104 recipes across 90 Studio templates with distinct presets for changes like the number of tips or the direction of the jaws. Assumptions include treating the lines in B012 as a visual field and modeling the three wall linkages in B015–017 with the same reciprocating motion. A020 uses the compact spiral with a floor finish. Marbles in A017 hit narrow bare arms. The hub effects and individual trajectories differ from the source.
+Through A035 and B035 the suffix -1 identifies final.mp4 and -2 identifies instagram.mp4. The first 100 folders contain 182 cuts. These map to 116 recipes across 101 Studio templates with distinct presets for changes like the number of tips or the direction of the jaws. Assumptions include treating the lines in B012 as a visual field and modeling the three wall linkages in B015–017 with the same reciprocating motion. A020 uses the compact spiral with a floor finish. Marbles in A017 hit narrow bare arms. The hub effects and individual trajectories differ from the source.
 
 In Templates search for an exact cut ID, or select one of the cut buttons on a card. The observation describes the reference. The thumbnail, JSON download and Customize use the selected preset. The normal editor seed remix can change any unlocked numeric setting. For variants that retain the key settings use `produce --reference`.
 
@@ -76,3 +76,26 @@ Both B046 cuts show a fixed outlet in the bottom right of a rotating cam mechani
 ### Closing counter checks for B041–045
 
 Larger samples of the first cut in each pair show the grading drum reaching 502 and the Ferris wheel reaching 301 after 87 spills. Gyro Cascade reports 62% packed just before gimbal lock. Pinball reports 432 marbles at 418,000 points and 448 at 434,000. With two marbles per exit that difference implies 2,000 points per exit. The spiral shows 83 completed runs for 124,500 points, then 99 for 148,500 after rupture. Studio credits 1,500 per completed descent, keeps four switch counters and lets existing riders finish. Its smaller basin and bounded body count produce different totals.
+
+### Mixed folders 047–050
+
+I inspected 3 fps sequences from all 20 MP4s, plus larger samples for the playfields and counters. Each A folder contains two framings of a challenge and a separate machine. The two B cuts in each folder show the same rule. These observations cover visible events. The causes inferred from them are approximations.
+
+| Folder | A cuts 1 and 2 | A cut 3 | Both B cuts |
+| --- | --- | --- | --- |
+| 047 | Six forks take one light to 64, then a wave | A six-spoke wheel with a broad hub | A turbine feeds side returns, each exit marked +4 |
+| 048 | Each broken melon tile joins the volley | Slotted four-point rotor inside a breathing square | Two poles draw crowds along a turning bar |
+| 049 | Separate stacks of six gates, first team out wins | Three gears turn on fixed centers after rupture | A wandering piston and two moving rim arcs |
+| 050 | Opposite corners to a central star along maze corridors | Two crossing bars in a rounded square | A pulsing band divides two lanes, with four lit portals |
+
+B047 shows 12 exits and 98 marbles, later 77 exits and 344 marbles and finally 149 escapes and 626 marbles. The +4 marking is visible at the outlets. These totals do not establish the entire population equation. Studio models a loaded pocket carrying one marble to a return pipe, then adding four to the bed up to capacity. The default starts at 16 and ruptures on reaching 96. The shaft accelerates as the bed fills. This is a guided buoyancy and transport model.
+
+B048 ends with 503 arc splits and 517 marbles. B049 shows 494 splits and 510 marbles, B050 shows 516 splits and 534 marbles. Studio uses the common bounded chamber, beginning with five marbles. The force law, active arc widths and recharge times are design choices. B049 credits rim hits, B050 credits crossings of the illuminated inner band. Peg strikes alone never pay in these three machines.
+
+A047 uses a solid circular hub and opens more clearance at the tips as marbles grow. A048 uses a smaller melon grid so every tile can spawn a projectile with the reviewed settings. A049's independent gates widen following missed shots and when a team falls behind the intended pacing. A050's seeded maze uses shortest paths with changing traversal speeds. The winning color in the references is an observed result, never a required outcome.
+
+To check all twelve variants without submitting them, run the following with the API running. Omit `--preflight-only` with a worker running to produce the files.
+
+```sh
+./simstudio produce --folder A047,A048,A049,A050,B047,B048,B049,B050 --preflight-only --json
+```

@@ -103,3 +103,9 @@ Inspected enlarged closing counters for the first B041–045 cuts. Added Pinball
 The gallery contains one passing clip for every one of the 104 ledger rows, with the expected template and pinned values. All 19 recipes added for folders 041–046 have ten-second 270×480 samples at 24 fps. All 104 preflight outcome summaries matched in Chromium after rebuilding. Rechecked local page playback and the 15 Python tests.
 
 The final build passed TypeScript, ESLint, Ruff, mypy, all 499 Vitest cases and all nine Playwright workflows. The FastAPI test client deprecation and Vite bundle size advisory remain.
+
+## Visual review through A050 and B050
+
+Inspected chronological samples from 20 more MP4 paths. The running totals are 182 paths in 100 numbered folders, 116 recipes using 101 template IDs and a catalog of 192 templates (107 Finish and 85 Fill & burst). The CLI produced twelve ten-second 270×480 MP4s at 24 fps for the eight folders. All passed media QA. I inspected one frame per second from each export. The offline gallery played the selected A050 clip, and all 116 saved summaries matched Chromium replay. Rendering and checks ran separately after the isolated server wrapper exited during shutdown.
+
+Build, type checks, lint, 535 Vitest and 16 pytest cases passed. All ten browser tests passed after using role selectors to distinguish the Seconds input from Split Seconds and select the Housing combobox. This pass does not verify every intervening source frame, audio matching, or full-resolution rendering of these new scenes.

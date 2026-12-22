@@ -70,3 +70,15 @@ Cam Twins, Triple Mixer, Spiral Cushion and Clover Press split on rotor impacts.
 Folding Iris uses the same pressure condition as the other packed drums. Cam Discharge awards 300 points per exit, reloading up to three marbles. The first three-marble award beyond capacity triggers overflow. The default 96 slots start with 14 marbles. Exit 28 requests a total load of 98 and triggers release. Reaching the body cap exactly does not release the drum. Orbit Sprint records the first third lap and shows individual lap lights when there are three competitors.
 
 Spiral Jackpot counts one completion at the end of each descent. A rider can still collect its 1,500 points after the drum breaks. No new loads enter the broken drum. Pinball Drum credits 2,000 points per exit independently of the two-marble award and pool cap.
+
+### Folders 047–050
+
+| Templates | Trigger and result |
+| --- | --- |
+| fork_tree | Each fork activates its other child. The final row lights every terminal and starts a wave. |
+| melon_break | A strike frees one tile and adds a matching projectile while slots remain. Clearing the last tile releases the pile. |
+| ring_duel | Clearing an opening removes one layer for that team. First through all layers wins. |
+| star_maze | The first runner to reach the center of the target cell wins. |
+| hydro_loop | A pocket discharges after half a revolution. Four new marbles enter per discharge, limited by free slots. Reaching capacity on discharge triggers overspeed. |
+| hub_sweep, slot_star, gear_cluster, scissor | Hits multiply the load until the chamber passes its packing check. The gears and scissor survive the burst. |
+| pole_motor, wobble_piston, portal_iris | Magnet strikes, lit rim impacts and lit portal crossings respectively can divide a charged marble. Packing triggers the final blast. |

@@ -78,6 +78,7 @@ class Scene(Strict):
     reveal: Literal["Mixed", "Shutters", "Blinds", "Tiles", "Iris"] = "Mixed"
     schema_version: Literal["1.0"] = "1.0"
     template: str = Field("escape_circle", json_schema_extra={"enum": list(templates)})
+    housing: Literal["Round", "Rounded square"] = "Round"
     arms: int = Field(4, ge=2, le=12, description="Arms / repeats")
     rounds: int = Field(4, ge=1, le=18, description="Cycles")
     stroke: int = Field(175, ge=50, le=212, description="Travel")

@@ -1,3 +1,4 @@
+import { melon } from "./collection/courses";
 import type { Marble } from "./collection/system";
 import { World, tau, catalog } from "./core";
 export const colors: Record<string, string[]> = {
@@ -23,7 +24,9 @@ export function draw(canvas: HTMLCanvasElement, w: World) {
   g.fillStyle = haze;
   g.fillRect(-530, -530, 1060, 1060);
   g.save();
-  g.scale(c.zoom, c.zoom);
+  const zoom =
+    c.zoom * (c.template === "hydro_loop" ? (H > W * 1.5 ? 0.87 : 0.76) : 1);
+  g.scale(zoom, zoom);
   g.lineCap = "round";
   function circle(x: number, y: number, r: number, color: string) {
     g.fillStyle = color;
@@ -129,23 +132,25 @@ export function draw(canvas: HTMLCanvasElement, w: World) {
     for (const b of w.bodies as Marble[]) {
       if (b.hidden) continue;
       const color =
-          c.template === "grade_drum"
-            ? (P[b.id % 4] ?? "#ffad4c")
-            : c.template === "cherry_fuse"
-              ? ["#ff315c", "#b0f055", "#fffdde"][b.tint ?? 0]
-              : c.template === "gold_star" && b.tint === 4
-                ? "#ffd358"
-                : c.template === "infection"
-                  ? b.tint === 3
-                    ? "#ff485e"
-                    : "#62afff"
-                  : b.tint !== undefined
-                    ? P[b.tint % P.length]
-                    : P[
-                        c.template === "territory"
-                          ? (b.id % 2) * 2
-                          : b.id % P.length
-                      ],
+          c.template === "melon_break"
+            ? melon[b.tint ?? 2]
+            : c.template === "grade_drum"
+              ? (P[b.id % 4] ?? "#ffad4c")
+              : c.template === "cherry_fuse"
+                ? ["#ff315c", "#b0f055", "#fffdde"][b.tint ?? 0]
+                : c.template === "gold_star" && b.tint === 4
+                  ? "#ffd358"
+                  : c.template === "infection"
+                    ? b.tint === 3
+                      ? "#ff485e"
+                      : "#62afff"
+                    : b.tint !== undefined
+                      ? P[b.tint % P.length]
+                      : P[
+                          c.template === "territory"
+                            ? (b.id % 2) * 2
+                            : b.id % P.length
+                        ],
         r = b.size ?? c.radius;
       b.trail.forEach(({ x, y }, i) => {
         g.globalAlpha = (i + 1) * 0.022;
