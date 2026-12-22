@@ -8,7 +8,7 @@ import { Puzzle } from "./collection/puzzles";
 function scene(id: string) {
   return parse(catalog.find((t) => t.id === id)!.defaults);
 }
-test.each(catalog.filter((t) => t.reference))(
+test.each(catalog.filter((t) => t.reference || t.id === "sieve"))(
   "$id has a system and stays inside the trajectory budget",
   (t) => {
     const c = parse(t.defaults);
@@ -132,7 +132,7 @@ test("pool capacity alone cannot break an empty chamber", () => {
 
 const chambers = catalog.filter((t) => t.defaults.goal === "Fill & burst");
 test("all chamber templates are registered", () => {
-  expect(chambers).toHaveLength(100);
+  expect(chambers).toHaveLength(103);
 });
 test.each(chambers)(
   "$id saturates, breaks once and resolves its load",

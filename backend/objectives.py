@@ -1,6 +1,7 @@
 """Viewer prompts for finite scenes. Keep answers out of these strings."""
 
 objectives = {
+    "drain_drum": "Fill the track to open the chute",
     "orbit_harvest": "Collect every orbit",
     "pressure_column": "Fill the dome to vent the column",
     "shear_tower": "Only supported blocks survive",

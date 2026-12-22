@@ -141,7 +141,7 @@ export class Challenge extends System {
             (k === "sprint" && n === 12
               ? months[this.w.winner]
               : "#" + (1 + this.w.winner));
-        else if (k === "orbit_race" && n === 3)
+        else if (k === "orbit_race" && (n === 3 || n === 4))
           this.label =
             max(...this.laps) >= 2
               ? "FINAL LAP"
@@ -403,7 +403,7 @@ export class Challenge extends System {
       text(g, 0, 280, "BEAT  " + min(j + 1, c.rounds) + " / " + c.rounds);
     } else if (k === "thread") ring(g, 0, 0, 303, "#ffffff77");
     else if (k === "orbit_race") {
-      const lanes = n === 3;
+      const lanes = n === 3 || n === 4;
       for (let i = 0; i < (lanes ? n : n + 1); i++) {
         g.beginPath();
         for (let j = 0; j <= 180; j++) {
@@ -412,11 +412,11 @@ export class Challenge extends System {
           g.lineTo(r * cos(u), r * sin(u));
         }
         if (lanes) {
-          g.strokeStyle = p[i] + "24";
+          g.strokeStyle = p[i % p.length] + "24";
           g.lineWidth = 20;
           g.stroke();
         }
-        g.strokeStyle = lanes ? p[i] + "9a" : "#ffffff44";
+        g.strokeStyle = lanes ? p[i % p.length] + "9a" : "#ffffff44";
         g.lineWidth = lanes ? 3 : 1.5;
         g.stroke();
         if (lanes)
@@ -428,17 +428,23 @@ export class Challenge extends System {
               r * cos(u),
               r * sin(u),
               j === 0 ? 6 : 4,
-              j === 0 ? "white" : p[i],
+              j === 0 ? "white" : p[i % p.length],
             );
           }
       }
       line(g, 0, -115, 0, -304, "white", 5);
-      if (n === 3)
+      if (lanes)
         for (let i = 0; i < n; i++) {
-          const y = (i - 1) * 34;
-          text(g, -51, y, "#" + (i + 1), p[i], 20);
+          const y = (i - (n - 1) / 2) * 34;
+          text(g, -51, y, "#" + (i + 1), p[i % p.length], 20);
           for (let j = 0; j < 3; j++)
-            disk(g, -8 + j * 29, y, 9, j < this.laps[i] ? p[i] : "#344459");
+            disk(
+              g,
+              -8 + j * 29,
+              y,
+              9,
+              j < this.laps[i] ? p[i % p.length] : "#344459",
+            );
         }
     } else if (k === "sprint" || k === "lift") {
       const finish = k === "lift" ? -250 : 250;

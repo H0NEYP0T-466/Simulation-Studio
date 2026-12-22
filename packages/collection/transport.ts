@@ -16,10 +16,31 @@ import {
   ring,
 } from "./system";
 
+// Half rows from the centre out, mirrored across a 19-column grid.
+const crown = [
+  "0",
+  "09",
+  "019",
+  "0189",
+  "018",
+  "01278",
+  "01278",
+  "0123678",
+  "012367",
+  "01234567",
+  "01234567",
+  "01234567",
+  "012345678",
+  "012345678",
+  "012345678",
+];
 type Tile = { x: number; y: number; tint: number; due: number; gone: boolean };
 export class Fuse extends System {
   tiles: Tile[] = [];
   remaining = 0;
+  get crown() {
+    return this.c.fuse_shape === "Crown";
+  }
   get pitch() {
     return 505 / this.c.tiles;
   }
@@ -35,6 +56,31 @@ export class Fuse extends System {
         const x = ((i + 0.5) / n) * 2 - 1,
           y = ((j + 0.5) / n) * 2 - 1,
           a = abs(x);
+        if (this.crown) {
+          // Sample all cells under a coarser pixel, preserving thin tips.
+          const extent = 9.5 / n;
+          const row = Math.floor(((j + 0.5) * 19) / n) - 2;
+          const col = Math.round(a * 9.5);
+          if (
+            crown.some(
+              (pattern, k) =>
+                Math.abs(k + 2.5 - ((j + 0.5) * 19) / n) <=
+                  Math.max(0.5, extent) &&
+                [...pattern].some(
+                  (v) => Math.abs(+v - a * 9.5) <= Math.max(0.5, extent),
+                ),
+            )
+          ) {
+            this.tiles.push({
+              x: x * 252.5,
+              y: y * 252.5,
+              tint: row === 13 && col % 5 === 0 ? 2 : row >= 12 ? 1 : 0,
+              due: Infinity,
+              gone: false,
+            });
+          }
+          continue;
+        }
         const fruit = hypot(a - 0.51, y - 0.48) < 0.47;
         const stem =
           y < 0.12 && y > -0.96 && abs(a - max(0, (y + 0.7) * 0.64)) < 1.18 / n;
@@ -54,7 +100,7 @@ export class Fuse extends System {
     Object.assign(b, {
       hidden: false,
       tint: 2,
-      x: (this.variant > 0 ? 1 : -1) * 141,
+      x: this.crown ? 0 : (this.variant > 0 ? 1 : -1) * 141,
       y: 391,
       vx: 0,
       vy: -490,
@@ -96,13 +142,15 @@ export class Fuse extends System {
       for (const next of this.tiles) {
         // At coarse resolutions the two fruits can share a pixel edge.
         // Keep the fuse on its own branch until it reaches the stem.
-        if (next.gone || (next.x * cell.x < 0 && next.y > -100)) continue;
+        if (next.gone || (!this.crown && next.x * cell.x < 0 && next.y > -100))
+          continue;
         const d = hypot(next.x - cell.x, next.y - cell.y) / this.pitch;
         if (d <= 1.5)
           next.due = min(
             next.due,
             this.t +
-              (d * (0.72 + 0.58 * this.w.rng()) * 4.25) / (this.c.tiles * pace),
+              (d * (0.72 + 0.58 * this.w.rng()) * (this.crown ? 8.65 : 4.25)) /
+                (this.c.tiles * pace),
           );
       }
     }
@@ -136,7 +184,9 @@ export class Fuse extends System {
       const lit = cell.due < Infinity;
       g.fillStyle = lit
         ? "white"
-        : ["#f42856", "#b3ec42", "#fff3bf"][cell.tint];
+        : this.crown
+          ? ["#ffce49", "#ff872e", "#ff2956"][cell.tint]
+          : ["#f42856", "#b3ec42", "#fff3bf"][cell.tint];
       g.beginPath();
       g.roundRect(cell.x - r, cell.y - r, r * 2, r * 2, 3);
       g.fill();

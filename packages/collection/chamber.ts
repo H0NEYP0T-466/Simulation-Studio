@@ -55,6 +55,8 @@ export class Chamber {
       w.dispatch("spawn", b.id);
       b.level = 0;
       b.tint = kind === "chroma_shift" ? b.id % 4 : 0;
+      if (kind === "blade_bloom" && c.bend === 0) b.tint = b.id % 3;
+      if (kind === "rotor_duel") b.tint = b.id % 2;
       b.x = (b.id - (m.active - 1) * 0.5) * 38 + (w.rng() - 0.5) * 28;
       b.y =
         kind === "pulse_die"
@@ -110,6 +112,17 @@ export class Chamber {
   }
   updateLabel() {
     const { m } = this;
+    if (m.kind === "rotor_duel") {
+      const [ice, fire] = m.rotorPoints;
+      const tally = "ICE " + ice + "  •  FIRE " + fire;
+      m.label =
+        this.burstAt === null
+          ? tally
+          : tally +
+            "  •  " +
+            (ice === fire ? "TIE" : ice > fire ? "ICE WINS" : "FIRE WINS");
+      return;
+    }
     if (m.kind === "spring_jaws" && this.burstAt === null) {
       m.label =
         Math.round(loadAt(m.a) * 100) + "% LOAD  •  " + m.w.score + " SPLITS";
@@ -297,7 +310,11 @@ export class Chamber {
       48,
       Math.sqrt(
         (max((this.restricted || m.bin ? 0.1 : 0.51) * m.wall ** 2, area) *
-          (carousels.has(m.kind) ? 1.04 : 0.8)) /
+          (m.kind === "spoke_maze"
+            ? 1.18
+            : carousels.has(m.kind)
+              ? 1.04
+              : 0.8)) /
           m.c.count,
       ),
     );
@@ -624,6 +641,7 @@ export class Chamber {
         "chroma_shift",
         "flip_capsule",
         "air_curtain",
+        "rotor_duel",
         "bumper_capsule",
         "spring_jaws",
         "snail_sluice",

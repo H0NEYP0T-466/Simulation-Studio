@@ -52,6 +52,7 @@ type Bar = {
 };
 export class Machine extends System {
   shifts = 0;
+  rotorPoints = [0, 0];
   chamber?: Chamber;
   gates?: Gates;
   bin?: { width: number; height: number };
@@ -427,9 +428,15 @@ export class Machine extends System {
         this.cue(b, (index * 7) % 19);
       }
       if (this.kind === "bumper_capsule") this.hits.set(index, this.w.tick);
-      if (this.kind === "blade_bloom" && this.chamber) {
+      if (
+        (this.kind === "rotor_duel" || this.kind === "blade_bloom") &&
+        this.chamber
+      ) {
+        const tint =
+          this.kind === "blade_bloom" && this.c.bend === 0 ? b.tint : index;
         if (this.chamber.split(b, nx, ny)) {
-          b.tint = this.balls[this.active - 1].tint = index;
+          b.tint = this.balls[this.active - 1].tint = tint;
+          if (this.kind === "rotor_duel") this.rotorPoints[index]++;
           return;
         }
         this.cue(b, 3 * index);
@@ -442,6 +449,8 @@ export class Machine extends System {
       if (this.chamber) {
         if (
           !(this.kind === "anvil_rocker" && index === 2) &&
+          !(this.kind === "cam_follower" && index === 2) &&
+          !(this.kind === "spoke_maze" && index !== 0) &&
           this.kind !== "air_curtain" &&
           !(this.kind === "twin_satellites" && index === 2) &&
           !(this.kind === "snail_sluice" && index === 1) &&

@@ -18,6 +18,9 @@ import {
 } from "./system";
 
 export const carousels = new Set([
+  "rotor_duel",
+  "spoke_maze",
+  "cam_follower",
   "flip_capsule",
   "air_curtain",
   "twin_satellites",
@@ -56,7 +59,55 @@ export function carousel(m: Machine, bar: Segment) {
     bar(r * cos(t), r * sin(t), d * cos(u), d * sin(u), 5, i, 0, 0, spin);
   };
   if (k === "flip_capsule") return true;
-  if (k === "twin_satellites") {
+  if (k === "rotor_duel") {
+    const len = min(stroke, 165);
+    for (const side of [-1, 1]) {
+      const omega = side * s;
+      const t = omega * m.t + side * m.variant;
+      const x = len * cos(t),
+        y = len * sin(t),
+        h = side * 148;
+      bar(-x, h - y, x, h + y, 9, side < 0 ? 0 : 1, h * omega, 0, omega);
+    }
+  } else if (k === "spoke_maze") {
+    bar(0, 0, 0, 0, 43, 1);
+    for (let j = 0; j < n; j++) {
+      const t = a + (T * j) / n;
+      arc(t, t, 41, 280, 0);
+      for (let i = 0; i < 3; i++) {
+        const r = stroke * 0.54 + 68 * i;
+        const u = (T * (j + 0.26 * i)) / n;
+        arc(u, u + (T * 0.31) / n, r, r + 9, i + 1, 0);
+      }
+    }
+  } else if (k === "cam_follower") {
+    const omega = 2 * s,
+      t = 0.08 + 0.33 * sin(2 * a),
+      rate = 0.33 * omega * cos(2 * a);
+    const x = -168,
+      y = -110,
+      l = stroke + 88;
+    // The double-lobe cam lifts a follower twice per revolution.
+    for (let j = 0; j < 2; j++) point(a + j * PI, 44, 44, 2);
+    bar(x, y, x + l * cos(t), y + l * sin(t), 7, 0, y * rate, -x * rate, rate);
+    const u = x + l * cos(t),
+      v = y + l * sin(t);
+    bar(u, v, u, v, 25, 0, y * rate, -x * rate, rate);
+    bar(48, 113, 151, 113, 9, 2);
+    for (let j = 0; j < 8; j++) {
+      const f = (d: number) => [
+        151 + 107 * sin((d * PI) / 16),
+        -15 + 128 * cos((d * PI) / 16),
+      ];
+      const [x, y] = f(j),
+        [u, v] = f(j + 1);
+      bar(x, y, u, v, 4, 2);
+    }
+    for (let j = 0; j < n; j++) {
+      const t = -a + (T * j) / n;
+      bar(0, 176, 63 * cos(t), 176 + 63 * sin(t), 6, 1, -176 * s, 0, -s);
+    }
+  } else if (k === "twin_satellites") {
     for (const side of [0, PI]) {
       const t = a + side,
         x = stroke * cos(t),
@@ -205,7 +256,7 @@ export function carousel(m: Machine, bar: Segment) {
 }
 
 export const isCapsule = (k: string) =>
-  k === "bumper_capsule" || k === "flip_capsule";
+  k === "bumper_capsule" || k === "flip_capsule" || k === "rotor_duel";
 export const direction = (a: number) => (Math.cos(a * 2.2) >= 0 ? 1 : -1);
 function curtain(a: number, s: number) {
   return { angle: 0.48 * sin(a), omega: 0.48 * s * cos(a) };
@@ -228,6 +279,20 @@ export function stream(m: Machine, b: Marble, x: number, y: number) {
 export function drawCarousel(m: Machine, g: Pen, p: string[]) {
   const { kind: k, a, c } = m;
   if (!carousels.has(k) || m.chamber?.burstAt != null) return;
+  if (k === "rotor_duel") {
+    for (const b of m.bars) {
+      const col = b.index ? "#ff693b" : "#54e4ff";
+      line(g, b.x, b.y, b.u, b.v, col, 7);
+      disk(g, 0, (b.y + b.v) / 2, 18, col);
+      disk(g, 0, (b.y + b.v) / 2, 10, "#101824");
+    }
+  }
+  if (k === "cam_follower") {
+    disk(g, 0, 0, 32, "#141f32");
+    ring(g, 0, 0, 32, p[0], 4);
+    disk(g, -168, -110, 16, p[1]);
+    ring(g, 0, 176, 14, p[1], 4);
+  }
   if (k === "twin_satellites") {
     for (const sign of [-1, 1])
       line(

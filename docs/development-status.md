@@ -135,3 +135,9 @@ Twelve additional sampled cuts map to eight recipes. The ledger now covers 219 M
 Eight sampled MP4 paths added, including both pressure-column cuts. All five new recipes produced passing ten-second clips at 270×480 and 24 fps in the isolated Hermes run. Inspected one frame per second per clip and checked encoded audio against simulation cues. The updated gallery includes 144 recipes from 129 templates. There are 220 catalog templates. The ledger covers 227 paths in 116 numbered folders.
 
 Early tests exposed missed splits on capsule contacts during overlap recovery and on entry into the air stream. Corrected those contacts, adjusted recharge and pinned widths. Other speeds and opening angles can still produce late or missed endings. Check every variation before committing to expensive renders.
+
+## Visual review through A060 and B060
+
+Eleven more MP4s sampled across four folders. Seven recipes added, including three extensions of existing systems. This brings the ledger to 238 paths, 120 numbered folders and 151 playable recipes across 133 templates. The catalog has 224 templates.
+
+The nine ten-second 270×480 H.264 exports at 24 fps included both A056 recipes after the floor adjustment. All passed worker QA. Inspected one decoded frame per second and checked playback and search on the 151-clip local review page. The regression suite and audio check caught a routing error where Sector Trap used the drain system. Restored its machine routing and rebuilt. All 151 saved preflight signatures matched for score, result, burst time and warnings. The 29 recent encodes correlated at 0.99850–0.99995 against regenerated Studio cue mixes. This comparison does not cover source audio. All 16 Python and 11 Playwright tests passed, including the crown controls and export.

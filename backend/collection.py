@@ -208,7 +208,7 @@ add(
     "sieve",
     "Four Way Sieve",
     "Escape",
-    "B059",
+    "",
     "Rotating apertures open simultaneously around the drum.",
     count=42,
     arms=4,
@@ -589,7 +589,7 @@ add(
     "orbit_race",
     "Orbit Sprint",
     "Race",
-    "A151 · A046 arcade · A088 arcade",
+    "A151 · A046 arcade · A060 arcade · A088 arcade",
     "Staggered runners circle an undulating track. The first finisher takes the crown.",
     count=6,
     arms=4,
@@ -1708,10 +1708,11 @@ add(
 )
 add(
     "cherry_fuse",
-    "Cherry Fuse",
+    "Tile Fuse",
     "Demolition",
-    "A045-1 · A045-2",
-    "Follow the white spark through the connected fruit and stems. Each burning tile lights its neighbors and drops a bead.",
+    "A045-1 · A045-2 · A059-1 · A059-2",
+    "Follow the white spark through the fruit or the crown. Each burning tile lights its neighbors and drops a bead.",
+    fuse_shape="Cherry",
     tiles=19,
     count=100,
     speed=1.8,
@@ -2152,8 +2153,8 @@ drive(
 drive(
     "blade_bloom",
     "Spiral Bloom",
-    "B057-1 · B057-2",
-    "Each curved blade grows its own color. A charged strike paints both twins in the blade color.",
+    "B057-1 · B057-2 · B060-1 · B060-2",
+    "Each curved blade grows its own color. Set curvature to zero for straight paddles that preserve each family color.",
     arms=3,
     bend=1.32,
     speed=2.52,
@@ -2221,4 +2222,44 @@ drive(
     speed=2.54,
     gravity=330,
     gap=90,
+)
+drive(
+    "spoke_maze",
+    "Spoke Maze",
+    "A059-3",
+    "A rotating wheel sweeps marbles into three rows of offset baffles. Only spoke strikes multiply the load.",
+    arms=6,
+    stroke=196,
+    speed=2.6,
+    gravity=235,
+)
+drive(
+    "rotor_duel",
+    "Fire vs Ice",
+    "B059-1 · B059-2",
+    "Which rotor makes more twins? Each strike that produces a child scores one point for its rotor.",
+    stroke=134,
+    speed=2.6,
+    gravity=430,
+)
+add(
+    "drain_drum",
+    "Centrifugal Drain",
+    "Machines",
+    "B059-3",
+    "Two rotating mouths load the outer track. At capacity the hatch falls away and the drum drains into a chute.",
+    count=100,
+    speed=2.45,
+    gap=60,
+    radius=11,
+)
+drive(
+    "cam_follower",
+    "Rhythm Striker",
+    "A060-3",
+    "A lobed cam raises a pivoting striker above the return shelf. The striker and lower rotor multiply the load.",
+    arms=3,
+    stroke=146,
+    speed=2.65,
+    gravity=460,
 )

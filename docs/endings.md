@@ -96,3 +96,7 @@ Silk Circuit closes on the starting pin after visiting every other pin. Solar Re
 ### Folders 056–057
 
 Overhang Tower fails on the first unsupported floor. Lucky Seven waits for every marble to land and reports all tied leaders. Crown Mill, Pinball Fever, Spring Jaw Gate, Ripple Rollers, Spiral Bloom and Snail Sluice require a full pool, at least 80% of sampled free space covered in every quadrant and no sampled gap large enough for another marble for 36 consecutive ticks of checks spaced six ticks apart.
+
+### Folders 058–060
+
+Orbit Harvest must collect the entire load. Pressure Column vents at capacity. Spoke Maze, Rhythm Striker, Twin Satellites, Gravity Flip, Air Curtain and the straight blade variant use chamber packing. Fire vs Ice also compares successful splits on the two rotors and allows a tie. Centrifugal Drain opens at capacity and requires every bead to enter the collector. The crown finishes after the entire connected graph ignites. Orbit Sprint lights one dot per completed lap and ends on the first third lap.

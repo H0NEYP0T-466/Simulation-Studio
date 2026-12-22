@@ -1,3 +1,6 @@
+import { Fuse } from "./collection/transport";
+import { DrainDrum } from "./collection/drain";
+import { Challenge } from "./collection/challenges";
 import { expect, test } from "vitest";
 import { World, parse, catalog } from "./core";
 import { ShearTower, CupVote } from "./collection/tower";
@@ -135,4 +138,45 @@ test("side impacts in the flipping capsule never divide the marble", () => {
   Object.assign(b, { x: 0, y: 344, vx: 0, vy: 320 });
   s.contain(b);
   expect(w.score).toBe(1);
+});
+
+test("the crown fuse consumes 159 connected tiles starting from the middle", () => {
+  const w = new World({ ...scene("cherry_fuse"), fuse_shape: "Crown" });
+  const s = w.system as Fuse;
+  expect(s.tiles).toHaveLength(159);
+  w.advance(1);
+  expect(s.remaining).toBeLessThan(159);
+  expect(s.remaining).toBeGreaterThan(0);
+  w.advance(10);
+  expect(w.score).toBe(159);
+  expect(s.remaining).toBe(0);
+});
+test("each rotor scores only when an impact creates a twin", () => {
+  const w = new World(scene("rotor_duel"));
+  const s = w.system as Machine;
+  w.advance(10);
+  expect(s.rotorPoints[0] + s.rotorPoints[1]).toBe(w.score);
+  expect(Math.min(...s.rotorPoints)).toBeGreaterThan(0);
+  const [ice, fire] = s.rotorPoints;
+  expect(s.label).toContain(
+    ice === fire ? "TIE" : ice > fire ? "ICE WINS" : "FIRE WINS",
+  );
+});
+test("the hatch stays closed until capacity and each marble drains once", () => {
+  const w = new World(scene("drain_drum")),
+    s = w.system as DrainDrum;
+  w.advance(2);
+  expect(s.opened).toBeUndefined();
+  expect(s.discharged).toBe(0);
+  w.advance(10);
+  expect(s.discharged).toBe(100);
+  expect(w.bodies.every((b) => b.lane === 2)).toBe(true);
+  expect(w.result!.at).toBeGreaterThan(s.opened!);
+});
+test("the fourth lane participates in the same three lap race", () => {
+  const w = new World({ ...scene("orbit_race"), count: 4, arms: 3 });
+  w.advance(10);
+  const laps = (w.system as Challenge).laps;
+  expect(laps).toHaveLength(4);
+  expect(laps[w.winner!]).toBe(3);
 });

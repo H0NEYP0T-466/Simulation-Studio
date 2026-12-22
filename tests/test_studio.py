@@ -208,7 +208,7 @@ def test_machine_goals():
 def test_finite_defaults_and_legacy_validation():
     recipes = api.get("templates").json()
     finite = [t for t in recipes if t["defaults"]["goal"] == "Finish"]
-    assert len(finite) == 120
+    assert len(finite) == 121
     assert all("goal" in t["parameters"] and t["objective"] for t in finite)
     for scene in (
         {"template": "planetary", "goal": "Finish"},
@@ -366,4 +366,18 @@ def test_reviewed_folders_resolve_unique_cuts_with_valid_pins():
         "A050-1",
         "A050-3",
         "B047-1",
+    ]
+    assert cli.folder_references("A058,B058,A059,B059,A060,B060", cli.reviewed()) == [
+        "A058-1",
+        "A058-3",
+        "B058-1",
+        "B058-3",
+        "B058-5",
+        "A059-1",
+        "A059-3",
+        "B059-1",
+        "B059-3",
+        "A060-1",
+        "A060-3",
+        "B060-1",
     ]

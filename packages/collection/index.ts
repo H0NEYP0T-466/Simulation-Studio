@@ -1,3 +1,4 @@
+import { DrainDrum } from "./drain";
 import { Harvest, PressureColumn } from "./harvest";
 import { ShearTower, CupVote } from "./tower";
 import { SilkLoop, SunReel, MergeGrid } from "./folds";
@@ -82,7 +83,8 @@ export function createSystem(w: World): Simulation | undefined {
       return new Ferris(w);
     case "cherry_fuse":
       return new Fuse(w);
-    case "sector_trap":
+    case "drain_drum":
+      return new DrainDrum(w);
     case "orbit_harvest":
       return new Harvest(w);
     case "pressure_column":
@@ -91,6 +93,10 @@ export function createSystem(w: World): Simulation | undefined {
       return new ShearTower(w);
     case "cup_vote":
       return new CupVote(w);
+    case "sector_trap":
+    case "spoke_maze":
+    case "cam_follower":
+    case "rotor_duel":
     case "flip_capsule":
     case "air_curtain":
     case "twin_satellites":

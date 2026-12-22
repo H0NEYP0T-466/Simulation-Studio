@@ -338,3 +338,21 @@ test("A050 selects either the maze or the counter-rotating pair with its own hou
     JSON.parse(readFileSync(await (await file).path(), "utf8")),
   ).toMatchObject({ template: "scissor", arms: 2, housing: "Round" });
 });
+
+test("the alternate crown cut keeps its shape through the editor and JSON", async ({
+  page,
+}) => {
+  const base = process.env.STUDIO_URL || "http://127.0.0.1:8118";
+  await page.goto(base + "/#/templates");
+  await page.getByLabel("Search templates").fill("A059-2");
+  await page.getByText("Customize", { exact: true }).click();
+  const shape = page.getByRole("combobox", { name: "Fuse shape", exact: true });
+  await expect(shape).toHaveValue("Crown");
+  const file = page.waitForEvent("download");
+  await page.getByTitle("Export JSON").click();
+  expect(
+    JSON.parse(readFileSync(await (await file).path(), "utf8")),
+  ).toMatchObject({ template: "cherry_fuse", tiles: 19, fuse_shape: "Crown" });
+  await shape.selectOption("Cherry");
+  await expect(shape).toHaveValue("Cherry");
+});
