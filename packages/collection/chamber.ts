@@ -1,4 +1,4 @@
-import { contour, rippled } from "./sifters";
+import { contour, rippled, insideFan } from "./sifters";
 import { clearance, constrain } from "./linkages";
 import type { Machine } from "./machines";
 import {
@@ -160,6 +160,8 @@ export class Chamber {
       "tri_rotor",
       "anvil_rocker",
       "orbit_cross",
+      "piston_cross",
+      "sector_trap",
       "flex_bar",
       "chroma_shift",
       "wobble_piston",
@@ -218,6 +220,8 @@ export class Chamber {
       area -=
         (m.kind === "spiral_mill" || m.kind === "wave_press" ? 0 : b.r * b.r) +
         (2 * b.r * hypot(b.u - b.x, b.v - b.y)) / PI;
+    if (m.kind === "sector_trap")
+      area = m.wall ** 2 - ((m.c.stroke + 44) ** 2 * m.c.gap) / 180;
     if (m.kind === "oval_cam")
       area = m.wall ** 2 - 140 * (133 * m.c.spread + 7);
     if (m.gates?.tray) area *= m.active / max(1, m.active - m.gates.exits);
@@ -355,6 +359,7 @@ export class Chamber {
           m.bounce(b, -sign, 0);
         }
         if (this.restricted) constrain(m, b, this.radius);
+        if (m.kind === "sector_trap") insideFan(m, b.x, b.y, b);
         m.contain(b, m.wall);
       }
     }
@@ -385,7 +390,8 @@ export class Chamber {
                 max(0, Math.abs(y) - h + 128),
               ),
           );
-        if (gap < 0) continue;
+        if (gap < 0 || (m.kind === "sector_trap" && insideFan(m, x, y)))
+          continue;
         if (m.kind === "sieve_press") {
           if (Math.abs(x) > 181) continue;
           gap = min(gap, 181 - Math.abs(x));
@@ -424,7 +430,7 @@ export class Chamber {
       quadrants.every(
         (q, i) =>
           q >=
-          (this.restricted || m.kind === "oval_cam"
+          (this.restricted || m.kind === "sector_trap" || m.kind === "oval_cam"
             ? 0.35 * sectors[i]
             : 0.14 * covered),
       )

@@ -1,3 +1,6 @@
+import { SilkLoop, SunReel, MergeGrid } from "./folds";
+import { Resonator } from "./resonator";
+import { ReturnFlow } from "./returnFlow";
 import { BassDrop, PaintFlood } from "./arcade";
 import { HydroLoop } from "./hydro";
 import { ForkTree, StarMaze, RingDuel } from "./paths";
@@ -45,6 +48,18 @@ export function createSystem(w: World): Simulation | undefined {
     case "eclipse":
     case "snow":
       return new Puzzle(w);
+    case "silk_loop":
+      return new SilkLoop(w);
+    case "sun_reel":
+      return new SunReel(w);
+    case "merge_grid":
+      return new MergeGrid(w);
+    case "spiral_resonator":
+    case "binary_resonator":
+      return new Resonator(w);
+    case "screw_return":
+    case "cone_fountain":
+      return new ReturnFlow(w);
     case "bass_drop":
       return new BassDrop(w);
     case "paint_flood":
@@ -65,6 +80,8 @@ export function createSystem(w: World): Simulation | undefined {
       return new Ferris(w);
     case "cherry_fuse":
       return new Fuse(w);
+    case "sector_trap":
+    case "piston_cross":
     case "orbit_cross":
     case "flex_bar":
     case "anvil_rocker":

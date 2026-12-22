@@ -117,3 +117,11 @@ Sampled all ten cuts from four additional folders. Six new recipes bring the led
 All six recipes produced ten-second 270×480 MP4s at 24 fps with passing QA. I inspected one frame per second from each export. Paint Flood initially used hard-to-distinguish brushes and nearly coincident paths. The revised seed 44 render ended at 97 to 99, with readable colors and 196 of 225 squares painted. The Flex Shaft default initially burst at 9.6 seconds. Opening the tip clearance and adjusting recharge moved the burst into 7.45–7.825 seconds across eight Node runs for seeds 42 through 49 with the four-link preset.
 
 The build, lint, type checks, 16 pytest cases, 556 Vitest cases and ten Playwright workflows passed. The revised brush run also passed a focused test rerun, a fresh production build and the browser suite. All 122 saved outcome summaries matched replay in Chromium. The latest 18 gallery exports from folders 047–052 passed the encoded waveform comparison against the current simulation cues. The correlation range was 0.99724–0.99997. These measurements check Studio audio timing only. Source audio, full-speed review and full-resolution exports of these recipes remain unverified.
+
+## Visual review through A055 and B055
+
+Reviewed chronological samples from fifteen additional paths and implemented nine rules. The catalog has 207 templates, with 116 Finish and 91 Fill & burst. The ledger covers 207 paths across 110 folders with 131 recipes using 116 template IDs. This leaves 610 numbered folders and 1,887 paths including extras.
+
+All nine folder recipes rendered ten-second 270×480 MP4s at 24 fps and passed QA. All 131 gallery outcomes matched Chromium replay. The build, type checks, lint and 584 Vitest tests passed. Sector occupancy was corrected after seed 42 failed to rupture. Eight seeded reruns passed. One-second export samples revealed a lingering white flash at the end of both collapses. The pulse envelope now reaches zero before the end.
+
+Re-rendered the two orbital clips and checked the flash clears in the last samples. Both replacements passed QA. Audio waveform correlation with Studio cues ranged from 0.99850 to 0.99995 across the nine clips. All 16 pytest tests passed with the existing TestClient deprecation warning.

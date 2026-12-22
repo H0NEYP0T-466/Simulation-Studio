@@ -88,3 +88,7 @@ Spiral Jackpot counts one completion at the end of each descent. A rider can sti
 Bass Drop ends on the last pad. Each completed hop earns one timed note. Paint Flood fixes the team counts after 83% of the clip and reserves the rest for the result. Unpainted tiles count for neither team.
 
 Crank Carousel and Flex Shaft split on moving-link impacts. Tumble Anvils splits on the tips and two side arcs. Prism Sorter counts recoloring separately from successful same-color rim impacts. Each machine requires sustained packing before rupture.
+
+### Folders 053–055
+
+Silk Circuit closes on the starting pin after visiting every other pin. Solar Retriever scores on return and finishes with the last bead. Merge Mountain uses the largest power of two within the active-body budget, so 32 twos end at 64. Spiral and Binary Resonator start contracting at capacity and resolve after the stars drain. Screw Cascade and Funnel Eruption need every marble in the reservoirs before release. Sliding Cross and Scissor Sectors use the shared packing test. Low speeds can miss the target. Run **Check ending** after edits.

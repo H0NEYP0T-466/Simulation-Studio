@@ -535,7 +535,7 @@ add(
     "loom",
     "Chord Loom",
     "Geometry",
-    "A053 arcade · A067 arcade · A081 arcade",
+    "A067 arcade · A081 arcade",
     "A moving multiplication table stretches chords between points on a circle.",
     count=80,
     speed=1.6,
@@ -1989,4 +1989,100 @@ drive(
     speed=1.69,
     gravity=170,
     count=88,
+)
+
+add(
+    "silk_loop",
+    "Silk Circuit",
+    "Patterns",
+    "A053-1 · A053-2",
+    "A shuttle skips a seeded number of pins per chord. Visit every pin once before locking the loop.",
+    count=90,
+    radius=11,
+    spread=0.75,
+)
+drive(
+    "piston_cross",
+    "Sliding Cross",
+    "A053-3",
+    "Each sliding hammer extends at a different phase. A hit on the moving rods or heads divides a marble.",
+    arms=4,
+    stroke=170,
+    speed=1.64,
+    gravity=140,
+)
+add(
+    "sun_reel",
+    "Solar Retriever",
+    "Arcade",
+    "A054-1 · A054-2",
+    "Lock onto each orbiting star, intercept it and reel it into the sun. Each return adds a bead to the inner necklace.",
+    count=12,
+    speed=1.3,
+    radius=11,
+)
+add(
+    "screw_return",
+    "Screw Cascade",
+    "Machines",
+    "A054-3",
+    "An auger lifts the load into a four-way distributor. Each top strike adds marbles to the two return chutes. Fill both sides to rupture the cabinet.",
+    count=96,
+    speed=1.65,
+    arms=4,
+    radius=10,
+)
+add(
+    "merge_grid",
+    "Merge Mountain",
+    "Arcade",
+    "A055-1 · A055-2",
+    "Start with the largest power of two that fits the body budget. Equal neighbors fold together along a seeded sequence of axes until one number remains.",
+    count=32,
+    spread=0.82,
+)
+drive(
+    "sector_trap",
+    "Scissor Sectors",
+    "A055-3",
+    "Two independent fans swing about one pivot. Their closing edges trap and split the load.",
+    stroke=196,
+    gap=46,
+    speed=1.73,
+    gravity=260,
+)
+add(
+    "spiral_resonator",
+    "Spiral Resonator",
+    "Particles",
+    "B053",
+    "Every charged crossing of a spiral arm creates a new star. Fill the disk to trigger a collapse into a singularity.",
+    count=96,
+    arms=3,
+    bend=1.24,
+    speed=1.62,
+    radius=8,
+)
+add(
+    "binary_resonator",
+    "Binary Resonator",
+    "Particles",
+    "B054",
+    "Stars split as they cross a resonance ring between two orbiting suns. At capacity the suns collide and draw the swarm inward.",
+    count=96,
+    stroke=150,
+    speed=1.8,
+    radius=9,
+)
+add(
+    "cone_fountain",
+    "Funnel Eruption",
+    "Machines",
+    "B055",
+    "An impeller sprays marbles up a cone. Cone strikes divide them and the jets rain into side basins. A full reservoir triggers one final eruption.",
+    count=96,
+    arms=7,
+    speed=3.7,
+    radius=11,
+    gravity=580,
 )

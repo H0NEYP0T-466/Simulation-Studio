@@ -1,6 +1,13 @@
 """Viewer prompts for finite scenes. Keep answers out of these strings."""
 
 objectives = {
+    "silk_loop": "Can one thread touch every pin?",
+    "sun_reel": "Bring every orbiting star home",
+    "merge_grid": "Double each pair • What remains?",
+    "screw_return": "Fill both chutes to break the cabinet",
+    "spiral_resonator": "Arm crossings split the stars",
+    "binary_resonator": "Fill the ring to collide the suns",
+    "cone_fountain": "Cone hits multiply the fountain",
     "bass_drop": "Every bounce plays a note",
     "paint_flood": "Most painted tiles at zero wins",
     "fork_tree": "Each fork doubles the light",

@@ -17,7 +17,7 @@ import {
 
 export const prism = ["#1edcff", "#ff5bc9", "#ffce57", "#4bf59b"];
 export function rippled(k: string) {
-  return k === "orbit_cross" || k === "flex_bar";
+  return k === "piston_cross" || k === "orbit_cross" || k === "flex_bar";
 }
 export function contour(t: number) {
   return 299 - 7 * cos(8 * t);
@@ -25,9 +25,60 @@ export function contour(t: number) {
 export function sifters(m: Machine, bar: Segment) {
   const { c, kind: k, a } = m;
   const { arms: n, stroke, speed: s } = c;
-  if (!rippled(k) && k !== "anvil_rocker" && k !== "chroma_shift") return false;
+  if (
+    k !== "sector_trap" &&
+    !rippled(k) &&
+    k !== "anvil_rocker" &&
+    k !== "chroma_shift"
+  )
+    return false;
   if (m.chamber?.burstAt != null) return true;
-  if (k === "orbit_cross") {
+  if (k === "piston_cross") {
+    for (let i = 0; i < n; i++) {
+      const t = a + (T * i) / n,
+        phase = 2 * a + (T * i) / n;
+      const r = 68 + stroke * 0.46 * (1 + sin(phase)),
+        v = stroke * 0.92 * s * cos(phase);
+      const x = cos(t),
+        y = sin(t),
+        h = min(44, 170 / n);
+      bar(0, 0, r * x, r * y, 6, i, 0, 0, s);
+      bar(
+        r * x + h * y,
+        r * y - h * x,
+        r * x - h * y,
+        r * y + h * x,
+        12,
+        i,
+        v * x,
+        v * y,
+        s,
+      );
+    }
+  } else if (k === "sector_trap") {
+    for (const side of [-1, 1]) {
+      const { angle, omega, width } = fan(m, side);
+      const reach = stroke + 44;
+      // Two faces and a segmented arc carry the same angular velocity.
+      const edge = (r: number, t: number, u: number) =>
+        bar(
+          r * cos(t),
+          r * sin(t),
+          reach * cos(u),
+          reach * sin(u),
+          7,
+          side === 1 ? 0 : 1,
+          0,
+          0,
+          omega,
+        );
+      for (const a of [angle - width, angle + width]) edge(0, a, a);
+      for (let i = -4; i < 4; i++) {
+        const a = angle + (i * width) / 4;
+        edge(reach, a, a + width / 4);
+      }
+    }
+  } else if (k === "orbit_cross") {
     const r = stroke * 0.87,
       x = r * cos(a),
       y = r * sin(a),
@@ -117,10 +168,60 @@ export function anvilHit(m: Machine, b: Marble) {
     m.chamber?.split(b, -cos(t), -sin(t));
 }
 
+function fan(m: Machine, side: number) {
+  const width = (m.c.gap * T) / 720;
+  const phase = m.a * (side === 1 ? 1 : 1.19) + side * m.variant;
+  const sweep = T / 4 - width;
+  return {
+    angle: (side === 1 ? 0 : T / 2) + sweep * sin(phase),
+    omega: sweep * cos(phase) * m.c.speed * (side === 1 ? 1 : 1.19),
+    width,
+  };
+}
+// A sector is solid. An overlapping pair can otherwise push a marble
+// through an edge, and the packing grid would count unreachable holes.
+export function insideFan(m: Machine, x: number, y: number, b?: Marble) {
+  const r = Math.hypot(x, y),
+    reach = m.c.stroke + 44;
+  if (r > reach) return false;
+  const { angle, width } = fan(m, x < 0 ? -1 : 1);
+  const t = Math.atan2(y, x) - angle;
+  const diff = Math.atan2(sin(t), cos(t));
+  if (abs(diff) > width) return false;
+  if (b) {
+    const d = width - abs(diff);
+    const margin = (b.size ?? m.c.radius) + 7;
+    if (reach - r < r * sin(d)) {
+      b.x = (reach + margin) * cos(t + angle);
+      b.y = (reach + margin) * sin(t + angle);
+    } else {
+      const sign = diff < 0 ? -1 : 1;
+      const a = angle + sign * width;
+      b.x = r * cos(d) * cos(a) - margin * sign * sin(a);
+      b.y = r * cos(d) * sin(a) + margin * sign * cos(a);
+    }
+  }
+  return true;
+}
 export function drawSifters(m: Machine, g: Pen, p: string[]) {
   if (m.chamber?.burstAt != null) return;
   const k = m.kind;
-  if (k === "orbit_cross") {
+  if (k === "sector_trap") {
+    for (const side of [-1, 1]) {
+      const { angle, width } = fan(m, side);
+      g.beginPath();
+      g.moveTo(0, 0);
+      g.arc(0, 0, m.c.stroke + 44, angle - width, angle + width);
+      g.closePath();
+      g.fillStyle = p[side === 1 ? 0 : 1];
+      g.fill();
+    }
+    disk(g, 0, 0, 20, "#131728");
+    ring(g, 0, 0, 20, "white");
+  } else if (k === "piston_cross") {
+    disk(g, 0, 0, 24, "#172138");
+    ring(g, 0, 0, 24, p[0], 5);
+  } else if (k === "orbit_cross") {
     const { x, y } = m.bars[0];
     line(g, 0, 0, x, y, "#bd9c66", 10);
     disk(g, 0, 0, 22, "#1c253a");
