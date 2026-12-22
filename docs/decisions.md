@@ -52,3 +52,5 @@ Keep Chromatic Clash available for pre-divided territory. Paint Flood starts neu
 Model the B052 color shift and split counters independently. Assign color to a marble on a paddle hit and copy it to its child on a matching rim hit. The original's hidden matching algorithm remains unknown.
 
 Use coprime pin strides and binary grid folds to guarantee closure and conservation over seeded variations. Use analytic orbital and transport paths where the visible behavior is a guided sequence. Only count an orbital split at a crossing and require all arrivals for a reservoir release. In the sector drum, exclude inaccessible interior samples and measure occupancy relative to available space per quadrant. Testing seed 42 exposed an incorrect failed burst when the wedge interiors counted as free space.
+
+Keep cup votes independent of the arrival-order race. Advance the peg drop two physics steps per tick, then four after 70% of the scene to allow late finishers to resolve. Never credit a marble still on the board. Check local packing per quadrant in the new carousels to avoid releasing a load with a large empty pocket.

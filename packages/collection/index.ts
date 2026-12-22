@@ -1,3 +1,4 @@
+import { ShearTower, CupVote } from "./tower";
 import { SilkLoop, SunReel, MergeGrid } from "./folds";
 import { Resonator } from "./resonator";
 import { ReturnFlow } from "./returnFlow";
@@ -81,6 +82,16 @@ export function createSystem(w: World): Simulation | undefined {
     case "cherry_fuse":
       return new Fuse(w);
     case "sector_trap":
+    case "shear_tower":
+      return new ShearTower(w);
+    case "cup_vote":
+      return new CupVote(w);
+    case "crown_rotors":
+    case "bumper_capsule":
+    case "spring_jaws":
+    case "wave_rollers":
+    case "blade_bloom":
+    case "snail_sluice":
     case "piston_cross":
     case "orbit_cross":
     case "flex_bar":

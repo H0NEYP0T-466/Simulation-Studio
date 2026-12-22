@@ -1,3 +1,4 @@
+import { carousel, drawCarousel, capsuleOffset } from "./carousels";
 import {
   contour,
   rippled,
@@ -48,6 +49,17 @@ export class Machine extends System {
   gates?: Gates;
   bin?: { width: number; height: number };
   override contain(b: Marble, r = 305, speed = 0) {
+    if (this.kind === "bumper_capsule") {
+      const dy = capsuleOffset(b.y),
+        d = hypot(b.x, dy),
+        limit = 258 - (b.size ?? this.c.radius);
+      if (d <= limit) return false;
+      const nx = b.x / d,
+        ny = dy / d;
+      b.x -= (d - limit) * nx;
+      b.y -= (d - limit) * ny;
+      return this.bounce(b, -nx, -ny);
+    }
     if (rippled(this.kind)) {
       const t = atan2(b.y, b.x),
         r = contour(t),
@@ -207,7 +219,13 @@ export class Machine extends System {
       return;
     }
     if (this.rounded) this.bin = { width: this.edge, height: this.edge };
-    if (sifters(this, bar) || rotors(this, bar) || drive(this, bar)) return;
+    if (
+      carousel(this, bar) ||
+      sifters(this, bar) ||
+      rotors(this, bar) ||
+      drive(this, bar)
+    )
+      return;
     const piston = (
       angle: number,
       phase: number,
@@ -392,6 +410,15 @@ export class Machine extends System {
         this.hits.set(index, this.w.tick);
         this.cue(b, (index * 7) % 19);
       }
+      if (this.kind === "bumper_capsule") this.hits.set(index, this.w.tick);
+      if (this.kind === "blade_bloom" && this.chamber) {
+        if (this.chamber.split(b, nx, ny)) {
+          b.tint = this.balls[this.active - 1].tint = index;
+          return;
+        }
+        this.cue(b, 3 * index);
+        return;
+      }
       if (this.kind === "chroma_shift") {
         dye(this, b, index);
         return;
@@ -399,6 +426,7 @@ export class Machine extends System {
       if (this.chamber) {
         if (
           !(this.kind === "anvil_rocker" && index === 2) &&
+          !(this.kind === "snail_sluice" && index === 1) &&
           !this.gates &&
           this.kind !== "laser_drum" &&
           this.kind !== "wobble_piston" &&
@@ -922,6 +950,7 @@ export class Machine extends System {
       }
     }
     drawSifters(this, g, p);
+    drawCarousel(this, g, p);
     drawRotors(this, g, p);
     if (k === "eccentric" && this.bars.length) disk(g, 0, 0, 12, p[0]);
     if (["propeller", "geneva", "scissor"].includes(k)) {

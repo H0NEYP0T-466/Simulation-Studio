@@ -2086,3 +2086,86 @@ add(
     radius=11,
     gravity=580,
 )
+
+add(
+    "shear_tower",
+    "Overhang Tower",
+    "Arcade",
+    "A056-1 · A056-2",
+    "Slide floors in from alternating sides. Only the supported overlap survives. Build every floor before running out of width.",
+    rounds=14,
+    spread=0.85,
+)
+drive(
+    "crown_rotors",
+    "Crown Mill",
+    "A056-3",
+    "Three-pronged rotors spin against a toothed hub. Impacts multiply the load.",
+    arms=4,
+    stroke=185,
+    speed=2.56,
+    gravity=330,
+)
+drive(
+    "bumper_capsule",
+    "Pinball Fever",
+    "B056-1 · B056-2",
+    "Hit a moving bumper or the center post to make a twin. The capsule breaks open and the marbles rain down.",
+    arms=4,
+    stroke=170,
+    speed=1.3,
+    gravity=240,
+)
+drive(
+    "spring_jaws",
+    "Spring Jaw Gate",
+    "B056-3",
+    "Spring tension drives a pair of curved jaws. Jaw and rim impacts make twins as the outer lane fills.",
+    gap=76,
+    stroke=134,
+    speed=2.6,
+    gravity=345,
+)
+add(
+    "cup_vote",
+    "Lucky Seven",
+    "Competition",
+    "A057-1 · A057-2",
+    "Marbles drop through a staggered peg board. Predict which cup catches the most. Equal leaders share the result.",
+    count=7,
+    arms=7,
+    rows=9,
+    radius=9,
+    gravity=580,
+    bounce=0.79,
+)
+drive(
+    "wave_rollers",
+    "Ripple Rollers",
+    "A057-3",
+    "Rollers pinch marbles against the rim. The three-lobed divider recedes as the load grows and opens the inner lane.",
+    arms=3,
+    stroke=205,
+    speed=2.53,
+    gravity=240,
+)
+drive(
+    "blade_bloom",
+    "Spiral Bloom",
+    "B057-1 · B057-2",
+    "Each curved blade grows its own color. A charged strike paints both twins in the blade color.",
+    arms=3,
+    bend=1.32,
+    speed=2.52,
+    gravity=240,
+)
+drive(
+    "snail_sluice",
+    "Snail Sluice",
+    "B057-3",
+    "Two spiral pockets guide marbles through hinged gates. Gate and rim contacts divide the stream.",
+    stroke=158,
+    bend=1.2,
+    speed=2.5,
+    gravity=320,
+)

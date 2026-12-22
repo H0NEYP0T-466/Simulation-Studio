@@ -1,6 +1,8 @@
 """Viewer prompts for finite scenes. Keep answers out of these strings."""
 
 objectives = {
+    "shear_tower": "Only supported blocks survive",
+    "cup_vote": "Which cup catches the most?",
     "silk_loop": "Can one thread touch every pin?",
     "sun_reel": "Bring every orbiting star home",
     "merge_grid": "Double each pair • What remains?",

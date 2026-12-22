@@ -132,7 +132,7 @@ test("pool capacity alone cannot break an empty chamber", () => {
 
 const chambers = catalog.filter((t) => t.defaults.goal === "Fill & burst");
 test("all chamber templates are registered", () => {
-  expect(chambers).toHaveLength(91);
+  expect(chambers).toHaveLength(97);
 });
 test.each(chambers)(
   "$id saturates, breaks once and resolves its load",

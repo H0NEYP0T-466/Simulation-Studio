@@ -5,10 +5,10 @@ A denotes videos/360 and B denotes videos2/360 in the local archive. The three d
 The manually written [cut ledger](../../packages/review.json) records observations and recipes. Treat the older gallery references as discovery hints only. Only add a cut after looking at its footage. Multiple cuts may share one row when the observed rule is the same. A row documents an adaptation of visible behavior. Hidden rules cannot always be determined from pixels. Keep mechanics, seed-dependent settings and outcome checks separate. Never infer coverage from filenames, scripts, notes, or thumbnail similarity.
 
 * A001–005 and B001–005 were examined as reduced chronological frame tiles plus larger samples.
-* A006–055 and B006–055 were inspected via full-duration chronological strips at three frames per second, with larger samples for ambiguous details. These are visual samples. Audio and individual intervening frames still need verification. The scripts used to decode frames do not classify scenes.
+* A006–057 and B006–057 were inspected via full-duration chronological strips at three frames per second, with larger samples for ambiguous details. These are visual samples. Audio and individual intervening frames still need verification. The scripts used to decode frames do not classify scenes.
 * Each cut has its own ID. The second B cuts show similar action in a smaller viewport. The recipes focus on gameplay and omit alternate framing. Body counts, simulation duration, palettes, and trails are adapted. For instance the archive sifter reaches 440, while Studio's bounded chamber uses up to 100 growing marbles. The B006 adaptation vents both ways. The B009 blade motion is an interpretation of the intersection.
 
-Through A035 and B035 the suffix -1 identifies final.mp4 and -2 identifies instagram.mp4. The first 110 folders contain 207 cuts. These map to 131 recipes across 116 Studio templates with distinct presets for changes like the number of tips or the direction of the jaws. Assumptions include treating the lines in B012 as a visual field and modeling the three wall linkages in B015–017 with the same reciprocating motion. A020 uses the compact spiral with a floor finish. Marbles in A017 hit narrow bare arms. The hub effects and individual trajectories differ from the source.
+Through A035 and B035 the suffix -1 identifies final.mp4 and -2 identifies instagram.mp4. The first 114 folders contain 219 cuts. These map to 139 recipes across 124 Studio templates with distinct presets for changes like the number of tips or the direction of the jaws. Assumptions include treating the lines in B012 as a visual field and modeling the three wall linkages in B015–017 with the same reciprocating motion. A020 uses the compact spiral with a floor finish. Marbles in A017 hit narrow bare arms. The hub effects and individual trajectories differ from the source.
 
 In Templates search for an exact cut ID, or select one of the cut buttons on a card. The observation describes the reference. The thumbnail, JSON download and Customize use the selected preset. The normal editor seed remix can change any unlocked numeric setting. For variants that retain the key settings use `produce --reference`.
 
@@ -132,3 +132,20 @@ Inspected chronological samples at three frames per second from each of the fift
 | B055-1, B055-2 | Twin streams collect in side basins before eruption. | Funnel Eruption splits at the cone lips and sends marbles along parabolic arcs into bounded reservoirs. |
 
 Run `./simstudio produce --folder A053,A054,A055,B053,B054,B055 --json` for the nine recipes. The archive and Studio use different populations, durations and trajectories. The two transport mechanisms use guided paths and assigned storage slots. Orbit tracks are procedural, with splits determined by crossings. The wedge feeding chute is omitted.
+
+### Mixed folders 056–057
+
+All twelve cuts sampled at three frames per second. The paired first two cuts share mechanics in each folder. Each third cut has a separate rule.
+
+| Cuts | Rule in Studio |
+| --- | --- |
+| A056-1, A056-2 | Each landing keeps the intersection with the previous floor. Offcuts tumble away. |
+| A056-3 | Separate three-arm paddles on fixed pins spin around a toothed hub. |
+| B056-1, B056-2 | One starter hits moving bumpers and a center post inside a capsule. |
+| B056-3 | A driven pair of curved jaws changes radius. Both jaws and rim pads split marbles. |
+| A057-1, A057-2 | Each landing increases its own cup count. The result includes every leader. |
+| A057-3 | Gold rollers advance around a lobed ring. The ring contracts as it fills. |
+| B057-1, B057-2 | Each charged blade strike gives both twins the blade's color. |
+| B057-3 | Spiral walls redirect marbles. The hinged mouths and outer pads cause splits. |
+
+Use `./simstudio produce --folder A056,B056,A057,B057 --json` for eight exports. Gate motion, the shrinking divider and the exact split surfaces are interpretations. The tower uses seeded landing offsets. Its spill animation does not collide with other blocks.

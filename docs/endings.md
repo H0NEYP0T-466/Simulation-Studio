@@ -92,3 +92,7 @@ Crank Carousel and Flex Shaft split on moving-link impacts. Tumble Anvils splits
 ### Folders 053–055
 
 Silk Circuit closes on the starting pin after visiting every other pin. Solar Retriever scores on return and finishes with the last bead. Merge Mountain uses the largest power of two within the active-body budget, so 32 twos end at 64. Spiral and Binary Resonator start contracting at capacity and resolve after the stars drain. Screw Cascade and Funnel Eruption need every marble in the reservoirs before release. Sliding Cross and Scissor Sectors use the shared packing test. Low speeds can miss the target. Run **Check ending** after edits.
+
+### Folders 056–057
+
+Overhang Tower fails on the first unsupported floor. Lucky Seven waits for every marble to land and reports all tied leaders. Crown Mill, Pinball Fever, Spring Jaw Gate, Ripple Rollers, Spiral Bloom and Snail Sluice require a full pool, at least 80% of sampled free space covered in every quadrant and no sampled gap large enough for another marble for 36 consecutive ticks of checks spaced six ticks apart.

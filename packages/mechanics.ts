@@ -26,6 +26,27 @@ export function obstacles(rows: number) {
       });
   return pins;
 }
+export function dropThroughPegs(w: World, b: Body) {
+  b.vy += w.c.gravity / Hz;
+  b.x += b.vx / Hz;
+  b.y += b.vy / Hz;
+  for (const pin of w.pegs) {
+    const r = 10 + w.c.radius,
+      dx = pin.x - b.x,
+      dy = pin.y - b.y;
+    if (Math.abs(dy) > r || Math.abs(dx) > r) continue;
+    const d = Math.hypot(dx, dy) || 0.001;
+    if (d >= r) continue;
+    b.x = pin.x - (r * dx) / d;
+    b.y = pin.y - (r * dy) / d;
+    if (reflect(b, dx / d, dy / d, w.c.bounce) > 8) w.emit("impact", b);
+  }
+  walls(w, b, false);
+  if (b.y < -315) {
+    b.y = -315;
+    b.vy = Math.abs(b.vy);
+  }
+}
 const plinko: Mechanic = {
   init: (w) => ({
     x: 500 * w.rng() - 250,
@@ -39,25 +60,7 @@ const plinko: Mechanic = {
       b.y += (315 - b.y) * 0.04;
       return;
     }
-    b.vy += w.c.gravity / Hz;
-    b.x += b.vx / Hz;
-    b.y += b.vy / Hz;
-    for (const pin of w.pegs) {
-      const r = 10 + w.c.radius,
-        dx = pin.x - b.x,
-        dy = pin.y - b.y;
-      if (Math.abs(dy) > r || Math.abs(dx) > r) continue;
-      const d = Math.hypot(dx, dy) || 0.001;
-      if (d >= r) continue;
-      b.x = pin.x - (r * dx) / d;
-      b.y = pin.y - (r * dy) / d;
-      if (reflect(b, dx / d, dy / d, w.c.bounce) > 8) w.emit("impact", b);
-    }
-    walls(w, b, false);
-    if (b.y < -315) {
-      b.y = -315;
-      b.vy = Math.abs(b.vy);
-    }
+    dropThroughPegs(w, b);
     if (b.y > 285) {
       w.winner ??= b.id;
       w.emit("escape", b);

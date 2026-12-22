@@ -125,3 +125,7 @@ Reviewed chronological samples from fifteen additional paths and implemented nin
 All nine folder recipes rendered ten-second 270×480 MP4s at 24 fps and passed QA. All 131 gallery outcomes matched Chromium replay. The build, type checks, lint and 584 Vitest tests passed. Sector occupancy was corrected after seed 42 failed to rupture. Eight seeded reruns passed. One-second export samples revealed a lingering white flash at the end of both collapses. The pulse envelope now reaches zero before the end.
 
 Re-rendered the two orbital clips and checked the flash clears in the last samples. Both replacements passed QA. Audio waveform correlation with Studio cues ranged from 0.99850 to 0.99995 across the nine clips. All 16 pytest tests passed with the existing TestClient deprecation warning.
+
+## Visual review through A057 and B057
+
+Twelve additional sampled cuts map to eight recipes. The ledger now covers 219 MP4 paths from 114 numbered folders, 139 recipes and 124 template IDs. Studio has 215 templates, with 118 Finish and 97 Fill & burst. All eight new 270×480, 24 fps, ten-second exports passed QA and their encoded audio correlated with the cue mixes at 0.99884–0.99982. Inspected one frame per second from each. Moved the tower base up for caption clearance. The 12 focused physics and scoring tests passed. Lucky Seven completed without warnings at seeds 40–59 and 123 with the pinned recipe after the late drop adjustment.
