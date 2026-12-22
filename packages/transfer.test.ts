@@ -148,7 +148,8 @@ test("spiral payout waits for actual progress on the track", () => {
     g.ride(b);
     g.ride(b);
   }
-  expect(g.jackpot).toBe(600);
+  expect(g.switches).toEqual([1, 1, 1, 1]);
+  expect(g.jackpot).toBe(1500);
   expect(s.active).toBe(initial + 6);
   expect(g.track.size).toBe(0);
 });
@@ -237,4 +238,19 @@ test("capacity itself holds until the next three-marble payout overflows it", ()
   strike();
   expect(s.active).toBe(17);
   expect(w.result?.label).toBe("OVERFLOW 20  •  600 PTS");
+});
+
+test("riders complete their descents and earn points after the drum bursts", () => {
+  const w = create("chute_drum"),
+    m = w.system as Machine,
+    g = m.gates!;
+  while (m.chamber!.burstAt === null && w.time < w.c.duration) w.step();
+  expect(g.track.size).toBeGreaterThan(0);
+  const points = g.jackpot;
+  expect(g.completed + g.track.size).toBe(g.exits);
+  w.advance(w.c.duration);
+  expect(g.jackpot).toBeGreaterThan(points);
+  expect(g.jackpot).toBe(1500 * g.exits);
+  expect(g.switches).toEqual(Array(4).fill(g.exits));
+  expect(m.label).toContain(String(g.jackpot));
 });

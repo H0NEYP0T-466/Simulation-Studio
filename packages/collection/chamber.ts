@@ -271,7 +271,7 @@ export class Chamber {
   separate(settling = false) {
     const { m } = this,
       diameter = 2 * this.radius,
-      riders = !settling && m.gates?.track.size ? m.gates.track : undefined,
+      riders = m.gates?.track.size ? m.gates.track : undefined,
       graded = !settling && m.kind === "grade_drum";
     for (let i = 0; i < m.active; i++) {
       const b = m.balls[i];
@@ -551,6 +551,9 @@ export class Chamber {
     ) {
       this.radius = max(m.c.radius, this.radius * (1 - 2 * delta));
       for (const b of m.balls) {
+        // The drum ruptures on a different plane. Riders already on the
+        // helix can still cross switches and score at its lower end.
+        if (m.gates?.chute && m.gates.ride(b)) continue;
         b.size = this.radius;
         b.x += b.vx * delta * 2;
         b.y += b.vy * delta * 2;
@@ -559,6 +562,15 @@ export class Chamber {
           for (const bar of m.bars) if (bar.index === 0) m.strike(b, bar);
       }
       this.separate(true);
+      if (m.gates?.chute)
+        m.label =
+          "BURST!  •  " +
+          m.gates.completed +
+          " HOME  •  " +
+          m.gates.jackpot +
+          " PTS";
+      if (m.kind === "flipper_drum")
+        m.label = "BURST!  •  " + m.gates!.pinballPoints + " PTS";
       return;
     }
     for (const b of m.balls) {

@@ -68,3 +68,5 @@ Gold Ring Rally awards the first entrant through each opening one point or two f
 Cam Twins, Triple Mixer, Spiral Cushion and Clover Press split on rotor impacts. Grading Drum and Pinball Drum pay on eligible exits. Gyro Cascade pays once per loaded alignment. Spiral Jackpot pays at four switches after entry. All eight use the chamber pressure check for release.
 
 Folding Iris uses the same pressure condition as the other packed drums. Cam Discharge awards 300 points per exit, reloading up to three marbles. The first three-marble award beyond capacity triggers overflow. The default 96 slots start with 14 marbles. Exit 28 requests a total load of 98 and triggers release. Reaching the body cap exactly does not release the drum. Orbit Sprint records the first third lap and shows individual lap lights when there are three competitors.
+
+Spiral Jackpot counts one completion at the end of each descent. A rider can still collect its 1,500 points after the drum breaks. No new loads enter the broken drum. Pinball Drum credits 2,000 points per exit independently of the two-marble award and pool cap.

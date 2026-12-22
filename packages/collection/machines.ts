@@ -793,7 +793,8 @@ export class Machine extends System {
       g.restore();
     }
     if (this.gates) {
-      if (this.chamber?.burstAt == null) this.gates.paint(g, p);
+      if (this.chamber?.burstAt == null || this.gates.chute)
+        this.gates.paint(g, p);
       return;
     }
     if (k === "laser_drum" && this.chamber?.burstAt == null)

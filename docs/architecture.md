@@ -63,3 +63,5 @@ The rounded square uses a single edge calculation for collision response, drawin
 A shared ring stores a per-marble score and a single index for the next claimable opening. The cherry fuse advances along adjacent tile edges with deterministic propagation delays. All timing comes from simulation ticks. The ledger associates a complete cut ID with the registered template and any parameters that should stay fixed during CLI variation.
 
 The folding shutter sums carrier rotation and local hinge rotation for contact velocities. Each curved leaf consists of eight attached segments. Cam Discharge keeps separate drum and tray contact groups until release. Only an outward crossing of the unlatched outlet changes group and earns points.
+
+Spiral Jackpot maintains separate crossing counts for each of the four hoops. The count of completed trips plus the number of current riders equals the number of exits. The final score depends on completed trips. Rupture leaves the chute intact and removes the drum collider.

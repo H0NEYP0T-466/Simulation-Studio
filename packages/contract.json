@@ -16468,8 +16468,8 @@
       "name": "Pinball Drum",
       "category": "Machines",
       "reference": "B044",
-      "description": "Twin flippers kick the lower pool toward two moving exits. Each exit releases two new marbles. Pack the chamber to shatter the rim.",
-      "objective": "Twin flippers kick the lower pool toward two moving exits. Each exit releases two new marbles. Pack the chamber to shatter the rim.",
+      "description": "Twin flippers kick the lower pool toward two moving exits. Each exit releases two new marbles and earns 2,000 points. Pack the chamber to shatter the rim.",
+      "objective": "Twin flippers kick the lower pool toward two moving exits. Each exit releases two new marbles and earns 2,000 points. Pack the chamber to shatter the rim.",
       "parameters": [
         "goal",
         "count",
@@ -16564,8 +16564,8 @@
       "name": "Spiral Jackpot",
       "category": "Machines",
       "reference": "B045",
-      "description": "A rotating outlet feeds a descending spiral. Passing the multiplier hoops scores points and replenishes the drum. Pack the chamber to shatter the rim.",
-      "objective": "A rotating outlet feeds a descending spiral. Passing the multiplier hoops scores points and replenishes the drum. Pack the chamber to shatter the rim.",
+      "description": "A rotating outlet feeds a descending spiral. Hoops replenish the drum. Each finished descent earns 1,500 points, even after rupture. Pack the chamber to shatter the rim.",
+      "objective": "A rotating outlet feeds a descending spiral. Hoops replenish the drum. Each finished descent earns 1,500 points, even after rupture. Pack the chamber to shatter the rim.",
       "parameters": [
         "goal",
         "count",

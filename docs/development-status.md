@@ -95,3 +95,11 @@ Sampled five additional MP4s, including all three A cuts. All 162 MP4 paths in 9
 A closer look at the B046 counter revealed an overflow message. Replaced the provisional score goal with the attempted load rule, then tested a load exactly at capacity followed by overflow. Inspected one-second samples of the revised race, folding iris and cam discharge. All three passed QA at 270×480, 24 fps, ten seconds. The race shows a three-lane lap board with brighter colored lanes. In the final batch seed 44 reached a requested load of 101 at 8,700 points while respecting the physical pool limit. The larger archive load and exact timing remain approximations.
 
 Verified the production build, type checks, lint, 15 pytest and 498 Vitest cases, local playback of A046-1 and replay of all 104 gallery outcome summaries in Chromium. Gallery examples span multiple builds. The nine editor and queue browser workflows were last run at the previous 045 milestone.
+
+### Closing score checks
+
+Inspected enlarged closing counters for the first B041–045 cuts. Added Pinball Drum's 2,000-point exit score and changed Spiral Jackpot to credit 1,500 per completed descent. The seeded B045-1 export showed 12 finishers for 18,000 points shortly after rupture and 16 for 24,000 points at the end. The revised B044 and B045 exports passed technical QA. A regression check requires all four switch counts to agree with the total number of entrants once the track drains.
+
+The gallery contains one passing clip for every one of the 104 ledger rows, with the expected template and pinned values. All 19 recipes added for folders 041–046 have ten-second 270×480 samples at 24 fps. All 104 preflight outcome summaries matched in Chromium after rebuilding. Rechecked local page playback and the 15 Python tests.
+
+The final build passed TypeScript, ESLint, Ruff, mypy, all 499 Vitest cases and all nine Playwright workflows. The FastAPI test client deprecation and Vite bundle size advisory remain.

@@ -41,7 +41,14 @@ export class Gates {
   exits = 0;
   aligned = false;
   nodes = 0;
-  jackpot = 0;
+  completed = 0;
+  switches = [0, 0, 0, 0];
+  get jackpot() {
+    return this.completed * 1500;
+  }
+  get pinballPoints() {
+    return this.exits * 2000;
+  }
   track = new Map<number, number>();
   get gyro() {
     return this.m.kind === "gyro_nodes";
@@ -69,11 +76,12 @@ export class Gates {
     if (i < 4 && z >= (i + 1) / 5) {
       b.level = i + 1;
       const points = i % 2 ? 2 : 1;
-      this.jackpot += points * 100;
+      this.switches[i]++;
       this.m.cue(b, 4 * i);
       this.rewardLoad(b, points);
     }
     if (z >= 1) {
+      this.completed++;
       this.track.delete(b.id);
       b.vy = 300;
     }
@@ -248,6 +256,7 @@ export class Gates {
     }
   }
   get label() {
+    if (this.m.kind === "flipper_drum") return this.pinballPoints + " PTS  +2";
     if (this.gyro) return this.nodes + " ALIGNS  +5";
     if (this.chute)
       return this.track.size + " RIDING  •  " + this.jackpot + " PTS";
@@ -452,6 +461,7 @@ export class Gates {
         text(g, x, y - 34, i % 2 ? "1×" : "2×", "white", 17);
       }
     }
+    if (this.m.chamber?.burstAt != null) return;
     if (this.m.kind === "flipper_drum")
       for (const { x, y, u, v } of this.m.bars) {
         line(g, x, y, u, v, "#aecae2", 17);
