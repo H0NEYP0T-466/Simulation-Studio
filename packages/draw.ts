@@ -1,3 +1,4 @@
+import { prism } from "./collection/sifters";
 import { melon } from "./collection/courses";
 import type { Marble } from "./collection/system";
 import { World, tau, catalog } from "./core";
@@ -12,7 +13,10 @@ export function draw(canvas: HTMLCanvasElement, w: World) {
     { width: W, height: H } = canvas,
     c = w.c,
     s = Math.min(W, H) / 720,
-    P = colors[c.palette];
+    P =
+      c.template === "paint_flood" && c.palette === "Chrome"
+        ? ["#41dbff", "#9ca4cf", "#ff4c65"]
+        : colors[c.palette];
   g.save();
   g.fillStyle = c.background;
   g.fillRect(0, 0, W, H);
@@ -132,25 +136,27 @@ export function draw(canvas: HTMLCanvasElement, w: World) {
     for (const b of w.bodies as Marble[]) {
       if (b.hidden) continue;
       const color =
-          c.template === "melon_break"
-            ? melon[b.tint ?? 2]
-            : c.template === "grade_drum"
-              ? (P[b.id % 4] ?? "#ffad4c")
-              : c.template === "cherry_fuse"
-                ? ["#ff315c", "#b0f055", "#fffdde"][b.tint ?? 0]
-                : c.template === "gold_star" && b.tint === 4
-                  ? "#ffd358"
-                  : c.template === "infection"
-                    ? b.tint === 3
-                      ? "#ff485e"
-                      : "#62afff"
-                    : b.tint !== undefined
-                      ? P[b.tint % P.length]
-                      : P[
-                          c.template === "territory"
-                            ? (b.id % 2) * 2
-                            : b.id % P.length
-                        ],
+          c.template === "chroma_shift"
+            ? prism[b.tint ?? 0]
+            : c.template === "melon_break"
+              ? melon[b.tint ?? 2]
+              : c.template === "grade_drum"
+                ? (P[b.id % 4] ?? "#ffad4c")
+                : c.template === "cherry_fuse"
+                  ? ["#ff315c", "#b0f055", "#fffdde"][b.tint ?? 0]
+                  : c.template === "gold_star" && b.tint === 4
+                    ? "#ffd358"
+                    : c.template === "infection"
+                      ? b.tint === 3
+                        ? "#ff485e"
+                        : "#62afff"
+                      : b.tint !== undefined
+                        ? P[b.tint % P.length]
+                        : P[
+                            c.template === "territory"
+                              ? (b.id % 2) * 2
+                              : b.id % P.length
+                          ],
         r = b.size ?? c.radius;
       b.trail.forEach(({ x, y }, i) => {
         g.globalAlpha = (i + 1) * 0.022;
@@ -230,7 +236,10 @@ export function draw(canvas: HTMLCanvasElement, w: World) {
     g.fillText(value, 0, y, limit);
   };
   const counter =
-    w.result?.label ?? label + "    " + (c.duration - w.time).toFixed(1) + "s";
+    w.result?.label ??
+    (c.template === "paint_flood" && w.finite
+      ? label
+      : label + "    " + (c.duration - w.time).toFixed(1) + "s");
   const resultColor = w.result
     ? w.result.success
       ? "#fff4b4"

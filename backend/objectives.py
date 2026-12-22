@@ -1,6 +1,8 @@
 """Viewer prompts for finite scenes. Keep answers out of these strings."""
 
 objectives = {
+    "bass_drop": "Every bounce plays a note",
+    "paint_flood": "Most painted tiles at zero wins",
     "fork_tree": "Each fork doubles the light",
     "ring_duel": "Which team breaks free first?",
     "star_maze": "First to the star wins",

@@ -1,3 +1,12 @@
+import {
+  contour,
+  rippled,
+  sifters,
+  dye,
+  anvilHit,
+  drawSifters,
+  prism,
+} from "./sifters";
 import { rotors, magnet, portal, arcImpact, drawRotors } from "./rotors";
 import { Gates, gated, drawLaser, sweepLaser } from "./gates";
 import type { World } from "../core";
@@ -34,10 +43,23 @@ type Bar = {
   index: number;
 };
 export class Machine extends System {
+  shifts = 0;
   chamber?: Chamber;
   gates?: Gates;
   bin?: { width: number; height: number };
   override contain(b: Marble, r = 305, speed = 0) {
+    if (rippled(this.kind)) {
+      const t = atan2(b.y, b.x),
+        r = contour(t),
+        slope = (56 * sin(8 * t)) / r;
+      const d = hypot(b.x, b.y),
+        limit = r - (b.size ?? this.c.radius);
+      if (d <= limit) return false;
+      b.x = limit * cos(t);
+      b.y = limit * sin(t);
+      const u = t - Math.atan(slope);
+      return this.bounce(b, -cos(u), -sin(u));
+    }
     if (this.rounded) {
       const center = this.edge - 128,
         dx = max(0, Math.abs(b.x) - center),
@@ -185,7 +207,7 @@ export class Machine extends System {
       return;
     }
     if (this.rounded) this.bin = { width: this.edge, height: this.edge };
-    if (rotors(this, bar) || drive(this, bar)) return;
+    if (sifters(this, bar) || rotors(this, bar) || drive(this, bar)) return;
     const piston = (
       angle: number,
       phase: number,
@@ -370,8 +392,13 @@ export class Machine extends System {
         this.hits.set(index, this.w.tick);
         this.cue(b, (index * 7) % 19);
       }
+      if (this.kind === "chroma_shift") {
+        dye(this, b, index);
+        return;
+      }
       if (this.chamber) {
         if (
+          !(this.kind === "anvil_rocker" && index === 2) &&
           !this.gates &&
           this.kind !== "laser_drum" &&
           this.kind !== "wobble_piston" &&
@@ -619,6 +646,7 @@ export class Machine extends System {
               : 0,
         )
       ) {
+        if (k === "anvil_rocker" || k === "chroma_shift") anvilHit(this, b);
         if (k === "wobble_piston") arcImpact(this, b);
         if (
           (k === "pulse_die" || k === "pulse_ring" || k === "annulus") &&
@@ -834,7 +862,7 @@ export class Machine extends System {
     if (k === "clover_cam" || k === "twin_cams") return;
     for (const o of this.bars) {
       const { x, y, u, v, r, index } = o,
-        col = p[index % p.length];
+        col = k === "chroma_shift" ? prism[index] : p[index % p.length];
       if (x === u && y === v) {
         if (k === "planetary")
           for (let j = 0; j < 14; j++) {
@@ -893,6 +921,7 @@ export class Machine extends System {
         line(g, x, y, u, v, col, r);
       }
     }
+    drawSifters(this, g, p);
     drawRotors(this, g, p);
     if (k === "eccentric" && this.bars.length) disk(g, 0, 0, 12, p[0]);
     if (["propeller", "geneva", "scissor"].includes(k)) {

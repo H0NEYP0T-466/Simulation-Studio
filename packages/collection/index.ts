@@ -1,3 +1,4 @@
+import { BassDrop, PaintFlood } from "./arcade";
 import { HydroLoop } from "./hydro";
 import { ForkTree, StarMaze, RingDuel } from "./paths";
 import { Ferris, Fuse, CamDoor } from "./transport";
@@ -44,6 +45,10 @@ export function createSystem(w: World): Simulation | undefined {
     case "eclipse":
     case "snow":
       return new Puzzle(w);
+    case "bass_drop":
+      return new BassDrop(w);
+    case "paint_flood":
+      return new PaintFlood(w);
     case "hydro_loop":
       return new HydroLoop(w);
     case "star_maze":
@@ -60,6 +65,10 @@ export function createSystem(w: World): Simulation | undefined {
       return new Ferris(w);
     case "cherry_fuse":
       return new Fuse(w);
+    case "orbit_cross":
+    case "flex_bar":
+    case "anvil_rocker":
+    case "chroma_shift":
     case "hub_sweep":
     case "slot_star":
     case "gear_cluster":

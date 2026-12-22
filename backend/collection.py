@@ -208,7 +208,7 @@ add(
     "sieve",
     "Four Way Sieve",
     "Escape",
-    "B041 · B052 · B059",
+    "B059",
     "Rotating apertures open simultaneously around the drum.",
     count=42,
     arms=4,
@@ -1926,4 +1926,67 @@ drive(
     gap=50,
     speed=1.8,
     gravity=320,
+)
+
+add(
+    "bass_drop",
+    "Bass Drop",
+    "Sound",
+    "A051-1 · A051-2",
+    "One marble plays a seeded melody on alternating platforms. Land every note to finish the song.",
+    rounds=13,
+    speed=1.4,
+    spread=0.76,
+    radius=14,
+)
+drive(
+    "orbit_cross",
+    "Crank Carousel",
+    "A051-3",
+    "A crank carries a small rotor around a rippled wall. The rotor spins against the crank and divides passing marbles.",
+    arms=4,
+    stroke=126,
+    speed=1.68,
+    gravity=210,
+)
+add(
+    "paint_flood",
+    "Paint Flood",
+    "Competition",
+    "A052-1 · A052-2",
+    "Bounce through a blank grid. Each brush paints a cross and steals rival squares. Most tiles at the buzzer wins.",
+    count=2,
+    tiles=15,
+    speed=1.28,
+    radius=13,
+)
+drive(
+    "flex_bar",
+    "Flex Shaft",
+    "A052-3",
+    "A chain of pivoting links flexes as it sweeps the drum. Strikes on either half multiply the load.",
+    arms=4,
+    bend=0.65,
+    speed=1.85,
+    gravity=120,
+)
+drive(
+    "anvil_rocker",
+    "Tumble Anvils",
+    "B051",
+    "A rocking beam tosses marbles between paired side anvils. Lit tips and side arcs split marbles.",
+    gap=75,
+    stroke=180,
+    speed=1.83,
+    gravity=245,
+)
+drive(
+    "chroma_shift",
+    "Prism Sorter",
+    "B052",
+    "Four rotating paddles recolor marbles on contact. Matching a rim sector splits a marble. Mismatches rebound.",
+    stroke=191,
+    speed=1.69,
+    gravity=170,
+    count=88,
 )

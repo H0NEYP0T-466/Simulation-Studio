@@ -1,3 +1,4 @@
+import { contour, rippled } from "./sifters";
 import { clearance, constrain } from "./linkages";
 import type { Machine } from "./machines";
 import {
@@ -42,7 +43,7 @@ export class Chamber {
       if (b.hidden) continue;
       w.dispatch("spawn", b.id);
       b.level = 0;
-      b.tint = 0;
+      b.tint = kind === "chroma_shift" ? b.id % 4 : 0;
       b.x = (b.id - (m.active - 1) * 0.5) * 38 + (w.rng() - 0.5) * 28;
       b.y =
         kind === "pulse_die"
@@ -89,6 +90,15 @@ export class Chamber {
   }
   updateLabel() {
     const { m } = this;
+    if (m.kind === "chroma_shift") {
+      m.label =
+        (this.burstAt !== null ? "BURST!  •  " : "") +
+        m.shifts +
+        " SHIFTS  •  " +
+        m.w.score +
+        " SPLITS";
+      return;
+    }
     m.label =
       this.burstAt !== null
         ? m.active + " MARBLES  •  BURST!"
@@ -119,7 +129,8 @@ export class Chamber {
     other.trail = [];
     other.size = b.size;
     other.level = b.level = (b.level ?? 0) + 1;
-    other.tint = b.tint = b.level;
+    if (m.kind === "chroma_shift") other.tint = b.tint;
+    else other.tint = b.tint = b.level;
     // Estimate time remaining per doubling. Let early generations recharge
     // more slowly and give late arrivals another chance to catch the blades.
     const generations = max(1, Math.log2(c.count / initial));
@@ -147,6 +158,10 @@ export class Chamber {
       "four_bar",
       "curl_iris",
       "tri_rotor",
+      "anvil_rocker",
+      "orbit_cross",
+      "flex_bar",
+      "chroma_shift",
       "wobble_piston",
       "pole_motor",
       "portal_iris",
@@ -157,9 +172,11 @@ export class Chamber {
       "clover_cam",
       "square_spiral",
     ].includes(m.kind)
-      ? m.kind === "portal_iris"
-        ? 1.05
-        : 0.68
+      ? m.kind === "chroma_shift"
+        ? 1.38
+        : m.kind === "portal_iris" || m.kind === "flex_bar"
+          ? 1.05
+          : 0.68
       : m.kind === "planetary"
         ? 0.34
         : 0.24;
@@ -358,6 +375,7 @@ export class Chamber {
         let gap = m.bin
           ? min(w - Math.abs(x), h - Math.abs(y))
           : m.wall - hypot(x, y);
+        if (rippled(m.kind)) gap = contour(Math.atan2(y, x)) - hypot(x, y);
         if (m.rounded)
           gap = min(
             gap,
@@ -554,6 +572,8 @@ export class Chamber {
         "diagonal_vice",
         "spine_press",
         "laser_drum",
+        "anvil_rocker",
+        "chroma_shift",
         "wobble_piston",
         "pole_motor",
         "portal_iris",
@@ -628,6 +648,18 @@ export class Chamber {
       const pulse = max(0, 1 - (m.t - this.lastHit) * 6);
       const charge = m.active / m.c.count;
       const col = charge > 0.85 ? "#ffb951" : p[0];
+      if (rippled(m.kind)) {
+        g.beginPath();
+        for (let i = 0; i <= 144; i++) {
+          const t = (T * i) / 144,
+            r = contour(t);
+          g.lineTo(r * cos(t), r * sin(t));
+        }
+        g.strokeStyle = "#f6c269";
+        g.lineWidth = 4;
+        g.stroke();
+        return;
+      }
       ring(g, 0, 0, 305, "#9ac1ed88", 3);
       ring(g, 0, 0, 314, col, 3 + 2 * pulse, -PI / 2, T * charge - PI / 2);
       for (let j = 0; j < 48; j++) {

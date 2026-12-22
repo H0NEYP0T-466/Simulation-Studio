@@ -5,10 +5,10 @@ A denotes videos/360 and B denotes videos2/360 in the local archive. The three d
 The manually written [cut ledger](../../packages/review.json) records observations and recipes. Treat the older gallery references as discovery hints only. Only add a cut after looking at its footage. Multiple cuts may share one row when the observed rule is the same. A row documents an adaptation of visible behavior. Hidden rules cannot always be determined from pixels. Keep mechanics, seed-dependent settings and outcome checks separate. Never infer coverage from filenames, scripts, notes, or thumbnail similarity.
 
 * A001–005 and B001–005 were examined as reduced chronological frame tiles plus larger samples.
-* A006–050 and B006–050 were inspected via full-duration chronological strips at three frames per second, with larger samples for ambiguous details. These are visual samples. Audio and individual intervening frames still need verification. The scripts used to decode frames do not classify scenes.
+* A006–052 and B006–052 were inspected via full-duration chronological strips at three frames per second, with larger samples for ambiguous details. These are visual samples. Audio and individual intervening frames still need verification. The scripts used to decode frames do not classify scenes.
 * Each cut has its own ID. The second B cuts show similar action in a smaller viewport. The recipes focus on gameplay and omit alternate framing. Body counts, simulation duration, palettes, and trails are adapted. For instance the archive sifter reaches 440, while Studio's bounded chamber uses up to 100 growing marbles. The B006 adaptation vents both ways. The B009 blade motion is an interpretation of the intersection.
 
-Through A035 and B035 the suffix -1 identifies final.mp4 and -2 identifies instagram.mp4. The first 100 folders contain 182 cuts. These map to 116 recipes across 101 Studio templates with distinct presets for changes like the number of tips or the direction of the jaws. Assumptions include treating the lines in B012 as a visual field and modeling the three wall linkages in B015–017 with the same reciprocating motion. A020 uses the compact spiral with a floor finish. Marbles in A017 hit narrow bare arms. The hub effects and individual trajectories differ from the source.
+Through A035 and B035 the suffix -1 identifies final.mp4 and -2 identifies instagram.mp4. The first 104 folders contain 192 cuts. These map to 122 recipes across 107 Studio templates with distinct presets for changes like the number of tips or the direction of the jaws. Assumptions include treating the lines in B012 as a visual field and modeling the three wall linkages in B015–017 with the same reciprocating motion. A020 uses the compact spiral with a floor finish. Marbles in A017 hit narrow bare arms. The hub effects and individual trajectories differ from the source.
 
 In Templates search for an exact cut ID, or select one of the cut buttons on a card. The observation describes the reference. The thumbnail, JSON download and Customize use the selected preset. The normal editor seed remix can change any unlocked numeric setting. For variants that retain the key settings use `produce --reference`.
 
@@ -99,3 +99,18 @@ To check all twelve variants without submitting them, run the following with the
 ```sh
 ./simstudio produce --folder A047,A048,A049,A050,B047,B048,B049,B050 --preflight-only --json
 ```
+
+### Mixed folders 051–052
+
+All ten MP4s were sampled at three frames per second. The first two A cuts in each folder and the two B cuts in each folder show the same respective activity in different framings.
+
+| Cuts | Observation | Adaptation |
+| --- | --- | --- |
+| A051-1, A051-2 | A single marble lands on 13 scrolling bars. The final landing completes the song. | Bass Drop seeds a melody and plays each note at its landing tick. The soundtrack is original synthesis. |
+| A051-3 | A rotating cross has a moving pivot on the end of a crank. | Crank Carousel calculates both motions and splits on impact. |
+| A052-1, A052-2 | A neutral 15 by 15 grid gradually fills and changes hands. At 2.5 seconds remaining, 89 and 92 painted tiles leave 44 unclaimed. | Paint Flood starts blank. Two brushes overwrite a cross of cells whenever they enter a new cell. At zero, the larger count wins. |
+| A052-3 | The jointed divider bends on both sides of a fixed hub. Both the shell and divider disappear. | Flex Shaft uses four links per side. The tips retract as the marbles grow so the two regions can exchange marbles. |
+| B051-1, B051-2 | A seesaw tosses the crowd toward side bands. The end reads 507 marbles and 497 anvil splits. | Tumble Anvils pays on the outer half of the beam and at the bright side bands. |
+| B052-1, B052-2 | Four colors appear on the spokes and rim. 22 shifts and 52 splits rise to 588 shifts and 464 splits at rupture. | Prism Sorter recolors on paddle contact and splits on a matching sector. This rule is inferred. The central 4× mark does not establish four new marbles per hit. |
+
+Run `./simstudio produce --folder A051,A052,B051,B052 --json` with the service and worker running to produce all six recipes. For just the melody, use `./simstudio produce --reference A051-1 --count 4 --seed 42 --json` to vary the pads and music while keeping 13 notes.

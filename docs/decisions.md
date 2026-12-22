@@ -44,3 +44,9 @@ Replace the old A046 hint on the radial piston template with exact cut links to 
 Extend Scissor Storm with a choice of housing. The existing counterrotation already implements the crossing action. Old scenes default to a round shell. Use the existing demolition solver for Melon Smash with its own tile mask and matching projectile colors. A rotating gate race needs independent stacks to let the trailing player overtake at the last gate. An ordinary cloning bar cannot represent a portal crossing, so the inner iris pays only on a sign change inside a lit sector.
 
 The first carousel reached capacity with empty pockets between spokes. Retracting the tips under load lets those pockets exchange marbles. The portal ring now sweeps a wider radial range. Both keep the existing sustained pressure and free-space checks.
+
+## Arcade rules and color shifts
+
+Keep Chromatic Clash available for pre-divided territory. Paint Flood starts neutral and lets a brush pass through painted cells. The initial monochrome export obscured the teams. Lettered brushes, a cyan and red pair for Chrome, and colored totals improve identification. Differing launch slopes reduce immediate retracing. Bass Drop uses one moving player and a seed-specific sequence of notes synchronized to its hops.
+
+Model the B052 color shift and split counters independently. Assign color to a marble on a paddle hit and copy it to its child on a matching rim hit. The original's hidden matching algorithm remains unknown.

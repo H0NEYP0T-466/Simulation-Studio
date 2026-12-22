@@ -82,3 +82,9 @@ Spiral Jackpot counts one completion at the end of each descent. A rider can sti
 | hydro_loop | A pocket discharges after half a revolution. Four new marbles enter per discharge, limited by free slots. Reaching capacity on discharge triggers overspeed. |
 | hub_sweep, slot_star, gear_cluster, scissor | Hits multiply the load until the chamber passes its packing check. The gears and scissor survive the burst. |
 | pole_motor, wobble_piston, portal_iris | Magnet strikes, lit rim impacts and lit portal crossings respectively can divide a charged marble. Packing triggers the final blast. |
+
+### Folders 051–052
+
+Bass Drop ends on the last pad. Each completed hop earns one timed note. Paint Flood fixes the team counts after 83% of the clip and reserves the rest for the result. Unpainted tiles count for neither team.
+
+Crank Carousel and Flex Shaft split on moving-link impacts. Tumble Anvils splits on the tips and two side arcs. Prism Sorter counts recoloring separately from successful same-color rim impacts. Each machine requires sustained packing before rupture.
