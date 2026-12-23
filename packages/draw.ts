@@ -136,35 +136,41 @@ export function draw(canvas: HTMLCanvasElement, w: World) {
     for (const b of w.bodies as Marble[]) {
       if (b.hidden) continue;
       const color =
-          c.template === "rotor_duel"
-            ? b.tint === 1
-              ? "#ff693b"
-              : "#54e4ff"
-            : c.template === "chroma_shift"
-              ? prism[b.tint ?? 0]
-              : c.template === "melon_break"
-                ? melon[b.tint ?? 2]
-                : c.template === "grade_drum"
-                  ? (P[b.id % 4] ?? "#ffad4c")
-                  : c.template === "cherry_fuse"
-                    ? c.fuse_shape === "Crown"
-                      ? "#ffd051"
-                      : ["#ff315c", "#b0f055", "#fffdde"][b.tint ?? 0]
-                    : c.template === "gold_star" && b.tint === 4
-                      ? "#ffd358"
-                      : c.template === "infection"
-                        ? b.tint === 3
-                          ? "#ff485e"
-                          : "#62afff"
-                        : b.tint !== undefined
-                          ? P[b.tint % P.length]
-                          : P[
-                              c.template === "territory"
-                                ? (b.id % 2) * 2
-                                : b.id % P.length
-                            ],
+          c.template === "infinity_break"
+            ? b.tint === undefined
+              ? "#fffcef"
+              : "hsl(" + b.tint + " 94% 65%)"
+            : c.template === "rotor_duel"
+              ? b.tint === 1
+                ? "#ff693b"
+                : "#54e4ff"
+              : c.template === "chroma_shift"
+                ? prism[b.tint ?? 0]
+                : c.template === "melon_break"
+                  ? melon[b.tint ?? 2]
+                  : c.template === "grade_drum"
+                    ? (P[b.id % 4] ?? "#ffad4c")
+                    : c.template === "cherry_fuse"
+                      ? c.fuse_shape === "Crown"
+                        ? "#ffd051"
+                        : ["#ff315c", "#b0f055", "#fffdde"][b.tint ?? 0]
+                      : c.template === "gold_star" && b.tint === 4
+                        ? "#ffd358"
+                        : c.template === "infection"
+                          ? b.tint === 3
+                            ? "#ff485e"
+                            : "#62afff"
+                          : b.tint !== undefined
+                            ? P[b.tint % P.length]
+                            : P[
+                                c.template === "territory"
+                                  ? (b.id % 2) * 2
+                                  : b.id % P.length
+                              ],
         r = b.size ?? c.radius;
       b.trail.forEach(({ x, y }, i) => {
+        // Large swarms keep four fading points per trajectory.
+        if (c.count > 150 && i % 5 !== 4) return;
         g.globalAlpha = (i + 1) * 0.022;
         circle(x, y, (r * (i + 1)) / 21, color);
       });

@@ -56,3 +56,5 @@ Use coprime pin strides and binary grid folds to guarantee closure and conservat
 Keep cup votes independent of the arrival-order race. Advance the peg drop two physics steps per tick, then four after 70% of the scene to allow late finishers to resolve. Never credit a marble still on the board. Check local packing per quadrant in the new carousels to avoid releasing a load with a large empty pocket.
 
 Reuse the tile graph for the crown, the lane race for triangular tracks and the blade system for straight paddles. Pin their identifying controls in the review ledger. Keep the drain separate from the density machines because clearing its chute requires individual arrivals. Replay saved preflight outcomes and compare exported audio with regenerated cues after changing simulation routing.
+
+Keep the default limit of 100 active bodies for pairwise collisions. Allow larger pools only for explicitly registered mechanics with bounded interaction cost. Pass each template's limit to the editor and sampler. Generate conditional JSON Schema from the same limits used for server validation. Check the actual count again on the server before running any scene.

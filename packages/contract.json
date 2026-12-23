@@ -1,7 +1,128 @@
 {
   "schema": {
     "additionalProperties": false,
+    "allOf": [
+      {
+        "if": {
+          "properties": {
+            "template": {
+              "const": "fork_tree"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "count": {
+              "maximum": 128
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "template": {
+              "const": "focal_relay"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "count": {
+              "maximum": 400
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "template": {
+              "const": "gravity_reactor"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "count": {
+              "maximum": 800
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "template": {
+              "const": "infinity_break"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "count": {
+              "maximum": 138
+            }
+          }
+        }
+      },
+      {
+        "else": {
+          "properties": {
+            "count": {
+              "maximum": 100
+            }
+          }
+        },
+        "if": {
+          "properties": {
+            "template": {
+              "enum": [
+                "fork_tree",
+                "focal_relay",
+                "gravity_reactor",
+                "infinity_break"
+              ]
+            }
+          }
+        }
+      }
+    ],
     "properties": {
+      "spin": {
+        "default": 0.0,
+        "description": "Frame spin (rad/s)",
+        "maximum": 2,
+        "minimum": -2,
+        "title": "Spin",
+        "type": "number"
+      },
+      "transit_goal": {
+        "default": 97,
+        "description": "F2 transits to release",
+        "maximum": 400,
+        "minimum": 1,
+        "title": "Transit Goal",
+        "type": "integer"
+      },
+      "focus_mode": {
+        "default": "Cascade",
+        "description": "Release",
+        "enum": [
+          "Cascade",
+          "Transit"
+        ],
+        "title": "Focus Mode",
+        "type": "string"
+      },
+      "wells": {
+        "default": 1,
+        "description": "Gravity wells",
+        "maximum": 2,
+        "minimum": 1,
+        "title": "Wells",
+        "type": "integer"
+      },
       "goal": {
         "default": "Continuous",
         "enum": [
@@ -312,7 +433,10 @@
           "spoke_maze",
           "rotor_duel",
           "drain_drum",
-          "cam_follower"
+          "cam_follower",
+          "focal_relay",
+          "gravity_reactor",
+          "infinity_break"
         ],
         "title": "Template",
         "type": "string"
@@ -408,7 +532,7 @@
       "count": {
         "default": 16,
         "description": "Active bodies",
-        "maximum": 100,
+        "maximum": 800,
         "minimum": 1,
         "title": "Count",
         "type": "integer"
@@ -623,6 +747,7 @@
         "gravity",
         "bounce"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -656,6 +781,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -720,6 +849,7 @@
         "bounce",
         "rows"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -747,6 +877,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -810,6 +944,7 @@
         "speed",
         "spread"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -831,6 +966,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -895,6 +1034,7 @@
         "pull",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -922,6 +1062,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -985,6 +1129,7 @@
         "speed",
         "tiles"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -1006,6 +1151,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -1072,6 +1221,7 @@
         "gravity",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -1111,6 +1261,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -1176,6 +1330,7 @@
         "gravity",
         "bounce"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -1209,6 +1364,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -1273,6 +1432,7 @@
         "speed",
         "gravity"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -1300,6 +1460,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -1365,6 +1529,7 @@
         "speed",
         "gravity"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -1392,6 +1557,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -1456,6 +1625,7 @@
         "stroke",
         "gravity"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -1483,6 +1653,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -1548,6 +1722,7 @@
         "gravity",
         "bounce"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -1581,6 +1756,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -1645,6 +1824,7 @@
         "stroke",
         "gravity"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -1672,6 +1852,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -1736,6 +1920,7 @@
         "speed",
         "stroke"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -1763,6 +1948,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -1827,6 +2016,7 @@
         "gravity",
         "bounce"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -1854,6 +2044,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -1918,6 +2112,7 @@
         "stroke",
         "bounce"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -1945,6 +2140,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -1999,7 +2198,7 @@
       "id": "binary",
       "name": "Binary Slingshot",
       "category": "Fields",
-      "reference": "A062 \u00b7 A074 \u00b7 A087",
+      "reference": "A074 \u00b7 A087",
       "description": "Two orbiting attractors exchange passing satellites.",
       "objective": "Which well gets the most hits?",
       "parameters": [
@@ -2009,6 +2208,7 @@
         "speed",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -2036,6 +2236,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -2100,6 +2304,7 @@
         "speed",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -2127,6 +2332,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -2191,6 +2400,7 @@
         "speed",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -2218,6 +2428,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -2283,6 +2497,7 @@
         "arms",
         "bounce"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -2316,6 +2531,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -2370,7 +2589,7 @@
       "id": "accretion",
       "name": "Event Horizon",
       "category": "Fields",
-      "reference": "A061 \u00b7 A067 \u00b7 A150",
+      "reference": "A067 \u00b7 A150",
       "description": "A dissipative central well consumes orbiting dust and feeds a new outer stream.",
       "objective": "Feed the core until it erupts",
       "parameters": [
@@ -2379,6 +2598,7 @@
         "pull",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -2400,6 +2620,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -2465,6 +2689,7 @@
         "gap",
         "gravity"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -2498,6 +2723,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -2563,6 +2792,7 @@
         "gap",
         "gravity"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -2596,6 +2826,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -2660,6 +2894,7 @@
         "gap",
         "gravity"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -2687,6 +2922,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -2752,6 +2991,7 @@
         "gravity",
         "speed"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -2785,6 +3025,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -2850,6 +3094,7 @@
         "gravity",
         "speed"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "rows",
@@ -2877,6 +3122,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -2942,6 +3191,7 @@
         "bounce",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -2975,6 +3225,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -3039,6 +3293,7 @@
         "speed",
         "gravity"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -3066,6 +3321,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -3131,6 +3390,7 @@
         "bounce",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -3164,6 +3424,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -3228,6 +3492,7 @@
         "gravity",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -3255,6 +3520,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -3318,6 +3587,7 @@
         "speed",
         "spread"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -3339,6 +3609,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -3402,6 +3676,7 @@
         "arms",
         "speed"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -3423,6 +3698,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -3487,6 +3766,7 @@
         "gravity",
         "bounce"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -3514,6 +3794,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -3578,6 +3862,7 @@
         "speed",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -3605,6 +3890,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -3669,6 +3958,7 @@
         "speed",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -3696,6 +3986,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -3760,6 +4054,7 @@
         "speed",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -3787,6 +4082,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -3851,6 +4150,7 @@
         "speed",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -3878,6 +4178,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -3941,6 +4245,7 @@
         "speed",
         "cooldown"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -3962,6 +4267,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -4025,6 +4334,7 @@
         "speed",
         "cooldown"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -4046,6 +4356,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -4110,6 +4424,7 @@
         "bounce",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -4137,6 +4452,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -4200,6 +4519,7 @@
         "speed",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -4221,6 +4541,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -4275,7 +4599,7 @@
       "id": "ellipse",
       "name": "Twin Foci",
       "category": "Optics",
-      "reference": "B061 \u00b7 A201 remake-v2",
+      "reference": "A201 remake-v2",
       "description": "Rays leaving one focus of an ellipse converge at the opposite focus.",
       "objective": "Can every ray reach the opposite focus?",
       "parameters": [
@@ -4285,6 +4609,7 @@
         "spread",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -4312,6 +4637,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -4375,6 +4704,7 @@
         "speed",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -4396,6 +4726,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -4460,6 +4794,7 @@
         "spread",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -4487,6 +4822,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -4551,6 +4890,7 @@
         "speed",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -4578,6 +4918,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -4642,6 +4986,7 @@
         "speed",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -4669,6 +5014,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -4733,6 +5082,7 @@
         "speed",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -4760,6 +5110,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -4823,6 +5177,7 @@
         "speed",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -4844,6 +5199,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -4908,6 +5267,7 @@
         "arms",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -4935,6 +5295,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -4998,6 +5362,7 @@
         "speed",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -5019,6 +5384,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -5083,6 +5452,7 @@
         "speed",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -5110,6 +5480,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -5174,6 +5548,7 @@
         "speed",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -5201,6 +5576,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -5264,6 +5643,7 @@
         "speed",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -5285,6 +5665,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -5349,6 +5733,7 @@
         "speed",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -5376,6 +5761,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -5440,6 +5829,7 @@
         "speed",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -5467,6 +5857,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -5531,6 +5925,7 @@
         "speed",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -5558,6 +5953,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -5622,6 +6021,7 @@
         "speed",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -5649,6 +6049,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -5713,6 +6117,7 @@
         "speed",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -5740,6 +6145,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -5803,6 +6212,7 @@
         "speed",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -5824,6 +6234,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -5887,6 +6301,7 @@
         "speed",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "speed",
@@ -5902,6 +6317,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -5966,6 +6385,7 @@
         "arms",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -5993,6 +6413,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -6057,6 +6481,7 @@
         "speed",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -6084,6 +6509,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -6147,6 +6576,7 @@
         "rounds",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -6162,6 +6592,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -6225,6 +6659,7 @@
         "rounds",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -6240,6 +6675,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -6303,6 +6742,7 @@
         "speed",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "tiles",
@@ -6324,6 +6764,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -6388,6 +6832,7 @@
         "spread",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -6415,6 +6860,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -6478,6 +6927,7 @@
         "speed",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -6499,6 +6949,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -6561,6 +7015,7 @@
         "rounds",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "radius",
@@ -6570,6 +7025,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -6633,6 +7092,7 @@
         "arms",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "arms",
@@ -6648,6 +7108,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -6711,6 +7175,7 @@
         "rounds",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "rings",
@@ -6726,6 +7191,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -6789,6 +7258,7 @@
         "rounds",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -6804,6 +7274,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -6866,6 +7340,7 @@
         "rounds",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "radius",
@@ -6875,6 +7350,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -6936,8 +7415,13 @@
         "goal",
         "rounds"
       ],
+      "body_limit": 100,
       "axes": [],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -7000,6 +7484,7 @@
         "rounds",
         "stroke"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "stroke",
@@ -7009,6 +7494,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -7071,6 +7560,7 @@
         "rows",
         "rounds"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "rows",
@@ -7080,6 +7570,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -7142,6 +7636,7 @@
         "arms",
         "rounds"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "arms",
@@ -7151,6 +7646,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -7213,6 +7712,7 @@
         "tiles",
         "rounds"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "tiles",
@@ -7222,6 +7722,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -7284,6 +7788,7 @@
         "tiles",
         "rounds"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "tiles",
@@ -7293,6 +7798,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": true,
         "question_order": "",
@@ -7355,6 +7864,7 @@
         "tiles",
         "rounds"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "tiles",
@@ -7364,6 +7874,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -7426,6 +7940,7 @@
         "count",
         "rounds"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -7435,6 +7950,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -7497,6 +8016,7 @@
         "tiles",
         "rounds"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "tiles",
@@ -7506,6 +8026,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -7569,6 +8093,7 @@
         "rounds",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "arms",
@@ -7584,6 +8109,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -7646,6 +8175,7 @@
         "rings",
         "speed"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "rings",
@@ -7661,6 +8191,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -7724,6 +8258,7 @@
         "speed",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "arms",
@@ -7745,6 +8280,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -7807,6 +8346,7 @@
         "arms",
         "rounds"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "arms",
@@ -7816,6 +8356,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -7879,6 +8423,7 @@
         "rings",
         "rounds"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "arms",
@@ -7894,6 +8439,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -7956,6 +8505,7 @@
         "rounds",
         "tiles"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "tiles",
@@ -7965,6 +8515,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -8028,6 +8582,7 @@
         "gravity",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -8049,6 +8604,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -8111,6 +8670,7 @@
         "count",
         "rounds"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -8120,6 +8680,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -8182,6 +8746,7 @@
         "rings",
         "rounds"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "rings",
@@ -8191,6 +8756,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -8253,6 +8822,7 @@
         "rounds",
         "arms"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "arms",
@@ -8262,6 +8832,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -8324,6 +8898,7 @@
         "tiles",
         "rounds"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "tiles",
@@ -8333,6 +8908,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -8395,6 +8974,7 @@
         "arms",
         "rings"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "arms",
@@ -8410,6 +8990,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -8472,6 +9056,7 @@
         "speed",
         "stroke"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "speed",
@@ -8487,6 +9072,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -8549,6 +9138,7 @@
         "rings",
         "rounds"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "rings",
@@ -8558,6 +9148,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -8620,6 +9214,7 @@
         "rounds",
         "gap"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "gap",
@@ -8629,6 +9224,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -8691,6 +9290,7 @@
         "arms",
         "rounds"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "arms",
@@ -8700,6 +9300,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -8763,6 +9367,7 @@
         "radius",
         "speed"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -8784,6 +9389,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -8847,6 +9456,7 @@
         "rings",
         "rounds"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "arms",
@@ -8862,6 +9472,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -8924,6 +9538,7 @@
         "rounds",
         "speed"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "speed",
@@ -8933,6 +9548,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -8995,6 +9614,7 @@
         "tiles",
         "rounds"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "tiles",
@@ -9004,6 +9624,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -9069,6 +9693,7 @@
         "radius",
         "gap"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -9102,6 +9727,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -9167,6 +9796,7 @@
         "radius",
         "arms"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -9200,6 +9830,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -9267,6 +9901,7 @@
         "bend",
         "stroke"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -9312,6 +9947,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -9377,6 +10016,7 @@
         "radius",
         "stroke"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -9410,6 +10050,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -9476,6 +10120,7 @@
         "arms",
         "bend"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -9515,6 +10160,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -9581,6 +10230,7 @@
         "arms",
         "stroke"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -9620,6 +10270,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -9686,6 +10340,7 @@
         "arms",
         "stroke"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -9725,6 +10380,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -9790,6 +10449,7 @@
         "radius",
         "stroke"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -9823,6 +10483,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -9889,6 +10553,7 @@
         "arms",
         "stroke"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -9928,6 +10593,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -9996,6 +10665,7 @@
         "stroke",
         "gap"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -10047,6 +10717,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -10113,6 +10787,7 @@
         "arms",
         "stroke"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -10152,6 +10827,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -10218,6 +10897,7 @@
         "arms",
         "stroke"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -10257,6 +10937,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -10323,6 +11007,7 @@
         "stroke",
         "bend"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -10362,6 +11047,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -10427,6 +11116,7 @@
         "radius",
         "stroke"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -10460,6 +11150,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -10526,6 +11220,7 @@
         "arms",
         "stroke"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -10565,6 +11260,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -10631,6 +11330,7 @@
         "arms",
         "stroke"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -10670,6 +11370,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -10737,6 +11441,7 @@
         "bend",
         "stroke"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -10782,6 +11487,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -10848,6 +11557,7 @@
         "arms",
         "stroke"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -10887,6 +11597,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -10953,6 +11667,7 @@
         "arms",
         "stroke"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -10992,6 +11707,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -11059,6 +11778,7 @@
         "stroke",
         "bend"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -11104,6 +11824,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -11170,6 +11894,7 @@
         "stroke",
         "bend"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -11209,6 +11934,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -11274,6 +12003,7 @@
         "radius",
         "stroke"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -11307,6 +12037,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -11372,6 +12106,7 @@
         "radius",
         "stroke"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -11405,6 +12140,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -11471,6 +12210,7 @@
         "stroke",
         "gap"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -11510,6 +12250,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -11576,6 +12320,7 @@
         "stroke",
         "bend"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -11615,6 +12360,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -11681,6 +12430,7 @@
         "stroke",
         "gap"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -11720,6 +12470,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -11786,6 +12540,7 @@
         "stroke",
         "arms"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -11825,6 +12580,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -11890,6 +12649,7 @@
         "radius",
         "stroke"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -11923,6 +12683,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -11990,6 +12754,7 @@
         "stroke",
         "bend"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -12035,6 +12800,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -12100,6 +12869,7 @@
         "radius",
         "stroke"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -12133,6 +12903,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -12199,6 +12973,7 @@
         "arms",
         "stroke"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -12238,6 +13013,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -12304,6 +13083,7 @@
         "arms",
         "stroke"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -12343,6 +13123,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -12408,6 +13192,7 @@
         "radius",
         "stroke"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -12441,6 +13226,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -12506,6 +13295,7 @@
         "radius",
         "stroke"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -12539,6 +13329,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -12604,6 +13398,7 @@
         "radius",
         "stroke"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -12637,6 +13432,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -12702,6 +13501,7 @@
         "radius",
         "stroke"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -12735,6 +13535,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -12800,6 +13604,7 @@
         "radius",
         "stroke"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -12833,6 +13638,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -12900,6 +13709,7 @@
         "bend",
         "stroke"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -12945,6 +13755,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -13010,6 +13824,7 @@
         "radius",
         "arms"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -13043,6 +13858,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -13108,6 +13927,7 @@
         "radius",
         "stroke"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -13141,6 +13961,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -13206,6 +14030,7 @@
         "radius",
         "stroke"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -13239,6 +14064,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -13304,6 +14133,7 @@
         "radius",
         "stroke"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -13337,6 +14167,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -13402,6 +14236,7 @@
         "radius",
         "stroke"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -13435,6 +14270,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -13501,6 +14340,7 @@
         "arms",
         "stroke"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -13540,6 +14380,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -13605,6 +14449,7 @@
         "radius",
         "stroke"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -13638,6 +14483,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -13704,6 +14553,7 @@
         "gap",
         "pull"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -13743,6 +14593,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -13809,6 +14663,7 @@
         "stroke",
         "spread"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -13848,6 +14703,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -13913,6 +14772,7 @@
         "radius",
         "gap"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -13946,6 +14806,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -14011,6 +14875,7 @@
         "radius",
         "gap"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -14044,6 +14909,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -14110,6 +14979,7 @@
         "arms",
         "gap"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -14149,6 +15019,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -14214,6 +15088,7 @@
         "radius",
         "gap"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -14247,6 +15122,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -14312,6 +15191,7 @@
         "radius",
         "arms"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -14345,6 +15225,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -14411,6 +15295,7 @@
         "arms",
         "gap"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -14450,6 +15335,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -14515,6 +15404,7 @@
         "radius",
         "bend"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -14548,6 +15438,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -14614,6 +15508,7 @@
         "arms",
         "stroke"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -14653,6 +15548,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -14718,6 +15617,7 @@
         "radius",
         "stroke"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -14751,6 +15651,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -14815,6 +15719,7 @@
         "speed",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "tiles",
@@ -14842,6 +15747,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -14906,6 +15815,7 @@
         "speed",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "tiles",
@@ -14933,6 +15843,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -14997,6 +15911,7 @@
         "speed",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "tiles",
@@ -15024,6 +15939,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -15089,6 +16008,7 @@
         "speed",
         "gravity"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -15122,6 +16042,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -15188,6 +16112,7 @@
         "stroke",
         "gap"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -15227,6 +16152,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -15292,6 +16221,7 @@
         "radius",
         "gap"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -15325,6 +16255,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -15391,6 +16325,7 @@
         "arms",
         "gap"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -15430,6 +16365,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -15495,6 +16434,7 @@
         "radius",
         "gap"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -15528,6 +16468,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -15594,6 +16538,7 @@
         "arms",
         "gap"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -15633,6 +16578,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -15699,6 +16648,7 @@
         "arms",
         "stroke"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -15738,6 +16688,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -15804,6 +16758,7 @@
         "arms",
         "stroke"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -15843,6 +16798,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -15910,6 +16869,7 @@
         "stroke",
         "bend"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -15955,6 +16915,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -16021,6 +16985,7 @@
         "arms",
         "stroke"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -16060,6 +17025,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -16126,6 +17095,7 @@
         "speed",
         "gravity"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -16165,6 +17135,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -16229,6 +17203,7 @@
         "speed",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "tiles",
@@ -16256,6 +17231,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -16320,6 +17299,7 @@
         "speed",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "rings",
@@ -16347,6 +17327,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -16412,6 +17396,7 @@
         "speed",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "tiles",
@@ -16439,6 +17424,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -16503,6 +17492,7 @@
         "speed",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "rings",
@@ -16530,6 +17520,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -16595,6 +17589,7 @@
         "radius",
         "gap"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -16628,6 +17623,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -16693,6 +17692,7 @@
         "gravity",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "arms",
@@ -16726,6 +17726,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -16792,6 +17796,7 @@
         "arms",
         "gap"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -16831,6 +17836,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -16896,6 +17905,7 @@
         "radius",
         "gap"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -16929,6 +17939,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -16994,6 +18008,7 @@
         "radius",
         "gap"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -17027,6 +18042,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -17094,6 +18113,7 @@
         "stroke",
         "bend"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -17139,6 +18159,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -17204,6 +18228,7 @@
         "gap",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -17237,6 +18262,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -17291,7 +18320,7 @@
       "id": "fork_tree",
       "name": "Fork Lightning",
       "category": "Machines",
-      "reference": "A047-1 \u00b7 A047-2",
+      "reference": "A047-1 \u00b7 A047-2 \u00b7 A061-1 \u00b7 A061-2",
       "description": "Each fork turns one light into two. Follow the branches until every terminal lights up.",
       "objective": "Each fork doubles the light",
       "parameters": [
@@ -17301,6 +18330,7 @@
         "speed",
         "spread"
       ],
+      "body_limit": 128,
       "axes": [
         [
           "count",
@@ -17328,6 +18358,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -17394,6 +18428,7 @@
         "arms",
         "stroke"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -17433,6 +18468,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -17497,6 +18536,7 @@
         "speed",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "tiles",
@@ -17524,6 +18564,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -17590,6 +18634,7 @@
         "arms",
         "stroke"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -17629,6 +18674,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -17694,6 +18743,7 @@
         "gap",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "rings",
@@ -17721,6 +18771,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -17787,6 +18841,7 @@
         "arms",
         "stroke"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -17826,6 +18881,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -17890,6 +18949,7 @@
         "speed",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "tiles",
@@ -17911,6 +18971,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -17976,6 +19040,7 @@
         "gravity",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "arms",
@@ -18009,6 +19074,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -18076,6 +19145,7 @@
         "stroke",
         "pull"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -18121,6 +19191,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -18188,6 +19262,7 @@
         "stroke",
         "gap"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -18233,6 +19308,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -18300,6 +19379,7 @@
         "stroke",
         "gap"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -18345,6 +19425,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -18409,6 +19493,7 @@
         "spread",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "speed",
@@ -18430,6 +19515,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -18496,6 +19585,7 @@
         "arms",
         "stroke"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -18535,6 +19625,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -18599,6 +19693,7 @@
         "speed",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "tiles",
@@ -18620,6 +19715,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -18686,6 +19785,7 @@
         "arms",
         "bend"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -18725,6 +19825,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -18791,6 +19895,7 @@
         "gap",
         "stroke"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -18830,6 +19935,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -18895,6 +20004,7 @@
         "radius",
         "stroke"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -18928,6 +20038,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -18991,6 +20105,7 @@
         "radius",
         "spread"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -19012,6 +20127,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -19078,6 +20197,7 @@
         "arms",
         "stroke"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -19117,6 +20237,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -19180,6 +20304,7 @@
         "speed",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -19201,6 +20326,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -19265,6 +20394,7 @@
         "arms",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -19292,6 +20422,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -19354,6 +20488,7 @@
         "count",
         "spread"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -19369,6 +20504,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -19435,6 +20574,7 @@
         "stroke",
         "gap"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -19474,6 +20614,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -19539,6 +20683,7 @@
         "speed",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -19572,6 +20717,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -19636,6 +20785,7 @@
         "speed",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -19663,6 +20813,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -19728,6 +20882,7 @@
         "radius",
         "gravity"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -19761,6 +20916,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -19823,6 +20982,7 @@
         "rounds",
         "spread"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "spread",
@@ -19832,6 +20992,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -19898,6 +21062,7 @@
         "arms",
         "stroke"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -19937,6 +21102,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -20003,6 +21172,7 @@
         "arms",
         "stroke"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -20042,6 +21212,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -20108,6 +21282,7 @@
         "gap",
         "stroke"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -20147,6 +21322,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -20213,6 +21392,7 @@
         "gravity",
         "bounce"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -20252,6 +21432,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -20318,6 +21502,7 @@
         "arms",
         "stroke"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -20357,6 +21542,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -20423,6 +21612,7 @@
         "arms",
         "bend"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -20462,6 +21652,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -20528,6 +21722,7 @@
         "stroke",
         "bend"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -20567,6 +21762,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -20631,6 +21830,7 @@
         "spread",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -20658,6 +21858,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -20724,6 +21928,7 @@
         "arms",
         "stroke"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -20763,6 +21968,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -20829,6 +22038,7 @@
         "gap",
         "bounce"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -20868,6 +22078,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -20932,6 +22146,7 @@
         "gravity",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -20959,6 +22174,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -21025,6 +22244,7 @@
         "stroke",
         "gap"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -21064,6 +22284,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -21130,6 +22354,7 @@
         "arms",
         "stroke"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -21169,6 +22394,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -21234,6 +22463,7 @@
         "radius",
         "stroke"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -21267,6 +22497,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -21331,6 +22565,7 @@
         "gap",
         "radius"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -21358,6 +22593,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Finish",
         "distinct_flags": false,
         "question_order": "",
@@ -21424,6 +22663,7 @@
         "arms",
         "stroke"
       ],
+      "body_limit": 100,
       "axes": [
         [
           "count",
@@ -21463,6 +22703,10 @@
         ]
       ],
       "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
         "goal": "Fill & burst",
         "distinct_flags": false,
         "question_order": "",
@@ -21492,6 +22736,323 @@
         "pull": 55,
         "gravity": 460,
         "speed": 2.65,
+        "gap": 64,
+        "bounce": 0.98,
+        "palette": "Aurora",
+        "background": "#090d1b",
+        "trails": true,
+        "glow": true,
+        "sparks": true,
+        "hud": true,
+        "caption": "",
+        "zoom": 1,
+        "audio": true,
+        "volume": 0.65,
+        "pitch": 0,
+        "width": 1080,
+        "height": 1920,
+        "fps": 30,
+        "duration": 10,
+        "quality": 19,
+        "format": "mp4"
+      }
+    },
+    {
+      "id": "focal_relay",
+      "name": "Focal Relay",
+      "category": "Machines",
+      "reference": "B061-1 \u00b7 B061-2 \u00b7 B061-3 \u00b7 B062-1 \u00b7 B062-2 \u00b7 B062-3",
+      "description": "A reflection through the lower focus creates a twin. Keep the ellipse fixed or spin it. Catch the shower or send the transits into space.",
+      "objective": "Each F2 hit adds one marble",
+      "parameters": [
+        "goal",
+        "count",
+        "speed",
+        "spread",
+        "radius",
+        "spin",
+        "focus_mode",
+        "transit_goal"
+      ],
+      "body_limit": 400,
+      "axes": [
+        [
+          "count",
+          65,
+          127,
+          1
+        ],
+        [
+          "speed",
+          102,
+          198,
+          100
+        ],
+        [
+          "spread",
+          46,
+          88,
+          100
+        ],
+        [
+          "radius",
+          6,
+          12,
+          1
+        ],
+        [
+          "spin",
+          -2,
+          2,
+          100
+        ],
+        [
+          "transit_goal",
+          66,
+          128,
+          1
+        ]
+      ],
+      "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
+        "goal": "Finish",
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
+        "schema_version": "1.0",
+        "template": "focal_relay",
+        "fuse_shape": "Cherry",
+        "housing": "Round",
+        "arms": 4,
+        "rounds": 4,
+        "stroke": 175,
+        "rings": 5,
+        "bend": 0.8,
+        "cooldown": 0.4,
+        "version": "1.0",
+        "name": "Focal Relay",
+        "seed": 42,
+        "count": 96,
+        "radius": 9,
+        "rows": 8,
+        "tiles": 16,
+        "spread": 0.67,
+        "pull": 55,
+        "gravity": 240,
+        "speed": 1.5,
+        "gap": 64,
+        "bounce": 0.98,
+        "palette": "Aurora",
+        "background": "#090d1b",
+        "trails": true,
+        "glow": true,
+        "sparks": true,
+        "hud": true,
+        "caption": "",
+        "zoom": 1,
+        "audio": true,
+        "volume": 0.65,
+        "pitch": 0,
+        "width": 1080,
+        "height": 1920,
+        "fps": 30,
+        "duration": 10,
+        "quality": 19,
+        "format": "mp4"
+      }
+    },
+    {
+      "id": "gravity_reactor",
+      "name": "Gravity Reactor",
+      "category": "Fields",
+      "reference": "A061-3 \u00b7 A062-3",
+      "description": "Sweeping arms pull marbles into a well. Each capture feeds two back through the hatch. Add a second orbiting well for a slingshot.",
+      "objective": "Each capture returns twins",
+      "parameters": [
+        "goal",
+        "count",
+        "arms",
+        "speed",
+        "pull",
+        "radius",
+        "wells"
+      ],
+      "body_limit": 800,
+      "axes": [
+        [
+          "count",
+          136,
+          264,
+          1
+        ],
+        [
+          "arms",
+          2,
+          6,
+          1
+        ],
+        [
+          "speed",
+          143,
+          277,
+          100
+        ],
+        [
+          "pull",
+          54,
+          106,
+          1
+        ],
+        [
+          "radius",
+          5,
+          9,
+          1
+        ],
+        [
+          "wells",
+          1,
+          2,
+          1
+        ]
+      ],
+      "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
+        "goal": "Finish",
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
+        "schema_version": "1.0",
+        "template": "gravity_reactor",
+        "fuse_shape": "Cherry",
+        "housing": "Round",
+        "arms": 4,
+        "rounds": 4,
+        "stroke": 175,
+        "rings": 5,
+        "bend": 0.8,
+        "cooldown": 0.4,
+        "version": "1.0",
+        "name": "Gravity Reactor",
+        "seed": 42,
+        "count": 200,
+        "radius": 7,
+        "rows": 8,
+        "tiles": 16,
+        "spread": 0.7,
+        "pull": 80,
+        "gravity": 240,
+        "speed": 2.1,
+        "gap": 64,
+        "bounce": 0.98,
+        "palette": "Aurora",
+        "background": "#090d1b",
+        "trails": true,
+        "glow": true,
+        "sparks": true,
+        "hud": true,
+        "caption": "",
+        "zoom": 1,
+        "audio": true,
+        "volume": 0.65,
+        "pitch": 0,
+        "width": 1080,
+        "height": 1920,
+        "fps": 30,
+        "duration": 10,
+        "quality": 19,
+        "format": "mp4"
+      }
+    },
+    {
+      "id": "infinity_break",
+      "name": "Infinity Break",
+      "category": "Machines",
+      "reference": "A062-1 \u00b7 A062-2",
+      "description": "Every broken tile joins the attack until the marble limit. Clear both loops to drop the floor.",
+      "objective": "Clear both loops",
+      "parameters": [
+        "goal",
+        "count",
+        "speed",
+        "radius",
+        "tiles"
+      ],
+      "body_limit": 138,
+      "axes": [
+        [
+          "count",
+          94,
+          138,
+          1
+        ],
+        [
+          "speed",
+          143,
+          277,
+          100
+        ],
+        [
+          "radius",
+          5,
+          11,
+          1
+        ],
+        [
+          "tiles",
+          12,
+          22,
+          1
+        ]
+      ],
+      "defaults": {
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
+        "goal": "Finish",
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
+        "schema_version": "1.0",
+        "template": "infinity_break",
+        "fuse_shape": "Cherry",
+        "housing": "Round",
+        "arms": 4,
+        "rounds": 4,
+        "stroke": 175,
+        "rings": 5,
+        "bend": 0.8,
+        "cooldown": 0.4,
+        "version": "1.0",
+        "name": "Infinity Break",
+        "seed": 42,
+        "count": 138,
+        "radius": 8,
+        "rows": 8,
+        "tiles": 17,
+        "spread": 0.7,
+        "pull": 55,
+        "gravity": 240,
+        "speed": 2.1,
         "gap": 64,
         "bounce": 0.98,
         "palette": "Aurora",

@@ -10,7 +10,7 @@ function scene(id: string) {
 }
 
 test("each fork doubles the population, nonbinary capacities keep every terminal", () => {
-  for (const count of [1, 17, 64, 100]) {
+  for (const count of [1, 17, 64, 100, 128]) {
     const w = new World({ ...scene("fork_tree"), count });
     const tree = w.system as ForkTree;
     const counts = [tree.active];

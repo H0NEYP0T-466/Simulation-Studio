@@ -58,7 +58,13 @@ export function Control({
 }) {
   const { c, edit } = useStudio(),
     v = c[k],
-    p = fields[k];
+    p =
+      k === "count"
+        ? {
+            ...fields[k],
+            maximum: catalog.find((t) => t.id === c.template)!.body_limit,
+          }
+        : fields[k];
   const change = (val: unknown) => {
     if (k === "seed" && typeof val === "number" && vary && val !== c.seed) {
       edit({
@@ -552,7 +558,12 @@ export function Editor() {
     [
       bodyLayer ? "Physics" : "Animation",
       SlidersHorizontal,
-      [...(t.parameters as Key[]), ...(bodyLayer ? ["radius" as const] : [])],
+      [
+        ...(t.parameters as Key[]).filter(
+          (k) => k !== "transit_goal" || c.focus_mode === "Transit",
+        ),
+        ...(bodyLayer ? ["radius" as const] : []),
+      ],
     ],
     [
       "Appearance",

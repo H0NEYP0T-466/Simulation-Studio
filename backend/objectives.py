@@ -1,6 +1,9 @@
 """Viewer prompts for finite scenes. Keep answers out of these strings."""
 
 objectives = {
+    "focal_relay": "Each F2 hit adds one marble",
+    "gravity_reactor": "Each capture returns twins",
+    "infinity_break": "Clear both loops",
     "drain_drum": "Fill the track to open the chute",
     "orbit_harvest": "Collect every orbit",
     "pressure_column": "Fill the dome to vent the column",

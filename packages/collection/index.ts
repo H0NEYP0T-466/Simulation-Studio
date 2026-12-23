@@ -1,3 +1,4 @@
+import { FocalRelay, GravityReactor } from "./orbits";
 import { DrainDrum } from "./drain";
 import { Harvest, PressureColumn } from "./harvest";
 import { ShearTower, CupVote } from "./tower";
@@ -83,6 +84,10 @@ export function createSystem(w: World): Simulation | undefined {
       return new Ferris(w);
     case "cherry_fuse":
       return new Fuse(w);
+    case "focal_relay":
+      return new FocalRelay(w);
+    case "gravity_reactor":
+      return new GravityReactor(w);
     case "drain_drum":
       return new DrainDrum(w);
     case "orbit_harvest":
@@ -217,6 +222,7 @@ export function createSystem(w: World): Simulation | undefined {
       return new Course(w);
     case "melon_break":
     case "solar_shield":
+    case "infinity_break":
     case "ice_skull":
     case "orb_spiral":
     case "bolt_break":

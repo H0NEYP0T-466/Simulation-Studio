@@ -100,3 +100,7 @@ Overhang Tower fails on the first unsupported floor. Lucky Seven waits for every
 ### Folders 058–060
 
 Orbit Harvest must collect the entire load. Pressure Column vents at capacity. Spoke Maze, Rhythm Striker, Twin Satellites, Gravity Flip, Air Curtain and the straight blade variant use chamber packing. Fire vs Ice also compares successful splits on the two rotors and allows a tie. Centrifugal Drain opens at capacity and requires every bead to enter the collector. The crown finishes after the entire connected graph ignites. Orbit Sprint lights one dot per completed lap and ends on the first third lap.
+
+### Folders 061–062
+
+Fork Lightning reaches 128 tips at depth seven. Gravity Reactor releases after captures grow the load to capacity. Focal Relay ends either with a shower at capacity or a radial release at the required transit count. Transits keep accumulating after the pool fills. Infinity Break requires all tiles to be cleared and uses the shared late steering assist.

@@ -51,7 +51,38 @@ class Strict(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True, allow_inf_nan=False)
 
 
+# Only systems without pairwise contacts can opt into larger pools.
+BODY_LIMITS = {
+    "fork_tree": 128,
+    "focal_relay": 400,
+    "gravity_reactor": 800,
+    "infinity_break": 138,
+}
+
+
+def pool_rules():
+    rules = [
+        {
+            "if": {"properties": {"template": {"const": key}}},
+            "then": {"properties": {"count": {"maximum": maximum}}},
+        }
+        for key, maximum in BODY_LIMITS.items()
+    ]
+    rules.append(
+        {
+            "if": {"properties": {"template": {"enum": list(BODY_LIMITS)}}},
+            "else": {"properties": {"count": {"maximum": 100}}},
+        }
+    )
+    return {"allOf": rules}
+
+
 class Scene(Strict):
+    model_config = ConfigDict(json_schema_extra=pool_rules())
+    spin: float = Field(0.0, ge=-2, le=2, description="Frame spin (rad/s)")
+    transit_goal: int = Field(97, ge=1, le=400, description="F2 transits to release")
+    focus_mode: Literal["Cascade", "Transit"] = Field("Cascade", description="Release")
+    wells: int = Field(1, ge=1, le=2, description="Gravity wells")
     goal: Literal["Continuous", "Finish", "Fill & burst"] = "Continuous"
     distinct_flags: bool = Field(False, description="Distinct flag designs")
     question_order: str = Field(
@@ -91,7 +122,9 @@ class Scene(Strict):
         "Orbit Break", min_length=1, max_length=64, pattern=r"^[^\x00-\x1f]+$"
     )
     seed: int = Field(42, ge=0, le=2147483647)
-    count: int = Field(16, ge=1, le=100, description="Active bodies")
+    count: int = Field(
+        16, ge=1, le=max(BODY_LIMITS.values()), description="Active bodies"
+    )
     radius: int = Field(9, ge=3, le=15, description="Body radius")
     rows: int = Field(8, ge=4, le=12, description="Peg rows")
     tiles: int = Field(16, ge=8, le=24, description="Grid size")
@@ -123,6 +156,9 @@ class Scene(Strict):
     def budget(self):
         if self.template not in templates:
             raise ValueError("Unknown template")
+        limit = BODY_LIMITS.get(self.template, 100)
+        if self.count > limit:
+            raise ValueError(f"This template supports at most {limit} bodies")
         if self.goal != "Continuous" and self.goal != templates[self.template][3].get(
             "goal", "Finish"
         ):
@@ -162,7 +198,13 @@ def registry():
             "description": d,
             "objective": objectives[k] if "goal" not in p else d,
             "parameters": list({"goal": "Finish", **p}),
-            "axes": axes(k, p, fields),
+            "body_limit": BODY_LIMITS.get(k, 100),
+            "axes": axes(
+                k,
+                p,
+                fields
+                | {"count": fields["count"] | {"maximum": BODY_LIMITS.get(k, 100)}},
+            ),
             "defaults": Scene.model_validate(
                 dict(
                     template=k,

@@ -208,7 +208,7 @@ def test_machine_goals():
 def test_finite_defaults_and_legacy_validation():
     recipes = api.get("templates").json()
     finite = [t for t in recipes if t["defaults"]["goal"] == "Finish"]
-    assert len(finite) == 121
+    assert len(finite) == 124
     assert all("goal" in t["parameters"] and t["objective"] for t in finite)
     for scene in (
         {"template": "planetary", "goal": "Finish"},
@@ -381,3 +381,36 @@ def test_reviewed_folders_resolve_unique_cuts_with_valid_pins():
         "A060-3",
         "B060-1",
     ]
+
+
+def test_template_pool_limits_are_enforced_before_rendering():
+    from backend.schema import BODY_LIMITS
+
+    for template, limit in {**BODY_LIMITS, "planetary": 100}.items():
+        scene = {"template": template, "count": limit}
+        assert api.post("simulations/validate", json=scene).status_code == 200
+        assert (
+            api.post(
+                "simulations/validate", json=scene | {"count": limit + 1}
+            ).status_code
+            == 422
+        )
+    response = api.post(
+        "simulations/generate",
+        json={
+            "templates": [
+                "fork_tree",
+                "gravity_reactor",
+                "infinity_break",
+                "focal_relay",
+                "planetary",
+            ],
+            "count": 100,
+            "seed": 78,
+            "vary": True,
+        },
+    )
+    assert response.status_code == 200
+    assert len(response.json()) == 100
+    for row in response.json():
+        assert row["count"] <= BODY_LIMITS.get(row["template"], 100)

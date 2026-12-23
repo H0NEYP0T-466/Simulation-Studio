@@ -322,6 +322,7 @@ export class Demolition extends System {
       "orb_spiral",
       "solar_shield",
       "ice_skull",
+      "infinity_break",
       "bolt_break",
       "star_break",
       "tile_rivals",
@@ -406,6 +407,25 @@ export class Demolition extends System {
               y: 200 * y - 78,
               hp: 1,
               tone: d > 0.84 ? 1 : d > 0.72 ? 2 : seed ? 3 : 0,
+            });
+            continue;
+          }
+          if (k === "infinity_break") {
+            // The 17-column preset has two 3×5 eyes and 137 breakable tiles.
+            const col = abs(x) * 8.5,
+              row = abs(y) * 8.5;
+            if (
+              row > 5.2 ||
+              (row > 4.2 && (col < 1.9 || col > 6.2)) ||
+              (row > 3.2 && (col < 0.8 || col > 7.2)) ||
+              (row < 2.5 && abs(col - 4) < 1.5)
+            )
+              continue;
+            this.blocks.push({
+              x: 263 * x,
+              y: 200 * y,
+              hp: 1,
+              tone: 179 + x * 64 + y * 42,
             });
             continue;
           }
@@ -570,6 +590,7 @@ export class Demolition extends System {
             const child = this.balls[this.active++];
             child.hidden = false;
             if (this.kind === "tile_rivals") child.tint = b.tint;
+            if (this.kind === "infinity_break") child.tint = tile.tone;
             if (this.kind === "melon_break") child.tint = tile.tone;
             if (this.falling && this.finite) child.ready = b.ready;
             child.x = tile.x;

@@ -356,3 +356,39 @@ test("the alternate crown cut keeps its shape through the editor and JSON", asyn
   await shape.selectOption("Cherry");
   await expect(shape).toHaveValue("Cherry");
 });
+
+test("the rotating transit preset keeps its independent target and pool limit", async ({
+  page,
+}) => {
+  const base = process.env.STUDIO_URL || "http://127.0.0.1:8118";
+  await page.goto(base + "/#/templates");
+  await page.getByLabel("Search templates").fill("B062-3");
+  await page.getByText("Customize", { exact: true }).click();
+  const goal = page.getByRole("spinbutton", {
+    name: "F2 transits to release",
+    exact: true,
+  });
+  const count = page.getByRole("spinbutton", {
+    name: "Active bodies",
+    exact: true,
+  });
+  await expect(goal).toHaveValue("97");
+  await expect(count).toHaveValue("96");
+  await expect(count).toHaveAttribute("max", "400");
+  const release = page.getByRole("combobox", { name: "Release", exact: true });
+  await release.selectOption("Cascade");
+  await expect(goal).toHaveCount(0);
+  await release.selectOption("Transit");
+  await expect(goal).toHaveValue("97");
+  const file = page.waitForEvent("download");
+  await page.getByTitle("Export JSON").click();
+  expect(
+    JSON.parse(readFileSync(await (await file).path(), "utf8")),
+  ).toMatchObject({
+    template: "focal_relay",
+    count: 96,
+    transit_goal: 97,
+    spin: 0.8,
+    focus_mode: "Transit",
+  });
+});
