@@ -1,6 +1,8 @@
 """Viewer prompts for finite scenes. Keep answers out of these strings."""
 
 objectives = {
+    "prism_rain": "Hit the ceiling to make twins",
+    "hourglass_split": "Each curved wall hit splits a marble",
     "focal_relay": "Each F2 hit adds one marble",
     "gravity_reactor": "Each capture returns twins",
     "infinity_break": "Clear both loops",

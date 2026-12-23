@@ -17,7 +17,7 @@ import {
 } from "./system";
 
 // After the release, travel ballistically until leaving the shot or hitting the floor.
-abstract class Cascade extends System {
+export abstract class Cascade extends System {
   active = 1;
   released?: number;
   abstract get shower(): boolean;

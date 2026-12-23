@@ -208,7 +208,7 @@ def test_machine_goals():
 def test_finite_defaults_and_legacy_validation():
     recipes = api.get("templates").json()
     finite = [t for t in recipes if t["defaults"]["goal"] == "Finish"]
-    assert len(finite) == 124
+    assert len(finite) == 126
     assert all("goal" in t["parameters"] and t["objective"] for t in finite)
     for scene in (
         {"template": "planetary", "goal": "Finish"},
@@ -414,3 +414,17 @@ def test_template_pool_limits_are_enforced_before_rendering():
     assert len(response.json()) == 100
     for row in response.json():
         assert row["count"] <= BODY_LIMITS.get(row["template"], 100)
+
+
+def test_production_resolves_shared_templates_as_separate_presets():
+    import cli
+
+    assert cli.folder_references("A063,B063,A064,B064", cli.reviewed()) == [
+        "A063-1",
+        "A063-3",
+        "B063-1",
+        "B063-3",
+        "A064-1",
+        "A064-3",
+        "B064-1",
+    ]

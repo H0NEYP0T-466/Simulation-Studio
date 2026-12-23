@@ -18,6 +18,7 @@ import {
 } from "./system";
 
 export const carousels = new Set([
+  "square_orbit",
   "rotor_duel",
   "spoke_maze",
   "cam_follower",
@@ -106,6 +107,38 @@ export function carousel(m: Machine, bar: Segment) {
     for (let j = 0; j < n; j++) {
       const t = -a + (T * j) / n;
       bar(0, 176, 63 * cos(t), 176 + 63 * sin(t), 6, 1, -176 * s, 0, -s);
+    }
+  } else if (k === "square_orbit") {
+    const orbit = min(stroke, 155);
+    for (let i = 0; i < 4; i++) {
+      const t = a + (i * PI) / 2,
+        x = orbit * cos(t),
+        y = orbit * sin(t);
+      // Both endpoints of each rod share the orbital angular velocity.
+      bar(x, y, -y, x, 5, 2, 0, 0, s);
+      const direction = i % 2 === 0 ? 1 : -1,
+        omega = direction * 1.6 * s;
+      const reach = min(94, orbit * 0.88);
+      for (let j = 0; j < n; j++) {
+        const angle = omega * m.t + (j * T) / n + (i * PI) / 2;
+        const midX = x + reach * 0.48 * cos(angle),
+          midY = y + reach * 0.48 * sin(angle);
+        const vx = y * (omega - s),
+          vy = x * (s - omega);
+        bar(x, y, midX, midY, 5, i % 2, vx, vy, omega);
+        bar(
+          midX,
+          midY,
+          midX + reach * 0.52 * cos(angle + 0.59 * direction),
+          midY + reach * 0.52 * sin(angle + 0.59 * direction),
+          5,
+          i % 2,
+          vx,
+          vy,
+          omega,
+        );
+      }
+      bar(x, y, x, y, 20, 2, -s * y, s * x);
     }
   } else if (k === "twin_satellites") {
     for (const side of [0, PI]) {
@@ -292,6 +325,17 @@ export function drawCarousel(m: Machine, g: Pen, p: string[]) {
     ring(g, 0, 0, 32, p[0], 4);
     disk(g, -168, -110, 16, p[1]);
     ring(g, 0, 176, 14, p[1], 4);
+  }
+  if (k === "square_orbit") {
+    for (let i = 0; i < 4; i++) {
+      const t = a + (i * PI) / 2,
+        orbit = min(c.stroke, 155),
+        x = orbit * cos(t),
+        y = orbit * sin(t);
+      disk(g, x, y, 20, "#05070c");
+      ring(g, x, y, 20, "#ffffff", 2);
+      ring(g, x, y, 28, p[i % 2], 2);
+    }
   }
   if (k === "twin_satellites") {
     for (const sign of [-1, 1])

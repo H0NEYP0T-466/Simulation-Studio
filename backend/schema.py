@@ -53,6 +53,8 @@ class Strict(BaseModel):
 
 # Only systems without pairwise contacts can opt into larger pools.
 BODY_LIMITS = {
+    "prism_rain": 900,
+    "hourglass_split": 128,
     "fork_tree": 128,
     "focal_relay": 400,
     "gravity_reactor": 800,
@@ -79,6 +81,11 @@ def pool_rules():
 
 class Scene(Strict):
     model_config = ConfigDict(json_schema_extra=pool_rules())
+    prism_exit: Literal["Shower", "Roof"] = Field("Roof", description="Prism release")
+    strike_goal: int = Field(124, ge=1, le=1200, description="Roof strike target")
+    after_burst: Literal["Settle", "Scatter"] = Field(
+        "Settle", description="After burst"
+    )
     spin: float = Field(0.0, ge=-2, le=2, description="Frame spin (rad/s)")
     transit_goal: int = Field(97, ge=1, le=400, description="F2 transits to release")
     focus_mode: Literal["Cascade", "Transit"] = Field("Cascade", description="Release")

@@ -1,3 +1,4 @@
+import { PrismRain, Hourglass } from "./conics";
 import { FocalRelay, GravityReactor } from "./orbits";
 import { DrainDrum } from "./drain";
 import { Harvest, PressureColumn } from "./harvest";
@@ -88,6 +89,10 @@ export function createSystem(w: World): Simulation | undefined {
       return new FocalRelay(w);
     case "gravity_reactor":
       return new GravityReactor(w);
+    case "prism_rain":
+      return new PrismRain(w);
+    case "hourglass_split":
+      return new Hourglass(w);
     case "drain_drum":
       return new DrainDrum(w);
     case "orbit_harvest":
@@ -98,6 +103,7 @@ export function createSystem(w: World): Simulation | undefined {
       return new ShearTower(w);
     case "cup_vote":
       return new CupVote(w);
+    case "square_orbit":
     case "sector_trap":
     case "spoke_maze":
     case "cam_follower":

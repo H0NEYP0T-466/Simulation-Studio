@@ -104,3 +104,7 @@ Orbit Harvest must collect the entire load. Pressure Column vents at capacity. S
 ### Folders 061–062
 
 Fork Lightning reaches 128 tips at depth seven. Gravity Reactor releases after captures grow the load to capacity. Focal Relay ends either with a shower at capacity or a radial release at the required transit count. Transits keep accumulating after the pool fills. Infinity Break requires all tiles to be cleared and uses the shared late steering assist.
+
+### Folders 063–064
+
+Orbital Square requires sustained packing before rupture. Connecting rods reflect without creating children. Prism Rain allows a capacity-triggered shower or a separate roof strike target. The hourglass opens after its final side-wall split. The new Whirlpool Mill scatter setting sends marbles offscreen. Existing projects default to Settle.

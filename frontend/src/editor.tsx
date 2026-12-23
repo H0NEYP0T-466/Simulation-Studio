@@ -560,7 +560,9 @@ export function Editor() {
       SlidersHorizontal,
       [
         ...(t.parameters as Key[]).filter(
-          (k) => k !== "transit_goal" || c.focus_mode === "Transit",
+          (k) =>
+            (k !== "transit_goal" || c.focus_mode === "Transit") &&
+            (k !== "strike_goal" || c.prism_exit === "Roof"),
         ),
         ...(bodyLayer ? ["radius" as const] : []),
       ],

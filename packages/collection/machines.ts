@@ -453,6 +453,7 @@ export class Machine extends System {
           !(this.kind === "spoke_maze" && index !== 0) &&
           this.kind !== "air_curtain" &&
           !(this.kind === "twin_satellites" && index === 2) &&
+          !(this.kind === "square_orbit" && index === 2) &&
           !(this.kind === "snail_sluice" && index === 1) &&
           !this.gates &&
           this.kind !== "laser_drum" &&

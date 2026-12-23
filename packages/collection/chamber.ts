@@ -38,6 +38,7 @@ export class Chamber {
       c.count,
       [
         "planetary",
+        "square_orbit",
         "spiral_mill",
         "eccentric",
         "bumper_capsule",
@@ -622,7 +623,7 @@ export class Chamber {
         "bowl_press",
         "twin_gears",
         "scoop",
-        "spiral_mill",
+        ...(m.c.after_burst === "Settle" ? ["spiral_mill"] : []),
         "eccentric",
         "pendulum_bank",
         "crank_slice",
