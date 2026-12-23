@@ -108,3 +108,5 @@ Fork Lightning reaches 128 tips at depth seven. Gravity Reactor releases after c
 ### Folders 063–064
 
 Orbital Square requires sustained packing before rupture. Connecting rods reflect without creating children. Prism Rain allows a capacity-triggered shower or a separate roof strike target. The hourglass opens after its final side-wall split. The new Whirlpool Mill scatter setting sends marbles offscreen. Existing projects default to Settle.
+
+Caustic Bloom splits on cardioid contact until capacity and launches the load upward. Twin Cusp adds pairs at the two side tips and releases a shower. Even targets above six start with six, odd targets above six start with five. Trio resolves the highest tile total at the buzzer and declares a draw if multiple players share it.

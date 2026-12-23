@@ -151,3 +151,8 @@ The full simulation suite passed 677 checks after regenerating the contract. The
 ## Visual review through A064 and B064
 
 The ledger now covers 261 MP4s in 128 folders and 166 recipes across 139 templates. Studio has 230 templates. Initial tests caught a late roof release, a late shower and a stalled drain. After adjusting the flight speed and wall guidance the seven recipes reached their goals at seeds 40–51. All seven ten-second 270×480 H.264 clips at 24 fps passed QA. Inspected one sample per second from each export. Correlation with regenerated audio was 0.99675–0.99992. All 166 saved preflight signatures matched on score, burst time, result and warnings. The production build, 696 Vitest tests, 18 Python tests, 12 Playwright tests, Ruff, mypy and ESLint passed.
+
+## Visual review through A066 and B066
+
+The ledger covers 271 MP4s in 132 folders with 172 recipes across 142 of the 233 templates. The first seed sweep caught a jammed rotor and stragglers after the fountain. After correcting the vanes, retraction and falling arc, all six recipes finished at seeds 40–51. All six ten-second 270×480 exports at 24 fps passed QA. Inspected one frame per second from each and checked local playback. Audio correlations ranged from 0.99963 to 0.99997. All 172 saved preflight signatures matched.
+The production build, 718 Vitest checks, 19 Python tests, 13 Playwright workflows, Ruff, mypy and ESLint passed. The browser suite includes switching brush modes and downloading the edited configuration.

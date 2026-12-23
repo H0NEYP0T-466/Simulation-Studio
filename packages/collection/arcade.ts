@@ -47,7 +47,10 @@ export class BassDrop extends System {
         min(scale.length - 1, index + floor(this.w.rng() * 5) - 2),
       );
       return {
-        x: (i % 2 ? 1 : -1) * (103 + this.c.spread * 136 * this.w.rng()),
+        x:
+          this.c.step_path === "Staircase"
+            ? (1.5 - Math.abs((i % 6) - 3)) * (85 + 60 * this.c.spread)
+            : (i % 2 ? 1 : -1) * (103 + this.c.spread * 136 * this.w.rng()),
         note: i === this.c.rounds - 1 ? 0 : scale[index],
       };
     });
@@ -99,7 +102,13 @@ export class BassDrop extends System {
 }
 
 export class PaintFlood extends System {
-  totals = [0, 0];
+  get trio() {
+    return this.c.paint_mode === "Trio";
+  }
+  totals = this.trio ? [0, 0, 0] : [0, 0];
+  tint(team: number) {
+    return this.trio ? team : team * 2;
+  }
   get deadline() {
     return this.c.duration * 0.83;
   }
@@ -110,26 +119,32 @@ export class PaintFlood extends System {
     super(w);
     this.w.grid = Array(this.n ** 2).fill(-1);
     for (const b of this.balls) {
-      const side = b.id % 2,
+      const side = b.id % this.totals.length,
         dir = side ? -1 : 1;
       // Give the brushes different slopes so they don't trace the same diagonal.
       const a = 0.79 + dir * (0.11 + 0.26 * w.rng());
       b.x = b.y = -dir * (300 - (1.5 * 600) / this.n);
       b.vx = dir * 296 * this.c.speed * cos(a);
       b.vy = dir * 296 * this.c.speed * sin(a);
-      b.mark = side ? "B" : "A";
-      b.tint = side * 2;
+      if (side === 2) {
+        b.y = -b.y;
+        b.vy = -b.vy;
+      }
+      b.mark = "ABC"[side];
+      b.tint = this.tint(side);
       b.lane = -1;
     }
   }
   stamp(x: number, y: number, side: number) {
-    for (const [i, j] of [
-      [x, y],
-      [x - 1, y],
-      [x + 1, y],
-      [x, y - 1],
-      [x, y + 1],
-    ]) {
+    for (const [i, j] of this.trio
+      ? [[x, y]]
+      : [
+          [x, y],
+          [x - 1, y],
+          [x + 1, y],
+          [x, y - 1],
+          [x, y + 1],
+        ]) {
       if (i < 0 || j < 0 || i >= this.n || j >= this.n) continue;
       const idx = j * this.n + i,
         old = this.w.grid[idx];
@@ -149,25 +164,26 @@ export class PaintFlood extends System {
         y = floor(((b.y + 300) * this.n) / 600);
       if (b.lane === y * this.n + x) continue;
       b.lane = y * this.n + x;
-      this.stamp(x, y, b.id % 2);
+      this.stamp(x, y, b.id % this.totals.length);
     }
-    const [a, b] = this.totals;
-    this.label = this.n ** 2 - a - b + " UNPAINTED";
-    if (this.finite && this.t >= this.deadline) {
-      if (a !== b) this.w.winner = a > b ? 0 : 1;
-      this.w.finish(
-        (a === b ? "DRAW" : a > b ? "A WINS" : "B WINS") +
-          "   " +
-          a +
-          " • " +
-          b,
-      );
-    }
+    this.label =
+      this.n ** 2 - this.totals.reduce((a, b) => a + b, 0) + " UNPAINTED";
+    if (this.finite && this.t >= this.deadline) this.resolve();
+  }
+  resolve() {
+    const high = max(...this.totals);
+    const leader = this.totals.indexOf(high);
+    if (this.totals.lastIndexOf(high) === leader) this.w.winner = leader;
+    this.w.finish(
+      (this.w.winner === undefined ? "DRAW" : "ABC"[leader] + " WINS") +
+        "   " +
+        this.totals.join(" • "),
+    );
   }
   paint(g: Pen, p: string[]) {
     const size = 600 / this.n;
     for (const [i, team] of this.w.grid.entries()) {
-      g.fillStyle = team < 0 ? "#20283b" : p[team * 2] + "bd";
+      g.fillStyle = team < 0 ? "#20283b" : p[this.tint(team)] + "bd";
       g.fillRect(
         (i % this.n) * size - 299,
         floor(i / this.n) * size - 299,
@@ -180,14 +196,19 @@ export class PaintFlood extends System {
       ring(g, b.x, b.y, this.c.radius + 4, "white", 2);
     }
     if (this.finite && !this.w.result)
-      text(g, 0, -326, (this.deadline - this.t).toFixed(1) + " SEC");
+      text(
+        g,
+        0,
+        this.trio ? -362 : -326,
+        (this.deadline - this.t).toFixed(1) + " SEC",
+      );
     for (const [side, count] of this.totals.entries()) {
       text(
         g,
-        side ? 180 : -180,
+        this.trio ? 209 * (side - 1) : side ? 180 : -180,
         -326,
-        (side ? "B  " : "A  ") + count,
-        p[side * 2],
+        "ABC"[side] + "  " + count,
+        p[this.tint(side)],
         25,
       );
     }

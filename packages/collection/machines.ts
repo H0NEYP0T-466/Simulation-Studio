@@ -77,7 +77,7 @@ export class Machine extends System {
       }
       return hit;
     }
-    if (rippled(this.kind)) {
+    if (rippled(this.kind, this.c.crank_style)) {
       const t = atan2(b.y, b.x),
         r = contour(t),
         slope = (56 * sin(8 * t)) / r;
@@ -453,6 +453,7 @@ export class Machine extends System {
           !(this.kind === "spoke_maze" && index !== 0) &&
           this.kind !== "air_curtain" &&
           !(this.kind === "twin_satellites" && index === 2) &&
+          !(this.kind === "split_vanes" && index === 2) &&
           !(this.kind === "square_orbit" && index === 2) &&
           !(this.kind === "snail_sluice" && index === 1) &&
           !this.gates &&

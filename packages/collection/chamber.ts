@@ -39,11 +39,13 @@ export class Chamber {
       [
         "planetary",
         "square_orbit",
+        "split_vanes",
         "spiral_mill",
         "eccentric",
         "bumper_capsule",
         "flip_capsule",
-      ].includes(kind)
+      ].includes(kind) ||
+        (kind === "orbit_cross" && c.crank_style === "Swept")
         ? 1
         : kind === "blade_bloom"
           ? 4
@@ -353,6 +355,10 @@ export class Chamber {
         continue;
       }
       if (m.kind === "flip_capsule") continue;
+      if (m.kind === "split_vanes" && !this.released) {
+        b.vx -= dt * 5 * b.x;
+        b.vy -= dt * 5 * b.y;
+      }
       if (speed < 225) {
         const a = Math.atan2(-b.y, -b.x) + (i % 2 ? 0.38 : -0.38);
         b.vx = 350 * cos(a);
@@ -438,7 +444,8 @@ export class Chamber {
           ? min(w - Math.abs(x), h - Math.abs(y))
           : m.wall - hypot(x, y);
         if (capsule) gap = capsuleGap(x, y);
-        if (rippled(m.kind)) gap = contour(Math.atan2(y, x)) - hypot(x, y);
+        if (rippled(m.kind, m.c.crank_style))
+          gap = contour(Math.atan2(y, x)) - hypot(x, y);
         if (m.rounded)
           gap = min(
             gap,
@@ -503,7 +510,7 @@ export class Chamber {
     if (
       m.active === m.c.count &&
       !this.released &&
-      (m.kind === "spiral_mill" || m.kind === "eccentric")
+      ["spiral_mill", "eccentric", "split_vanes"].includes(m.kind)
     ) {
       this.released = true;
       for (const b of m.balls) {
@@ -729,7 +736,7 @@ export class Chamber {
         }
         return;
       }
-      if (rippled(m.kind)) {
+      if (rippled(m.kind, m.c.crank_style)) {
         g.beginPath();
         for (let i = 0; i <= 144; i++) {
           const t = (T * i) / 144,

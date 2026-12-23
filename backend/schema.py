@@ -53,6 +53,8 @@ class Strict(BaseModel):
 
 # Only systems without pairwise contacts can opt into larger pools.
 BODY_LIMITS = {
+    "caustic_bloom": 360,
+    "cusp_triplets": 500,
     "prism_rain": 900,
     "hourglass_split": 128,
     "fork_tree": 128,
@@ -76,11 +78,30 @@ def pool_rules():
             "else": {"properties": {"count": {"maximum": 100}}},
         }
     )
+    rules.append(
+        {
+            "if": {
+                "required": ["paint_mode"],
+                "properties": {
+                    "template": {"const": "paint_flood"},
+                    "paint_mode": {"const": "Trio"},
+                },
+            },
+            "then": {"properties": {"count": {"minimum": 3}}},
+        }
+    )
     return {"allOf": rules}
 
 
 class Scene(Strict):
     model_config = ConfigDict(json_schema_extra=pool_rules())
+    step_path: Literal["Alternating", "Staircase"] = Field(
+        "Alternating", description="Note path"
+    )
+    paint_mode: Literal["Duel", "Trio"] = Field("Duel", description="Paint teams")
+    crank_style: Literal["Straight", "Swept"] = Field(
+        "Straight", description="Crank style"
+    )
     prism_exit: Literal["Shower", "Roof"] = Field("Roof", description="Prism release")
     strike_goal: int = Field(124, ge=1, le=1200, description="Roof strike target")
     after_burst: Literal["Settle", "Scatter"] = Field(
@@ -163,6 +184,8 @@ class Scene(Strict):
     def budget(self):
         if self.template not in templates:
             raise ValueError("Unknown template")
+        if self.template == "paint_flood" and self.paint_mode == "Trio" and self.count < 3:
+            raise ValueError("Trio needs at least three brushes")
         limit = BODY_LIMITS.get(self.template, 100)
         if self.count > limit:
             raise ValueError(f"This template supports at most {limit} bodies")

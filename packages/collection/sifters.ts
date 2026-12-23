@@ -16,8 +16,12 @@ import {
 } from "./system";
 
 export const prism = ["#1edcff", "#ff5bc9", "#ffce57", "#4bf59b"];
-export function rippled(k: string) {
-  return k === "piston_cross" || k === "orbit_cross" || k === "flex_bar";
+export function rippled(k: string, style = "Straight") {
+  return (
+    k === "piston_cross" ||
+    (k === "orbit_cross" && style === "Straight") ||
+    k === "flex_bar"
+  );
 }
 export function contour(t: number) {
   return 299 - 7 * cos(8 * t);
@@ -86,6 +90,20 @@ export function sifters(m: Machine, bar: Segment) {
     const length = min(156, 280 - r);
     for (let j = 0; j < n; j++) {
       const t = -1.65 * a + (T * j) / n;
+      if (c.crank_style === "Swept") {
+        let px = x,
+          py = y;
+        for (let i = 1; i <= 3; i++) {
+          const angle = t - 0.26 * i,
+            reach = (length * 0.73 * i) / 3;
+          const u = x + reach * cos(angle),
+            v = y + reach * sin(angle);
+          bar(px, py, u, v, 5, j, y * (spin - s), x * (s - spin), spin);
+          px = u;
+          py = v;
+        }
+        continue;
+      }
       bar(
         x,
         y,
@@ -223,6 +241,11 @@ export function drawSifters(m: Machine, g: Pen, p: string[]) {
     ring(g, 0, 0, 24, p[0], 5);
   } else if (k === "orbit_cross") {
     const { x, y } = m.bars[0];
+    if (m.c.crank_style === "Swept") {
+      ring(g, 0, 0, m.c.stroke * 0.87, "#ffffff25", 2);
+      disk(g, x, y, 24, "#1f1631");
+      ring(g, x, y, 30, p[1], 3);
+    }
     line(g, 0, 0, x, y, "#bd9c66", 10);
     disk(g, 0, 0, 22, "#1c253a");
     ring(g, 0, 0, 22, "#ffcf78", 4);

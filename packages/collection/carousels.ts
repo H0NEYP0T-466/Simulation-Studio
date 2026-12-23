@@ -18,6 +18,7 @@ import {
 } from "./system";
 
 export const carousels = new Set([
+  "split_vanes",
   "square_orbit",
   "rotor_duel",
   "spoke_maze",
@@ -107,6 +108,26 @@ export function carousel(m: Machine, bar: Segment) {
     for (let j = 0; j < n; j++) {
       const t = -a + (T * j) / n;
       bar(0, 176, 63 * cos(t), 176 + 63 * sin(t), 6, 1, -176 * s, 0, -s);
+    }
+  } else if (k === "split_vanes") {
+    if (m.chamber?.released) return true;
+    bar(0, 0, 0, 0, 39, 2);
+    for (let j = 0; j < 2 * n; j++) {
+      const short = j % 2,
+        length = (stroke + 50) * (short ? 0.74 : 1);
+      const start = a + (T * j) / (2 * n),
+        curve = c.bend * (short ? 0.71 : 1);
+      for (let part = 0; part < 3; part++) {
+        const f = part / 3,
+          u = (part + 1) / 3;
+        arc(
+          start + curve * f,
+          start + curve * u,
+          30 + (length - 30) * f,
+          30 + (length - 30) * u,
+          short,
+        );
+      }
     }
   } else if (k === "square_orbit") {
     const orbit = min(stroke, 155);
@@ -325,6 +346,11 @@ export function drawCarousel(m: Machine, g: Pen, p: string[]) {
     ring(g, 0, 0, 32, p[0], 4);
     disk(g, -168, -110, 16, p[1]);
     ring(g, 0, 176, 14, p[1], 4);
+  }
+  if (k === "split_vanes" && !m.chamber?.released) {
+    disk(g, 0, 0, 38, "#0c1728");
+    ring(g, 0, 0, 33, p[0], 3);
+    disk(g, 0, 0, 8, "white");
   }
   if (k === "square_orbit") {
     for (let i = 0; i < 4; i++) {

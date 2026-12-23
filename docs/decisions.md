@@ -60,3 +60,7 @@ Reuse the tile graph for the crown, the lane race for triangular tracks and the 
 Keep the default limit of 100 active bodies for pairwise collisions. Allow larger pools only for explicitly registered mechanics with bounded interaction cost. Pass each template's limit to the editor and sampler. Generate conditional JSON Schema from the same limits used for server validation. Check the actual count again on the server before running any scene.
 
 Keep up to 128 marbles moving in Prism Rain during growth. Place further twins in staggered rows measured from the housing toward the center. All bodies move after release. This avoids checking every pair for an 880-marble scene. The count is driven by ceiling contacts. For the roof variant an independent target permits extra strikes once the pool is full.
+
+### 065–066
+
+Preserve the two-player paint rules and existing saved projects. Trio claims one cell, tracks three totals and permits any tie at the highest score. The editor sets the initial team count when switching rules. Both validators reject a Trio with fewer than three brushes. The mill retracts its vanes at capacity so that all quadrants can fill before the existing free-space test permits rupture.

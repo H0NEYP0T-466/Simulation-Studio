@@ -392,3 +392,33 @@ test("the rotating transit preset keeps its independent target and pool limit", 
     focus_mode: "Transit",
   });
 });
+
+test("the paint race switches team count and preserves it in exports", async ({
+  page,
+}) => {
+  const base = process.env.STUDIO_URL || "http://127.0.0.1:8118";
+  await page.goto(base + "/#/templates");
+  await page.getByLabel("Search templates").fill("A066-1");
+  await page.getByText("Customize", { exact: true }).click();
+  const mode = page.getByRole("combobox", { name: "Paint teams", exact: true });
+  const count = page.getByRole("spinbutton", {
+    name: "Active bodies",
+    exact: true,
+  });
+  await expect(mode).toHaveValue("Trio");
+  await expect(count).toHaveValue("3");
+  await expect(count).toHaveAttribute("min", "3");
+  await mode.selectOption("Duel");
+  await expect(count).toHaveValue("2");
+  await mode.selectOption("Trio");
+  const file = page.waitForEvent("download");
+  await page.getByTitle("Export JSON").click();
+  expect(
+    JSON.parse(readFileSync(await (await file).path(), "utf8")),
+  ).toMatchObject({
+    template: "paint_flood",
+    paint_mode: "Trio",
+    count: 3,
+    tiles: 17,
+  });
+});

@@ -208,7 +208,7 @@ def test_machine_goals():
 def test_finite_defaults_and_legacy_validation():
     recipes = api.get("templates").json()
     finite = [t for t in recipes if t["defaults"]["goal"] == "Finish"]
-    assert len(finite) == 126
+    assert len(finite) == 128
     assert all("goal" in t["parameters"] and t["objective"] for t in finite)
     for scene in (
         {"template": "planetary", "goal": "Finish"},
@@ -428,3 +428,10 @@ def test_production_resolves_shared_templates_as_separate_presets():
         "A064-3",
         "B064-1",
     ]
+
+
+def test_trio_brush_count():
+    scene = next(t["defaults"] for t in registry() if t["id"] == "paint_flood")
+    with pytest.raises(ValueError, match="three brushes"):
+        Scene.model_validate(scene | {"paint_mode": "Trio"})
+    assert Scene.model_validate(scene | {"paint_mode": "Trio", "count": 3}).count == 3
