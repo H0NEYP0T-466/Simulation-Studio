@@ -53,6 +53,10 @@ class Strict(BaseModel):
 
 # Only systems without pairwise contacts can opt into larger pools.
 BODY_LIMITS = {
+    "silk_loop": 144,
+    "stadium_split": 500,
+    "focus_gates": 500,
+    "boost_race": 8,
     "caustic_bloom": 360,
     "cusp_triplets": 500,
     "prism_rain": 900,
@@ -95,6 +99,11 @@ def pool_rules():
 
 class Scene(Strict):
     model_config = ConfigDict(json_schema_extra=pool_rules())
+    shell_layout: Literal["Independent", "Triads"] = Field(
+        "Independent", description="Shell grouping"
+    )
+    pin_shape: Literal["Circle", "Heart"] = Field("Circle", description="Pin shape")
+    target_shape: Literal["Star", "Candy"] = Field("Star", description="Capture target")
     step_path: Literal["Alternating", "Staircase"] = Field(
         "Alternating", description="Note path"
     )
@@ -142,7 +151,7 @@ class Scene(Strict):
     arms: int = Field(4, ge=2, le=12, description="Arms / repeats")
     rounds: int = Field(4, ge=1, le=18, description="Cycles")
     stroke: int = Field(175, ge=50, le=212, description="Travel")
-    rings: int = Field(5, ge=2, le=12, description="Layers")
+    rings: int = Field(5, ge=2, le=15, description="Layers")
     bend: float = Field(0.8, ge=0, le=1.7, description="Curvature")
     cooldown: float = Field(0.4, ge=0.1, le=1.5, description="Recharge time")
     version: Literal["1.0"] = "1.0"
@@ -184,7 +193,11 @@ class Scene(Strict):
     def budget(self):
         if self.template not in templates:
             raise ValueError("Unknown template")
-        if self.template == "paint_flood" and self.paint_mode == "Trio" and self.count < 3:
+        if (
+            self.template == "paint_flood"
+            and self.paint_mode == "Trio"
+            and self.count < 3
+        ):
             raise ValueError("Trio needs at least three brushes")
         limit = BODY_LIMITS.get(self.template, 100)
         if self.count > limit:

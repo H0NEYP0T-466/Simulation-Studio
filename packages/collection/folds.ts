@@ -34,7 +34,15 @@ export class SilkLoop extends System {
     const phase = T * w.rng();
     for (let i = 0; i < n; i++) {
       const a = phase + (T * ((i * this.stride) % n)) / n;
-      this.pins.push({ x: 292 * cos(a), y: 292 * sin(a) });
+      if (this.c.pin_shape === "Heart") {
+        const t = a - phase;
+        this.pins.push({
+          x: 18 * 16 * sin(t) ** 3,
+          y:
+            -39 -
+            18 * (13 * cos(t) - 5 * cos(2 * t) - 2 * cos(3 * t) - cos(4 * t)),
+        });
+      } else this.pins.push({ x: 292 * cos(a), y: 292 * sin(a) });
     }
     this.balls.forEach((b, i) => (b.hidden = i !== 0));
     this.step();
@@ -54,7 +62,7 @@ export class SilkLoop extends System {
     if (i === n) this.w.finish("LOOP CLOSED");
   }
   paint(g: Pen, p: string[]) {
-    ring(g, 0, 0, 304, p[0], 2);
+    if (this.c.pin_shape === "Circle") ring(g, 0, 0, 304, p[0], 2);
     for (const [i, a] of this.pins.entries()) {
       const b =
         i < this.visited
@@ -124,6 +132,22 @@ export class SunReel extends System {
     for (const b of this.balls) {
       if (!b.hidden) continue;
       const s = min(23, 760 / this.c.count);
+      if (this.c.target_shape === "Candy") {
+        const color = p[b.id % p.length];
+        disk(g, b.x, b.y, s, color);
+        ring(g, b.x, b.y, s * 0.82, "#00000050", s * 0.24);
+        ring(
+          g,
+          b.x,
+          b.y,
+          s * 0.52,
+          "white",
+          s * 0.16,
+          this.a + b.id,
+          this.a + b.id + 4.3,
+        );
+        continue;
+      }
       g.beginPath();
       for (let i = 0; i < 10; i++) {
         const a = (T * i) / 10 + this.a,

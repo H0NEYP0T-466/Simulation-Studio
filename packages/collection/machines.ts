@@ -34,6 +34,7 @@ import {
   min,
   atan2,
   floor,
+  hue,
   disk,
   ring,
   line,
@@ -453,6 +454,7 @@ export class Machine extends System {
           !(this.kind === "spoke_maze" && index !== 0) &&
           this.kind !== "air_curtain" &&
           !(this.kind === "twin_satellites" && index === 2) &&
+          !(this.kind === "tripod" && index === 2) &&
           !(this.kind === "split_vanes" && index === 2) &&
           !(this.kind === "square_orbit" && index === 2) &&
           !(this.kind === "snail_sluice" && index === 1) &&
@@ -482,17 +484,29 @@ export class Machine extends System {
       } else this.cue(b);
     }
   }
+  get grouped() {
+    return this.kind === "nested_escape" && this.c.shell_layout === "Triads";
+  }
+  shellIndex(i: number) {
+    return this.grouped ? floor(i / 3) : i;
+  }
   gate(i: number) {
     const k = this.kind,
       a = this.a,
       amount = k === "sieve" ? this.c.arms : 1;
     return {
       angle:
-        k === "shutter" ? floor(a) * PI * 0.58 : a * (i % 2 ? -1 : 1) + i * 1.7,
+        k === "shutter"
+          ? floor(a) * PI * 0.58
+          : a * (this.shellIndex(i) % 2 ? -1 : 1) +
+            this.shellIndex(i) * 1.7 +
+            (this.grouped ? (i % 3) * 0.065 : 0),
       radius: this.nested ? 75 + (215 * i) / max(1, this.c.rings - 1) : 292,
       gap:
-        min(this.w.hole, (PI / amount) * 0.78) *
-        (k === "shutter" ? 0.5 + 0.5 * cos(T * a) : 1),
+        min(
+          this.grouped ? (this.c.gap * PI) / 360 : this.w.hole,
+          (PI / amount) * 0.78,
+        ) * (k === "shutter" ? 0.5 + 0.5 * cos(T * a) : 1),
       amount,
     };
   }
@@ -500,6 +514,10 @@ export class Machine extends System {
     const multi = this.nested,
       i = multi ? this.openings : 0;
     if (this.finite && multi && i >= this.c.rings) {
+      if (this.grouped) {
+        if (hypot(b.x, b.y) > 485) b.hidden = true;
+        return;
+      }
       this.contain(b);
       return;
     }
@@ -524,14 +542,17 @@ export class Machine extends System {
     if (this.finite && multi && (this.c.count === 1 || this.rally)) {
       // A guided solo run targets a moving gap. The actual angle and
       // radial passage still decide whether the next ring breaks.
-      const due = (this.c.duration * (i + 1) * 0.7) / this.c.rings;
+      const due =
+        (this.c.duration * (i + 1) * (this.grouped ? 0.85 : 0.7)) /
+        this.c.rings;
       const distance = (o: Marble) =>
         hypot(radius * cos(angle) - o.x, radius * sin(angle) - o.y);
       if (
         this.t > due - 0.16 &&
         (!this.rally || !this.balls.some((o) => distance(o) < distance(b)))
       ) {
-        const ahead = angle + (i % 2 ? -1 : 1) * this.c.speed * 0.045;
+        const ahead =
+          angle + (this.shellIndex(i) % 2 ? -1 : 1) * this.c.speed * 0.045;
         const reach = radius + 25;
         b.vx +=
           (min(940, max(-940, (reach * cos(ahead) - b.x) * 14)) - b.vx) * 0.17;
@@ -565,7 +586,15 @@ export class Machine extends System {
           }
           if (this.rally) this.points.fill(0);
           if (this.finite) {
-            this.w.finish(this.openings + " RINGS BROKEN", true, b);
+            if (this.grouped) {
+              b.vx = 650 * cos(angle);
+              b.vy = 650 * sin(angle);
+            }
+            this.w.finish(
+              this.grouped ? "ESCAPED!" : this.openings + " RINGS BROKEN",
+              true,
+              b,
+            );
             return;
           }
           this.openings = 0;
@@ -803,7 +832,10 @@ export class Machine extends System {
           ? this.points.map((v, i) => "#" + (i + 1) + " " + v).join("   ")
           : "LEADER  " + max(...this.points) + " PTS";
     } else if (k === "nested_escape") {
-      this.label = this.openings + " / " + this.c.rings + " BROKEN";
+      this.label =
+        this.c.shell_layout === "Triads"
+          ? this.c.rings - this.openings + " RINGS LEFT"
+          : this.openings + " / " + this.c.rings + " BROKEN";
     } else {
       const name =
         k === "chime" ? "BELLS" : k === "repulsor" ? "SHIELDS" : "HOURS";
@@ -823,6 +855,16 @@ export class Machine extends System {
   paint(g: Pen, p: string[]) {
     const k = this.kind;
     if (["ring_points", "nested_escape", "sieve", "shutter"].includes(k)) {
+      if (this.grouped && this.w.result?.success) {
+        const age = this.t - this.w.result.at;
+        for (let i = 0; i < this.c.rings; i++) {
+          const r = 125 + 9 * i + 23 * sin(3 * age + i * 0.23);
+          const a = (T * i) / this.c.rings + age * 0.85;
+          ring(g, 0, 0, r, hue(48 + (290 * i) / this.c.rings), 3, a, a + 0.38);
+          disk(g, r * cos(a), r * sin(a), 4, "white");
+        }
+        return;
+      }
       if (this.w.result && !this.nested) {
         ring(g, 0, 0, 292, p[0], 4);
         return;
@@ -839,7 +881,9 @@ export class Machine extends System {
               ? this.bonus(i)
                 ? "#ffd348"
                 : "#92ccff"
-              : p[(i + j) % p.length],
+              : this.grouped
+                ? hue(48 + (290 * i) / this.c.rings)
+                : p[(i + j) % p.length],
             this.bonus(i) ? 10 : 5,
             angle + (T * j) / amount + gap,
             angle + (T * (j + 1)) / amount - gap,

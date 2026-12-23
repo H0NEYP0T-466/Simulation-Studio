@@ -1,6 +1,9 @@
 """Viewer prompts for finite scenes. Keep answers out of these strings."""
 
 objectives = {
+    "boost_race": "Who will reach the stripe first?",
+    "focus_gates": "Cross a portal to split",
+    "stadium_split": "Wall hit +1",
     "caustic_bloom": "Wall strikes make twins",
     "cusp_triplets": "Hit either tip to make three",
     "prism_rain": "Hit the ceiling to make twins",
@@ -14,7 +17,7 @@ objectives = {
     "shear_tower": "Only supported blocks survive",
     "cup_vote": "Which cup catches the most?",
     "silk_loop": "Can one thread touch every pin?",
-    "sun_reel": "Bring every orbiting star home",
+    "sun_reel": "Watch the white ring",
     "merge_grid": "Double each pair • What remains?",
     "screw_return": "Fill both chutes to break the cabinet",
     "spiral_resonator": "Arm crossings split the stars",

@@ -40,6 +40,7 @@ export class Chamber {
         "planetary",
         "square_orbit",
         "split_vanes",
+        "tripod",
         "spiral_mill",
         "eccentric",
         "bumper_capsule",
@@ -47,9 +48,11 @@ export class Chamber {
       ].includes(kind) ||
         (kind === "orbit_cross" && c.crank_style === "Swept")
         ? 1
-        : kind === "blade_bloom"
-          ? 4
-          : 5,
+        : kind === "tier_rotor"
+          ? 2
+          : kind === "blade_bloom"
+            ? 4
+            : 5,
     );
     this.radius = c.radius;
     for (const b of balls) {
@@ -178,60 +181,62 @@ export class Chamber {
     const lead =
       (0.72 * c.duration * Math.log2(m.active / initial)) / generations - t;
     const flight =
-      m.kind === "flip_capsule"
-        ? 0.87
-        : m.kind === "air_curtain"
-          ? 1.59
-          : carousels.has(m.kind)
-            ? isCapsule(m.kind)
-              ? 0.37
-              : 0.52
-            : [
-                  "propeller",
-                  "vice",
-                  "pendulum_hammer",
-                  "prism_striker",
-                  "flywheel",
-                  "tip_wheel",
-                  "pocket_wheel",
-                  "turbine",
-                  "cup_press",
-                  "pulse_ring",
-                  "springboard",
-                  "escapement",
-                  "elbow_wheel",
-                  "split_bed",
-                  "rocker_jaw",
-                  "cam_drop",
-                  "oval_cam",
-                  "sickle",
-                  "four_bar",
-                  "curl_iris",
-                  "tri_rotor",
-                  "anvil_rocker",
-                  "orbit_cross",
-                  "piston_cross",
-                  "sector_trap",
-                  "flex_bar",
-                  "chroma_shift",
-                  "wobble_piston",
-                  "pole_motor",
-                  "portal_iris",
-                  "hub_sweep",
-                  "gear_cluster",
-                  "slot_star",
-                  "twin_cams",
-                  "clover_cam",
-                  "square_spiral",
-                ].includes(m.kind)
-              ? m.kind === "chroma_shift"
-                ? 1.38
-                : m.kind === "portal_iris" || m.kind === "flex_bar"
-                  ? 1.05
-                  : 0.68
-              : m.kind === "planetary"
-                ? 0.34
-                : 0.24;
+      m.kind === "tier_rotor"
+        ? 0.18
+        : m.kind === "flip_capsule"
+          ? 0.87
+          : m.kind === "air_curtain"
+            ? 1.59
+            : carousels.has(m.kind)
+              ? isCapsule(m.kind)
+                ? 0.37
+                : 0.52
+              : [
+                    "propeller",
+                    "vice",
+                    "pendulum_hammer",
+                    "prism_striker",
+                    "flywheel",
+                    "tip_wheel",
+                    "pocket_wheel",
+                    "turbine",
+                    "cup_press",
+                    "pulse_ring",
+                    "springboard",
+                    "escapement",
+                    "elbow_wheel",
+                    "split_bed",
+                    "rocker_jaw",
+                    "cam_drop",
+                    "oval_cam",
+                    "sickle",
+                    "four_bar",
+                    "curl_iris",
+                    "tri_rotor",
+                    "anvil_rocker",
+                    "orbit_cross",
+                    "piston_cross",
+                    "sector_trap",
+                    "flex_bar",
+                    "chroma_shift",
+                    "wobble_piston",
+                    "pole_motor",
+                    "portal_iris",
+                    "hub_sweep",
+                    "gear_cluster",
+                    "slot_star",
+                    "twin_cams",
+                    "clover_cam",
+                    "square_spiral",
+                  ].includes(m.kind)
+                ? m.kind === "chroma_shift"
+                  ? 1.38
+                  : m.kind === "portal_iris" || m.kind === "flex_bar"
+                    ? 1.05
+                    : 0.68
+                : m.kind === "planetary"
+                  ? 0.34
+                  : 0.24;
     const delay = max(
       0.07,
       (0.64 * c.duration) / generations - flight + 0.32 * lead,
@@ -355,7 +360,10 @@ export class Chamber {
         continue;
       }
       if (m.kind === "flip_capsule") continue;
-      if (m.kind === "split_vanes" && !this.released) {
+      if (
+        ["split_vanes", "tier_rotor", "tripod"].includes(m.kind) &&
+        !this.released
+      ) {
         b.vx -= dt * 5 * b.x;
         b.vy -= dt * 5 * b.y;
       }
@@ -510,7 +518,13 @@ export class Chamber {
     if (
       m.active === m.c.count &&
       !this.released &&
-      ["spiral_mill", "eccentric", "split_vanes"].includes(m.kind)
+      [
+        "spiral_mill",
+        "eccentric",
+        "split_vanes",
+        "tripod",
+        "tier_rotor",
+      ].includes(m.kind)
     ) {
       this.released = true;
       for (const b of m.balls) {

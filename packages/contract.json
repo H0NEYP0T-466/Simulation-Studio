@@ -6,6 +6,70 @@
         "if": {
           "properties": {
             "template": {
+              "const": "silk_loop"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "count": {
+              "maximum": 144
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "template": {
+              "const": "stadium_split"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "count": {
+              "maximum": 500
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "template": {
+              "const": "focus_gates"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "count": {
+              "maximum": 500
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "template": {
+              "const": "boost_race"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "count": {
+              "maximum": 8
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "template": {
               "const": "caustic_bloom"
             }
           }
@@ -142,6 +206,10 @@
           "properties": {
             "template": {
               "enum": [
+                "silk_loop",
+                "stadium_split",
+                "focus_gates",
+                "boost_race",
                 "caustic_bloom",
                 "cusp_triplets",
                 "prism_rain",
@@ -179,6 +247,36 @@
       }
     ],
     "properties": {
+      "shell_layout": {
+        "default": "Independent",
+        "description": "Shell grouping",
+        "enum": [
+          "Independent",
+          "Triads"
+        ],
+        "title": "Shell Layout",
+        "type": "string"
+      },
+      "pin_shape": {
+        "default": "Circle",
+        "description": "Pin shape",
+        "enum": [
+          "Circle",
+          "Heart"
+        ],
+        "title": "Pin Shape",
+        "type": "string"
+      },
+      "target_shape": {
+        "default": "Star",
+        "description": "Capture target",
+        "enum": [
+          "Star",
+          "Candy"
+        ],
+        "title": "Target Shape",
+        "type": "string"
+      },
       "step_path": {
         "default": "Alternating",
         "description": "Note path",
@@ -590,7 +688,12 @@
           "hourglass_split",
           "split_vanes",
           "caustic_bloom",
-          "cusp_triplets"
+          "cusp_triplets",
+          "tier_rotor",
+          "tripod",
+          "stadium_split",
+          "focus_gates",
+          "boost_race"
         ],
         "title": "Template",
         "type": "string"
@@ -641,7 +744,7 @@
       "rings": {
         "default": 5,
         "description": "Layers",
-        "maximum": 12,
+        "maximum": 15,
         "minimum": 2,
         "title": "Rings",
         "type": "integer"
@@ -935,6 +1038,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -1037,6 +1143,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -1132,6 +1241,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -1234,6 +1346,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -1329,6 +1444,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -1445,6 +1563,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -1554,6 +1675,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -1656,6 +1780,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -1759,6 +1886,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -1861,6 +1991,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -1970,6 +2103,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -2072,6 +2208,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -2174,6 +2313,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -2276,6 +2418,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -2378,6 +2523,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -2480,6 +2628,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -2582,6 +2733,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -2684,6 +2838,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -2793,6 +2950,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -2857,7 +3017,7 @@
       "id": "accretion",
       "name": "Event Horizon",
       "category": "Fields",
-      "reference": "A067 \u00b7 A150",
+      "reference": "A150",
       "description": "A dissipative central well consumes orbiting dust and feeds a new outer stream.",
       "objective": "Feed the core until it erupts",
       "parameters": [
@@ -2888,6 +3048,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -2952,11 +3115,12 @@
       "id": "nested_escape",
       "name": "Shell Break",
       "category": "Escape",
-      "reference": "B067 \u00b7 A037-2 \u00b7 A037-3",
+      "reference": "A037-2 \u00b7 A037-3 \u00b7 B067-1 \u00b7 B067-2",
       "description": "Each successful passage shatters one shared rotating shell.",
       "objective": "One escape breaks a whole ring",
       "parameters": [
         "goal",
+        "shell_layout",
         "count",
         "rings",
         "speed",
@@ -2997,6 +3161,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -3106,6 +3273,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -3208,6 +3378,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -3317,6 +3490,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -3420,6 +3596,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -3529,6 +3708,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -3593,7 +3775,7 @@
       "id": "pinball",
       "name": "Pinball Bloom",
       "category": "Courses",
-      "reference": "A101 \u00b7 A113 \u00b7 B068",
+      "reference": "A101 \u00b7 A113",
       "description": "Shifting bumpers launch falling marbles through a staggered field.",
       "objective": "Which marble gets past the bumpers first?",
       "parameters": [
@@ -3631,6 +3813,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -3740,6 +3925,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -3842,6 +4030,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -3937,6 +4128,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -4032,6 +4226,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -4134,6 +4331,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -4236,6 +4436,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -4338,6 +4541,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -4440,6 +4646,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -4542,6 +4751,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -4637,6 +4849,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -4732,6 +4947,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -4834,6 +5052,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -4929,6 +5150,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -5031,6 +5255,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -5126,6 +5353,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -5228,6 +5458,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -5330,6 +5563,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -5432,6 +5668,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -5534,6 +5773,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -5629,6 +5871,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -5731,6 +5976,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -5826,6 +6074,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -5928,6 +6179,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -6030,6 +6284,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -6094,7 +6351,7 @@
       "id": "loom",
       "name": "Chord Loom",
       "category": "Geometry",
-      "reference": "A067 arcade \u00b7 A081 arcade",
+      "reference": "A081 arcade",
       "description": "A moving multiplication table stretches chords between points on a circle.",
       "objective": "A new chord with every point",
       "parameters": [
@@ -6125,6 +6382,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -6227,6 +6487,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -6329,6 +6592,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -6431,6 +6697,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -6533,6 +6802,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -6635,6 +6907,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -6730,6 +7005,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -6819,6 +7097,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -6921,6 +7202,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -7023,6 +7307,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -7112,6 +7399,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -7201,6 +7491,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -7296,6 +7589,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -7398,6 +7694,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -7493,6 +7792,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -7575,6 +7877,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -7664,6 +7969,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -7753,6 +8061,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -7842,6 +8153,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -7924,6 +8238,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -7998,6 +8315,9 @@
       "body_limit": 100,
       "axes": [],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -8080,6 +8400,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -8162,6 +8485,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -8244,6 +8570,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -8326,6 +8655,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -8408,6 +8740,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -8490,6 +8825,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -8572,6 +8910,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -8654,6 +8995,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -8743,6 +9087,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -8831,6 +9178,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -8926,6 +9276,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -9008,6 +9361,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -9097,6 +9453,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -9179,6 +9538,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -9274,6 +9636,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -9356,6 +9721,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -9438,6 +9806,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -9520,6 +9891,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -9602,6 +9976,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -9690,6 +10067,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -9778,6 +10158,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -9860,6 +10243,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -9942,6 +10328,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -10024,6 +10413,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -10119,6 +10511,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -10208,6 +10603,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -10290,6 +10688,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -10372,6 +10773,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -10481,6 +10885,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -10590,6 +10997,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -10714,6 +11124,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -10823,6 +11236,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -10939,6 +11355,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -11055,6 +11474,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -11171,6 +11593,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -11280,6 +11705,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -11396,6 +11824,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -11526,6 +11957,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -11642,6 +12076,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -11758,6 +12195,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -11874,6 +12314,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -11983,6 +12426,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -12099,6 +12545,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -12215,6 +12664,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -12338,6 +12790,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -12454,6 +12909,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -12570,6 +13028,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -12693,6 +13154,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -12809,6 +13273,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -12918,6 +13385,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -13027,6 +13497,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -13143,6 +13616,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -13259,6 +13735,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -13375,6 +13854,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -13491,6 +13973,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -13600,6 +14085,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -13723,6 +14211,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -13832,6 +14323,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -13948,6 +14442,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -14064,6 +14561,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -14173,6 +14673,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -14282,6 +14785,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -14391,6 +14897,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -14500,6 +15009,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -14609,6 +15121,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -14732,6 +15247,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -14841,6 +15359,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -14950,6 +15471,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -15059,6 +15583,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -15168,6 +15695,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -15277,6 +15807,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -15393,6 +15926,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -15502,6 +16038,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -15618,6 +16157,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -15734,6 +16276,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -15843,6 +16388,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -15952,6 +16500,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -16068,6 +16619,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -16177,6 +16731,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -16286,6 +16843,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -16402,6 +16962,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -16511,6 +17074,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -16627,6 +17193,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -16736,6 +17305,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -16838,6 +17410,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -16940,6 +17515,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -17042,6 +17620,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -17151,6 +17732,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -17267,6 +17851,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -17376,6 +17963,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -17492,6 +18082,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -17601,6 +18194,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -17717,6 +18313,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -17833,6 +18432,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -17949,6 +18551,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -18072,6 +18677,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -18188,6 +18796,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -18304,6 +18915,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -18406,6 +19020,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -18508,6 +19125,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -18611,6 +19231,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -18713,6 +19336,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -18822,6 +19448,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -18931,6 +19560,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -19047,6 +19679,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -19156,6 +19791,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -19265,6 +19903,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -19388,6 +20029,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -19497,6 +20141,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -19599,6 +20246,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -19715,6 +20365,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -19817,6 +20470,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -19933,6 +20589,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -20036,6 +20695,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -20152,6 +20814,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -20248,6 +20913,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -20357,6 +21025,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -20480,6 +21151,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -20603,6 +21277,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -20726,6 +21403,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -20823,6 +21503,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -20940,6 +21623,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -21037,6 +21723,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -21153,6 +21842,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -21269,6 +21961,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -21378,6 +22073,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -21442,21 +22140,22 @@
       "id": "silk_loop",
       "name": "Silk Circuit",
       "category": "Patterns",
-      "reference": "A053-1 \u00b7 A053-2",
+      "reference": "A053-1 \u00b7 A053-2 \u00b7 A067-1 \u00b7 A067-2",
       "description": "A shuttle skips a seeded number of pins per chord. Visit every pin once before locking the loop.",
       "objective": "Can one thread touch every pin?",
       "parameters": [
         "goal",
+        "pin_shape",
         "count",
         "radius",
         "spread"
       ],
-      "body_limit": 100,
+      "body_limit": 144,
       "axes": [
         [
           "count",
           61,
-          100,
+          119,
           1
         ],
         [
@@ -21473,6 +22172,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -21589,6 +22291,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -21653,11 +22358,12 @@
       "id": "sun_reel",
       "name": "Solar Retriever",
       "category": "Arcade",
-      "reference": "A054-1 \u00b7 A054-2",
-      "description": "Lock onto each orbiting star, intercept it and reel it into the sun. Each return adds a bead to the inner necklace.",
-      "objective": "Bring every orbiting star home",
+      "reference": "A054-1 \u00b7 A054-2 \u00b7 A068-1 \u00b7 A068-2",
+      "description": "Lock onto each target, intercept it and reel it into the sun. Each return adds a bead to the inner necklace.",
+      "objective": "Watch the white ring",
       "parameters": [
         "goal",
+        "target_shape",
         "count",
         "speed",
         "radius"
@@ -21684,6 +22390,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -21786,6 +22495,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -21874,6 +22586,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -21990,6 +22705,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -22099,6 +22817,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -22201,6 +22922,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -22310,6 +23034,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -22392,6 +23119,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -22508,6 +23238,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -22624,6 +23357,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -22740,6 +23476,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -22856,6 +23595,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -22972,6 +23714,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -23088,6 +23833,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -23204,6 +23952,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -23306,6 +24057,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -23422,6 +24176,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -23538,6 +24295,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -23640,6 +24400,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -23756,6 +24519,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -23872,6 +24638,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -23981,6 +24750,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -24083,6 +24855,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -24199,6 +24974,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -24316,6 +25094,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -24432,6 +25213,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -24534,6 +25318,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -24650,6 +25437,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -24753,6 +25543,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -24855,6 +25648,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -24978,6 +25774,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -25080,6 +25879,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -25182,6 +25984,9 @@
         ]
       ],
       "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
         "step_path": "Alternating",
         "paint_mode": "Duel",
         "crank_style": "Straight",
@@ -25222,6 +26027,573 @@
         "gravity": 240,
         "speed": 1.45,
         "gap": 68,
+        "bounce": 0.98,
+        "palette": "Aurora",
+        "background": "#090d1b",
+        "trails": true,
+        "glow": true,
+        "sparks": true,
+        "hud": true,
+        "caption": "",
+        "zoom": 1,
+        "audio": true,
+        "volume": 0.65,
+        "pitch": 0,
+        "width": 1080,
+        "height": 1920,
+        "fps": 30,
+        "duration": 10,
+        "quality": 19,
+        "format": "mp4"
+      }
+    },
+    {
+      "id": "tier_rotor",
+      "name": "Triple Rotor",
+      "category": "Machines",
+      "reference": "A067-3",
+      "description": "Two starters meet three independently spinning tiers of blades. Opposing rotation carries children from the inner cross to the bent outer paddles. Pack the chamber to shatter the rim.",
+      "objective": "Two starters meet three independently spinning tiers of blades. Opposing rotation carries children from the inner cross to the bent outer paddles. Pack the chamber to shatter the rim.",
+      "parameters": [
+        "goal",
+        "count",
+        "speed",
+        "gravity",
+        "radius",
+        "arms",
+        "bend"
+      ],
+      "body_limit": 100,
+      "axes": [
+        [
+          "count",
+          57,
+          100,
+          1
+        ],
+        [
+          "speed",
+          122,
+          238,
+          100
+        ],
+        [
+          "gravity",
+          163,
+          317,
+          1
+        ],
+        [
+          "radius",
+          5,
+          11,
+          1
+        ],
+        [
+          "arms",
+          4,
+          8,
+          1
+        ],
+        [
+          "bend",
+          30,
+          58,
+          100
+        ]
+      ],
+      "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
+        "step_path": "Alternating",
+        "paint_mode": "Duel",
+        "crank_style": "Straight",
+        "prism_exit": "Roof",
+        "strike_goal": 124,
+        "after_burst": "Settle",
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
+        "goal": "Fill & burst",
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
+        "schema_version": "1.0",
+        "template": "tier_rotor",
+        "fuse_shape": "Cherry",
+        "housing": "Round",
+        "arms": 6,
+        "rounds": 4,
+        "stroke": 175,
+        "rings": 5,
+        "bend": 0.44,
+        "cooldown": 0.4,
+        "version": "1.0",
+        "name": "Triple Rotor",
+        "seed": 42,
+        "count": 84,
+        "radius": 8,
+        "rows": 8,
+        "tiles": 16,
+        "spread": 0.7,
+        "pull": 55,
+        "gravity": 240,
+        "speed": 1.8,
+        "gap": 64,
+        "bounce": 0.98,
+        "palette": "Aurora",
+        "background": "#090d1b",
+        "trails": true,
+        "glow": true,
+        "sparks": true,
+        "hud": true,
+        "caption": "",
+        "zoom": 1,
+        "audio": true,
+        "volume": 0.65,
+        "pitch": 0,
+        "width": 1080,
+        "height": 1920,
+        "fps": 30,
+        "duration": 10,
+        "quality": 19,
+        "format": "mp4"
+      }
+    },
+    {
+      "id": "tripod",
+      "name": "Orbiting Elbows",
+      "category": "Machines",
+      "reference": "A068-3",
+      "description": "A three-spoke carrier sweeps hinged elbows through the drum. Only the elbows split the marbles. Pack the chamber to shatter the rim.",
+      "objective": "A three-spoke carrier sweeps hinged elbows through the drum. Only the elbows split the marbles. Pack the chamber to shatter the rim.",
+      "parameters": [
+        "goal",
+        "count",
+        "speed",
+        "gravity",
+        "radius",
+        "arms",
+        "stroke",
+        "bend"
+      ],
+      "body_limit": 100,
+      "axes": [
+        [
+          "count",
+          57,
+          100,
+          1
+        ],
+        [
+          "speed",
+          150,
+          290,
+          100
+        ],
+        [
+          "gravity",
+          163,
+          317,
+          1
+        ],
+        [
+          "radius",
+          5,
+          11,
+          1
+        ],
+        [
+          "arms",
+          2,
+          5,
+          1
+        ],
+        [
+          "stroke",
+          83,
+          161,
+          1
+        ],
+        [
+          "bend",
+          65,
+          125,
+          100
+        ]
+      ],
+      "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
+        "step_path": "Alternating",
+        "paint_mode": "Duel",
+        "crank_style": "Straight",
+        "prism_exit": "Roof",
+        "strike_goal": 124,
+        "after_burst": "Settle",
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
+        "goal": "Fill & burst",
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
+        "schema_version": "1.0",
+        "template": "tripod",
+        "fuse_shape": "Cherry",
+        "housing": "Round",
+        "arms": 3,
+        "rounds": 4,
+        "stroke": 122,
+        "rings": 5,
+        "bend": 0.95,
+        "cooldown": 0.4,
+        "version": "1.0",
+        "name": "Orbiting Elbows",
+        "seed": 42,
+        "count": 84,
+        "radius": 8,
+        "rows": 8,
+        "tiles": 16,
+        "spread": 0.7,
+        "pull": 55,
+        "gravity": 240,
+        "speed": 2.2,
+        "gap": 64,
+        "bounce": 0.98,
+        "palette": "Aurora",
+        "background": "#090d1b",
+        "trails": true,
+        "glow": true,
+        "sparks": true,
+        "hud": true,
+        "caption": "",
+        "zoom": 1,
+        "audio": true,
+        "volume": 0.65,
+        "pitch": 0,
+        "width": 1080,
+        "height": 1920,
+        "fps": 30,
+        "duration": 10,
+        "quality": 19,
+        "format": "mp4"
+      }
+    },
+    {
+      "id": "stadium_split",
+      "name": "Stadium Cascade",
+      "category": "Machines",
+      "reference": "B067-3",
+      "description": "Every return to a rounded cap or straight rail adds a marble. Watch the chamber fill from the rim.",
+      "objective": "Wall hit +1",
+      "parameters": [
+        "goal",
+        "count",
+        "radius",
+        "speed",
+        "stroke"
+      ],
+      "body_limit": 500,
+      "axes": [
+        [
+          "count",
+          275,
+          500,
+          1
+        ],
+        [
+          "radius",
+          7,
+          13,
+          1
+        ],
+        [
+          "speed",
+          102,
+          198,
+          100
+        ],
+        [
+          "stroke",
+          117,
+          212,
+          1
+        ]
+      ],
+      "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
+        "step_path": "Alternating",
+        "paint_mode": "Duel",
+        "crank_style": "Straight",
+        "prism_exit": "Roof",
+        "strike_goal": 124,
+        "after_burst": "Settle",
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
+        "goal": "Finish",
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
+        "schema_version": "1.0",
+        "template": "stadium_split",
+        "fuse_shape": "Cherry",
+        "housing": "Round",
+        "arms": 4,
+        "rounds": 4,
+        "stroke": 172,
+        "rings": 5,
+        "bend": 0.8,
+        "cooldown": 0.4,
+        "version": "1.0",
+        "name": "Stadium Cascade",
+        "seed": 42,
+        "count": 405,
+        "radius": 10,
+        "rows": 8,
+        "tiles": 16,
+        "spread": 0.7,
+        "pull": 55,
+        "gravity": 240,
+        "speed": 1.5,
+        "gap": 64,
+        "bounce": 0.98,
+        "palette": "Aurora",
+        "background": "#090d1b",
+        "trails": true,
+        "glow": true,
+        "sparks": true,
+        "hud": true,
+        "caption": "",
+        "zoom": 1,
+        "audio": true,
+        "volume": 0.65,
+        "pitch": 0,
+        "width": 1080,
+        "height": 1920,
+        "fps": 30,
+        "duration": 10,
+        "quality": 19,
+        "format": "mp4"
+      }
+    },
+    {
+      "id": "focus_gates",
+      "name": "Four Focus Gates",
+      "category": "Fields",
+      "reference": "B068-3",
+      "description": "Four diagonal portals connect the lobes of two overlapping ellipses. Each crossing adds one marble in the portal color.",
+      "objective": "Cross a portal to split",
+      "parameters": [
+        "goal",
+        "count",
+        "radius",
+        "speed",
+        "gap"
+      ],
+      "body_limit": 500,
+      "axes": [
+        [
+          "count",
+          275,
+          500,
+          1
+        ],
+        [
+          "radius",
+          7,
+          13,
+          1
+        ],
+        [
+          "speed",
+          102,
+          198,
+          100
+        ],
+        [
+          "gap",
+          57,
+          111,
+          1
+        ]
+      ],
+      "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
+        "step_path": "Alternating",
+        "paint_mode": "Duel",
+        "crank_style": "Straight",
+        "prism_exit": "Roof",
+        "strike_goal": 124,
+        "after_burst": "Settle",
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
+        "goal": "Finish",
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
+        "schema_version": "1.0",
+        "template": "focus_gates",
+        "fuse_shape": "Cherry",
+        "housing": "Round",
+        "arms": 4,
+        "rounds": 4,
+        "stroke": 175,
+        "rings": 5,
+        "bend": 0.8,
+        "cooldown": 0.4,
+        "version": "1.0",
+        "name": "Four Focus Gates",
+        "seed": 42,
+        "count": 405,
+        "radius": 10,
+        "rows": 8,
+        "tiles": 16,
+        "spread": 0.7,
+        "pull": 55,
+        "gravity": 240,
+        "speed": 1.5,
+        "gap": 84,
+        "bounce": 0.98,
+        "palette": "Aurora",
+        "background": "#090d1b",
+        "trails": true,
+        "glow": true,
+        "sparks": true,
+        "hud": true,
+        "caption": "",
+        "zoom": 1,
+        "audio": true,
+        "volume": 0.65,
+        "pitch": 0,
+        "width": 1080,
+        "height": 1920,
+        "fps": 30,
+        "duration": 10,
+        "quality": 19,
+        "format": "mp4"
+      }
+    },
+    {
+      "id": "boost_race",
+      "name": "Slipstream Run",
+      "category": "Competition",
+      "reference": "B068-1 \u00b7 B068-2",
+      "description": "Race through staggered bumpers. Gold chevrons kick racers sideways. The camera follows the leader to the finish stripe.",
+      "objective": "Who will reach the stripe first?",
+      "parameters": [
+        "goal",
+        "count",
+        "rows",
+        "speed",
+        "radius",
+        "gravity"
+      ],
+      "body_limit": 8,
+      "axes": [
+        [
+          "count",
+          3,
+          6,
+          1
+        ],
+        [
+          "rows",
+          7,
+          12,
+          1
+        ],
+        [
+          "speed",
+          102,
+          198,
+          100
+        ],
+        [
+          "radius",
+          9,
+          15,
+          1
+        ],
+        [
+          "gravity",
+          286,
+          554,
+          1
+        ]
+      ],
+      "defaults": {
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
+        "step_path": "Alternating",
+        "paint_mode": "Duel",
+        "crank_style": "Straight",
+        "prism_exit": "Roof",
+        "strike_goal": 124,
+        "after_burst": "Settle",
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
+        "goal": "Finish",
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
+        "schema_version": "1.0",
+        "template": "boost_race",
+        "fuse_shape": "Cherry",
+        "housing": "Round",
+        "arms": 4,
+        "rounds": 4,
+        "stroke": 175,
+        "rings": 5,
+        "bend": 0.8,
+        "cooldown": 0.4,
+        "version": "1.0",
+        "name": "Slipstream Run",
+        "seed": 42,
+        "count": 4,
+        "radius": 13,
+        "rows": 10,
+        "tiles": 16,
+        "spread": 0.7,
+        "pull": 55,
+        "gravity": 420,
+        "speed": 1.5,
+        "gap": 64,
         "bounce": 0.98,
         "palette": "Aurora",
         "background": "#090d1b",

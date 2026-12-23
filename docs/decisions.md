@@ -64,3 +64,7 @@ Keep up to 128 marbles moving in Prism Rain during growth. Place further twins i
 ### 065–066
 
 Preserve the two-player paint rules and existing saved projects. Trio claims one cell, tracks three totals and permits any tie at the highest score. The editor sets the initial team count when switching rules. Both validators reject a Trio with fewer than three brushes. The mill retracts its vanes at capacity so that all quadrants can fill before the existing free-space test permits rupture.
+
+### 067–068
+
+The heart, grouped gap motion and candy pickup are options on existing systems. Triple Rotor and Orbiting Elbows reuse the collision and packing tests of the other drums. Slipstream Run follows the racer in front. Race identity is a number so it stays legible with different palettes. Separate the two high-count split games at the template level because the qualifying contacts differ.

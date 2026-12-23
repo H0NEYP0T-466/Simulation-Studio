@@ -18,6 +18,8 @@ import {
 } from "./system";
 
 export const carousels = new Set([
+  "tripod",
+  "tier_rotor",
   "split_vanes",
   "square_orbit",
   "rotor_duel",
@@ -108,6 +110,48 @@ export function carousel(m: Machine, bar: Segment) {
     for (let j = 0; j < n; j++) {
       const t = -a + (T * j) / n;
       bar(0, 176, 63 * cos(t), 176 + 63 * sin(t), 6, 1, -176 * s, 0, -s);
+    }
+  } else if (k === "tier_rotor") {
+    if (m.chamber?.released) return true;
+    for (let i = 0; i < 4; i++) {
+      const t = 1.33 * a + (i * PI) / 2;
+      arc(t, t, 33, 94, 0, s * 1.33);
+    }
+    for (let i = 0; i < n; i++) {
+      const t = -0.95 * a + (T * i) / n;
+      arc(t, t - 0.31, 100, 167, 1, -0.95 * s);
+      const u = 0.67 * a + (T * (i + 0.5)) / n;
+      arc(u, u + c.bend * 0.52, 179, 209, 2, 0.67 * s);
+      arc(u + c.bend * 0.52, u + c.bend, 209, 248, 2, 0.67 * s);
+    }
+  } else if (k === "tripod") {
+    if (m.chamber?.released) return true;
+    const orbit = min(stroke, 159);
+    for (let i = 0; i < n; i++) {
+      const t = a + (i * T) / n,
+        x = orbit * cos(t),
+        y = orbit * sin(t);
+      bar(0, 0, x, y, 4, 2, 0, 0, s);
+      bar(x, y, x, y, 21, 2, -y * s, x * s);
+      // The elbow rocks relative to its rotating carrier.
+      const angle = t + 0.93 * sin(1.76 * a),
+        omega = s * (1 + 0.93 * 1.76 * cos(1.76 * a));
+      const u = x + 61 * cos(angle),
+        v = y + 61 * sin(angle);
+      const vx = y * (omega - s),
+        vy = x * (s - omega);
+      bar(x, y, u, v, 6, 1, vx, vy, omega);
+      bar(
+        u,
+        v,
+        u + 58 * cos(angle - c.bend),
+        v + 58 * sin(angle - c.bend),
+        6,
+        1,
+        vx,
+        vy,
+        omega,
+      );
     }
   } else if (k === "split_vanes") {
     if (m.chamber?.released) return true;
@@ -351,6 +395,19 @@ export function drawCarousel(m: Machine, g: Pen, p: string[]) {
     disk(g, 0, 0, 38, "#0c1728");
     ring(g, 0, 0, 33, p[0], 3);
     disk(g, 0, 0, 8, "white");
+  }
+  if (k === "tier_rotor" && !m.chamber?.released) {
+    ring(g, 0, 0, 44, "#ffbe43", 4);
+    ring(g, 0, 0, 23, "#ffbe43", 2);
+  }
+  if (k === "tripod" && !m.chamber?.released) {
+    ring(g, 0, 0, min(c.stroke, 159), "#ffffff30", 2);
+    for (const b of m.bars)
+      if (b.r === 21) {
+        disk(g, b.x, b.y, 22, "#081320");
+        ring(g, b.x, b.y, 22, p[0], 3);
+        disk(g, b.x, b.y, 5, "white");
+      }
   }
   if (k === "square_orbit") {
     for (let i = 0; i < 4; i++) {

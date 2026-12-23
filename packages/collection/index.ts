@@ -1,3 +1,5 @@
+import { Fanout } from "./fanout";
+import { BoostRace } from "./boostRace";
 import { CausticBloom, CuspTriplets } from "./cusps";
 import { PrismRain, Hourglass } from "./conics";
 import { FocalRelay, GravityReactor } from "./orbits";
@@ -54,6 +56,11 @@ export function createSystem(w: World): Simulation | undefined {
     case "eclipse":
     case "snow":
       return new Puzzle(w);
+    case "focus_gates":
+    case "stadium_split":
+      return new Fanout(w);
+    case "boost_race":
+      return new BoostRace(w);
     case "silk_loop":
       return new SilkLoop(w);
     case "sun_reel":
@@ -108,6 +115,8 @@ export function createSystem(w: World): Simulation | undefined {
       return new ShearTower(w);
     case "cup_vote":
       return new CupVote(w);
+    case "tier_rotor":
+    case "tripod":
     case "split_vanes":
     case "square_orbit":
     case "sector_trap":
