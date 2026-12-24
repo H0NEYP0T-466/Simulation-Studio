@@ -3,6 +3,7 @@ import {
   direction,
   stream,
   carousel,
+  fieldNodes,
   drawCarousel,
   capsuleOffset,
 } from "./carousels";
@@ -127,7 +128,7 @@ export class Machine extends System {
     return this.kind === "nested_escape" || this.rally;
   }
   bonus(i: number) {
-    return this.rally && i % 3 === 2;
+    return this.rally && this.c.ring_value === "Bonus" && i % 3 === 2;
   }
   get rounded() {
     return (
@@ -544,7 +545,11 @@ export class Machine extends System {
       // A guided solo run targets a moving gap. The actual angle and
       // radial passage still decide whether the next ring breaks.
       const due =
-        (this.c.duration * (i + 1) * (this.grouped ? 0.85 : 0.7)) /
+        (this.c.duration *
+          (i + 1) *
+          (this.grouped || (this.rally && this.c.ring_value === "Single")
+            ? 0.85
+            : 0.7)) /
         this.c.rings;
       const distance = (o: Marble) =>
         hypot(radius * cos(angle) - o.x, radius * sin(angle) - o.y);
@@ -628,6 +633,11 @@ export class Machine extends System {
       return;
     }
     chamber?.prepare();
+    const nodes =
+      k === "field_rotor" &&
+      (c.field_mode === "Binary" || c.field_mode === "Vortices")
+        ? fieldNodes(this)
+        : [];
     const end = chamber ? this.active : this.balls.length;
     for (let i = 0; i < end; i++) {
       const b = this.balls[i];
@@ -694,7 +704,31 @@ export class Machine extends System {
         b.vy += force * (0.25 * b.x - b.y);
       }
       if (k === "field_rotor" && !chamber?.released) {
-        if (c.field_mode === "Toroid") {
+        if (c.field_mode === "Coriolis") {
+          // Rotate the velocity without adding kinetic energy, then pull toward the drain.
+          const q = 2 * c.speed * dt,
+            { vx, vy } = b,
+            f = c.pull * dt * 0.095;
+          b.vx = cos(q) * vx + sin(q) * vy - b.x * f;
+          b.vy = cos(q) * vy - sin(q) * vx - b.y * f;
+        } else if (c.field_mode === "Quadrupole" || c.field_mode === "Saddle") {
+          const f =
+            c.pull *
+            dt *
+            0.2 *
+            (c.field_mode === "Quadrupole" ? cos(2 * this.a) : 1);
+          b.vx += f * b.x;
+          b.vy -= f * b.y;
+        } else if (c.field_mode === "Vortices" || c.field_mode === "Binary") {
+          for (const node of nodes) {
+            const x = node.x - b.x,
+              y = node.y - b.y,
+              f = (c.pull * dt * 980) / (x * x + y * y + 2500);
+            const swirl = c.field_mode === "Vortices" ? 1.3 : 0;
+            b.vx += f * (x - y * swirl);
+            b.vy += f * (y + x * swirl);
+          }
+        } else if (c.field_mode === "Toroid") {
           const d = max(1, hypot(b.x, b.y)),
             f = ((c.pull * dt * (172 - d)) / d) * 0.22;
           b.vx += b.x * f;
@@ -899,9 +933,11 @@ export class Machine extends System {
             0,
             radius,
             this.rally
-              ? this.bonus(i)
-                ? "#ffd348"
-                : "#92ccff"
+              ? this.c.ring_value === "Single"
+                ? hue(345 - (290 * i) / this.c.rings)
+                : this.bonus(i)
+                  ? "#ffd348"
+                  : "#92ccff"
               : this.grouped
                 ? hue(48 + (290 * i) / this.c.rings)
                 : p[(i + j) % p.length],

@@ -40,6 +40,7 @@ export class Chamber {
         "planetary",
         "square_orbit",
         "split_vanes",
+        "eight_swarm",
         "field_rotor",
         "tripod",
         "spiral_mill",
@@ -362,9 +363,13 @@ export class Chamber {
       }
       if (m.kind === "flip_capsule") continue;
       if (
-        ["split_vanes", "tier_rotor", "tripod", "field_rotor"].includes(
-          m.kind,
-        ) &&
+        [
+          "split_vanes",
+          "tier_rotor",
+          "tripod",
+          "eight_swarm",
+          "field_rotor",
+        ].includes(m.kind) &&
         !this.released
       ) {
         b.vx -= dt * 5 * b.x;
@@ -525,6 +530,7 @@ export class Chamber {
         "spiral_mill",
         "eccentric",
         "split_vanes",
+        "eight_swarm",
         "field_rotor",
         "tripod",
         "tier_rotor",

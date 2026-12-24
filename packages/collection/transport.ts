@@ -34,10 +34,31 @@ const crown = [
   "012345678",
   "012345678",
 ];
+const bloom = [
+  "45",
+  "2345",
+  "2345",
+  "12345",
+  "01234",
+  "01234",
+  "012345",
+  "012345678",
+  "0123456789",
+];
+export const bloomColors = [
+  "#ffb834",
+  "#fb4ace",
+  "#ff4937",
+  "#ae50ff",
+  "#fffcec",
+];
 type Tile = { x: number; y: number; tint: number; due: number; gone: boolean };
 export class Fuse extends System {
   tiles: Tile[] = [];
   remaining = 0;
+  get bloom() {
+    return this.c.fuse_shape === "Bloom";
+  }
   get crown() {
     return this.c.fuse_shape === "Crown";
   }
@@ -56,6 +77,27 @@ export class Fuse extends System {
         const x = ((i + 0.5) / n) * 2 - 1,
           y = ((j + 0.5) / n) * 2 - 1,
           a = abs(x);
+        if (this.bloom) {
+          const column = Math.round(a * 9.5),
+            row = Math.round(abs(y) * 9.5);
+          if (!bloom[8 - row]?.includes(String(column))) continue;
+          const tint =
+            row <= 2 && column <= 2
+              ? 0
+              : x * y > 0
+                ? 2
+                : column + row < 6
+                  ? 3
+                  : 1;
+          this.tiles.push({
+            x: x * 252.5,
+            y: y * 252.5,
+            tint,
+            due: Infinity,
+            gone: false,
+          });
+          continue;
+        }
         if (this.crown) {
           // Sample all cells under a coarser pixel, preserving thin tips.
           const extent = 9.5 / n;
@@ -99,8 +141,12 @@ export class Fuse extends System {
     const b = this.balls[0];
     Object.assign(b, {
       hidden: false,
-      tint: 2,
-      x: this.crown ? 0 : (this.variant > 0 ? 1 : -1) * 141,
+      tint: this.bloom ? 4 : 2,
+      x: this.bloom
+        ? (this.variant > 0 ? 1 : -1) * 112
+        : this.crown
+          ? 0
+          : (this.variant > 0 ? 1 : -1) * 141,
       y: 391,
       vx: 0,
       vy: -490,
@@ -142,14 +188,19 @@ export class Fuse extends System {
       for (const next of this.tiles) {
         // At coarse resolutions the two fruits can share a pixel edge.
         // Keep the fuse on its own branch until it reaches the stem.
-        if (next.gone || (!this.crown && next.x * cell.x < 0 && next.y > -100))
+        if (
+          next.gone ||
+          (!this.crown && !this.bloom && next.x * cell.x < 0 && next.y > -100)
+        )
           continue;
         const d = hypot(next.x - cell.x, next.y - cell.y) / this.pitch;
         if (d <= 1.5)
           next.due = min(
             next.due,
             this.t +
-              (d * (0.72 + 0.58 * this.w.rng()) * (this.crown ? 8.65 : 4.25)) /
+              (d *
+                (0.72 + 0.58 * this.w.rng()) *
+                (this.bloom ? 8.9 : this.crown ? 8.65 : 4.25)) /
                 (this.c.tiles * pace),
           );
       }
@@ -184,9 +235,11 @@ export class Fuse extends System {
       const lit = cell.due < Infinity;
       g.fillStyle = lit
         ? "white"
-        : this.crown
-          ? ["#ffce49", "#ff872e", "#ff2956"][cell.tint]
-          : ["#f42856", "#b3ec42", "#fff3bf"][cell.tint];
+        : this.bloom
+          ? bloomColors[cell.tint]
+          : this.crown
+            ? ["#ffce49", "#ff872e", "#ff2956"][cell.tint]
+            : ["#f42856", "#b3ec42", "#fff3bf"][cell.tint];
       g.beginPath();
       g.roundRect(cell.x - r, cell.y - r, r * 2, r * 2, 3);
       g.fill();

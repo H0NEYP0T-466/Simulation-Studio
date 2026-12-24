@@ -57,6 +57,9 @@ BODY_LIMITS = {
     "ripple_gates": 760,
     "infection": 139,
     "brick": 183,
+    "heart": 156,
+    "gate_drop": 1,
+    "tile_rivals": 197,
     "silk_loop": 144,
     "stadium_split": 500,
     "focus_gates": 500,
@@ -107,11 +110,17 @@ class Scene(Strict):
         "Classic", description="Brick rule"
     )
     merge_shape: Literal["Grid", "Ring"] = Field("Grid", description="Merge layout")
-    field_mode: Literal["Dipole", "Toroid"] = Field(
-        "Dipole", description="Gravity field"
+    orbit_shape: Literal["Ellipse", "Wave"] = Field(
+        "Ellipse", description="Harvest path"
     )
-    formation: Literal["Orbit", "Heart"] = Field(
-        "Orbit", description="Victory formation"
+    ring_value: Literal["Bonus", "Single"] = Field("Bonus", description="Ring scoring")
+    claim_shape: Literal["Ring", "Wall"] = Field("Ring", description="Claim layout")
+    brick_shape: Literal["Wall", "Potion"] = Field("Wall", description="Brick layout")
+    field_mode: Literal[
+        "Dipole", "Toroid", "Coriolis", "Quadrupole", "Saddle", "Vortices", "Binary"
+    ] = Field("Dipole", description="Gravity field")
+    formation: Literal["Orbit", "Heart", "Survival"] = Field(
+        "Orbit", description="Infection ending"
     )
     oval_layers: int = Field(3, ge=2, le=5, description="Oval gates per side")
     shell_layout: Literal["Independent", "Triads"] = Field(
@@ -161,7 +170,9 @@ class Scene(Strict):
     reveal: Literal["Mixed", "Shutters", "Blinds", "Tiles", "Iris"] = "Mixed"
     schema_version: Literal["1.0"] = "1.0"
     template: str = Field("escape_circle", json_schema_extra={"enum": list(templates)})
-    fuse_shape: Literal["Cherry", "Crown"] = Field("Cherry", description="Fuse shape")
+    fuse_shape: Literal["Cherry", "Crown", "Bloom"] = Field(
+        "Cherry", description="Fuse shape"
+    )
     housing: Literal["Round", "Rounded square"] = "Round"
     arms: int = Field(4, ge=2, le=12, description="Arms / repeats")
     rounds: int = Field(4, ge=1, le=18, description="Cycles")

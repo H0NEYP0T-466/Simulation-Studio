@@ -18,6 +18,7 @@ import {
 } from "./system";
 
 export const carousels = new Set([
+  "eight_swarm",
   "field_rotor",
   "tripod",
   "tier_rotor",
@@ -43,6 +44,37 @@ export function capsuleOffset(y: number) {
   return y - max(-82, min(82, y));
 }
 
+function hubRadius({ c }: Machine) {
+  switch (c.field_mode) {
+    case "Binary":
+      return 35;
+    case "Coriolis":
+      return 72;
+    case "Saddle":
+    case "Vortices":
+    case "Toroid":
+      return 46;
+    default:
+      return 26;
+  }
+}
+export function fieldNodes(m: Machine) {
+  const mode = m.c.field_mode,
+    binary = mode === "Binary";
+  const rate = binary
+    ? -m.c.speed * 0.71
+    : mode === "Vortices"
+      ? m.c.speed * 0.65
+      : 0;
+  const radius = binary ? 122 : mode === "Vortices" ? 149 : 172;
+  const phase = rate * m.t + (mode === "Coriolis" ? PI / 4 : 0);
+  const n = binary ? 2 : 4;
+  return Array.from({ length: n }, (_, i) => ({
+    x: radius * cos(phase + (T * i) / n),
+    y: radius * sin(phase + (T * i) / n),
+    rate,
+  }));
+}
 export function carousel(m: Machine, bar: Segment) {
   const { kind: k, c, a } = m;
   if (!carousels.has(k)) return false;
@@ -112,10 +144,50 @@ export function carousel(m: Machine, bar: Segment) {
       const t = -a + (T * j) / n;
       bar(0, 176, 63 * cos(t), 176 + 63 * sin(t), 6, 1, -176 * s, 0, -s);
     }
+  } else if (k === "eight_swarm") {
+    if (m.chamber?.released) return true;
+    for (let i = 0; i < 3; i++) {
+      const q = a + (T * i) / 3,
+        x = stroke * sin(q),
+        y = stroke * 0.64 * sin(2 * q);
+      const vx = stroke * s * cos(q),
+        vy = 1.28 * stroke * s * cos(2 * q),
+        spin = s * (i === 1 ? -2 : 2);
+      bar(x, y, x, y, 26, i, vx, vy);
+      for (let j = 0; j < n; j++) {
+        const theta = spin * m.t + (T * j) / n + i;
+        bar(
+          x,
+          y,
+          x + 57 * cos(theta),
+          y + 57 * sin(theta),
+          6,
+          i,
+          vx + spin * y,
+          vy - spin * x,
+          spin,
+        );
+      }
+    }
   } else if (k === "field_rotor") {
     if (m.chamber?.released) return true;
-    const hub = c.field_mode === "Toroid" ? 46 : 26;
-    bar(0, 0, 0, 0, hub, 2);
+    const hub = hubRadius(m);
+    if (c.field_mode !== "Binary") bar(0, 0, 0, 0, hub, 2);
+    if (c.field_mode === "Binary" || c.field_mode === "Vortices") {
+      for (const node of fieldNodes(m)) {
+        const omega = node.rate;
+        bar(
+          node.x,
+          node.y,
+          node.x,
+          node.y,
+          c.field_mode === "Binary" ? 25 : 16,
+          2,
+          -omega * node.y,
+          omega * node.x,
+        );
+      }
+    }
     for (let j = 0; j < n; j++) {
       const t = a + (T * j) / n;
       arc(t, t, hub, 121, 0);
@@ -406,7 +478,59 @@ export function drawCarousel(m: Machine, g: Pen, p: string[]) {
     ring(g, 0, 0, 33, p[0], 3);
     disk(g, 0, 0, 8, "white");
   }
-  if (k === "field_rotor" && !m.chamber?.released) {
+  if (k === "eight_swarm" && !m.chamber?.released) {
+    g.beginPath();
+    for (let j = 0; j <= 120; j++) {
+      const q = (T * j) / 120;
+      g.lineTo(c.stroke * sin(q), 0.64 * c.stroke * sin(2 * q));
+    }
+    g.strokeStyle = "#e4efff44";
+    g.lineWidth = 2;
+    g.stroke();
+    for (const b of m.bars)
+      if (b.r === 26) {
+        disk(g, b.x, b.y, 25, "#112034");
+        ring(g, b.x, b.y, 25, p[b.index], 5);
+        disk(g, b.x, b.y, 12, p[b.index]);
+      }
+  }
+  if (
+    k === "field_rotor" &&
+    !m.chamber?.released &&
+    c.field_mode !== "Dipole" &&
+    c.field_mode !== "Toroid"
+  ) {
+    const nodes = fieldNodes(m),
+      binary = c.field_mode === "Binary";
+    if (binary)
+      line(g, nodes[0].x, nodes[0].y, nodes[1].x, nodes[1].y, "#fff4d999", 4);
+    else {
+      ring(g, 0, 0, hypot(nodes[0].x, nodes[0].y), "#ca9fff55", 2);
+      const hub = hubRadius(m);
+      disk(g, 0, 0, hub, "#071825");
+      for (let r = hub; r > 0; r -= 12)
+        ring(
+          g,
+          0,
+          0,
+          r,
+          c.field_mode === "Coriolis" ? "#43d4ff" : "#ffcd52",
+          2,
+        );
+    }
+    nodes.forEach(({ x, y }, i) => {
+      const r = binary ? 25 : 17,
+        col =
+          c.field_mode === "Vortices" || (binary && !i)
+            ? "#ffbf42"
+            : i % 2
+              ? "#c079ff"
+              : "#5bdfff";
+      disk(g, x, y, r, "#10162b");
+      ring(g, x, y, r, col, 3);
+      disk(g, x, y, 7 + 3 * sin(2 * a + i * PI), col);
+    });
+  } else if (k === "field_rotor" && !m.chamber?.released) {
     const torus = c.field_mode === "Toroid";
     if (torus) ring(g, 0, 0, 172, "#62d6ff", 2);
     for (let i = 0; i < (torus ? 4 : 2); i++) {

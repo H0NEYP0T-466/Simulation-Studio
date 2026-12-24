@@ -316,8 +316,37 @@ type Brick = {
 };
 export class Demolition extends System {
   teams = [0, 0];
+  get claimWall() {
+    return this.kind === "tile_rivals" && this.c.claim_shape === "Wall";
+  }
+  get potion() {
+    return this.kind === "brick" && this.c.brick_shape === "Potion";
+  }
+  get heartGrid() {
+    return this.kind === "heart" && this.c.wall_mode === "Convert";
+  }
   get wallGrid() {
-    return this.kind === "brick" && this.c.wall_mode === "Convert";
+    return (
+      this.heartGrid ||
+      this.potion ||
+      this.claimWall ||
+      (this.kind === "brick" && this.c.wall_mode === "Convert")
+    );
+  }
+  get gridRows() {
+    return (
+      this.c.tiles +
+      (this.claimWall ? -2 : this.heartGrid ? -1 : this.potion ? 2 : 1)
+    );
+  }
+  get tileWidth() {
+    return (
+      (this.claimWall || this.heartGrid || this.potion ? 238 : 271) /
+      this.c.tiles
+    );
+  }
+  get tileHeight() {
+    return 145 / this.gridRows;
   }
   get falling() {
     return (
@@ -352,7 +381,39 @@ export class Demolition extends System {
     const k = this.kind,
       n = this.c.tiles;
     this.blocks = [];
-    if (this.wallGrid) {
+    if (this.claimWall || this.heartGrid || this.potion) {
+      const potion = [
+        7, 5, 5, 5, 5, 11, 13, 13, 15, 15, 15, 13, 13, 11, 11, 7, 3,
+      ];
+      const heart = [11, 13, 15, 15, 15, 15, 15, 13, 13, 11, 9, 7, 5, 1];
+      const rows = this.gridRows;
+      for (let j = 0; j < rows; j++)
+        for (let i = 0; i < n; i++) {
+          const u = (i + 0.5) / n - 0.5,
+            v = (j + 0.5) / rows;
+          const col = 15 * abs(u),
+            widths = this.potion ? potion : heart;
+          const row = floor(v * widths.length);
+          if (
+            !this.claimWall &&
+            (col >= widths[row] / 2 ||
+              (this.heartGrid && row === 0 && col < 1.5))
+          )
+            continue;
+          this.blocks.push({
+            x: 510 * u,
+            y: 330 * v - (this.claimWall ? 165 : 226),
+            hp: 1,
+            tone: this.potion
+              ? row >= 9
+                ? 274
+                : row < 5 || col >= widths[row] / 2 - 1
+                  ? 186
+                  : 229
+              : 345 - (230 * row) / 13,
+          });
+        }
+    } else if (this.wallGrid) {
       for (let j = 0; j < n + 1; j++)
         for (let i = 0; i < n; i++) {
           this.blocks.push({
@@ -496,6 +557,13 @@ export class Demolition extends System {
         b.tint = b.id % 2;
         b.x = b.id % 2 ? 275 : -275;
         b.vx *= b.id % 2 ? -1 : 1;
+        if (this.claimWall) {
+          b.x = b.id % 2 ? 145 : -145;
+          if (!b.id) {
+            b.y = -236;
+            b.vy = 330;
+          }
+        }
       }
     }
   }
@@ -597,8 +665,8 @@ export class Demolition extends System {
         const tile = this.blocks[i],
           x = b.x - tile.x,
           y = b.y - tile.y;
-        const rx = this.wallGrid ? 271 / this.c.tiles : r,
-          ry = this.wallGrid ? 145 / (this.c.tiles + 1) : r;
+        const rx = this.wallGrid ? this.tileWidth : r,
+          ry = this.wallGrid ? this.tileHeight : r;
         if (abs(x) > rx + this.c.radius || abs(y) > ry + this.c.radius)
           continue;
         const d = hypot(x, y) || 1;
@@ -619,7 +687,10 @@ export class Demolition extends System {
             const child = this.balls[this.active++];
             child.hidden = false;
             if (this.kind === "tile_rivals") child.tint = b.tint;
-            if (this.wallGrid || this.kind === "infinity_break")
+            if (
+              (this.wallGrid && !this.claimWall) ||
+              this.kind === "infinity_break"
+            )
               child.tint = tile.tone;
             if (this.kind === "melon_break") child.tint = tile.tone;
             if (this.falling && this.finite) child.ready = b.ready;
@@ -661,17 +732,19 @@ export class Demolition extends System {
           );
         } else
           this.w.finish(
-            this.kind === "melon_break"
-              ? "MELON JUICE"
-              : this.kind === "ice_skull"
-                ? "FROST BROKEN"
-                : this.kind === "orb_spiral"
-                  ? "SPIRAL CLEARED"
-                  : this.kind === "star_break"
-                    ? "SUPERNOVA"
-                    : this.kind === "bolt_break"
-                      ? "FULL CHARGE"
-                      : this.initial + " BLOCKS CLEARED",
+            this.potion
+              ? "POTION SPILLED"
+              : this.kind === "melon_break"
+                ? "MELON JUICE"
+                : this.kind === "ice_skull"
+                  ? "FROST BROKEN"
+                  : this.kind === "orb_spiral"
+                    ? "SPIRAL CLEARED"
+                    : this.kind === "star_break"
+                      ? "SUPERNOVA"
+                      : this.kind === "bolt_break"
+                        ? "FULL CHARGE"
+                        : this.initial + " BLOCKS CLEARED",
           );
       }
     }
@@ -705,15 +778,15 @@ export class Demolition extends System {
             : this.kind === "tile_rivals"
               ? "#bbc5dc"
               : hue(b.tone),
-        x = this.wallGrid ? 271 / this.c.tiles : 250 / this.c.tiles,
-        y = this.wallGrid ? 145 / (this.c.tiles + 1) : 185 / this.c.tiles;
+        x = this.wallGrid ? this.tileWidth : 250 / this.c.tiles,
+        y = this.wallGrid ? this.tileHeight : 185 / this.c.tiles;
       if (radial) {
         disk(g, b.x, b.y, 10, col);
         if (this.falling) disk(g, b.x - 3, b.y - 3, 3, "#ffffffb0");
       } else {
         g.fillStyle = col;
         g.fillRect(b.x - x, b.y - y, 2 * x, 2 * y);
-        if (this.kind === "melon_break")
+        if (this.kind === "melon_break" || this.wallGrid)
           line(
             g,
             b.x - x + 1,
@@ -739,6 +812,9 @@ export class Demolition extends System {
 }
 export class Swarm extends System {
   heart: { x: number; y: number }[] = [];
+  get survival() {
+    return this.kind === "infection" && this.c.formation === "Survival";
+  }
   get valentine() {
     return this.kind === "infection" && this.c.formation === "Heart";
   }
@@ -772,7 +848,7 @@ export class Swarm extends System {
       this.launch(b);
       this.assign(b);
     });
-    if (this.valentine) {
+    if (this.valentine || this.survival) {
       const sites = [];
       for (let j = -15; j <= 15; j++)
         for (let i = -15; i <= 15; i++) {
@@ -813,6 +889,14 @@ export class Swarm extends System {
       merge = k === "fusion",
       absorb = k === "absorb";
     if (this.w.result && (k === "infection" || k === "rps")) {
+      if (this.survival) {
+        // Freeze the outcome but keep the swarm moving.
+        for (const b of this.balls) {
+          this.move(b);
+          this.contain(b, 300);
+        }
+        return;
+      }
       if (this.valentine && this.w.score === c.count - 1) {
         for (const b of this.balls) {
           const p = this.heart[b.id];
@@ -973,6 +1057,21 @@ export class Swarm extends System {
             "   PAPER " +
             groups[2];
         }
+        if (this.survival) {
+          const remaining = max(
+            0,
+            c.duration - min(1.25, c.duration * 0.13) - this.t,
+          );
+          this.label =
+            remaining.toFixed(2) + "s  •  " + groups[1] + " BLUE LEFT";
+          if (this.w.closing || !groups[1]) {
+            this.w.winner = groups[1] ? 1 : 3;
+            this.w.finish(
+              groups[1] ? groups[1] + " BLUE SURVIVED" : "TOTAL INFECTION",
+            );
+          }
+          return;
+        }
         if (this.w.closing || high === c.count)
           this.w.finish(
             k === "infection"
@@ -999,7 +1098,7 @@ export class Swarm extends System {
   }
   paint(g: Pen, p: string[]) {
     ring(g, 0, 0, 302, "#adc6ee88", 4);
-    if (this.valentine) {
+    if (this.valentine || this.survival) {
       ring(
         g,
         0,

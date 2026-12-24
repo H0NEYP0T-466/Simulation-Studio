@@ -114,3 +114,7 @@ Caustic Bloom splits on cardioid contact until capacity and launches the load up
 Slipstream Run locks the winner at the first finish stripe crossing. The remaining racers continue down the course. Four Focus Gates adds a body only when a trajectory crosses a short portal. Stadium Cascade adds one at the wall. Both release the full reservoir as a shower.
 
 The ring layout pairs neighbors until their values combine at the center. The Heart option on Patient Zero requires every blue to turn red to reveal the heart. The timed survivor outcome remains possible. The brick conversion preset removes the walls after the final hit and lets the freed balls fall. Diamond Cascade and Ripple Gates release a shower at the configured population.
+
+### Folders 071–076
+
+Figure Eight Swarm needs repeated rotor contacts and sustained packing. Gate Drop scores each successful clearance once. The Single option in Gold Ring Rally scores one per shared ring. Heartbreaker in Convert mode and the potion layout release the swarm after the last hit. In the wall duel a new recruit joins the team that broke the brick. All 195 claims count toward the result. Patient Zero in Survival mode stops conversions at the deadline, keeps the swarm moving and names the surviving side. An earlier full infection wins immediately for red.

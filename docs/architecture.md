@@ -89,3 +89,9 @@ The two cusp systems in `packages/collection/cusps.ts` share the cascade release
 The stadium and portal templates share seeded flights in `packages/collection/fanout.ts`. One checks capsule distance and the other intersects the current step with finite diagonal segments in four local coordinate frames. During filling, at most 64 moving bodies feed the rack. `boostRace.ts` stores vertical travel in course coordinates so the scrolling camera cannot affect the winner. A crossing within one tick is ranked by its interpolated time.
 
 The 139-body infection preset groups marbles into spatial cells to limit pair checks. Candidate IDs are processed in a stable order and the original smaller simulations retain their traversal. Diamond Cascade uses the shared flight reservoir with a concave boundary and four colored corner zones. Ripple Gates has its own signed travel direction and lane index per flyer. Only the two adjacent lanes can exchange a marble through a gate. At most 48 bodies move between gates until release.
+
+### Moving fields and gate traversal
+
+Field Rotor uses the shared chamber for contact splits, capacity and release. Vortices and Binary use the same node positions for forces, moving colliders and markers. The figure-eight mechanism adds each axle's translational velocity to the local spin of the blades. The center of the track is a crossing, so the axles use one-third phase offsets.
+
+Gate Drop tracks the depth separately from the projected screen position. Only an actual crossing with clearance for the marble and both tips advances the counter. A proportional controller follows the gap and increases gain when behind schedule. The camera follows depth with a lag and stops at the last gate.

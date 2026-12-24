@@ -1,3 +1,4 @@
+import { GateDrop } from "./gateDrop";
 import { RippleGates } from "./ripple";
 import { Fanout } from "./fanout";
 import { BoostRace } from "./boostRace";
@@ -119,6 +120,7 @@ export function createSystem(w: World): Simulation | undefined {
       return new ShearTower(w);
     case "cup_vote":
       return new CupVote(w);
+    case "eight_swarm":
     case "field_rotor":
     case "tier_rotor":
     case "tripod":
@@ -239,6 +241,8 @@ export function createSystem(w: World): Simulation | undefined {
     case "shutter":
     case "chime":
       return new Machine(w);
+    case "gate_drop":
+      return new GateDrop(w);
     case "slalom":
     case "duel":
     case "switchback":

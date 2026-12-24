@@ -166,3 +166,9 @@ Reviewed 283 MP4s in 136 numbered folders. There are 180 production recipes acro
 Every one of the 295 indexed cuts in these 140 numbered folders has a ledger entry. There are 188 recipes across 152 of 241 templates. The original converting wall missed six of twelve seed deadlines. After adjusting release delay, homing and speed, all twelve seeds cleared 182 bricks in 7.01–8.91 seconds. The remaining seven presets also reached their goals at seeds 40–51.
 
 All eight ten-second 270×480 MP4 exports at 24 fps passed QA and were inspected at one frame per second. Audio correlations were 0.99875–0.99984. All 188 saved preflight signatures matched, including the revised escape. The production build, all 770 Vitest checks, 20 Python tests, 13 browser workflows, Ruff, ESLint and mypy passed. Offline range discovery returned 188 unique reference IDs. The API preflight for A069-A070,B069-B070 returned eight scenes without warnings. Production rendering for those folders was tested using their explicit comma-separated IDs.
+
+## Visual review through A076 and B076
+
+The ledger covers 325 MP4s in 152 numbered folders, with 206 recipes across 155 of 243 templates. Added Gate Drop and Figure Eight Swarm. The first tests found an inverted crystal mask and an airborne ninth marble. The corrected crystal cleared all 171 cells for seeds 40–60. The revised cup preset landed all nine for seeds 40–139. All other new settings reached an ending at seeds 40–51 in the Node sweep.
+
+The production build and 42 focused Vitest checks passed. The range command rendered 18 ten-second 270×480 MP4s at 24 fps. The process was interrupted with 16 exports complete. Repeating the same command resumed production. All 18 passed worker QA and were visually sampled at one frame per second. The regenerated review page lists 206 clips. Full suite, gallery playback and audio rechecks were interrupted or unconfirmed at this checkpoint.

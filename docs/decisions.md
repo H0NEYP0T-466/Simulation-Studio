@@ -72,3 +72,7 @@ The heart, grouped gap motion and candy pickup are options on existing systems. 
 ### 069–070
 
 Give the two rotors one field selector. Both use the same arm geometry, containment and split rules. Dipole alternates polarity and acceleration. Toroid restores the load toward an annulus. The wall conversion option keeps the original template's default settings and adds a preset with space for all 183 projectiles. The high-count presets retain separate limits in the shared schema.
+
+### 071–076
+
+Use independent templates for the figure-eight machine and the scrolling solo descent. Preserve existing defaults for the other layouts, field variants and scoring modes. A cup challenge must settle every marble to announce a winner. Pin gravity and restitution for the nine-marble preset after a randomly selected combination left one ball airborne at the deadline. The seed still drives launch conditions.

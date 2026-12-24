@@ -5,10 +5,10 @@ A denotes videos/360 and B denotes videos2/360 in the local archive. The three d
 The manually written [cut ledger](../../packages/review.json) records observations and recipes. Treat the older gallery references as discovery hints only. Only add a cut after looking at its footage. Multiple cuts may share one row when the observed rule is the same. A row documents an adaptation of visible behavior. Hidden rules cannot always be determined from pixels. Keep mechanics, seed-dependent settings and outcome checks separate. Never infer coverage from filenames, scripts, notes, or thumbnail similarity.
 
 * A001–005 and B001–005 were examined as reduced chronological frame tiles plus larger samples.
-* A006–070 and B006–070 were inspected via full-duration chronological strips at three frames per second, with larger samples for ambiguous details. These are visual samples. Audio and individual intervening frames still need verification. The scripts used to decode frames do not classify scenes.
+* A006–076 and B006–076 were inspected via full-duration chronological strips at three frames per second, with larger samples for ambiguous details. These are visual samples. Audio and individual intervening frames still need verification. The scripts used to decode frames do not classify scenes.
 * Each cut has its own ID. The second B cuts show similar action in a smaller viewport. The recipes focus on gameplay and omit alternate framing. Body counts, simulation duration, palettes, and trails are adapted. For instance the archive sifter reaches 440, while Studio's bounded chamber uses up to 100 growing marbles. The B006 adaptation vents both ways. The B009 blade motion is an interpretation of the intersection.
 
-Through A035 and B035 the suffix -1 identifies final.mp4 and -2 identifies instagram.mp4. The first 140 folders contain 295 cuts. These map to 188 recipes across 152 Studio templates with distinct presets for changes like the number of tips or the direction of the jaws. Assumptions include treating the lines in B012 as a visual field and modeling the three wall linkages in B015–017 with the same reciprocating motion. A020 uses the compact spiral with a floor finish. Marbles in A017 hit narrow bare arms. The hub effects and individual trajectories differ from the source.
+Through A035 and B035 the suffix -1 identifies final.mp4 and -2 identifies instagram.mp4. The first 152 folders contain 325 cuts. These map to 206 recipes across 155 Studio templates with distinct presets for changes like the number of tips or the direction of the jaws. Assumptions include treating the lines in B012 as a visual field and modeling the three wall linkages in B015–017 with the same reciprocating motion. A020 uses the compact spiral with a floor finish. Marbles in A017 hit narrow bare arms. The hub effects and individual trajectories differ from the source.
 
 In Templates search for an exact cut ID, or select one of the cut buttons on a card. The observation describes the reference. The thumbnail, JSON download and Customize use the selected preset. The normal editor seed remix can change any unlocked numeric setting. For variants that retain the key settings use `produce --reference`.
 
@@ -201,3 +201,15 @@ Run `./simstudio produce --folder A069,B069,A070,B070 --json` for the eight reci
 ### Compact folder selection
 
 Use `./simstudio templates reviewed --brief --folder A001-A070,B001-B070 --json` to discover the first 188 recipes without loading every observation. The same folder syntax works for `produce`. Comma-separated selections are processed left to right. Endpoints are inclusive. Multiple files sharing one recipe produce one representative video. Different presets of a shared template remain separate. Invalid ranges and missing folders stop selection before rendering. The CLI limits production batches to 200 recipes.
+
+### 071–076
+
+I inspected all 30 cuts in these twelve folders, including the smaller alternate framings. Each A folder contains two cuts of one challenge and a third machine clip. Each B folder has two cuts of one challenge. The 18 rows in the ledger distinguish changes in rules and layout even when they share a template.
+
+A071 drops nine marbles into seven cups. A072 collects 88 beads from the inner wave outward. A073 lights a 171-tile crystal. A074 uses a five-lobe circuit and three laps. A075 doubles six times. The A076 potion turns 167 tiles into projectiles.
+
+A071-3, A072-3 and A073-3 identify a rotating basin, quadrupole and saddle on screen. The basin has a broad central drain. The model deflects marbles at its edge. A074-3 shows three rotors moving in a figure eight. A075-3 and A076-3 have four moving gold markers and a linked pair respectively. The force laws, hub contact and exact timing are interpretations. The samples do not establish an exact drain or teleport rule.
+
+B071 turns a 155-brick heart into a shower. B072 scores one per ring. B073 starts the two teams on opposite sides of a 15×13 wall. B074 follows one ball through twelve moving slots. B075 rewards a single survivor at the deadline. B076 needs a core strike with three shields, already supported by Solar Flare. Timers scale with the requested video duration. The winner can vary.
+
+Run `./simstudio produce --folder A071-A076,B071-B076 --json` for this group. The full ledger now exceeds 200 recipes. Use separate production commands for the two archives or smaller ranges.

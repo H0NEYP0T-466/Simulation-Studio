@@ -40,11 +40,19 @@ export class Harvest extends System {
         this.targets.push({ angle: phase + (direction * T * j) / n, radius });
       left -= n;
     }
+    if (this.c.orbit_shape === "Wave") this.targets.reverse();
     this.step();
+  }
+  wave(angle: number, radius: number) {
+    const u = angle + this.t * 0.29;
+    const r =
+      radius * (0.94 + 0.06 * cos(6 * u + this.variant * T - this.t * 1.9));
+    return { x: r * cos(u), y: r * sin(u) * this.c.spread };
   }
   getPoint(i: number) {
     if (i < 0) return { x: 0, y: 0 };
     const { angle, radius } = this.targets[i];
+    if (this.c.orbit_shape === "Wave") return this.wave(angle, radius);
     return { x: radius * cos(angle), y: radius * sin(angle) * this.c.spread };
   }
   step() {
@@ -92,7 +100,12 @@ export class Harvest extends System {
       this.targets.slice(this.w.score).map((t) => t.radius),
     )) {
       g.beginPath();
-      g.ellipse(0, 0, r, r * this.c.spread, 0, 0, T);
+      if (this.c.orbit_shape === "Wave") {
+        for (let j = 0; j <= 108; j++) {
+          const p = this.wave((T * j) / 108, r);
+          g.lineTo(p.x, p.y);
+        }
+      } else g.ellipse(0, 0, r, r * this.c.spread, 0, 0, T);
       g.strokeStyle = "#97c3ea60";
       g.lineWidth = 3;
       g.stroke();
