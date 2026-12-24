@@ -1,3 +1,4 @@
+import { SlitFocus } from "./slit";
 import { GateDrop } from "./gateDrop";
 import { RippleGates } from "./ripple";
 import { Fanout } from "./fanout";
@@ -26,6 +27,8 @@ import { Challenge } from "./challenges";
 import type { Simulation } from "./system";
 export function createSystem(w: World): Simulation | undefined {
   switch (w.c.template) {
+    case "slit_focus":
+      return new SlitFocus(w);
     case "zipper":
     case "popcorn":
     case "rain":

@@ -2010,7 +2010,7 @@ add(
     "silk_loop",
     "Silk Circuit",
     "Patterns",
-    "A053-1 · A053-2 · A067-1 · A067-2",
+    "A053-1 · A053-2 · A067-1 · A067-2 · A081-1 · A081-2",
     "A shuttle skips a seeded number of pins per chord. Visit every pin once before locking the loop.",
     pin_shape="Circle",
     count=90,
@@ -2442,7 +2442,7 @@ add(
 drive(
     "field_rotor",
     "Field Rotor",
-    "A069-3 · A070-3 · A071-3 · A072-3 · A073-3 · A075-3 · A076-3 · A077-3 · A078-3 · A079-3 · A080-3",
+    "A069-3 · A070-3 · A071-3 · A072-3 · A073-3 · A075-3 · A076-3 · A077-3 · A078-3 · A079-3 · A080-3 · A081-3",
     "A bent rotor splits marbles in a selectable force field. Watch the flow change as the chamber fills.",
     field_mode="Dipole",
     arms=4,
@@ -2497,4 +2497,15 @@ add(
     gap=112,
     gravity=620,
     radius=14,
+)
+
+add(
+    "slit_focus",
+    "Chasing the Light",
+    "Optics",
+    "B081-1 · B081-2",
+    "Test one ray and a fan against a fixed slit. Sweep the slit in sync with a growing fan to focus every reflection.",
+    count=211,
+    slit_width=7,
+    spread=0.83,
 )

@@ -459,3 +459,27 @@ test("the alternate eight-gate race opens both lanes", async ({ page }) => {
   ).toHaveValue("8");
   await page.screenshot({ path: "storage/gate-race.png" });
 });
+
+test("an alternate optics cut exports an editable final fan", async ({
+  page,
+}) => {
+  const base = process.env.STUDIO_URL || "http://127.0.0.1:8118";
+  await page.goto(base + "/#/templates");
+  await page.getByLabel("Search templates").fill("B081-2");
+  await page.getByText("Customize", { exact: true }).click();
+  const count = page.getByRole("spinbutton", {
+    name: "Final rays",
+    exact: true,
+  });
+  await expect(count).toHaveValue("211");
+  await count.fill("180");
+  await page.keyboard.press("Tab");
+  await expect(
+    page.getByRole("spinbutton", { name: "Slit width", exact: true }),
+  ).toHaveValue("7");
+  const file = page.waitForEvent("download");
+  await page.getByTitle("Export JSON").click();
+  expect(
+    JSON.parse(readFileSync(await (await file).path(), "utf8")),
+  ).toMatchObject({ template: "slit_focus", count: 180, slit_width: 7 });
+});

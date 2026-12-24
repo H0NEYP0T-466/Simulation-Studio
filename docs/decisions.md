@@ -80,3 +80,7 @@ Use independent templates for the figure-eight machine and the scrolling solo de
 ### 077–080
 
 Keep the parallel ring layout and two-camera gate race in the shared race implementations. Fix the number of lanes during remix so a seed never turns a solo run into a duel. Give the ice and bead conversions room for their starter plus every recruited projectile. Preserve the earlier Classic modes.
+
+### 081
+
+Use exact geometric intersections for the optics challenge. Sample the aperture at each ray's crossing time so a narrow slit behaves consistently even when several rays cross in one tick. Seed controls tilt, sweep direction and acceleration. The reviewed recipe keeps the final fan at 211 rays.

@@ -122,3 +122,5 @@ Figure Eight Swarm needs repeated rotor contacts and sustained packing. Gate Dro
 ### Folders 077–080
 
 Split Seconds supports parallel tracks with one lit dot per clearance. In Gate Drop, set two bodies for a race. Each side has its own camera and slot phases. Same-tick finishes share the outcome. The two-hit ice preset releases a projectile only when a cracked cell breaks. The four-ring conversion preset needs every orb freed, unlike a solar core hit. Both drop the walls when complete. The Moons path counts landings and ends when the last moon lights.
+
+Chasing the Light uses a fixed slit for the single ray and eight-ray fan, then sweeps it for the two larger fans. The counter resets per trial. Only rays crossing inside the opening get through. The last trial requires every ray to reach the second focus after a wall reflection. An obstructed fan times out.

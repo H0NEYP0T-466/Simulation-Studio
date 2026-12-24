@@ -59,6 +59,7 @@ BODY_LIMITS = {
     "brick": 183,
     "heart": 156,
     "gate_drop": 2,
+    "slit_focus": 256,
     "brick_orbit": 145,
     "diamond": 114,
     "tile_rivals": 197,
@@ -133,6 +134,7 @@ class Scene(Strict):
         "Pulse",
         "Compass",
         "Halo",
+        "Shockwave",
     ] = Field("Dipole", description="Gravity field")
     formation: Literal["Orbit", "Heart", "Survival"] = Field(
         "Orbit", description="Infection ending"
@@ -141,7 +143,10 @@ class Scene(Strict):
     shell_layout: Literal["Independent", "Triads"] = Field(
         "Independent", description="Shell grouping"
     )
-    pin_shape: Literal["Circle", "Heart"] = Field("Circle", description="Pin shape")
+    slit_width: int = Field(7, ge=2, le=30, description="Slit width")
+    pin_shape: Literal["Circle", "Heart", "Butterfly"] = Field(
+        "Circle", description="Pin shape"
+    )
     target_shape: Literal["Star", "Candy"] = Field("Star", description="Capture target")
     step_path: Literal["Alternating", "Staircase", "Moons"] = Field(
         "Alternating", description="Note path"

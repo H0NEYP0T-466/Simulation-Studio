@@ -35,7 +35,13 @@ export class SilkLoop extends System {
     const phase = T * w.rng();
     for (let i = 0; i < n; i++) {
       const a = phase + (T * ((i * this.stride) % n)) / n;
-      if (this.c.pin_shape === "Heart") {
+      if (this.c.pin_shape === "Butterfly") {
+        const t = a - phase;
+        this.pins.push({
+          x: 294 * cos(t),
+          y: sin(t) * (86 + 340 * cos(t) ** 2),
+        });
+      } else if (this.c.pin_shape === "Heart") {
         const t = a - phase;
         this.pins.push({
           x: 18 * 16 * sin(t) ** 3,

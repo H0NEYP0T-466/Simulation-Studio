@@ -52,6 +52,7 @@ function hubRadius({ c }: Machine) {
       return 72;
     case "Saddle":
     case "Whirlpool":
+    case "Shockwave":
     case "Halo":
     case "Compass":
     case "Vortices":
@@ -65,7 +66,14 @@ export function compassAngle(m: Machine) {
   return PI / 2 + m.a * 0.75;
 }
 function orbitalField(mode: string) {
-  return ["Vortices", "Whirlpool", "Pulse", "Compass", "Halo"].includes(mode);
+  return [
+    "Vortices",
+    "Whirlpool",
+    "Pulse",
+    "Compass",
+    "Halo",
+    "Shockwave",
+  ].includes(mode);
 }
 export function fieldNodes(m: Machine) {
   const mode = m.c.field_mode,
@@ -517,7 +525,22 @@ export function drawCarousel(m: Machine, g: Pen, p: string[]) {
       ring(g, 0, 0, hypot(nodes[0].x, nodes[0].y), "#ca9fff55", 2);
       const hub = hubRadius(m);
       disk(g, 0, 0, hub, "#071825");
-      if (c.field_mode === "Compass") {
+      if (c.field_mode === "Shockwave") {
+        disk(g, 0, 0, hub, "#931334");
+        ring(g, 0, 0, hub, "#ffae56", 3);
+        disk(g, 0, 0, 7, "white");
+        for (let i = 0; i < 3; i++) {
+          const q = (a * 0.4 + i / 3) % 1;
+          ring(
+            g,
+            0,
+            0,
+            hub + q * 214,
+            "rgba(255,72,97," + 0.5 * (1 - q) + ")",
+            3,
+          );
+        }
+      } else if (c.field_mode === "Compass") {
         const q = compassAngle(m);
         for (let i = 0; i < 4; i++)
           disk(g, hub * cos((i * PI) / 2), hub * sin((i * PI) / 2), 3, "white");

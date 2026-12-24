@@ -724,6 +724,13 @@ export class Machine extends System {
           const q = compassAngle(this);
           b.vx += c.gravity * dt * cos(q);
           b.vy += c.gravity * dt * sin(q);
+        } else if (c.field_mode === "Shockwave") {
+          const radius = max(1, hypot(b.x, b.y));
+          const phase = 1.2 * this.a - (3 * (radius - 46)) / 214;
+          const pulse = max(0, cos(phase * 2 * PI)) ** 4;
+          const push = (dt * c.pull * 42 * pulse) / radius;
+          b.vx += b.x * push;
+          b.vy += b.y * push;
         } else if (c.field_mode === "Whirlpool") {
           const f = (dt * c.pull * 11) / max(40, hypot(b.x, b.y));
           b.vx += f * (b.y - b.x * 0.5);

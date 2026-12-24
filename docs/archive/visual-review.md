@@ -219,3 +219,9 @@ Run `./simstudio produce --folder A071-A076,B071-B076 --json` for this group. Th
 These eight numbered folders have 20 cuts and 12 recipes. I inspected chronological frame sequences and enlarged frames for the counters, objectives, start positions, gates and hub markings. A077 has diagonal stacks with eight rings, B077 has parallel stacks with seven. A078 shows a 15×15 labyrinth and B078 a 113-block diamond that needs two separate hits per block. A079 follows a marble over twelve moons. Its Studio adaptation counts visible landings without composing or copying a song. B079 uses two independently scrolling lanes and declares a winner at eight gates. A080 has two five-cell brushes and a 19×19 grid. B080 has four concentric shields and releases all 144 colored beads.
 
 The third A cuts show a spiral, a red center with a violet zone, a rotating direction indicator and an empty blue central region. Studio interprets these as a whirlpool, pulsing attraction, rotating gravity and a repelling halo. Only the appearance and trajectories were visible. Contact coefficients, exact forces and spawn timing remain estimates.
+
+### 081
+
+The five playable cuts were inspected with three frames per second over their duration and larger detail frames. A081-1 and A081-2 use 114 pins on a butterfly outline. A081-3 shows outward rings around the red hub. The pressure waves are an interpretation of those rings. Both playable B cuts demonstrate one passing ray, seven blocked rays in a fan of eight, then moving-slit trials with 15 and 211 rays.
+
+B081-3 is 48 bytes, containing only an MP4 header and an empty media data box. FFmpeg finds no movie index and decodes zero frames. It has no ledger entry or inferred adaptation. Keep the ID reserved for a replacement.

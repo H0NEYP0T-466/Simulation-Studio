@@ -180,3 +180,9 @@ The production build and 42 focused Vitest checks passed. The range command rend
 All twelve ten-second 270×480 MP4s at 24 fps passed worker QA. Inspected each export at one frame per second. Confirmed gallery search, playback and reference notes in Chromium. The 30 exports from 071–080 had correlations of 0.99402–0.99997 against their regenerated Studio event tracks. This tests encoded cue timing, not similarity to the original soundtracks.
 
 The production build, 821 Vitest checks, 21 Python tests, ESLint, Ruff and mypy passed. Browser workflows and replay comparisons are tracked separately.
+
+## Visual review through A081 and B081
+
+350 playable cuts from the first 162 folders have 221 recipes across 158 of 244 templates. B081-3 is an additional empty file. All three new recipes resolved at seeds 40–51. Each ten-second 270×480 export at 24 fps passed QA and was inspected at one frame per second. Audio correlations were 0.99401–0.99964. The six focused checks passed after correcting the jammed-shutter test to expect the engine's explicit timeout. The finite default sweep, production build, Ruff, mypy and ESLint passed. The earlier browser run stopped after eleven passes.
+
+All five remaining browser workflows passed on the 081 build, including editable ray counts and JSON export. All 21 Python tests passed.
