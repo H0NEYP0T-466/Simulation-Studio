@@ -2031,7 +2031,7 @@ add(
     "sun_reel",
     "Solar Retriever",
     "Arcade",
-    "A054-1 · A054-2 · A068-1 · A068-2",
+    "A054-1 · A054-2 · A068-1 · A068-2 · A082-1 · A082-2",
     "Lock onto each target, intercept it and reel it into the sun. Each return adds a bead to the inner necklace.",
     target_shape="Star",
     count=12,
@@ -2442,7 +2442,7 @@ add(
 drive(
     "field_rotor",
     "Field Rotor",
-    "A069-3 · A070-3 · A071-3 · A072-3 · A073-3 · A075-3 · A076-3 · A077-3 · A078-3 · A079-3 · A080-3 · A081-3",
+    "A069-3 · A070-3 · A071-3 · A072-3 · A073-3 · A075-3 · A076-3 · A077-3 · A078-3 · A079-3 · A080-3 · A081-3 · A082-3",
     "A bent rotor splits marbles in a selectable force field. Watch the flow change as the chamber fills.",
     field_mode="Dipole",
     arms=4,
@@ -2508,4 +2508,15 @@ add(
     count=211,
     slit_width=7,
     spread=0.83,
+)
+
+add(
+    "mirror_home",
+    "Mirror Homecoming",
+    "Optics",
+    "B082-1 · B082-2",
+    "Reflect a ray into a swiveling mirror at the lower focus. Each new aim sends it back via another point on the ellipse. Count completed round trips.",
+    count=281,
+    spread=0.91,
+    spin=0.76,
 )

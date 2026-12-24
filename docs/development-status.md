@@ -186,3 +186,11 @@ The production build, 821 Vitest checks, 21 Python tests, ESLint, Ruff and mypy 
 350 playable cuts from the first 162 folders have 221 recipes across 158 of 244 templates. B081-3 is an additional empty file. All three new recipes resolved at seeds 40–51. Each ten-second 270×480 export at 24 fps passed QA and was inspected at one frame per second. Audio correlations were 0.99401–0.99964. The six focused checks passed after correcting the jammed-shutter test to expect the engine's explicit timeout. The finite default sweep, production build, Ruff, mypy and ESLint passed. The earlier browser run stopped after eleven passes.
 
 All five remaining browser workflows passed on the 081 build, including editable ray counts and JSON export. All 21 Python tests passed.
+
+## Visual review through A082 and B082
+
+The first 164 folders contain 355 visually sampled cuts plus the empty B081-3. There are 224 recipes across 159 of 245 templates. The CLI coverage report reads the checked-in file counts and manual ledger. The offline planner returned twelve batches for all 224 recipes at size twenty.
+
+A082 and B082 reached the expected goals at seeds 40–51. All three ten-second 270×480 exports at 24 fps passed QA. Inspected one frame per second per export. Audio correlations were 0.99709–0.99964. All 224 Chromium replay signatures matched on score, burst time, result and warnings before the slit cue fix. A regression test caught the lack of intermediate events in the slit simulation. It now emits a cue at the crossing or obstruction. The focused tests and repeat render passed.
+
+The corrected slit export had 44 cues and an audio correlation of 0.99930. All 22 Python tests and 17 Playwright workflows passed. The full Vitest retry was interrupted after 738 passes, including the corrected event checks.

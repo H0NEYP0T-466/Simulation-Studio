@@ -208,7 +208,7 @@ def test_machine_goals():
 def test_finite_defaults_and_legacy_validation():
     recipes = api.get("templates").json()
     finite = [t for t in recipes if t["defaults"]["goal"] == "Finish"]
-    assert len(finite) == 135
+    assert len(finite) == 136
     assert all("goal" in t["parameters"] and t["objective"] for t in finite)
     for scene in (
         {"template": "planetary", "goal": "Finish"},
@@ -498,3 +498,28 @@ def test_agent_batch_plan_round_trip():
         assert result == cuts
     with pytest.raises(ValueError):
         cli.planned_batches("A077-A999", 20, rows)
+
+
+def test_offline_coverage_separates_cuts_templates_and_unreadable_files(monkeypatch):
+    import cli
+
+    report = {}
+    monkeypatch.setattr(cli, "emit", report.update)
+    cli.coverage()
+    assert report["indexed_files"] == 2094
+    assert report["numbered_folders"] == 720
+    assert report["installed_templates"] == len(registry())
+    assert report["recipes"] == len(cli.reviewed())
+    assert report["visually_sampled"] == sum(
+        len(row["files"]) for row in cli.reviewed()
+    )
+    assert (
+        report["visually_sampled"] + report["pending_files"] + len(report["unreadable"])
+        == 2094
+    )
+    assert "B081-3" in report["unreadable"]
+    monkeypatch.setattr(
+        cli, "reviewed", lambda: [{"files": ["B081-3"], "template": "sun_reel"}]
+    )
+    with pytest.raises(ValueError, match="conflicts"):
+        cli.coverage()

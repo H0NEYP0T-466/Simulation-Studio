@@ -139,6 +139,27 @@ export class SunReel extends System {
     for (const b of this.balls) {
       if (!b.hidden) continue;
       const s = min(23, 760 / this.c.count);
+      if (this.c.target_shape === "Meteor") {
+        const radius = min(18, s);
+        const color = (360 * b.id) / this.c.count;
+        const shine = g.createRadialGradient(
+          b.x - radius * 0.4,
+          b.y - radius * 0.4,
+          1,
+          b.x,
+          b.y,
+          radius,
+        );
+        shine.addColorStop(0, "white");
+        shine.addColorStop(0.28, hue(color));
+        shine.addColorStop(0.9, hue(color, 35));
+        shine.addColorStop(1, hue(color, 68));
+        g.fillStyle = shine;
+        g.beginPath();
+        g.arc(b.x, b.y, radius, 0, T);
+        g.fill();
+        continue;
+      }
       if (this.c.target_shape === "Candy") {
         const color = p[b.id % p.length];
         disk(g, b.x, b.y, s, color);

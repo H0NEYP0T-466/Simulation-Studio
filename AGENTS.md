@@ -84,3 +84,7 @@ The listing works offline. It returns one reference and template ID per distinct
 ## Plan more than 200 reviewed recipes
 
 `./simstudio templates batches --folder A001-A080,B001-B080 --size 20 --json` returns a list of production commands offline. Each item has a count and an argument array. The planner submits no jobs. Run each array in order from the Studio root with the service and worker running. Keep the array intact when a recipe group crosses a folder boundary. Add `--preflight-only` for a dry run. If a seed fails preflight, choose a different seed using `--seed` for that batch. Save the exact arguments that worked so interruptions can resume with the same configurations. To generate more variations of those concepts, change the starting seed and preflight again.
+
+## Check archive progress
+
+Run `./simstudio templates coverage --json` offline for inventory, sampled clips, unreadable paths, installed templates, production recipes and the next pending folders. The count of installed templates includes entries outside the visual review. Use `templates reviewed` to find a playable cut. Keep unreadable IDs out of `packages/review.json`. The file `packages/archive-index.json` contains counts from the original inventory, with no source paths. When replacing an unreadable cut, check its frames and remove the exception only after review.

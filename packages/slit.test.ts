@@ -1,6 +1,11 @@
 import { expect, test } from "vitest";
 import { catalog, parse, World, preflight } from "./core";
-import { reflectedRay, SlitFocus } from "./collection/slit";
+import {
+  reflectedRay,
+  SlitFocus,
+  roundTrip,
+  MirrorHome,
+} from "./collection/slit";
 import { SilkLoop } from "./collection/folds";
 import ledger from "./review.json";
 
@@ -30,6 +35,8 @@ test("one static slit blocks seven rays, then the moving slit admits two full fa
   const w = new World(scene("B081-2")),
     s = w.system as SlitFocus;
   w.advance(1.4);
+  expect(w.events.filter((e) => e.kind === "escape")).toHaveLength(1);
+  expect(w.events[1].y).toBe(0);
   expect(w.score).toBe(1);
   w.advance(3.2);
   expect(s.rays).toHaveLength(8);
@@ -106,3 +113,55 @@ test("an outward pressure wave changes the flow and releases the chamber", () =>
   expect(p.chamber?.burstAt).toBeGreaterThan(4);
   expect(p.warnings).toEqual([]);
 }, 15000);
+
+test("the mirror redirects every incident angle back through the starting focus", () => {
+  const f = Math.sqrt(300 ** 2 - 182 ** 2);
+  for (const tilt of [-1.8, -0.25, 0, 0.32, 1.6]) {
+    for (const direction of [0.1, 1.7, 2.5, 4.2, 6]) {
+      const { out, back } = roundTrip(direction, tilt);
+      expect(out.v + out.ry * (600 - out.length)).toBeCloseTo(f, 8);
+      expect(back.u + back.rx * (600 - back.length)).toBeCloseTo(0, 8);
+      expect(back.v + back.ry * (600 - back.length)).toBeCloseTo(-f, 8);
+      expect(back.dx * Math.cos(tilt) + back.dy * Math.sin(tilt)).toBeCloseTo(
+        out.rx * Math.cos(tilt) + out.ry * Math.sin(tilt),
+        9,
+      );
+    }
+  }
+});
+test("home requires both wall contacts and a complete return", () => {
+  const w = new World(scene("B082-1")),
+    s = w.system as MirrorHome;
+  w.advance(2);
+  expect(s.trips[0].distance).toBeGreaterThan(600);
+  expect(w.score).toBe(0);
+  w.advance(3.2);
+  expect(w.score).toBe(1);
+  w.advance(8);
+  expect(w.score).toBeGreaterThan(1);
+  expect(w.score).toBeLessThan(281);
+  const other = World.restore(w.serialize());
+  w.advance(10);
+  other.advance(10);
+  expect(w.score).toBe(281);
+  expect(other.result).toEqual(w.result);
+  expect(s.trips.every((r) => r.arrived)).toBe(true);
+});
+test("a misdirected return cannot claim the last point", () => {
+  const w = new World(scene("B082-2")),
+    s = w.system as MirrorHome;
+  s.trips[0].back.rx += 0.1;
+  w.advance(10);
+  expect(w.score).toBe(280);
+  expect(w.result?.success).toBe(false);
+});
+test.each(["A082-1", "A082-3", "B082-1"])(
+  "%s completes without preflight warnings",
+  (id) => {
+    const r = preflight(scene(id));
+    expect(r.warnings).toEqual([]);
+    if (id === "A082-1") expect(r.score).toBe(18);
+    if (id === "A082-3") expect(r.chamber?.burstAt).toBeGreaterThan(4);
+  },
+  15000,
+);

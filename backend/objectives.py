@@ -75,6 +75,7 @@ objectives = {
     "rps": "Rock beats scissors, scissors beat paper, paper beats rock",
     "fusion": "Equal tiles merge. How high can they go?",
     "absorb": "Can one marble swallow all the others?",
+    "mirror_home": "Will every reflection find its way home?",
     "slit_focus": "Can one slit pass the entire fan?",
     "ellipse": "Can every ray reach the opposite focus?",
     "parabola": "Watch the rays meet at one point",

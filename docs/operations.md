@@ -27,3 +27,5 @@ Never bind this version to a public interface or proxy it to other users. Authen
 ### Planning large reviewed selections
 
 Use `./simstudio templates batches --folder A001-A080,B001-B080 --size 20 --json` offline. This plans one export per distinct reviewed recipe in groups of at most 20. The size can range from 1 to 200. The output contains ready-to-run argument arrays for `produce`. Groups containing whole folders use ranges. A partial folder uses explicit cut IDs and an exact count to avoid duplicating the rest. Production still requires the local API and worker, disk space and passing preflight. The command does not submit jobs, guarantee successful renders or verify source footage.
+
+Run `./simstudio templates coverage --json` to see what has been reviewed and which files are still outstanding. This is an offline report against the original inventory. It neither scans for new files nor submits jobs. Each reviewed recipe is counted once, including recipes shared by multiple cuts.

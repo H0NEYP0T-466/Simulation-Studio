@@ -118,6 +118,22 @@
         "if": {
           "properties": {
             "template": {
+              "const": "mirror_home"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "count": {
+              "maximum": 320
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "template": {
               "const": "brick_orbit"
             }
           }
@@ -373,6 +389,7 @@
                 "heart",
                 "gate_drop",
                 "slit_focus",
+                "mirror_home",
                 "brick_orbit",
                 "diamond",
                 "tile_rivals",
@@ -502,7 +519,8 @@
           "Pulse",
           "Compass",
           "Halo",
-          "Shockwave"
+          "Shockwave",
+          "Spiral"
         ],
         "title": "Field Mode",
         "type": "string"
@@ -560,7 +578,8 @@
         "description": "Capture target",
         "enum": [
           "Star",
-          "Candy"
+          "Candy",
+          "Meteor"
         ],
         "title": "Target Shape",
         "type": "string"
@@ -988,7 +1007,8 @@
           "ripple_gates",
           "eight_swarm",
           "gate_drop",
-          "slit_focus"
+          "slit_focus",
+          "mirror_home"
         ],
         "title": "Template",
         "type": "string"
@@ -24863,7 +24883,7 @@
       "id": "sun_reel",
       "name": "Solar Retriever",
       "category": "Arcade",
-      "reference": "A054-1 \u00b7 A054-2 \u00b7 A068-1 \u00b7 A068-2",
+      "reference": "A054-1 \u00b7 A054-2 \u00b7 A068-1 \u00b7 A068-2 \u00b7 A082-1 \u00b7 A082-2",
       "description": "Lock onto each target, intercept it and reel it into the sun. Each return adds a bead to the inner necklace.",
       "objective": "Watch the white ring",
       "parameters": [
@@ -29543,7 +29563,7 @@
       "id": "field_rotor",
       "name": "Field Rotor",
       "category": "Machines",
-      "reference": "A069-3 \u00b7 A070-3 \u00b7 A071-3 \u00b7 A072-3 \u00b7 A073-3 \u00b7 A075-3 \u00b7 A076-3 \u00b7 A077-3 \u00b7 A078-3 \u00b7 A079-3 \u00b7 A080-3 \u00b7 A081-3",
+      "reference": "A069-3 \u00b7 A070-3 \u00b7 A071-3 \u00b7 A072-3 \u00b7 A073-3 \u00b7 A075-3 \u00b7 A076-3 \u00b7 A077-3 \u00b7 A078-3 \u00b7 A079-3 \u00b7 A080-3 \u00b7 A081-3 \u00b7 A082-3",
       "description": "A bent rotor splits marbles in a selectable force field. Watch the flow change as the chamber fills. Pack the chamber to shatter the rim.",
       "objective": "A bent rotor splits marbles in a selectable force field. Watch the flow change as the chamber fills. Pack the chamber to shatter the rim.",
       "parameters": [
@@ -30255,6 +30275,115 @@
         "rows": 8,
         "tiles": 16,
         "spread": 0.83,
+        "pull": 55,
+        "gravity": 240,
+        "speed": 1.4,
+        "gap": 64,
+        "bounce": 0.98,
+        "palette": "Aurora",
+        "background": "#090d1b",
+        "trails": true,
+        "glow": true,
+        "sparks": true,
+        "hud": true,
+        "caption": "",
+        "zoom": 1,
+        "audio": true,
+        "volume": 0.65,
+        "pitch": 0,
+        "width": 1080,
+        "height": 1920,
+        "fps": 30,
+        "duration": 10,
+        "quality": 19,
+        "format": "mp4"
+      }
+    },
+    {
+      "id": "mirror_home",
+      "name": "Mirror Homecoming",
+      "category": "Optics",
+      "reference": "B082-1 \u00b7 B082-2",
+      "description": "Reflect a ray into a swiveling mirror at the lower focus. Each new aim sends it back via another point on the ellipse. Count completed round trips.",
+      "objective": "Will every reflection find its way home?",
+      "parameters": [
+        "goal",
+        "count",
+        "spread",
+        "spin"
+      ],
+      "body_limit": 320,
+      "axes": [
+        [
+          "count",
+          191,
+          320,
+          1
+        ],
+        [
+          "spread",
+          62,
+          100,
+          100
+        ],
+        [
+          "spin",
+          52,
+          100,
+          100
+        ]
+      ],
+      "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "orbit_shape": "Ellipse",
+        "duel_layout": "Diagonal",
+        "ring_value": "Bonus",
+        "claim_shape": "Ring",
+        "brick_shape": "Wall",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
+        "shell_layout": "Independent",
+        "slit_width": 7,
+        "pin_shape": "Circle",
+        "target_shape": "Star",
+        "step_path": "Alternating",
+        "paint_mode": "Duel",
+        "crank_style": "Straight",
+        "prism_exit": "Roof",
+        "strike_goal": 124,
+        "after_burst": "Settle",
+        "spin": 0.76,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
+        "goal": "Finish",
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
+        "schema_version": "1.0",
+        "template": "mirror_home",
+        "fuse_shape": "Cherry",
+        "housing": "Round",
+        "arms": 4,
+        "rounds": 4,
+        "stroke": 175,
+        "rings": 5,
+        "bend": 0.8,
+        "cooldown": 0.4,
+        "version": "1.0",
+        "name": "Mirror Homecoming",
+        "seed": 42,
+        "count": 281,
+        "radius": 9,
+        "rows": 8,
+        "tiles": 16,
+        "spread": 0.91,
         "pull": 55,
         "gravity": 240,
         "speed": 1.4,

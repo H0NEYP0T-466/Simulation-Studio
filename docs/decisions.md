@@ -84,3 +84,7 @@ Keep the parallel ring layout and two-camera gate race in the shared race implem
 ### 081
 
 Use exact geometric intersections for the optics challenge. Sample the aperture at each ray's crossing time so a narrow slit behaves consistently even when several rays cross in one tick. Seed controls tilt, sweep direction and acceleration. The reviewed recipe keeps the final fan at 211 rays.
+
+### 082
+
+Keep the optical round trip separate from the aperture trials and the multiplying ellipse. All three route rays through foci but each rewards a different event. Reuse the exact reflection calculation in both single-pass and return trials. Keep the retrieval and spiral variants inside Solar Retriever and Field Rotor.

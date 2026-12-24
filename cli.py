@@ -127,6 +127,57 @@ def reviewed() -> list[dict]:
     return json.loads(path.read_text())
 
 
+@templates.command("coverage")
+def coverage():
+    """Summarize the manual review ledger against the frozen archive inventory."""
+    root = Path(__file__).resolve().parent / "packages"
+    index = json.loads((root / "archive-index.json").read_text())
+    installed = {
+        t["id"] for t in json.loads((root / "contract.json").read_text())["templates"]
+    }
+    rows = reviewed()
+    used = {row["template"] for row in rows}
+    counts = index["cut_counts"]
+    inventory = {
+        f"{key}-{n}" for key, count in counts.items() for n in range(1, count + 1)
+    }
+    listed = [cut for row in rows for cut in row["files"]]
+    sampled = set(listed)
+    unavailable = set(index["unreadable"])
+    if (
+        len(sampled) != len(listed)
+        or sampled & unavailable
+        or not (sampled | unavailable) <= inventory
+        or not used <= installed
+    ):
+        raise ValueError(
+            "Review ledger conflicts with the inventory or installed templates"
+        )
+    pending = inventory - sampled - unavailable
+    numbered = {f for f in counts if f[1:].isdigit()}
+    remaining = {cut.split("-")[0] for cut in pending}
+    emit(
+        {
+            "review_method": "Visual frame samples. Full playback and reference audio remain unverified.",
+            "installed_templates": len(installed),
+            "templates_used": len(used),
+            "recipes": len(rows),
+            "indexed_files": len(inventory),
+            "visually_sampled": len(sampled),
+            "unreadable": index["unreadable"],
+            "pending_files": len(pending),
+            "numbered_folders": len(numbered),
+            "numbered_folders_accounted_for": len(numbered - remaining),
+            "pending_unnumbered_files": sum(c[1:4] == "ext" for c in pending),
+            "next_folders": [
+                min(f for f in remaining if f.startswith(archive))
+                for archive in ("A", "B")
+                if any(f.startswith(archive) for f in remaining)
+            ],
+        }
+    )
+
+
 @templates.command("reviewed")
 def review(search: str = "", folder: str = "", brief: bool = False):
     """Inspect recipes offline. Use --brief for one cut ID and template per recipe."""

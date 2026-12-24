@@ -483,3 +483,24 @@ test("an alternate optics cut exports an editable final fan", async ({
     JSON.parse(readFileSync(await (await file).path(), "utf8")),
   ).toMatchObject({ template: "slit_focus", count: 180, slit_width: 7 });
 });
+
+test("mirror homecoming can be customized by alternate cut ID", async ({
+  page,
+}) => {
+  const base = process.env.STUDIO_URL || "http://127.0.0.1:8118";
+  await page.goto(base + "/#/templates");
+  await page.getByLabel("Search templates").fill("B082-2");
+  await page.getByText("Customize", { exact: true }).click();
+  await expect(
+    page.getByRole("spinbutton", { name: "Round trips", exact: true }),
+  ).toHaveValue("281");
+  await page
+    .getByRole("spinbutton", { name: "Mirror turn rate", exact: true })
+    .fill("-1.3");
+  await page.keyboard.press("Tab");
+  const file = page.waitForEvent("download");
+  await page.getByTitle("Export JSON").click();
+  expect(
+    JSON.parse(readFileSync(await (await file).path(), "utf8")),
+  ).toMatchObject({ template: "mirror_home", count: 281, spin: -1.3 });
+});

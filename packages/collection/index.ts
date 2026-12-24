@@ -1,4 +1,4 @@
-import { SlitFocus } from "./slit";
+import { SlitFocus, MirrorHome } from "./slit";
 import { GateDrop } from "./gateDrop";
 import { RippleGates } from "./ripple";
 import { Fanout } from "./fanout";
@@ -27,6 +27,8 @@ import { Challenge } from "./challenges";
 import type { Simulation } from "./system";
 export function createSystem(w: World): Simulation | undefined {
   switch (w.c.template) {
+    case "mirror_home":
+      return new MirrorHome(w);
     case "slit_focus":
       return new SlitFocus(w);
     case "zipper":

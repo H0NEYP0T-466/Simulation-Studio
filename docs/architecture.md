@@ -99,3 +99,7 @@ Gate Drop tracks the depth separately from the projected screen position. Only a
 ## Parallel races
 
 Gate Drop tracks the world position, next uncleared slot and camera height per lane. Only a downward crossing inside the moving opening awards clearance. Each lane advances during the same simulation tick before the winner is chosen. The camera is a drawing transform and has no effect on scoring. Ring Duel also resolves the two stacks independently. Choosing a side-by-side layout changes the composition and progress dots while preserving the ring collision rules.
+
+## Elliptical optics
+
+Chasing the Light and Mirror Homecoming share a ray intersection calculation. Each leg starts at an ellipse focus. Solve for the positive intersection distance and reflect the incident unit vector about the surface normal. The ellipse gives a constant total distance of twice the major semiaxis per leg. At the second focus, Mirror Homecoming reflects again about a rotating mirror. A return counts only when the endpoint lies within the tolerance of the starting focus. The timing of each launch and the analytical position of the mirror at contact are independent of output frame rate.

@@ -225,3 +225,11 @@ The third A cuts show a spiral, a red center with a violet zone, a rotating dire
 The five playable cuts were inspected with three frames per second over their duration and larger detail frames. A081-1 and A081-2 use 114 pins on a butterfly outline. A081-3 shows outward rings around the red hub. The pressure waves are an interpretation of those rings. Both playable B cuts demonstrate one passing ray, seven blocked rays in a fan of eight, then moving-slit trials with 15 and 211 rays.
 
 B081-3 is 48 bytes, containing only an MP4 header and an empty media data box. FFmpeg finds no movie index and decodes zero frames. It has no ledger entry or inferred adaptation. Keep the ID reserved for a replacement.
+
+### 082
+
+Inspected all five cuts as chronological frame samples at three per second plus enlarged frames. Both A082-1 and A082-2 mark a target with a white ring. Eighteen spherical targets move around the center. A successful catch shrinks the ball and adds it to the central necklace. The existing Solar Retriever provides the intercept and return. A082-3 shows two curved bands moving around the field rotor. Studio treats these as repelling ridges. The samples establish the shape and motion but leave the force law uncertain.
+
+In B082-1 and B082-2 the first red ray starts at the upper focus. A mirror at the other focus redirects it into a blue return path. The return via a second point on the boundary is required for a point. I read 281 on the enlarged ending frame of B082-1. Studio accelerates the fan over the requested duration. The mirror angle, ellipse tilt and launch spread can vary.
+
+Use `./simstudio templates coverage --json` for the current totals. It reads only the manual ledger, installed contract and a frozen index of file counts per folder. The command cannot infer the contents of any clip. It lists unreadable files separately and checks for unknown or duplicate references.

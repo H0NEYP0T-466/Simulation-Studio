@@ -4,6 +4,8 @@ import {
   type Pen,
   T,
   abs,
+  cos,
+  sin,
   disk,
   hue,
   hypot,
@@ -24,15 +26,19 @@ export function reflectedRay(x: number) {
   const gate = hypot(x, focus);
   const dx = x / gate,
     dy = focus / gate;
+  return { gate, ...wallReflection(dx, dy, -focus) };
+}
+
+function wallReflection(dx: number, dy: number, source: number) {
   const a = (dx / minor) ** 2 + (dy / major) ** 2;
-  const b = (-focus * dy) / major ** 2;
+  const b = (source * dy) / major ** 2;
   const length = (sqrt(b * b + a * (1 - (focus / major) ** 2)) - b) / a;
   const u = dx * length,
-    v = -focus + dy * length;
+    v = source + dy * length;
   const nx = u / minor ** 2,
     ny = v / major ** 2;
   const d = (2 * (dx * nx + dy * ny)) / (nx * nx + ny * ny);
-  return { gate, dx, dy, length, u, v, rx: dx - d * nx, ry: dy - d * ny };
+  return { dx, dy, length, u, v, rx: dx - d * nx, ry: dy - d * ny };
 }
 
 export class SlitFocus extends System {
@@ -89,7 +95,8 @@ export class SlitFocus extends System {
       (t - [0, 0.17, 0.34, 0.59][stage]) / [0.17, 0.17, 0.25, 0.41][stage];
     this.aperture = this.slot(q);
     let arrived = 0;
-    for (const r of this.rays) {
+    for (const [i, r] of this.rays.entries()) {
+      const body = this.balls[i % this.balls.length];
       // Evaluate the opening at the exact crossing, even if the slit
       // passes several launch paths in one fixed step.
       if (r.status === "flying" && q >= r.hit) {
@@ -97,7 +104,10 @@ export class SlitFocus extends System {
           abs(r.dx * r.gate - this.slot(r.hit)) <= this.c.slit_width / 2
             ? "passed"
             : "blocked";
-        if (r.status === "passed") this.w.score++;
+        body.x = r.dx * r.gate;
+        body.y = 0;
+        if (r.status === "passed") this.cue(body, undefined, true);
+        else this.w.emit("impact", body);
       }
       r.distance = min(
         r.status === "blocked" ? r.gate : major * 2,
@@ -110,6 +120,8 @@ export class SlitFocus extends System {
         r.x = r.u + r.rx * (r.distance - r.length);
         r.y = r.v + r.ry * (r.distance - r.length);
       }
+      body.x = r.x;
+      body.y = r.y;
       if (hypot(r.x, r.y - focus) < 0.01) arrived++;
     }
     this.label = "THROUGH  " + this.w.score + " / " + this.rays.length;
@@ -143,6 +155,126 @@ export class SlitFocus extends System {
       ring(g, 0, sign * focus, 9, "#ffcb55", 3);
     }
     if (this.w.result) disk(g, 0, focus, 7, "white");
+    g.restore();
+  }
+}
+
+// A broken path between the two foci has length 2a. Reflect once
+// at the pivot, then trace the return via the wall on the same clock.
+export function roundTrip(angle: number, mirror: number) {
+  const out = wallReflection(cos(angle), sin(angle), -focus);
+  const nx = -sin(mirror),
+    ny = cos(mirror);
+  const d = 2 * (out.rx * nx + out.ry * ny);
+  const back = wallReflection(out.rx - d * nx, out.ry - d * ny, focus);
+  return { out, back };
+}
+
+export class MirrorHome extends System {
+  hideBodies = true;
+  tilt = this.variant * 0.38;
+  trips = this.balls.map((b) => {
+    const i = b.id;
+    // Hold the first return long enough to read before accelerating the fan.
+    const f = i / max(1, this.c.count - 1);
+    const end =
+      i === 0 ? (this.c.count === 1 ? 0.87 : 0.31) : 0.35 + 0.55 * f ** 0.31;
+    const duration = i === 0 ? end : 0.19 - 0.16 * f ** 0.27;
+    const hit = end - duration / 2;
+    const mirror =
+      (hit - 0.155) * this.c.duration * this.c.spin + this.variant * 0.11;
+    const launch =
+      i === 0
+        ? 0.99
+        : Math.PI / 2 + (f - 0.5) * T * this.c.spread + this.variant * 0.31;
+    return {
+      ...roundTrip(launch, mirror),
+      start: end - duration,
+      duration,
+      color: hue(320 * f),
+      distance: 0,
+      arrived: false,
+    };
+  });
+  constructor(w: World) {
+    super(w);
+    this.step();
+  }
+  step() {
+    for (const b of this.balls) {
+      const r = this.trips[b.id];
+      if (r.arrived || this.progress < r.start) continue;
+      const t = min(1, (this.progress - r.start) / r.duration);
+      r.distance = 4 * major * t;
+      const returning = t >= 0.5;
+      const ray = returning ? r.back : r.out;
+      const d = r.distance - (returning ? 2 * major : 0);
+      const extra = d - ray.length;
+      b.x = extra < 0 ? d * ray.dx : ray.u + extra * ray.rx;
+      b.y =
+        extra < 0
+          ? (returning ? focus : -focus) + d * ray.dy
+          : ray.v + extra * ray.ry;
+      if (t === 1 && hypot(b.x, b.y + focus) < 1e-5) {
+        r.arrived = true;
+        this.cue(b, undefined, true);
+      }
+    }
+    this.label = "HOME  " + this.w.score + " / " + this.c.count;
+    if (this.w.score === this.c.count)
+      this.w.finish("ALL " + this.w.score + " HOME");
+  }
+  paint(g: Pen) {
+    g.save();
+    g.rotate(this.tilt);
+    g.beginPath();
+    g.ellipse(0, 0, minor, major, 0, 0, T);
+    g.lineWidth = 3;
+    g.strokeStyle = "#52dfea";
+    g.stroke();
+    for (const b of this.balls) {
+      const r = this.trips[b.id];
+      if (r.distance <= 0) continue;
+      g.globalAlpha =
+        b.id === 0 ? 0.92 : r.arrived ? min(0.6, 28 / this.c.count) : 0.82;
+      for (const back of [false, true]) {
+        const ray = back ? r.back : r.out;
+        const d = r.distance - (back ? 2 * major : 0);
+        if (d <= 0) break;
+        const source = back ? focus : -focus;
+        const color = b.id ? r.color : back ? "#41afff" : "#ff4657";
+        const width = b.id ? 1.4 : 2.4;
+        if (d >= ray.length) {
+          line(g, 0, source, ray.u, ray.v, color, width);
+          const complete = d >= 2 * major;
+          line(
+            g,
+            ray.u,
+            ray.v,
+            complete ? 0 : b.x,
+            complete ? -source : b.y,
+            color,
+            width,
+          );
+        } else line(g, 0, source, b.x, b.y, color, width);
+      }
+      if (!r.arrived) disk(g, b.x, b.y, b.id ? 2.6 : 5, "white");
+    }
+    g.globalAlpha = 1;
+    const angle =
+      (this.t - 0.155 * this.c.duration) * this.c.spin + this.variant * 0.11;
+    ring(g, 0, -focus, 9, "white", 3);
+    disk(g, 0, -focus, this.w.result ? 7 : 4, "#ffbf58");
+    ring(g, 0, focus, 13, "#ffcb50", 3);
+    line(
+      g,
+      -13 * cos(angle),
+      focus - 13 * sin(angle),
+      13 * cos(angle),
+      focus + 13 * sin(angle),
+      "#fff2a3",
+      4,
+    );
     g.restore();
   }
 }

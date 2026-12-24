@@ -52,6 +52,7 @@ function hubRadius({ c }: Machine) {
       return 72;
     case "Saddle":
     case "Whirlpool":
+    case "Spiral":
     case "Shockwave":
     case "Halo":
     case "Compass":
@@ -61,6 +62,9 @@ function hubRadius({ c }: Machine) {
     default:
       return 26;
   }
+}
+export function spiralAngle(a: number, r: number) {
+  return 0.43 * a - 2.48 + (1.69 * r) / 292;
 }
 export function compassAngle(m: Machine) {
   return PI / 2 + m.a * 0.75;
@@ -73,6 +77,7 @@ function orbitalField(mode: string) {
     "Compass",
     "Halo",
     "Shockwave",
+    "Spiral",
   ].includes(mode);
 }
 export function fieldNodes(m: Machine) {
@@ -525,7 +530,20 @@ export function drawCarousel(m: Machine, g: Pen, p: string[]) {
       ring(g, 0, 0, hypot(nodes[0].x, nodes[0].y), "#ca9fff55", 2);
       const hub = hubRadius(m);
       disk(g, 0, 0, hub, "#071825");
-      if (c.field_mode === "Shockwave") {
+      if (c.field_mode === "Spiral") {
+        for (const side of [-1, 1]) {
+          g.beginPath();
+          for (let r = hub; r <= 292; r += 3) {
+            const q = spiralAngle(a, r);
+            g.lineTo(side * r * cos(q), side * r * sin(q));
+          }
+          g.lineWidth = 10;
+          g.strokeStyle = "#b687ff66";
+          g.stroke();
+        }
+        ring(g, 0, 0, hub, "#cb97ff", 4);
+        disk(g, 0, 0, 7, "white");
+      } else if (c.field_mode === "Shockwave") {
         disk(g, 0, 0, hub, "#931334");
         ring(g, 0, 0, hub, "#ffae56", 3);
         disk(g, 0, 0, 7, "white");

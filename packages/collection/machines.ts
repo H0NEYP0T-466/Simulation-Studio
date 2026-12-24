@@ -5,6 +5,7 @@ import {
   carousel,
   fieldNodes,
   compassAngle,
+  spiralAngle,
   drawCarousel,
   capsuleOffset,
 } from "./carousels";
@@ -724,6 +725,14 @@ export class Machine extends System {
           const q = compassAngle(this);
           b.vx += c.gravity * dt * cos(q);
           b.vy += c.gravity * dt * sin(q);
+        } else if (c.field_mode === "Spiral") {
+          const r = max(1, hypot(b.x, b.y));
+          const q = spiralAngle(this.a, r);
+          // The two visible ridges repel marbles on either side of a turning S curve.
+          const h = b.y * cos(q) - b.x * sin(q);
+          const force = dt * c.pull * 1.6 * h * max(0, 1 - Math.abs(h) / 66);
+          b.vx -= force * sin(q);
+          b.vy += force * cos(q);
         } else if (c.field_mode === "Shockwave") {
           const radius = max(1, hypot(b.x, b.y));
           const phase = 1.2 * this.a - (3 * (radius - 46)) / 214;
