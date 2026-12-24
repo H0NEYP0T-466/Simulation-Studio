@@ -70,3 +70,13 @@ For a request like “make the videos from A045”, use the following after star
 The second command selects one representative of each reviewed rule and runs generation, preflight, render, QA and download. A045 selects the fuse, clover and solar challenge. Duplicate framings share a rule. Omit count to get one per recipe or use a larger total for additional variations. A comma-separated folder list keeps input order. Only reviewed folders are accepted. For a dry run append `--preflight-only` to get the exact scenes and reports without creating output directories or queuing jobs. Keep the same arguments, runtime and service for production. Use `--reference` to choose a particular cut instead.
 
 For an existing Hermes installation, activate it and set `export SIMSTUDIO_PYTHON="$VIRTUAL_ENV/bin/python"` to select that interpreter for the launcher. With the API running, `./simstudio produce --folder A058,B058,A059,B059,A060,B060 --preflight-only --json` selects 12 scenes, including the fifth cut in B058. Omit `--preflight-only` with a worker running to produce and download those videos.
+
+## Select a range with a small context window
+
+```sh
+./simstudio templates reviewed --folder A069-A070,B069-B070 --brief --json
+./simstudio produce --folder A069-A070,B069-B070 --preflight-only --json
+./simstudio produce --folder A069-A070,B069-B070 --json
+```
+
+The listing works offline. It returns one reference and template ID per distinct recipe. Omit `--brief` for observations and pinned settings. Production runs preflight automatically, so the middle command is optional. Use the same arguments and seed to resume interrupted exports. Keep ranges ascending and within one archive. Repeated folders do not duplicate work. A missing folder fails before any jobs are submitted. Split production selections larger than 200 recipes. Two recipes can use the same template with different rules, so retain the reference IDs.

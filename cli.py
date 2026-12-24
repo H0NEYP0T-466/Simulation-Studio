@@ -128,17 +128,28 @@ def reviewed() -> list[dict]:
 
 
 @templates.command("reviewed")
-def review(search: str = ""):
-    """List visually inspected reference cuts and their playable recipes."""
-    term = search.casefold()
-    emit(
-        [
-            r
-            for r in reviewed()
-            if term
-            in " ".join([r["template"], r["observation"], *r["files"]]).casefold()
-        ]
+def review(search: str = "", folder: str = "", brief: bool = False):
+    """Inspect recipes offline. Use --brief for one cut ID and template per recipe."""
+    rows = reviewed()
+    by_cut = {key: row for row in rows for key in row["files"]}
+    chosen = (
+        folder_references(folder, rows, batch=False)
+        if folder
+        else [r["files"][0] for r in rows]
     )
+    term = search.casefold()
+    result = []
+    for cut in chosen:
+        row = by_cut[cut]
+        if (
+            term
+            not in " ".join(
+                [row["template"], row["observation"], *row["files"]]
+            ).casefold()
+        ):
+            continue
+        result.append({"reference": cut, "template": row["template"]} if brief else row)
+    emit(result)
 
 
 @templates.command("review-page")
@@ -213,25 +224,32 @@ def collect(job_id: str, folder: Path, scene: dict) -> dict:
     }
 
 
-def folder_references(folders: str, recipes: list[dict]) -> list[str]:
+def folder_references(
+    folders: str, recipes: list[dict], *, batch: bool = True
+) -> list[str]:
     """Choose one exact cut per reviewed rule, retaining input folder order."""
+    by_folder: dict[str, list[tuple[int, str]]] = {}
+    for index, row in enumerate(recipes):
+        for cut in row["files"]:
+            by_folder.setdefault(cut.split("-")[0], []).append((index, cut))
     result: list[str] = []
     seen: set[int] = set()
-    for folder in folders.upper().split(","):
-        if not re.fullmatch("[AB][0-9]{3}", folder):
-            raise ValueError("Choose numbered folders such as A045,B041")
-        matched = False
-        for i, row in enumerate(recipes):
-            cut = next((k for k in row["files"] if k.startswith(folder + "-")), None)
-            if cut is None:
-                continue
-            matched = True
-            if i not in seen:
-                seen.add(i)
-                result.append(cut)
-        if not matched:
-            raise ValueError(f"No reviewed recipe for {folder}")
-    if len(result) > 200:
+    for token in folders.upper().split(","):
+        match = re.fullmatch(r"([AB])([0-9]{3})(?:-([AB])([0-9]{3}))?", token.strip())
+        if not match:
+            raise ValueError("Choose numbered folders such as A045,B041 or A065-A070")
+        prefix, first, end_prefix, last = match.groups()
+        if end_prefix and (end_prefix != prefix or last < first):
+            raise ValueError("Use ascending ranges in one archive, e.g. A065-A070")
+        for number in range(int(first), int(last or first) + 1):
+            folder = f"{prefix}{number:03d}"
+            if folder not in by_folder:
+                raise ValueError(f"No reviewed recipe for {folder}")
+            for index, cut in by_folder[folder]:
+                if index not in seen:
+                    seen.add(index)
+                    result.append(cut)
+    if batch and len(result) > 200:
         raise ValueError("Split the selection into batches of up to 200 recipes")
     return result
 
@@ -243,7 +261,7 @@ def produce(
     folder: Annotated[
         str,
         typer.Option(
-            help="Reviewed folders, e.g. A045,B041. One cut per distinct recipe."
+            help="Reviewed folders or ranges, e.g. A065-A070,B069. One cut per distinct recipe."
         ),
     ] = "",
     preflight_only: Annotated[
