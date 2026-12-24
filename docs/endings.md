@@ -118,3 +118,7 @@ The ring layout pairs neighbors until their values combine at the center. The He
 ### Folders 071–076
 
 Figure Eight Swarm needs repeated rotor contacts and sustained packing. Gate Drop scores each successful clearance once. The Single option in Gold Ring Rally scores one per shared ring. Heartbreaker in Convert mode and the potion layout release the swarm after the last hit. In the wall duel a new recruit joins the team that broke the brick. All 195 claims count toward the result. Patient Zero in Survival mode stops conversions at the deadline, keeps the swarm moving and names the surviving side. An earlier full infection wins immediately for red.
+
+### Folders 077–080
+
+Split Seconds supports parallel tracks with one lit dot per clearance. In Gate Drop, set two bodies for a race. Each side has its own camera and slot phases. Same-tick finishes share the outcome. The two-hit ice preset releases a projectile only when a cracked cell breaks. The four-ring conversion preset needs every orb freed, unlike a solar core hit. Both drop the walls when complete. The Moons path counts landings and ends when the last moon lights.

@@ -14,7 +14,7 @@ function config(cut: string, seed = 42) {
     seed,
   });
 }
-const refs = ledger.filter((r) => /^[AB]07[1-6]-/.test(r.files[0]));
+const refs = ledger.filter((r) => /^[AB]0(7[1-9]|80)-/.test(r.files[0]));
 test.each(refs.map((r) => r.files[0]))(
   "%s resolves before the end",
   (id) => {
@@ -116,7 +116,7 @@ test("points require the marble to fit through each moving slot", () => {
     expect(Math.abs(w.bodies[0].x - g.x) + w.c.radius + 5).toBeLessThanOrEqual(
       g.gap,
     );
-    expect(s.depth).toBeGreaterThanOrEqual(g.y);
+    expect(s.lanes[0].depth).toBeGreaterThanOrEqual(g.y);
   }
   expect(hits).toBe(12);
   const stalled = new World({ ...w.c, gravity: 0 });
@@ -134,4 +134,73 @@ test("survival depends on the number of blues at the deadline", () => {
       cooldown === 0.1 ? "TOTAL INFECTION" : left + " BLUE SURVIVED",
     );
   }
+});
+test("each independent gate track advances only when its own marble clears", () => {
+  const w = new World(config("B079-1")),
+    s = w.system as GateDrop;
+  const counts = [0, 0];
+  let separated = false;
+  for (let i = 0; i < 2400 && !w.result; i++) {
+    w.step();
+    for (const side of [0, 1]) {
+      const lane = s.lanes[side];
+      if (lane.passed === counts[side]) continue;
+      const g = s.gate(counts[side]++, side);
+      expect(
+        Math.abs(w.bodies[side].x - g.x) + w.c.radius + 5,
+      ).toBeLessThanOrEqual(g.gap);
+      expect(lane.depth).toBeGreaterThanOrEqual(g.y);
+    }
+    separated ||= Math.abs(s.lanes[0].camera - s.lanes[1].camera) > 50;
+  }
+  expect(separated).toBe(true);
+  expect(Math.max(...counts)).toBe(8);
+  expect(w.winner).toBe(
+    counts[0] === counts[1] ? undefined : counts.indexOf(8),
+  );
+});
+test("the first ice impact creates a crack before any recruits", () => {
+  const w = new World(config("B078-1")),
+    s = w.system as Demolition;
+  expect(s.blocks).toHaveLength(113);
+  for (let tick = 0; tick < 2400 && !s.blocks.some((b) => b.hp === 1); tick++)
+    w.step();
+  expect(s.blocks.some((b) => b.hp === 1)).toBe(true);
+  expect(w.score).toBe(0);
+  expect(s.active).toBe(1);
+  w.advance(10);
+  expect(w.score).toBe(113);
+  expect(s.active).toBe(114);
+});
+test("each of four layers releases its original color", () => {
+  const w = new World(config("B080-1")),
+    s = w.system as Demolition;
+  const expected = s.blocks.map((b) => b.tone).sort();
+  expect(expected).toHaveLength(144);
+  w.advance(10);
+  expect(s.active).toBe(145);
+  expect(s.blocks.length).toBe(0);
+  expect(
+    s.balls
+      .slice(1)
+      .map((b) => b.tint)
+      .sort(),
+  ).toEqual(expected);
+});
+test("moon contact advances the counter once per landing", () => {
+  const w = new World(config("A079-1"));
+  for (let i = 1; i <= 12; i++) {
+    for (let tick = 0; tick < 240 && w.score < i; tick++) w.step();
+    expect(w.score).toBe(i);
+    expect(Math.abs(w.bodies[0].y)).toBeLessThan(0.001);
+  }
+  expect(w.result?.label).toBe("ALL MOONS LIT");
+});
+test("the additional hub modes produce distinct trajectories", () => {
+  const paths = ["A077-3", "A078-3", "A079-3", "A080-3"].map((id) => {
+    const w = new World(config(id));
+    w.advance(2);
+    return w.bodies[0].x.toFixed(3);
+  });
+  expect(new Set(paths).size).toBe(4);
 });

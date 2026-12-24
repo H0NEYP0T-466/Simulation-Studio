@@ -172,3 +172,11 @@ All eight ten-second 270×480 MP4 exports at 24 fps passed QA and were inspected
 The ledger covers 325 MP4s in 152 numbered folders, with 206 recipes across 155 of 243 templates. Added Gate Drop and Figure Eight Swarm. The first tests found an inverted crystal mask and an airborne ninth marble. The corrected crystal cleared all 171 cells for seeds 40–60. The revised cup preset landed all nine for seeds 40–139. All other new settings reached an ending at seeds 40–51 in the Node sweep.
 
 The production build and 42 focused Vitest checks passed. The range command rendered 18 ten-second 270×480 MP4s at 24 fps. The process was interrupted with 16 exports complete. Repeating the same command resumed production. All 18 passed worker QA and were visually sampled at one frame per second. The regenerated review page lists 206 clips. Full suite, gallery playback and audio rechecks were interrupted or unconfirmed at this checkpoint.
+
+## Visual review through A080 and B080
+
+345 cuts across 160 folders now map to 218 recipes in 157 of the 243 templates. For the twelve recipes from 077–080, seeds 40–51 reached the intended ending. A quick finish in B077 led to a tighter gap. B080 now delays each release and slows the volley. At seeds 40–64 the new ring race resolved in 6.29–8.06 seconds and the orbs in 5.92–8.63 seconds.
+
+All twelve ten-second 270×480 MP4s at 24 fps passed worker QA. Inspected each export at one frame per second. Confirmed gallery search, playback and reference notes in Chromium. The 30 exports from 071–080 had correlations of 0.99402–0.99997 against their regenerated Studio event tracks. This tests encoded cue timing, not similarity to the original soundtracks.
+
+The production build, 821 Vitest checks, 21 Python tests, ESLint, Ruff and mypy passed. Browser workflows and replay comparisons are tracked separately.

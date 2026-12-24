@@ -25,7 +25,7 @@ objectives = {
     "spiral_resonator": "Arm crossings split the stars",
     "binary_resonator": "Fill the ring to collide the suns",
     "cone_fountain": "Cone hits multiply the fountain",
-    "bass_drop": "Every bounce plays a note",
+    "bass_drop": "Land every bounce to finish",
     "paint_flood": "Most painted tiles at zero wins",
     "fork_tree": "Each fork doubles the light",
     "ring_duel": "Which team breaks free first?",

@@ -90,7 +90,8 @@ def axes(key: str, params: dict[str, Any], fields: dict[str, Any]) -> list[list[
         if (
             name == "rounds"
             or name == "count"
-            and key in ("sprint", "duel", "ring_duel", "star_maze", "paint_flood")
+            and key
+            in ("gate_drop", "sprint", "duel", "ring_duel", "star_maze", "paint_flood")
         ):
             continue
         if type(value) not in (float, int):

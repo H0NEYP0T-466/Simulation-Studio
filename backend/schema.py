@@ -58,7 +58,9 @@ BODY_LIMITS = {
     "infection": 139,
     "brick": 183,
     "heart": 156,
-    "gate_drop": 1,
+    "gate_drop": 2,
+    "brick_orbit": 145,
+    "diamond": 114,
     "tile_rivals": 197,
     "silk_loop": 144,
     "stadium_split": 500,
@@ -113,11 +115,24 @@ class Scene(Strict):
     orbit_shape: Literal["Ellipse", "Wave"] = Field(
         "Ellipse", description="Harvest path"
     )
+    duel_layout: Literal["Diagonal", "Parallel"] = Field(
+        "Diagonal", description="Racer layout"
+    )
     ring_value: Literal["Bonus", "Single"] = Field("Bonus", description="Ring scoring")
     claim_shape: Literal["Ring", "Wall"] = Field("Ring", description="Claim layout")
     brick_shape: Literal["Wall", "Potion"] = Field("Wall", description="Brick layout")
     field_mode: Literal[
-        "Dipole", "Toroid", "Coriolis", "Quadrupole", "Saddle", "Vortices", "Binary"
+        "Dipole",
+        "Toroid",
+        "Coriolis",
+        "Quadrupole",
+        "Saddle",
+        "Vortices",
+        "Binary",
+        "Whirlpool",
+        "Pulse",
+        "Compass",
+        "Halo",
     ] = Field("Dipole", description="Gravity field")
     formation: Literal["Orbit", "Heart", "Survival"] = Field(
         "Orbit", description="Infection ending"
@@ -128,7 +143,7 @@ class Scene(Strict):
     )
     pin_shape: Literal["Circle", "Heart"] = Field("Circle", description="Pin shape")
     target_shape: Literal["Star", "Candy"] = Field("Star", description="Capture target")
-    step_path: Literal["Alternating", "Staircase"] = Field(
+    step_path: Literal["Alternating", "Staircase", "Moons"] = Field(
         "Alternating", description="Note path"
     )
     paint_mode: Literal["Duel", "Trio"] = Field("Duel", description="Paint teams")

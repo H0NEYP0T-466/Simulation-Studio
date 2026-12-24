@@ -316,6 +316,12 @@ type Brick = {
 };
 export class Demolition extends System {
   teams = [0, 0];
+  get ice() {
+    return this.kind === "diamond" && this.c.wall_mode === "Convert";
+  }
+  get freeOrbs() {
+    return this.kind === "brick_orbit" && this.c.wall_mode === "Convert";
+  }
   get claimWall() {
     return this.kind === "tile_rivals" && this.c.claim_shape === "Wall";
   }
@@ -350,6 +356,8 @@ export class Demolition extends System {
   }
   get falling() {
     return (
+      this.ice ||
+      this.freeOrbs ||
       this.wallGrid ||
       [
         "melon_break",
@@ -451,6 +459,21 @@ export class Demolition extends System {
           });
         }
       }
+    } else if (this.freeOrbs) {
+      // Dense concentric layers with a fixed tangential pitch at each radius.
+      for (let j = 0; j < this.c.rings; j++) {
+        const r = 110 + (144 * j) / (this.c.rings - 1);
+        const number = Math.round((r * T) / 31.7);
+        for (let i = 0; i < number; i++) {
+          const a = T * (i / number + this.variant * 0.1 + j * 0.043);
+          this.blocks.push({
+            x: r * cos(a),
+            y: r * sin(a),
+            hp: 1,
+            tone: (360 * i) / number + j * 42,
+          });
+        }
+      }
     } else if (k === "brick_orbit") {
       for (let j = 0; j < this.c.rings; j++) {
         const r = 103 + (j * 172) / max(1, this.c.rings - 1),
@@ -532,8 +555,9 @@ export class Demolition extends System {
             x: 263 * x,
             y: 200 * y - 78,
             hp: k === "diamond" || k === "ice_skull" ? 2 : 1,
-            tone:
-              k === "ice_skull"
+            tone: this.ice
+              ? [187, 222, 277][j % 3]
+              : k === "ice_skull"
                 ? 174 + (j * 54) / n
                 : k === "bolt_break"
                   ? 58 - (52 * j) / n
@@ -569,7 +593,7 @@ export class Demolition extends System {
   }
   step() {
     const radial = this.radial,
-      r = radial ? 10 : 186 / this.c.tiles;
+      r = radial ? (this.freeOrbs ? 14 : 10) : 186 / this.c.tiles;
     for (const b of this.balls) {
       if (b.hidden) continue;
       if (this.w.result) {
@@ -601,13 +625,15 @@ export class Demolition extends System {
       if (
         this.finite &&
         this.progress >
-          (this.kind === "ice_skull"
-            ? 0.48
-            : this.wallGrid
-              ? 0.52
-              : this.falling
-                ? 0.63
-                : 0.52) &&
+          (this.ice || this.freeOrbs
+            ? 0.51
+            : this.kind === "ice_skull"
+              ? 0.48
+              : this.wallGrid
+                ? 0.52
+                : this.falling
+                  ? 0.63
+                  : 0.52) &&
         this.blocks.length
       ) {
         // Distribute the homing volley over the remaining targets.
@@ -619,7 +645,9 @@ export class Demolition extends System {
           d = hypot(dx, dy) || 1;
         const steering = min(
           0.32,
-          (this.progress - (this.kind === "ice_skull" ? 0.4 : 0.52)) * 0.8,
+          (this.progress -
+            (this.kind === "ice_skull" || this.ice ? 0.4 : 0.52)) *
+            0.8,
         );
         b.vx += ((385 * dx) / d - b.vx) * steering;
         b.vy += ((385 * dy) / d - b.vy) * steering;
@@ -632,11 +660,13 @@ export class Demolition extends System {
             ? (this.kind === "heart" ? 0.36 : 0.56) +
               min(0.8, max(0, this.progress - 0.45) * 2)
             : 1;
-      const speed = this.wallGrid
-        ? 1.12 + 0.66 * this.c.speed
-        : this.kind === "ice_skull"
-          ? 1.25 + 0.55 * this.c.speed
-          : this.c.speed;
+      const speed = this.ice
+        ? 1.32 + 0.69 * this.c.speed
+        : this.wallGrid
+          ? 1.12 + 0.66 * this.c.speed
+          : this.kind === "ice_skull"
+            ? 1.25 + 0.55 * this.c.speed
+            : this.c.speed;
       b.x += dt * speed * b.vx * pace;
       b.y += dt * speed * b.vy * pace;
       if (radial ? this.contain(b) : this.box(b)) this.cue(b);
@@ -682,12 +712,22 @@ export class Demolition extends System {
           this.cue(b, i % 14, true);
           if (this.falling && this.finite)
             b.ready =
-              this.t + this.c.duration * (this.wallGrid ? 0.013 : 0.024);
+              this.t +
+              this.c.duration *
+                (this.freeOrbs
+                  ? 0.031
+                  : this.ice
+                    ? 0.012
+                    : this.wallGrid
+                      ? 0.013
+                      : 0.024);
           if (this.active < this.c.count) {
             const child = this.balls[this.active++];
             child.hidden = false;
             if (this.kind === "tile_rivals") child.tint = b.tint;
             if (
+              this.freeOrbs ||
+              this.ice ||
               (this.wallGrid && !this.claimWall) ||
               this.kind === "infinity_break"
             )
@@ -732,19 +772,23 @@ export class Demolition extends System {
           );
         } else
           this.w.finish(
-            this.potion
-              ? "POTION SPILLED"
-              : this.kind === "melon_break"
-                ? "MELON JUICE"
-                : this.kind === "ice_skull"
-                  ? "FROST BROKEN"
-                  : this.kind === "orb_spiral"
-                    ? "SPIRAL CLEARED"
-                    : this.kind === "star_break"
-                      ? "SUPERNOVA"
-                      : this.kind === "bolt_break"
-                        ? "FULL CHARGE"
-                        : this.initial + " BLOCKS CLEARED",
+            this.ice
+              ? "ICE CLEARED"
+              : this.freeOrbs
+                ? "ALL FREE"
+                : this.potion
+                  ? "POTION SPILLED"
+                  : this.kind === "melon_break"
+                    ? "MELON JUICE"
+                    : this.kind === "ice_skull"
+                      ? "FROST BROKEN"
+                      : this.kind === "orb_spiral"
+                        ? "SPIRAL CLEARED"
+                        : this.kind === "star_break"
+                          ? "SUPERNOVA"
+                          : this.kind === "bolt_break"
+                            ? "FULL CHARGE"
+                            : this.initial + " BLOCKS CLEARED",
           );
       }
     }
@@ -781,7 +825,7 @@ export class Demolition extends System {
         x = this.wallGrid ? this.tileWidth : 250 / this.c.tiles,
         y = this.wallGrid ? this.tileHeight : 185 / this.c.tiles;
       if (radial) {
-        disk(g, b.x, b.y, 10, col);
+        disk(g, b.x, b.y, this.freeOrbs ? 14 : 10, col);
         if (this.falling) disk(g, b.x - 3, b.y - 3, 3, "#ffffffb0");
       } else {
         g.fillStyle = col;
@@ -804,6 +848,7 @@ export class Demolition extends System {
             line(g, b.x + 3, b.y, b.x + x, b.y - 4, "#112946", 2);
           }
         }
+        if (this.ice && b.hp === 2) disk(g, b.x, b.y, 3, "#fafaff");
         if (this.kind === "diamond" && b.hp === 1)
           line(g, b.x - x, b.y + y, b.x + x, b.y - y, "#19172d");
       }

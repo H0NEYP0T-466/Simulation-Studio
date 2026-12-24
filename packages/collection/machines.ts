@@ -4,6 +4,7 @@ import {
   stream,
   carousel,
   fieldNodes,
+  compassAngle,
   drawCarousel,
   capsuleOffset,
 } from "./carousels";
@@ -719,6 +720,26 @@ export class Machine extends System {
             (c.field_mode === "Quadrupole" ? cos(2 * this.a) : 1);
           b.vx += f * b.x;
           b.vy -= f * b.y;
+        } else if (c.field_mode === "Compass") {
+          const q = compassAngle(this);
+          b.vx += c.gravity * dt * cos(q);
+          b.vy += c.gravity * dt * sin(q);
+        } else if (c.field_mode === "Whirlpool") {
+          const f = (dt * c.pull * 11) / max(40, hypot(b.x, b.y));
+          b.vx += f * (b.y - b.x * 0.5);
+          b.vy -= f * (b.x + b.y * 0.5);
+        } else if (c.field_mode === "Pulse" || c.field_mode === "Halo") {
+          const r = max(1, hypot(b.x, b.y));
+          const pulse = c.field_mode === "Pulse";
+          const f =
+            (dt *
+              c.pull *
+              (pulse ? -18 : 42) *
+              (0.7 + 0.3 * sin(2 * this.a)) *
+              max(0, 1 - r / (pulse ? 165 : 200))) /
+            r;
+          b.vx += b.x * f;
+          b.vy += b.y * f;
         } else if (c.field_mode === "Vortices" || c.field_mode === "Binary") {
           for (const node of nodes) {
             const x = node.x - b.x,
@@ -755,7 +776,9 @@ export class Machine extends System {
           ? c.gravity * direction(this.a) * 2.1
           : [
                 "iris",
-                ...(c.field_mode === "Dipole" ? ["field_rotor"] : []),
+                ...(c.field_mode === "Dipole" || c.field_mode === "Compass"
+                  ? ["field_rotor"]
+                  : []),
                 "gravity_clock",
                 "shrink",
                 "accretion",

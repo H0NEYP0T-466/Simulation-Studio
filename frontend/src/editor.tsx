@@ -84,12 +84,13 @@ export function Control({
       });
     } else edit({ [k]: val });
   };
-  const title =
-    c.goal === "Fill & burst" && k === "count"
-      ? "Marble capacity"
-      : c.goal === "Fill & burst" && k === "radius"
-        ? "Starting radius"
-        : p.description || k[0].toUpperCase() + k.slice(1);
+  const labels: Partial<Record<Key, string>> =
+    c.template === "gate_drop"
+      ? { count: "Racers", rows: "Gates" }
+      : c.goal === "Fill & burst"
+        ? { count: "Marble capacity", radius: "Starting radius" }
+        : {};
+  const title = labels[k] || p.description || k[0].toUpperCase() + k.slice(1);
   const numeric = typeof v === "number";
   const step = ["width", "height"].includes(k)
     ? 2

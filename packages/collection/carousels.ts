@@ -51,6 +51,9 @@ function hubRadius({ c }: Machine) {
     case "Coriolis":
       return 72;
     case "Saddle":
+    case "Whirlpool":
+    case "Halo":
+    case "Compass":
     case "Vortices":
     case "Toroid":
       return 46;
@@ -58,15 +61,21 @@ function hubRadius({ c }: Machine) {
       return 26;
   }
 }
+export function compassAngle(m: Machine) {
+  return PI / 2 + m.a * 0.75;
+}
+function orbitalField(mode: string) {
+  return ["Vortices", "Whirlpool", "Pulse", "Compass", "Halo"].includes(mode);
+}
 export function fieldNodes(m: Machine) {
   const mode = m.c.field_mode,
     binary = mode === "Binary";
   const rate = binary
     ? -m.c.speed * 0.71
-    : mode === "Vortices"
+    : orbitalField(mode)
       ? m.c.speed * 0.65
       : 0;
-  const radius = binary ? 122 : mode === "Vortices" ? 149 : 172;
+  const radius = binary ? 122 : orbitalField(mode) ? 149 : 172;
   const phase = rate * m.t + (mode === "Coriolis" ? PI / 4 : 0);
   const n = binary ? 2 : 4;
   return Array.from({ length: n }, (_, i) => ({
@@ -173,7 +182,7 @@ export function carousel(m: Machine, bar: Segment) {
     if (m.chamber?.released) return true;
     const hub = hubRadius(m);
     if (c.field_mode !== "Binary") bar(0, 0, 0, 0, hub, 2);
-    if (c.field_mode === "Binary" || c.field_mode === "Vortices") {
+    if (c.field_mode === "Binary" || orbitalField(c.field_mode)) {
       for (const node of fieldNodes(m)) {
         const omega = node.rate;
         bar(
@@ -508,24 +517,60 @@ export function drawCarousel(m: Machine, g: Pen, p: string[]) {
       ring(g, 0, 0, hypot(nodes[0].x, nodes[0].y), "#ca9fff55", 2);
       const hub = hubRadius(m);
       disk(g, 0, 0, hub, "#071825");
-      for (let r = hub; r > 0; r -= 12)
+      if (c.field_mode === "Compass") {
+        const q = compassAngle(m);
+        for (let i = 0; i < 4; i++)
+          disk(g, hub * cos((i * PI) / 2), hub * sin((i * PI) / 2), 3, "white");
+        ring(g, 0, 0, hub, "#ffd252", 3);
+        line(g, 0, 0, 37 * cos(q), 37 * sin(q), "#ffd252", 4);
+        disk(g, 37 * cos(q), 37 * sin(q), 6, "white");
+      } else if (c.field_mode === "Whirlpool") {
+        for (let i = 0; i < 4; i++) {
+          g.beginPath();
+          for (let j = 0; j < 40; j++) {
+            const angle = (i * PI) / 2 + j * 0.055 - m.a;
+            g.lineTo((j + 4) * cos(angle), (j + 4) * sin(angle));
+          }
+          g.strokeStyle = "#80ffcf";
+          g.lineWidth = 2;
+          g.stroke();
+        }
+      } else if (c.field_mode === "Pulse" || c.field_mode === "Halo") {
+        const warm = c.field_mode === "Pulse";
+        const r = warm ? 104 : 92;
+        disk(g, 0, 0, r, warm ? "#ce66ff24" : "#18cdff18");
+        ring(g, 0, 0, r, warm ? "#c475ff" : "#60dfff", 2);
         ring(
           g,
           0,
           0,
-          r,
-          c.field_mode === "Coriolis" ? "#43d4ff" : "#ffcd52",
+          hub + (r - hub) * (0.5 + 0.5 * sin(2 * a)),
+          warm ? "#ff738788" : "#60dfff88",
           2,
         );
+        disk(g, 0, 0, hub, warm ? "#913540" : "#0f273d");
+        disk(g, 0, 0, 6, "white");
+      } else
+        for (let r = hub; r > 0; r -= 12)
+          ring(
+            g,
+            0,
+            0,
+            r,
+            c.field_mode === "Coriolis" ? "#43d4ff" : "#ffcd52",
+            2,
+          );
     }
     nodes.forEach(({ x, y }, i) => {
       const r = binary ? 25 : 17,
         col =
-          c.field_mode === "Vortices" || (binary && !i)
-            ? "#ffbf42"
-            : i % 2
-              ? "#c079ff"
-              : "#5bdfff";
+          c.field_mode === "Whirlpool"
+            ? "#28ef98"
+            : orbitalField(c.field_mode) || (binary && !i)
+              ? "#ffbf42"
+              : i % 2
+                ? "#c079ff"
+                : "#5bdfff";
       disk(g, x, y, r, "#10162b");
       ring(g, x, y, r, col, 3);
       disk(g, x, y, 7 + 3 * sin(2 * a + i * PI), col);

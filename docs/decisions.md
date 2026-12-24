@@ -76,3 +76,7 @@ Give the two rotors one field selector. Both use the same arm geometry, containm
 ### 071–076
 
 Use independent templates for the figure-eight machine and the scrolling solo descent. Preserve existing defaults for the other layouts, field variants and scoring modes. A cup challenge must settle every marble to announce a winner. Pin gravity and restitution for the nine-marble preset after a randomly selected combination left one ball airborne at the deadline. The seed still drives launch conditions.
+
+### 077–080
+
+Keep the parallel ring layout and two-camera gate race in the shared race implementations. Fix the number of lanes during remix so a seed never turns a solo run into a duel. Give the ice and bead conversions room for their starter plus every recruited projectile. Preserve the earlier Classic modes.

@@ -125,11 +125,15 @@ export class RingDuel extends System {
     super(w);
     this.reset();
   }
+  get parallel() {
+    return this.c.duel_layout === "Parallel";
+  }
   center(side: number) {
+    if (this.parallel) return side ? 166 : -166;
     return side ? 146 : -146;
   }
   radius(i: number) {
-    return 51 + (107 * i) / (this.c.rings - 1);
+    return 51 + ((this.parallel ? 95 : 107) * i) / (this.c.rings - 1);
   }
   gate(side: number, i: number) {
     const angle =
@@ -151,7 +155,8 @@ export class RingDuel extends System {
     );
     for (const b of this.balls) {
       const side = b.id % 2;
-      b.x = b.y = this.center(side);
+      b.x = this.center(side);
+      b.y = this.parallel ? 0 : b.x;
       b.tint = side;
       b.trail = [];
       b.size = min(this.c.radius, 44 / Math.sqrt(Math.ceil(this.c.count / 2)));
@@ -177,7 +182,7 @@ export class RingDuel extends System {
       b.x += b.vx * dt * pace;
       b.y += b.vy * dt * pace;
       const x = b.x - center,
-        y = b.y - center,
+        y = b.y - (this.parallel ? 0 : center),
         d = hypot(x, y);
       if (d < r) continue;
       const nx = x / d,
@@ -196,7 +201,7 @@ export class RingDuel extends System {
         }
       } else {
         b.x = center + nx * r;
-        b.y = center + ny * r;
+        b.y = (this.parallel ? 0 : center) + ny * r;
         if (this.bounce(b, -nx, -ny, 0, 1)) {
           this.hits[side]++;
           this.cue(b, side ? 5 : 2);
@@ -212,11 +217,22 @@ export class RingDuel extends System {
   paint(g: Pen, p: string[]) {
     for (const side of [0, 1]) {
       const o = this.center(side),
-        col = p[side];
+        cy = this.parallel ? 0 : o,
+        col = this.parallel ? (side ? "#ff375b" : "#38dfff") : p[side];
+      if (this.parallel)
+        for (let j = 0; j < this.c.rings; j++) {
+          disk(
+            g,
+            o + (j - (this.c.rings - 1) / 2) * min(23, 228 / this.c.rings),
+            195,
+            6,
+            j < this.cleared[side] ? col : "#36445c",
+          );
+        }
       text(
         g,
-        -o,
-        o,
+        this.parallel ? o : -o,
+        this.parallel ? -200 : o,
         (side ? "B" : "A") + "   " + this.cleared[side] + " / " + this.c.rings,
         col,
         28,
@@ -227,7 +243,7 @@ export class RingDuel extends System {
         ring(
           g,
           o,
-          o,
+          cy,
           r,
           col,
           i === this.cleared[side] ? 5 : 3,
@@ -235,7 +251,7 @@ export class RingDuel extends System {
           angle + T - half,
         );
         for (const t of [angle + half, angle - half])
-          disk(g, o + r * cos(t), o + r * sin(t), 3, "white");
+          disk(g, o + r * cos(t), cy + r * sin(t), 3, "white");
       }
     }
   }

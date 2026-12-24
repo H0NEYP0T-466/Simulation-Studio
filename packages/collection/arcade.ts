@@ -21,6 +21,9 @@ export class BassDrop extends System {
   pads: { x: number; note: number }[] = [];
   landed = 0;
   elapsed = 0;
+  get moons() {
+    return this.c.step_path === "Moons";
+  }
   get beat() {
     return max(
       0.09,
@@ -39,21 +42,28 @@ export class BassDrop extends System {
   }
   reset() {
     this.landed = this.elapsed = 0;
-    const scale = [-12, -9, -7, -5, -2, 0, 3, 5, 7, 10];
-    let index = 2 + floor(this.w.rng() * 5);
-    this.pads = Array.from({ length: this.c.rounds }, (_, i) => {
-      index = max(
-        0,
-        min(scale.length - 1, index + floor(this.w.rng() * 5) - 2),
-      );
-      return {
-        x:
-          this.c.step_path === "Staircase"
-            ? (1.5 - Math.abs((i % 6) - 3)) * (85 + 60 * this.c.spread)
-            : (i % 2 ? 1 : -1) * (103 + this.c.spread * 136 * this.w.rng()),
-        note: i === this.c.rounds - 1 ? 0 : scale[index],
-      };
-    });
+    if (this.moons) {
+      this.pads = Array.from({ length: this.c.rounds }, (_, i) => ({
+        x: (i % 2 ? -1 : 1) * (50 + this.w.rng() * 180 * this.c.spread),
+        note: 0,
+      }));
+    } else {
+      const scale = [-12, -9, -7, -5, -2, 0, 3, 5, 7, 10];
+      let index = 2 + floor(this.w.rng() * 5);
+      this.pads = Array.from({ length: this.c.rounds }, (_, i) => {
+        index = max(
+          0,
+          min(scale.length - 1, index + floor(this.w.rng() * 5) - 2),
+        );
+        return {
+          x:
+            this.c.step_path === "Staircase"
+              ? (1.5 - Math.abs((i % 6) - 3)) * (85 + 60 * this.c.spread)
+              : (i % 2 ? 1 : -1) * (103 + this.c.spread * 136 * this.w.rng()),
+          note: i === this.c.rounds - 1 ? 0 : scale[index],
+        };
+      });
+    }
     for (const b of this.balls)
       Object.assign(b, {
         x: this.pads[0].x,
@@ -61,7 +71,7 @@ export class BassDrop extends System {
         hidden: b.id > 0,
         trail: [],
       });
-    this.label = "0 / " + this.c.rounds + " NOTES";
+    this.label = "0 / " + this.c.rounds + (this.moons ? " MOONS" : " NOTES");
   }
   step() {
     if (this.w.result) return;
@@ -73,12 +83,15 @@ export class BassDrop extends System {
     b.x = start.x + (pad.x - start.x) * f;
     b.y = this.landed ? -4 * 136 * f * (1 - f) : -180 * (1 - f * f);
     if (f < 1) return;
-    this.cue(b, pad.note, true);
+    if (this.moons) this.w.score++;
+    else this.cue(b, pad.note, true);
     this.landed++;
     this.elapsed -= this.beat;
-    this.label = this.landed + " / " + this.c.rounds + " NOTES";
+    this.label =
+      this.landed + " / " + this.c.rounds + (this.moons ? " MOONS" : " NOTES");
     if (this.landed === this.pads.length) {
-      if (this.finite) this.w.finish("SONG COMPLETE");
+      if (this.finite)
+        this.w.finish(this.moons ? "ALL MOONS LIT" : "SONG COMPLETE");
       else this.reset();
     }
   }
@@ -90,6 +103,15 @@ export class BassDrop extends System {
       const age = this.landed - 1 - i + this.elapsed / this.beat;
       if (i === this.landed - 1 && age < 1 && !this.w.result)
         ring(g, pad.x, y, 30 + 52 * age, col, 2);
+      if (this.moons) {
+        const cy = y + 26;
+        ring(g, pad.x, cy, 43, col, 3, 0, Math.PI);
+        disk(g, pad.x, cy, 33, col);
+        disk(g, pad.x - 8, cy - 9, 20, "#ffffff28");
+        disk(g, pad.x - 12, cy - 12, 6, "#ffffffbc");
+        if (i < this.landed) ring(g, pad.x, cy, 34, "#ffffffbb", 2);
+        continue;
+      }
       line(g, pad.x - 62, y, pad.x + 62, y, col, 15);
       if (i < this.landed)
         line(g, pad.x - 62, y - 5, pad.x + 62, y - 5, "white", 6);

@@ -95,3 +95,7 @@ The 139-body infection preset groups marbles into spatial cells to limit pair ch
 Field Rotor uses the shared chamber for contact splits, capacity and release. Vortices and Binary use the same node positions for forces, moving colliders and markers. The figure-eight mechanism adds each axle's translational velocity to the local spin of the blades. The center of the track is a crossing, so the axles use one-third phase offsets.
 
 Gate Drop tracks the depth separately from the projected screen position. Only an actual crossing with clearance for the marble and both tips advances the counter. A proportional controller follows the gap and increases gain when behind schedule. The camera follows depth with a lag and stops at the last gate.
+
+## Parallel races
+
+Gate Drop tracks the world position, next uncleared slot and camera height per lane. Only a downward crossing inside the moving opening awards clearance. Each lane advances during the same simulation tick before the winner is chosen. The camera is a drawing transform and has no effect on scoring. Ring Duel also resolves the two stacks independently. Choosing a side-by-side layout changes the composition and progress dots while preserving the ring collision rules.

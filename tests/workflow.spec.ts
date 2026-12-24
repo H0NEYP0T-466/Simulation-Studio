@@ -422,3 +422,40 @@ test("the paint race switches team count and preserves it in exports", async ({
     tiles: 17,
   });
 });
+
+test("reviewed gravity fields reach the editor and survive a manual change", async ({
+  page,
+}) => {
+  const base = process.env.STUDIO_URL || "http://127.0.0.1:8118";
+  await page.goto(base + "/#/templates");
+  await page.getByLabel("Search templates").fill("A079-3");
+  await page.getByText("Customize", { exact: true }).click();
+  const field = page.getByRole("combobox", {
+    name: "Gravity field",
+    exact: true,
+  });
+  await expect(field).toHaveValue("Compass");
+  await field.selectOption("Halo");
+  const file = page.waitForEvent("download");
+  await page.getByTitle("Export JSON").click();
+  expect(
+    JSON.parse(readFileSync(await (await file).path(), "utf8")),
+  ).toMatchObject({ template: "field_rotor", field_mode: "Halo", arms: 4 });
+});
+
+test("the alternate eight-gate race opens both lanes", async ({ page }) => {
+  const base = process.env.STUDIO_URL || "http://127.0.0.1:8118";
+  await page.goto(base + "/#/templates");
+  await page.getByLabel("Search templates").fill("B079-2");
+  await page.getByText("Customize", { exact: true }).click();
+  const count = page.getByRole("spinbutton", {
+    name: "Racers",
+    exact: true,
+  });
+  await expect(count).toHaveValue("2");
+  await expect(count).toHaveAttribute("max", "2");
+  await expect(
+    page.getByRole("spinbutton", { name: "Gates", exact: true }),
+  ).toHaveValue("8");
+  await page.screenshot({ path: "storage/gate-race.png" });
+});
