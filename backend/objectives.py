@@ -1,6 +1,8 @@
 """Viewer prompts for finite scenes. Keep answers out of these strings."""
 
 objectives = {
+    "corner_twins": "Hit a corner to make twins",
+    "ripple_gates": "Cross an oval gate to split",
     "boost_race": "Who will reach the stripe first?",
     "focus_gates": "Cross a portal to split",
     "stadium_split": "Wall hit +1",

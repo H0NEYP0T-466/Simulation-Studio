@@ -316,17 +316,23 @@ type Brick = {
 };
 export class Demolition extends System {
   teams = [0, 0];
+  get wallGrid() {
+    return this.kind === "brick" && this.c.wall_mode === "Convert";
+  }
   get falling() {
-    return [
-      "melon_break",
-      "orb_spiral",
-      "solar_shield",
-      "ice_skull",
-      "infinity_break",
-      "bolt_break",
-      "star_break",
-      "tile_rivals",
-    ].includes(this.kind);
+    return (
+      this.wallGrid ||
+      [
+        "melon_break",
+        "orb_spiral",
+        "solar_shield",
+        "ice_skull",
+        "infinity_break",
+        "bolt_break",
+        "star_break",
+        "tile_rivals",
+      ].includes(this.kind)
+    );
   }
   get radial() {
     return ["brick_orbit", "orb_spiral", "solar_shield"].includes(this.kind);
@@ -346,7 +352,17 @@ export class Demolition extends System {
     const k = this.kind,
       n = this.c.tiles;
     this.blocks = [];
-    if (k === "orb_spiral") {
+    if (this.wallGrid) {
+      for (let j = 0; j < n + 1; j++)
+        for (let i = 0; i < n; i++) {
+          this.blocks.push({
+            x: 580 * ((i + 0.5) / n - 0.5),
+            y: -285 + (330 * (j + 0.5)) / (n + 1),
+            hp: 1,
+            tone: 345 - (300 * j) / n,
+          });
+        }
+    } else if (k === "orb_spiral") {
       const turns = this.c.rings,
         offset = this.variant * T;
       for (let a = 0; a < turns * T;) {
@@ -517,7 +533,13 @@ export class Demolition extends System {
       if (
         this.finite &&
         this.progress >
-          (this.kind === "ice_skull" ? 0.48 : this.falling ? 0.63 : 0.52) &&
+          (this.kind === "ice_skull"
+            ? 0.48
+            : this.wallGrid
+              ? 0.52
+              : this.falling
+                ? 0.63
+                : 0.52) &&
         this.blocks.length
       ) {
         // Distribute the homing volley over the remaining targets.
@@ -542,8 +564,11 @@ export class Demolition extends System {
             ? (this.kind === "heart" ? 0.36 : 0.56) +
               min(0.8, max(0, this.progress - 0.45) * 2)
             : 1;
-      const speed =
-        this.kind === "ice_skull" ? 1.25 + 0.55 * this.c.speed : this.c.speed;
+      const speed = this.wallGrid
+        ? 1.12 + 0.66 * this.c.speed
+        : this.kind === "ice_skull"
+          ? 1.25 + 0.55 * this.c.speed
+          : this.c.speed;
       b.x += dt * speed * b.vx * pace;
       b.y += dt * speed * b.vy * pace;
       if (radial ? this.contain(b) : this.box(b)) this.cue(b);
@@ -572,7 +597,10 @@ export class Demolition extends System {
         const tile = this.blocks[i],
           x = b.x - tile.x,
           y = b.y - tile.y;
-        if (abs(x) > r + this.c.radius || abs(y) > r + this.c.radius) continue;
+        const rx = this.wallGrid ? 271 / this.c.tiles : r,
+          ry = this.wallGrid ? 145 / (this.c.tiles + 1) : r;
+        if (abs(x) > rx + this.c.radius || abs(y) > ry + this.c.radius)
+          continue;
         const d = hypot(x, y) || 1;
         if (radial && this.falling && d > r + this.c.radius) continue;
         this.bounce(b, x / d, y / d, 0, 1);
@@ -585,12 +613,14 @@ export class Demolition extends System {
           if (this.kind === "tile_rivals") this.teams[b.tint ?? 0]++;
           this.cue(b, i % 14, true);
           if (this.falling && this.finite)
-            b.ready = this.t + this.c.duration * 0.024;
+            b.ready =
+              this.t + this.c.duration * (this.wallGrid ? 0.013 : 0.024);
           if (this.active < this.c.count) {
             const child = this.balls[this.active++];
             child.hidden = false;
             if (this.kind === "tile_rivals") child.tint = b.tint;
-            if (this.kind === "infinity_break") child.tint = tile.tone;
+            if (this.wallGrid || this.kind === "infinity_break")
+              child.tint = tile.tone;
             if (this.kind === "melon_break") child.tint = tile.tone;
             if (this.falling && this.finite) child.ready = b.ready;
             child.x = tile.x;
@@ -675,8 +705,8 @@ export class Demolition extends System {
             : this.kind === "tile_rivals"
               ? "#bbc5dc"
               : hue(b.tone),
-        x = 250 / this.c.tiles,
-        y = 185 / this.c.tiles;
+        x = this.wallGrid ? 271 / this.c.tiles : 250 / this.c.tiles,
+        y = this.wallGrid ? 145 / (this.c.tiles + 1) : 185 / this.c.tiles;
       if (radial) {
         disk(g, b.x, b.y, 10, col);
         if (this.falling) disk(g, b.x - 3, b.y - 3, 3, "#ffffffb0");
@@ -708,12 +738,59 @@ export class Demolition extends System {
   }
 }
 export class Swarm extends System {
+  heart: { x: number; y: number }[] = [];
+  get valentine() {
+    return this.kind === "infection" && this.c.formation === "Heart";
+  }
+  // A uniform grid restricts high population contact checks to adjacent cells.
+  // Small classic scenes retain their original traversal and contact order.
+  neighbors() {
+    const grid = new Map<number, number[]>(),
+      nearby: number[][] = [];
+    const size = 2.4 * this.c.radius;
+    for (const b of this.balls) {
+      const key = floor(b.y / size) * 1024 + floor(b.x / size);
+      const cell = grid.get(key) ?? [];
+      cell.push(b.id);
+      grid.set(key, cell);
+    }
+    for (const b of this.balls) {
+      const key = floor(b.y / size) * 1024 + floor(b.x / size);
+      const ids: number[] = [];
+      for (const row of [-1024, 0, 1024])
+        for (const j of [-1, 0, 1]) {
+          const cell = grid.get(key + row + j);
+          if (cell) for (const id of cell) if (id > b.id) ids.push(id);
+        }
+      nearby.push(ids.sort((a, b) => a - b));
+    }
+    return nearby;
+  }
   constructor(w: World) {
     super(w);
     this.balls.forEach((b) => {
       this.launch(b);
       this.assign(b);
     });
+    if (this.valentine) {
+      const sites = [];
+      for (let j = -15; j <= 15; j++)
+        for (let i = -15; i <= 15; i++) {
+          const x = i / 10,
+            y = j / 10;
+          if ((x * x + y * y - 1) ** 3 + x * x * y ** 3 <= 0)
+            sites.push({ x: x * 215, y: y * 215 });
+        }
+      const points = [];
+      for (let i = -8; i <= 8; i++)
+        for (let j = -8; j <= 8; j++) points.push({ x: i * 41, y: j * 41 });
+      points.sort((a, b) => hypot(a.x, a.y) - hypot(b.x, b.y));
+      for (const b of this.balls) {
+        b.x = points[b.id].x;
+        b.y = points[b.id].y;
+        this.heart.push(sites[floor((b.id * sites.length) / this.c.count)]);
+      }
+    }
   }
   assign(b: Marble) {
     b.ready = 0;
@@ -736,6 +813,15 @@ export class Swarm extends System {
       merge = k === "fusion",
       absorb = k === "absorb";
     if (this.w.result && (k === "infection" || k === "rps")) {
+      if (this.valentine && this.w.score === c.count - 1) {
+        for (const b of this.balls) {
+          const p = this.heart[b.id];
+          const scale = 1 + 0.045 * sin(this.t * 9);
+          b.x += (p.x * scale - b.x) * 0.032;
+          b.y += (p.y * scale - b.y) * 0.032;
+        }
+        return;
+      }
       // Separate the surviving factions into concentric victory formations.
       const age = this.t - this.w.result.at;
       const groups = [0, 1, 2, 3].map((i) =>
@@ -768,8 +854,15 @@ export class Swarm extends System {
       }
       if (this.contain(b, 300, 0) && merge) this.cue(b);
     }
+    const near =
+      k === "infection" && c.count > 100 ? this.neighbors() : undefined;
     for (const b of this.balls)
-      for (let j = b.id + 1; j < this.balls.length; j++) {
+      for (
+        let offset = 0;
+        offset < (near ? near[b.id].length : this.balls.length - b.id - 1);
+        offset++
+      ) {
+        const j = near ? near[b.id][offset] : b.id + 1 + offset;
         if (b.hidden || this.balls[j].hidden) continue;
         const o = this.balls[j],
           r = (b.size ?? c.radius) + (o.size ?? c.radius);
@@ -885,7 +978,9 @@ export class Swarm extends System {
             k === "infection"
               ? groups[1]
                 ? groups[1] + " BLUE SURVIVED"
-                : "TOTAL INFECTION"
+                : this.valentine
+                  ? "ALL RED"
+                  : "TOTAL INFECTION"
               : leaders > 1
                 ? "DRAW  •  " + high
                 : ["ROCK", "SCISSORS", "PAPER"][groups.indexOf(high)] +
@@ -904,6 +999,31 @@ export class Swarm extends System {
   }
   paint(g: Pen, p: string[]) {
     ring(g, 0, 0, 302, "#adc6ee88", 4);
+    if (this.valentine) {
+      ring(
+        g,
+        0,
+        0,
+        303,
+        "#ff4866",
+        6,
+        -T / 4,
+        (T * this.w.score) / this.c.count - T / 4,
+      );
+      if (!this.w.result)
+        for (const b of this.balls)
+          if (b.tint === 3 && (b.ready ?? 0) > this.t)
+            ring(
+              g,
+              b.x,
+              b.y,
+              this.c.radius + 3,
+              "#ffce49",
+              2,
+              0,
+              T * (1 - (b.ready! - this.t) / (this.c.cooldown * 1.75)),
+            );
+    }
     if (this.kind === "fusion") {
       line(g, -80, -300, -80, -250, p[1]);
       line(g, 80, -300, 80, -250, p[1]);

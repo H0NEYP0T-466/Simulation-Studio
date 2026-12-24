@@ -160,3 +160,9 @@ The production build, 718 Vitest checks, 19 Python tests, 13 Playwright workflow
 ## Visual review through A068 and B068
 
 Reviewed 283 MP4s in 136 numbered folders. There are 180 production recipes across 147 of 238 templates. The eight recipes passed the seed sweep from 40 through 51. Each ten-second 270×480 MP4 at 24 fps passed worker QA and was sampled at one frame per second. The original 180 signatures matched. Visual inspection then caught a marble still bouncing in a cleared arena. The revised grouped escape has a narrower gap, a real exit and an arc finale. Reran all 12 escape seeds, the 16 focused tests and the production build. Rendered and inspected the corrected shot. The latest eight audio correlations span 0.99467–0.99992. The API and UI passed 19 Python and 13 browser tests before the final ring change. The full Vitest run was interrupted and needs repeating.
+
+## Visual review through A070 and B070
+
+Every one of the 295 indexed cuts in these 140 numbered folders has a ledger entry. There are 188 recipes across 152 of 241 templates. The original converting wall missed six of twelve seed deadlines. After adjusting release delay, homing and speed, all twelve seeds cleared 182 bricks in 7.01–8.91 seconds. The remaining seven presets also reached their goals at seeds 40–51.
+
+All eight ten-second 270×480 MP4 exports at 24 fps passed QA and were inspected at one frame per second. Audio correlations were 0.99875–0.99984. All 188 saved preflight signatures matched, including the revised escape. The production build, all 770 Vitest checks, 20 Python tests, 13 browser workflows, Ruff, ESLint and mypy passed. Offline range discovery returned 188 unique reference IDs. The API preflight for A069-A070,B069-B070 returned eight scenes without warnings. Production rendering for those folders was tested using their explicit comma-separated IDs.

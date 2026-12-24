@@ -59,6 +59,18 @@ export class Fanout extends Cascade {
   flights: Flight[] = [];
   slots: Point[] = [];
   flashes = [-1, -1, -1, -1];
+  get diamond() {
+    return this.kind === "corner_twins";
+  }
+  edge(t: number) {
+    // Four inward curves meet at the cardinal tips.
+    return 300 * (1 - t) * (1 - 0.55 * t);
+  }
+  corner(b: Point) {
+    const d = max(abs(b.x), abs(b.y));
+    if (d < 300 - this.c.gap || this.margin(b.x, b.y) > 0.001) return -1;
+    return abs(b.x) > abs(b.y) ? (b.x > 0 ? 0 : 2) : b.y > 0 ? 1 : 3;
+  }
   get portal() {
     return this.kind === "focus_gates";
   }
@@ -79,6 +91,7 @@ export class Fanout extends Cascade {
   }
   // Positive for points inside the shell.
   margin(x: number, y: number) {
+    if (this.diamond) return this.edge(abs(y) / 300) - abs(x);
     if (!this.portal) return 177 - hypot(x, max(0, abs(y) - this.height));
     return (
       minor *
@@ -89,7 +102,11 @@ export class Fanout extends Cascade {
     super(w);
     this.active = this.startCount;
     // Reserve enough hexagonal slots even for the shortest stadium.
-    const area = this.portal ? 190000 : PI * 177 ** 2 + 4 * 177 * this.height;
+    const area = this.diamond
+      ? 119000
+      : this.portal
+        ? 190000
+        : PI * 177 ** 2 + 4 * 177 * this.height;
     const radius = min(
       this.c.radius,
       Math.sqrt(min(46000, area * 0.24) / this.c.count),
@@ -124,7 +141,17 @@ export class Fanout extends Cascade {
       (max(1, stages) * (0.85 + this.c.speed * 0.1));
     const from = { x: b.x, y: b.y };
     let via: Point, to: Point;
-    if (this.portal) {
+    if (this.diamond) {
+      const y = this.c.gap * (rng() - 0.5) * 0.75;
+      to =
+        sector % 2 === 0
+          ? rotate(sector, this.edge(abs(y) / 300), y)
+          : {
+              x: Math.sign(y) * this.edge(1 - abs(y) / 300),
+              y: (sector === 1 ? 1 : -1) * (300 - abs(y)),
+            };
+      via = { x: 70 * (rng() - 0.5), y: 70 * (rng() - 0.5) };
+    } else if (this.portal) {
       const angle = (rng() - 0.5) * 1.36;
       via = rotate(
         sector,
@@ -151,7 +178,9 @@ export class Fanout extends Cascade {
     this.flights[b.id] = { from, via, to, time: 0, span, sector };
   }
   split(b: Marble, tint: number) {
-    const next = ((this.portal ? tint : this.flights[b.id].sector) + 1) % 4;
+    const next = this.diamond
+      ? (tint + 1 + Math.floor(this.w.rng() * 3)) % 4
+      : ((this.portal ? tint : this.flights[b.id].sector) + 1) % 4;
     this.w.emit("split", b);
     this.aim(b, next);
     const child = this.balls[this.active++];
@@ -175,7 +204,13 @@ export class Fanout extends Cascade {
       const prev = { x: b.x, y: b.y };
       b.x = a.x + (z.x - a.x) * u;
       b.y = a.y + (z.y - a.y) * u;
-      if (this.portal) {
+      if (this.diamond) {
+        const hit = this.corner(b);
+        if (f === 1 && hit >= 0) {
+          this.flashes[hit] = this.t;
+          this.split(b, hit);
+        }
+      } else if (this.portal) {
         const hit = crossed(prev, b, this.inner);
         if (hit >= 0) {
           this.flashes[hit] = this.t;
@@ -190,6 +225,40 @@ export class Fanout extends Cascade {
   paint(g: Pen, p: string[]) {
     if (this.released !== undefined) return;
     const hot = this.active >= this.c.count * 0.8;
+    if (this.diamond) {
+      for (const sx of [-1, 1])
+        for (const sy of [-1, 1])
+          for (let j = 0; j < 60; j++) {
+            const x = this.edge(j / 60);
+            const index =
+              x > 300 - this.c.gap
+                ? sx > 0
+                  ? 0
+                  : 2
+                : 5 * j > 300 - this.c.gap
+                  ? sy > 0
+                    ? 1
+                    : 3
+                  : -1;
+            line(
+              g,
+              sx * x,
+              sy * 5 * j,
+              sx * this.edge((j + 1) / 60),
+              sy * 5 * (j + 1),
+              index === -1 ? "#e3f8ff" : p[index % p.length],
+              index === -1 ? 3 : 7,
+            );
+          }
+      for (const [i, t] of this.flashes.entries()) {
+        const tip = rotate(i, 300, 0);
+        disk(g, tip.x, tip.y, 11, p[i % p.length]);
+        ring(g, tip.x, tip.y, 12, "white");
+        if (this.t - t < 0.24)
+          ring(g, tip.x, tip.y, 14 + 120 * (this.t - t), p[i % p.length]);
+      }
+      return;
+    }
     if (!this.portal) {
       const h = this.height;
       for (const sign of [-1, 1]) {

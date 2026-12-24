@@ -139,7 +139,8 @@ export function draw(canvas: HTMLCanvasElement, w: World) {
       const color =
           c.template === "prism_rain"
             ? prismColors[b.tint ?? 0]
-            : c.template === "infinity_break"
+            : c.template === "infinity_break" ||
+                (c.template === "brick" && c.wall_mode === "Convert")
               ? b.tint === undefined
                 ? "#fffcef"
                 : "hsl(" + b.tint + " 94% 65%)"

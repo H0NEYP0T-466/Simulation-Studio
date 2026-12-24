@@ -6,6 +6,70 @@
         "if": {
           "properties": {
             "template": {
+              "const": "corner_twins"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "count": {
+              "maximum": 420
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "template": {
+              "const": "ripple_gates"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "count": {
+              "maximum": 760
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "template": {
+              "const": "infection"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "count": {
+              "maximum": 139
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "template": {
+              "const": "brick"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "count": {
+              "maximum": 183
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "template": {
               "const": "silk_loop"
             }
           }
@@ -206,6 +270,10 @@
           "properties": {
             "template": {
               "enum": [
+                "corner_twins",
+                "ripple_gates",
+                "infection",
+                "brick",
                 "silk_loop",
                 "stadium_split",
                 "focus_gates",
@@ -247,6 +315,54 @@
       }
     ],
     "properties": {
+      "wall_mode": {
+        "default": "Classic",
+        "description": "Brick rule",
+        "enum": [
+          "Classic",
+          "Convert"
+        ],
+        "title": "Wall Mode",
+        "type": "string"
+      },
+      "merge_shape": {
+        "default": "Grid",
+        "description": "Merge layout",
+        "enum": [
+          "Grid",
+          "Ring"
+        ],
+        "title": "Merge Shape",
+        "type": "string"
+      },
+      "field_mode": {
+        "default": "Dipole",
+        "description": "Gravity field",
+        "enum": [
+          "Dipole",
+          "Toroid"
+        ],
+        "title": "Field Mode",
+        "type": "string"
+      },
+      "formation": {
+        "default": "Orbit",
+        "description": "Victory formation",
+        "enum": [
+          "Orbit",
+          "Heart"
+        ],
+        "title": "Formation",
+        "type": "string"
+      },
+      "oval_layers": {
+        "default": 3,
+        "description": "Oval gates per side",
+        "maximum": 5,
+        "minimum": 2,
+        "title": "Oval Layers",
+        "type": "integer"
+      },
       "shell_layout": {
         "default": "Independent",
         "description": "Shell grouping",
@@ -693,7 +809,10 @@
           "tripod",
           "stadium_split",
           "focus_gates",
-          "boost_race"
+          "boost_race",
+          "field_rotor",
+          "corner_twins",
+          "ripple_gates"
         ],
         "title": "Template",
         "type": "string"
@@ -1038,6 +1157,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -1143,6 +1267,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -1241,6 +1370,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -1346,6 +1480,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -1444,6 +1583,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -1563,6 +1707,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -1675,6 +1824,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -1780,6 +1934,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -1886,6 +2045,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -1991,6 +2155,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -2103,6 +2272,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -2208,6 +2382,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -2313,6 +2492,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -2418,6 +2602,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -2523,6 +2712,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -2628,6 +2822,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -2733,6 +2932,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -2838,6 +3042,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -2950,6 +3159,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -3048,6 +3262,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -3161,6 +3380,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -3273,6 +3497,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -3378,6 +3607,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -3490,6 +3724,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -3596,6 +3835,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -3708,6 +3952,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -3813,6 +4062,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -3925,6 +4179,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -4030,6 +4289,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -4128,6 +4392,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -4226,6 +4495,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -4331,6 +4605,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -4398,17 +4677,18 @@
       "id": "brick",
       "name": "Rainbow Break",
       "category": "Demolition",
-      "reference": "B070 \u00b7 A185",
+      "reference": "B070-1 \u00b7 B070-2 \u00b7 A185",
       "description": "Each brick releases another ball into the clearing sky.",
       "objective": "Break bricks to release more marbles",
       "parameters": [
         "goal",
+        "wall_mode",
         "count",
         "tiles",
         "speed",
         "radius"
       ],
-      "body_limit": 100,
+      "body_limit": 183,
       "axes": [
         [
           "count",
@@ -4436,6 +4716,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -4541,6 +4826,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -4646,6 +4936,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -4751,6 +5046,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -4818,21 +5118,22 @@
       "id": "infection",
       "name": "Patient Zero",
       "category": "Competition",
-      "reference": "B069 \u00b7 B075",
+      "reference": "B069-1 \u00b7 B069-2 \u00b7 B075",
       "description": "A single red carrier spreads through contact with a recharge delay.",
       "objective": "Red spreads on contact. Can blue survive?",
       "parameters": [
         "goal",
+        "formation",
         "count",
         "speed",
         "cooldown"
       ],
-      "body_limit": 100,
+      "body_limit": 139,
       "axes": [
         [
           "count",
           58,
-          100,
+          112,
           1
         ],
         [
@@ -4849,6 +5150,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -4947,6 +5253,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -5052,6 +5363,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -5150,6 +5466,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -5255,6 +5576,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -5353,6 +5679,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -5458,6 +5789,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -5563,6 +5899,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -5668,6 +6009,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -5773,6 +6119,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -5871,6 +6222,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -5976,6 +6332,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -6074,6 +6435,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -6179,6 +6545,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -6284,6 +6655,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -6382,6 +6758,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -6487,6 +6868,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -6592,6 +6978,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -6697,6 +7088,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -6802,6 +7198,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -6907,6 +7308,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -7005,6 +7411,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -7097,6 +7508,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -7202,6 +7618,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -7307,6 +7728,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -7399,6 +7825,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -7491,6 +7922,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -7589,6 +8025,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -7694,6 +8135,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -7792,6 +8238,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -7877,6 +8328,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -7969,6 +8425,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -8061,6 +8522,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -8153,6 +8619,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -8238,6 +8709,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -8315,6 +8791,11 @@
       "body_limit": 100,
       "axes": [],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -8400,6 +8881,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -8485,6 +8971,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -8570,6 +9061,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -8655,6 +9151,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -8740,6 +9241,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -8825,6 +9331,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -8910,6 +9421,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -8995,6 +9511,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -9087,6 +9608,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -9178,6 +9704,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -9276,6 +9807,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -9361,6 +9897,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -9453,6 +9994,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -9538,6 +10084,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -9636,6 +10187,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -9721,6 +10277,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -9806,6 +10367,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -9891,6 +10457,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -9976,6 +10547,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -10067,6 +10643,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -10158,6 +10739,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -10243,6 +10829,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -10328,6 +10919,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -10413,6 +11009,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -10511,6 +11112,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -10603,6 +11209,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -10688,6 +11299,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -10773,6 +11389,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -10885,6 +11506,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -10997,6 +11623,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -11124,6 +11755,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -11236,6 +11872,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -11355,6 +11996,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -11474,6 +12120,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -11593,6 +12244,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -11705,6 +12361,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -11824,6 +12485,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -11957,6 +12623,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -12076,6 +12747,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -12195,6 +12871,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -12314,6 +12995,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -12426,6 +13112,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -12545,6 +13236,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -12664,6 +13360,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -12790,6 +13491,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -12909,6 +13615,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -13028,6 +13739,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -13154,6 +13870,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -13273,6 +13994,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -13385,6 +14111,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -13497,6 +14228,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -13616,6 +14352,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -13735,6 +14476,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -13854,6 +14600,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -13973,6 +14724,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -14085,6 +14841,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -14211,6 +14972,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -14323,6 +15089,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -14442,6 +15213,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -14561,6 +15337,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -14673,6 +15454,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -14785,6 +15571,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -14897,6 +15688,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -15009,6 +15805,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -15121,6 +15922,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -15247,6 +16053,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -15359,6 +16170,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -15471,6 +16287,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -15583,6 +16404,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -15695,6 +16521,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -15807,6 +16638,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -15926,6 +16762,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -16038,6 +16879,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -16157,6 +17003,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -16276,6 +17127,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -16388,6 +17244,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -16500,6 +17361,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -16619,6 +17485,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -16731,6 +17602,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -16843,6 +17719,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -16962,6 +17843,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -17074,6 +17960,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -17193,6 +18084,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -17305,6 +18201,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -17410,6 +18311,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -17515,6 +18421,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -17620,6 +18531,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -17732,6 +18648,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -17851,6 +18772,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -17963,6 +18889,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -18082,6 +19013,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -18194,6 +19130,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -18313,6 +19254,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -18432,6 +19378,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -18551,6 +19502,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -18677,6 +19633,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -18796,6 +19757,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -18915,6 +19881,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -19020,6 +19991,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -19125,6 +20101,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -19231,6 +20212,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -19336,6 +20322,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -19448,6 +20439,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -19560,6 +20556,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -19679,6 +20680,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -19791,6 +20797,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -19903,6 +20914,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -20029,6 +21045,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -20141,6 +21162,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -20246,6 +21272,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -20365,6 +21396,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -20470,6 +21506,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -20589,6 +21630,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -20695,6 +21741,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -20814,6 +21865,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -20913,6 +21969,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -21025,6 +22086,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -21151,6 +22217,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -21277,6 +22348,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -21403,6 +22479,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -21503,6 +22584,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -21623,6 +22709,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -21723,6 +22814,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -21842,6 +22938,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -21961,6 +23062,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -22073,6 +23179,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -22172,6 +23283,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -22291,6 +23407,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -22390,6 +23511,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -22495,6 +23621,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -22562,11 +23693,12 @@
       "id": "merge_grid",
       "name": "Merge Mountain",
       "category": "Arcade",
-      "reference": "A055-1 \u00b7 A055-2",
+      "reference": "A055-1 \u00b7 A055-2 \u00b7 A069-1 \u00b7 A069-2",
       "description": "Start with the largest power of two that fits the body budget. Equal neighbors fold together along a seeded sequence of axes until one number remains.",
       "objective": "Double each pair \u2022 What remains?",
       "parameters": [
         "goal",
+        "merge_shape",
         "count",
         "spread"
       ],
@@ -22586,6 +23718,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -22705,6 +23842,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -22817,6 +23959,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -22922,6 +24069,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -23034,6 +24186,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -23101,7 +24258,7 @@
       "id": "shear_tower",
       "name": "Overhang Tower",
       "category": "Arcade",
-      "reference": "A056-1 \u00b7 A056-2",
+      "reference": "A056-1 \u00b7 A056-2 \u00b7 A070-1 \u00b7 A070-2",
       "description": "Slide floors in from alternating sides. Only the supported overlap survives. Build every floor before running out of width.",
       "objective": "Only supported blocks survive",
       "parameters": [
@@ -23119,6 +24276,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -23238,6 +24400,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -23357,6 +24524,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -23476,6 +24648,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -23595,6 +24772,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -23714,6 +24896,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -23833,6 +25020,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -23952,6 +25144,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -24057,6 +25254,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -24176,6 +25378,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -24295,6 +25502,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -24400,6 +25612,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -24519,6 +25736,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -24638,6 +25860,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -24750,6 +25977,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -24855,6 +26087,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -24974,6 +26211,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -25094,6 +26336,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -25213,6 +26460,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -25318,6 +26570,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -25437,6 +26694,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -25543,6 +26805,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -25648,6 +26915,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -25774,6 +27046,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -25879,6 +27156,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -25984,6 +27266,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -26103,6 +27390,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -26229,6 +27521,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -26334,6 +27631,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -26439,6 +27741,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -26551,6 +27858,11 @@
         ]
       ],
       "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
         "shell_layout": "Independent",
         "pin_shape": "Circle",
         "target_shape": "Star",
@@ -26594,6 +27906,365 @@
         "gravity": 420,
         "speed": 1.5,
         "gap": 64,
+        "bounce": 0.98,
+        "palette": "Aurora",
+        "background": "#090d1b",
+        "trails": true,
+        "glow": true,
+        "sparks": true,
+        "hud": true,
+        "caption": "",
+        "zoom": 1,
+        "audio": true,
+        "volume": 0.65,
+        "pitch": 0,
+        "width": 1080,
+        "height": 1920,
+        "fps": 30,
+        "duration": 10,
+        "quality": 19,
+        "format": "mp4"
+      }
+    },
+    {
+      "id": "field_rotor",
+      "name": "Field Rotor",
+      "category": "Machines",
+      "reference": "A069-3 \u00b7 A070-3",
+      "description": "A bent rotor splits the load between opposing poles or inside a circular confinement field. Pack the chamber to shatter the rim.",
+      "objective": "A bent rotor splits the load between opposing poles or inside a circular confinement field. Pack the chamber to shatter the rim.",
+      "parameters": [
+        "goal",
+        "count",
+        "speed",
+        "gravity",
+        "radius",
+        "field_mode",
+        "arms",
+        "bend",
+        "pull"
+      ],
+      "body_limit": 100,
+      "axes": [
+        [
+          "count",
+          57,
+          100,
+          1
+        ],
+        [
+          "speed",
+          156,
+          304,
+          100
+        ],
+        [
+          "gravity",
+          320,
+          620,
+          1
+        ],
+        [
+          "radius",
+          5,
+          11,
+          1
+        ],
+        [
+          "arms",
+          2,
+          6,
+          1
+        ],
+        [
+          "bend",
+          54,
+          106,
+          100
+        ],
+        [
+          "pull",
+          53,
+          103,
+          1
+        ]
+      ],
+      "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
+        "step_path": "Alternating",
+        "paint_mode": "Duel",
+        "crank_style": "Straight",
+        "prism_exit": "Roof",
+        "strike_goal": 124,
+        "after_burst": "Settle",
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
+        "goal": "Fill & burst",
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
+        "schema_version": "1.0",
+        "template": "field_rotor",
+        "fuse_shape": "Cherry",
+        "housing": "Round",
+        "arms": 4,
+        "rounds": 4,
+        "stroke": 175,
+        "rings": 5,
+        "bend": 0.8,
+        "cooldown": 0.4,
+        "version": "1.0",
+        "name": "Field Rotor",
+        "seed": 42,
+        "count": 84,
+        "radius": 8,
+        "rows": 8,
+        "tiles": 16,
+        "spread": 0.7,
+        "pull": 78,
+        "gravity": 470,
+        "speed": 2.3,
+        "gap": 64,
+        "bounce": 0.98,
+        "palette": "Aurora",
+        "background": "#090d1b",
+        "trails": true,
+        "glow": true,
+        "sparks": true,
+        "hud": true,
+        "caption": "",
+        "zoom": 1,
+        "audio": true,
+        "volume": 0.65,
+        "pitch": 0,
+        "width": 1080,
+        "height": 1920,
+        "fps": 30,
+        "duration": 10,
+        "quality": 19,
+        "format": "mp4"
+      }
+    },
+    {
+      "id": "corner_twins",
+      "name": "Diamond Cascade",
+      "category": "Machines",
+      "reference": "B069-3",
+      "description": "Only strikes near a lit corner create twins. The diamond fills and opens into a shower.",
+      "objective": "Hit a corner to make twins",
+      "parameters": [
+        "goal",
+        "count",
+        "radius",
+        "speed",
+        "gap"
+      ],
+      "body_limit": 420,
+      "axes": [
+        [
+          "count",
+          248,
+          420,
+          1
+        ],
+        [
+          "radius",
+          5,
+          11,
+          1
+        ],
+        [
+          "speed",
+          102,
+          198,
+          100
+        ],
+        [
+          "gap",
+          49,
+          95,
+          1
+        ]
+      ],
+      "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
+        "step_path": "Alternating",
+        "paint_mode": "Duel",
+        "crank_style": "Straight",
+        "prism_exit": "Roof",
+        "strike_goal": 124,
+        "after_burst": "Settle",
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
+        "goal": "Finish",
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
+        "schema_version": "1.0",
+        "template": "corner_twins",
+        "fuse_shape": "Cherry",
+        "housing": "Round",
+        "arms": 4,
+        "rounds": 4,
+        "stroke": 175,
+        "rings": 5,
+        "bend": 0.8,
+        "cooldown": 0.4,
+        "version": "1.0",
+        "name": "Diamond Cascade",
+        "seed": 42,
+        "count": 364,
+        "radius": 8,
+        "rows": 8,
+        "tiles": 16,
+        "spread": 0.7,
+        "pull": 55,
+        "gravity": 240,
+        "speed": 1.5,
+        "gap": 72,
+        "bounce": 0.98,
+        "palette": "Aurora",
+        "background": "#090d1b",
+        "trails": true,
+        "glow": true,
+        "sparks": true,
+        "hud": true,
+        "caption": "",
+        "zoom": 1,
+        "audio": true,
+        "volume": 0.65,
+        "pitch": 0,
+        "width": 1080,
+        "height": 1920,
+        "fps": 30,
+        "duration": 10,
+        "quality": 19,
+        "format": "mp4"
+      }
+    },
+    {
+      "id": "ripple_gates",
+      "name": "Ripple Gates",
+      "category": "Fields",
+      "reference": "B070-3",
+      "description": "Marbles split when they pass a side gate between oval tracks. Each new marble takes the color of the track it enters.",
+      "objective": "Cross an oval gate to split",
+      "parameters": [
+        "goal",
+        "count",
+        "speed",
+        "radius",
+        "oval_layers",
+        "gap"
+      ],
+      "body_limit": 760,
+      "axes": [
+        [
+          "count",
+          462,
+          760,
+          1
+        ],
+        [
+          "speed",
+          102,
+          198,
+          100
+        ],
+        [
+          "radius",
+          6,
+          12,
+          1
+        ],
+        [
+          "oval_layers",
+          2,
+          5,
+          1
+        ],
+        [
+          "gap",
+          37,
+          71,
+          1
+        ]
+      ],
+      "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
+        "shell_layout": "Independent",
+        "pin_shape": "Circle",
+        "target_shape": "Star",
+        "step_path": "Alternating",
+        "paint_mode": "Duel",
+        "crank_style": "Straight",
+        "prism_exit": "Roof",
+        "strike_goal": 124,
+        "after_burst": "Settle",
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
+        "goal": "Finish",
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
+        "schema_version": "1.0",
+        "template": "ripple_gates",
+        "fuse_shape": "Cherry",
+        "housing": "Round",
+        "arms": 4,
+        "rounds": 4,
+        "stroke": 175,
+        "rings": 5,
+        "bend": 0.8,
+        "cooldown": 0.4,
+        "version": "1.0",
+        "name": "Ripple Gates",
+        "seed": 42,
+        "count": 680,
+        "radius": 9,
+        "rows": 8,
+        "tiles": 16,
+        "spread": 0.7,
+        "pull": 55,
+        "gravity": 240,
+        "speed": 1.5,
+        "gap": 54,
         "bounce": 0.98,
         "palette": "Aurora",
         "background": "#090d1b",

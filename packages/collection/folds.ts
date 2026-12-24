@@ -3,6 +3,7 @@ import {
   System,
   type Pen,
   T,
+  PI,
   cos,
   sin,
   line,
@@ -200,6 +201,20 @@ export class MergeGrid extends System {
     this.step();
   }
   point(id: number, stage: number) {
+    if (this.c.merge_shape === "Ring") {
+      const group = 2 ** stage,
+        n = 2 ** (this.depth - stage);
+      const angle =
+        (T * (floor(id / group) + 0.5)) / n + this.variant * PI + stage * 0.27;
+      const size = min(56, 800 / n);
+      const r = n === 1 ? 0 : min(268, 58 + 60 * Math.log2(n));
+      return {
+        x: r * cos(angle),
+        y: r * sin(angle),
+        r: size,
+        keep: id % group === 0,
+      };
+    }
     let x = id % 2 ** floor(this.depth / 2),
       y = floor(id / 2 ** floor(this.depth / 2));
     let cols = 2 ** floor(this.depth / 2),
@@ -239,11 +254,29 @@ export class MergeGrid extends System {
 
         continue;
       }
-      b.x = a.x + (next.x - a.x) * f;
-      b.y = a.y + (next.y - a.y) * f;
+      // The wave runs around the ring. Each adjoining pair meets at
+      // the same point before the odd member disappears.
+      const phase =
+        this.c.merge_shape === "Ring"
+          ? min(
+              1,
+              max(
+                0,
+                (q - j) * 1.6 -
+                  (0.6 * floor(b.id / 2 ** (j + 1))) /
+                    2 ** (this.depth - j - 1),
+              ),
+            )
+          : 0;
+      const u =
+        this.c.merge_shape === "Ring"
+          ? (1 - cos(Math.PI * phase ** (1 / this.c.spread))) / 2
+          : f;
+      b.x = a.x + (next.x - a.x) * u;
+      b.y = a.y + (next.y - a.y) * u;
       b.tint = j;
       b.mark = String(2 ** (j + 1));
-      b.size = a.r * (1 - 0.2 * f);
+      b.size = a.r * (1 - 0.2 * u);
       if (this.stage !== j) b.trail = [];
     }
     this.stage = j;

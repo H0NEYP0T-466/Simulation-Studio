@@ -68,3 +68,7 @@ Preserve the two-player paint rules and existing saved projects. Trio claims one
 ### 067–068
 
 The heart, grouped gap motion and candy pickup are options on existing systems. Triple Rotor and Orbiting Elbows reuse the collision and packing tests of the other drums. Slipstream Run follows the racer in front. Race identity is a number so it stays legible with different palettes. Separate the two high-count split games at the template level because the qualifying contacts differ.
+
+### 069–070
+
+Give the two rotors one field selector. Both use the same arm geometry, containment and split rules. Dipole alternates polarity and acceleration. Toroid restores the load toward an annulus. The wall conversion option keeps the original template's default settings and adds a preset with space for all 183 projectiles. The high-count presets retain separate limits in the shared schema.

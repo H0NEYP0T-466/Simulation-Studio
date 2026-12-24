@@ -454,6 +454,7 @@ export class Machine extends System {
           !(this.kind === "spoke_maze" && index !== 0) &&
           this.kind !== "air_curtain" &&
           !(this.kind === "twin_satellites" && index === 2) &&
+          !(this.kind === "field_rotor" && index === 2) &&
           !(this.kind === "tripod" && index === 2) &&
           !(this.kind === "split_vanes" && index === 2) &&
           !(this.kind === "square_orbit" && index === 2) &&
@@ -692,6 +693,25 @@ export class Machine extends System {
         b.vx -= force * (b.x + 0.25 * b.y);
         b.vy += force * (0.25 * b.x - b.y);
       }
+      if (k === "field_rotor" && !chamber?.released) {
+        if (c.field_mode === "Toroid") {
+          const d = max(1, hypot(b.x, b.y)),
+            f = ((c.pull * dt * (172 - d)) / d) * 0.22;
+          b.vx += b.x * f;
+          b.vy += b.y * f;
+        } else {
+          const phase = cos(2 * this.a);
+          b.vy += c.gravity * dt * phase;
+          for (const pole of [-155, 155]) {
+            const dy = pole - b.y;
+            const f =
+              (dt * 1500 * c.pull * phase * Math.sign(pole)) /
+              (b.x ** 2 + dy ** 2 + 3200);
+            b.vx -= b.x * f;
+            b.vy += dy * f;
+          }
+        }
+      }
       if (k === "pole_motor") magnet(this, b);
       const oldX = b.x,
         oldY = b.y;
@@ -701,6 +721,7 @@ export class Machine extends System {
           ? c.gravity * direction(this.a) * 2.1
           : [
                 "iris",
+                ...(c.field_mode === "Dipole" ? ["field_rotor"] : []),
                 "gravity_clock",
                 "shrink",
                 "accretion",

@@ -18,6 +18,7 @@ import {
 } from "./system";
 
 export const carousels = new Set([
+  "field_rotor",
   "tripod",
   "tier_rotor",
   "split_vanes",
@@ -110,6 +111,15 @@ export function carousel(m: Machine, bar: Segment) {
     for (let j = 0; j < n; j++) {
       const t = -a + (T * j) / n;
       bar(0, 176, 63 * cos(t), 176 + 63 * sin(t), 6, 1, -176 * s, 0, -s);
+    }
+  } else if (k === "field_rotor") {
+    if (m.chamber?.released) return true;
+    const hub = c.field_mode === "Toroid" ? 46 : 26;
+    bar(0, 0, 0, 0, hub, 2);
+    for (let j = 0; j < n; j++) {
+      const t = a + (T * j) / n;
+      arc(t, t, hub, 121, 0);
+      arc(t, t + c.bend * 0.56, 121, 239, 1);
     }
   } else if (k === "tier_rotor") {
     if (m.chamber?.released) return true;
@@ -395,6 +405,22 @@ export function drawCarousel(m: Machine, g: Pen, p: string[]) {
     disk(g, 0, 0, 38, "#0c1728");
     ring(g, 0, 0, 33, p[0], 3);
     disk(g, 0, 0, 8, "white");
+  }
+  if (k === "field_rotor" && !m.chamber?.released) {
+    const torus = c.field_mode === "Toroid";
+    if (torus) ring(g, 0, 0, 172, "#62d6ff", 2);
+    for (let i = 0; i < (torus ? 4 : 2); i++) {
+      const angle = torus ? PI * 0.25 + i * PI * 0.5 : PI * 0.5 + i * PI;
+      const x = (torus ? 172 : 155) * cos(angle),
+        y = (torus ? 172 : 155) * sin(angle);
+      const tint = torus || i ? "#35bfff" : "#fb3a60";
+      disk(g, x, y, 21, "#06172d");
+      ring(g, x, y, 21, tint, 3);
+      disk(g, x, y, torus ? 8 : 9 + 3 * sin(2 * a + i * PI), "white");
+    }
+    disk(g, 0, 0, torus ? 46 : 26, "#132033");
+    ring(g, 0, 0, torus ? 46 : 26, "#8098ac");
+    disk(g, 0, 0, 12, "white");
   }
   if (k === "tier_rotor" && !m.chamber?.released) {
     ring(g, 0, 0, 44, "#ffbe43", 4);

@@ -51,8 +51,12 @@ class Strict(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True, allow_inf_nan=False)
 
 
-# Only systems without pairwise contacts can opt into larger pools.
+# Larger pools require bounded contact work. Heart formation uses a spatial grid.
 BODY_LIMITS = {
+    "corner_twins": 420,
+    "ripple_gates": 760,
+    "infection": 139,
+    "brick": 183,
     "silk_loop": 144,
     "stadium_split": 500,
     "focus_gates": 500,
@@ -99,6 +103,17 @@ def pool_rules():
 
 class Scene(Strict):
     model_config = ConfigDict(json_schema_extra=pool_rules())
+    wall_mode: Literal["Classic", "Convert"] = Field(
+        "Classic", description="Brick rule"
+    )
+    merge_shape: Literal["Grid", "Ring"] = Field("Grid", description="Merge layout")
+    field_mode: Literal["Dipole", "Toroid"] = Field(
+        "Dipole", description="Gravity field"
+    )
+    formation: Literal["Orbit", "Heart"] = Field(
+        "Orbit", description="Victory formation"
+    )
+    oval_layers: int = Field(3, ge=2, le=5, description="Oval gates per side")
     shell_layout: Literal["Independent", "Triads"] = Field(
         "Independent", description="Shell grouping"
     )

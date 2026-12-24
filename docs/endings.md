@@ -112,3 +112,5 @@ Orbital Square requires sustained packing before rupture. Connecting rods reflec
 Caustic Bloom splits on cardioid contact until capacity and launches the load upward. Twin Cusp adds pairs at the two side tips and releases a shower. Even targets above six start with six, odd targets above six start with five. Trio resolves the highest tile total at the buzzer and declares a draw if multiple players share it.
 
 Slipstream Run locks the winner at the first finish stripe crossing. The remaining racers continue down the course. Four Focus Gates adds a body only when a trajectory crosses a short portal. Stadium Cascade adds one at the wall. Both release the full reservoir as a shower.
+
+The ring layout pairs neighbors until their values combine at the center. The Heart option on Patient Zero requires every blue to turn red to reveal the heart. The timed survivor outcome remains possible. The brick conversion preset removes the walls after the final hit and lets the freed balls fall. Diamond Cascade and Ripple Gates release a shower at the configured population.

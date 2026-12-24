@@ -1,3 +1,4 @@
+import { RippleGates } from "./ripple";
 import { Fanout } from "./fanout";
 import { BoostRace } from "./boostRace";
 import { CausticBloom, CuspTriplets } from "./cusps";
@@ -56,6 +57,9 @@ export function createSystem(w: World): Simulation | undefined {
     case "eclipse":
     case "snow":
       return new Puzzle(w);
+    case "ripple_gates":
+      return new RippleGates(w);
+    case "corner_twins":
     case "focus_gates":
     case "stadium_split":
       return new Fanout(w);
@@ -115,6 +119,7 @@ export function createSystem(w: World): Simulation | undefined {
       return new ShearTower(w);
     case "cup_vote":
       return new CupVote(w);
+    case "field_rotor":
     case "tier_rotor":
     case "tripod":
     case "split_vanes":

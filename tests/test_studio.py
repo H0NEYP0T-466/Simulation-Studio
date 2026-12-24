@@ -208,7 +208,7 @@ def test_machine_goals():
 def test_finite_defaults_and_legacy_validation():
     recipes = api.get("templates").json()
     finite = [t for t in recipes if t["defaults"]["goal"] == "Finish"]
-    assert len(finite) == 131
+    assert len(finite) == 133
     assert all("goal" in t["parameters"] and t["objective"] for t in finite)
     for scene in (
         {"template": "planetary", "goal": "Finish"},
@@ -435,3 +435,41 @@ def test_trio_brush_count():
     with pytest.raises(ValueError, match="three brushes"):
         Scene.model_validate(scene | {"paint_mode": "Trio"})
     assert Scene.model_validate(scene | {"paint_mode": "Trio", "count": 3}).count == 3
+
+
+def test_reviewed_ranges_preserve_order_and_fail_closed():
+    import cli
+
+    rows = cli.reviewed()
+    refs = cli.folder_references("a069-a070, B069-B070,A069", rows)
+    assert refs == [
+        "A069-1",
+        "A069-3",
+        "A070-1",
+        "A070-3",
+        "B069-1",
+        "B069-3",
+        "B070-1",
+        "B070-3",
+    ]
+    for invalid in ["A069-B070", "A070-A069", "A069-", "A069-A999"]:
+        with pytest.raises(ValueError):
+            cli.folder_references(invalid, rows)
+    oversized = [{"files": [f"A001-{i}"]} for i in range(201)]
+    with pytest.raises(ValueError, match="200"):
+        cli.folder_references("A001", oversized)
+    assert len(cli.folder_references("A001", oversized, batch=False)) == 201
+    preview = sp.run(
+        [
+            ROOT / "simstudio",
+            "templates",
+            "reviewed",
+            "--folder",
+            "A069-A070,B069-B070",
+            "--brief",
+            "--json",
+        ],
+        check=True,
+        capture_output=True,
+    )
+    assert [r["reference"] for r in json.loads(preview.stdout)] == refs
