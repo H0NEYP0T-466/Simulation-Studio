@@ -80,3 +80,7 @@ For an existing Hermes installation, activate it and set `export SIMSTUDIO_PYTHO
 ```
 
 The listing works offline. It returns one reference and template ID per distinct recipe. Omit `--brief` for observations and pinned settings. Production runs preflight automatically, so the middle command is optional. Use the same arguments and seed to resume interrupted exports. Keep ranges ascending and within one archive. Repeated folders do not duplicate work. A missing folder fails before any jobs are submitted. Split production selections larger than 200 recipes. Two recipes can use the same template with different rules, so retain the reference IDs.
+
+## Plan more than 200 reviewed recipes
+
+`./simstudio templates batches --folder A001-A080,B001-B080 --size 20 --json` returns a list of production commands offline. Each item has a count and an argument array. The planner submits no jobs. Run each array in order from the Studio root with the service and worker running. Keep the array intact when a recipe group crosses a folder boundary. Add `--preflight-only` for a dry run. If a seed fails preflight, choose a different seed using `--seed` for that batch. Save the exact arguments that worked so interruptions can resume with the same configurations. To generate more variations of those concepts, change the starting seed and preflight again.

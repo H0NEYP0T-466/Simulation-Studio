@@ -473,3 +473,28 @@ def test_reviewed_ranges_preserve_order_and_fail_closed():
         capture_output=True,
     )
     assert [r["reference"] for r in json.loads(preview.stdout)] == refs
+
+
+def test_agent_batch_plan_round_trip():
+    import cli
+
+    rows = cli.reviewed()
+    folders = "A001-A080,B001-B080,A077"
+    cuts = cli.folder_references(folders, rows, batch=False)
+    assert len(cuts) == 218
+    for size in (1, 17, 200):
+        result = []
+        for part in cli.planned_batches(folders, size, rows):
+            command = part["argv"]
+            assert command[:2] == ["./simstudio", "produce"] and command[-1] == "--json"
+            if command[2] == "--reference":
+                group = command[3].split(",")
+                assert command[4:6] == ["--count", str(len(group))]
+            else:
+                assert command[2] == "--folder"
+                group = cli.folder_references(command[3], rows)
+            assert 0 < len(group) == part["count"] <= size
+            result.extend(group)
+        assert result == cuts
+    with pytest.raises(ValueError):
+        cli.planned_batches("A077-A999", 20, rows)

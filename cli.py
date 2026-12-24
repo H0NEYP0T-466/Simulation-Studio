@@ -254,6 +254,44 @@ def folder_references(
     return result
 
 
+def planned_batches(folders: str, size: int, recipes: list[dict]) -> list[dict]:
+    """Use compact folder ranges only when they recover the exact cut sequence."""
+    if not 1 <= size <= 200:
+        raise ValueError("Choose a batch size between 1 and 200")
+    cuts = folder_references(folders, recipes, batch=False)
+    results = []
+    for start in range(0, len(cuts), size):
+        group = cuts[start : start + size]
+        runs: list[list[str]] = []
+        for code in dict.fromkeys(key.split("-")[0] for key in group):
+            if (
+                runs
+                and code[0] == runs[-1][1][0]
+                and int(code[1:]) == int(runs[-1][1][1:]) + 1
+            ):
+                runs[-1][1] = code
+            else:
+                runs.append([code, code])
+        ranges = ",".join(a if a == b else f"{a}-{b}" for a, b in runs)
+        if folder_references(ranges, recipes, batch=False) == group:
+            args = ["--folder", ranges]
+        else:
+            args = ["--reference", ",".join(group), "--count", str(len(group))]
+        results.append(
+            {"count": len(group), "argv": ["./simstudio", "produce", *args, "--json"]}
+        )
+    return results
+
+
+@templates.command("batches")
+def batches(
+    folder: Annotated[str, typer.Option(help="Reviewed folders or inclusive ranges")],
+    size: Annotated[int, typer.Option(min=1, max=200)] = 20,
+):
+    """Plan bounded production commands offline. No rendering or job submission."""
+    emit(planned_batches(folder, size, reviewed()))
+
+
 @app.command()
 def produce(
     template: str = "",
