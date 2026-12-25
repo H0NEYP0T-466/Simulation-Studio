@@ -150,6 +150,22 @@
         "if": {
           "properties": {
             "template": {
+              "const": "rainbow_store"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "count": {
+              "maximum": 240
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "template": {
               "const": "brick_orbit"
             }
           }
@@ -407,6 +423,7 @@
                 "slit_focus",
                 "mirror_home",
                 "meeting_waves",
+                "rainbow_store",
                 "brick_orbit",
                 "diamond",
                 "tile_rivals",
@@ -536,6 +553,7 @@
           "Pulse",
           "Compass",
           "Halo",
+          "Twin currents",
           "Turning saddle",
           "Shockwave",
           "Spiral"
@@ -1035,7 +1053,8 @@
           "gate_drop",
           "slit_focus",
           "mirror_home",
-          "meeting_waves"
+          "meeting_waves",
+          "rainbow_store"
         ],
         "title": "Template",
         "type": "string"
@@ -6163,7 +6182,7 @@
       "id": "parabola",
       "name": "Solar Furnace",
       "category": "Optics",
-      "reference": "B084 \u00b7 B086",
+      "reference": "B086",
       "description": "A parabolic dish concentrates parallel rays at its focus.",
       "objective": "Watch the rays meet at one point",
       "parameters": [
@@ -25938,7 +25957,7 @@
       "id": "shear_tower",
       "name": "Overhang Tower",
       "category": "Arcade",
-      "reference": "A056-1 \u00b7 A056-2 \u00b7 A070-1 \u00b7 A070-2",
+      "reference": "A056-1 \u00b7 A056-2 \u00b7 A070-1 \u00b7 A070-2 \u00b7 A084-1 \u00b7 A084-2",
       "description": "Slide floors in from alternating sides. Only the supported overlap survives. Build every floor before running out of width.",
       "objective": "Only supported blocks survive",
       "parameters": [
@@ -29828,7 +29847,7 @@
       "id": "field_rotor",
       "name": "Field Rotor",
       "category": "Machines",
-      "reference": "A069-3 \u00b7 A070-3 \u00b7 A071-3 \u00b7 A072-3 \u00b7 A073-3 \u00b7 A075-3 \u00b7 A076-3 \u00b7 A077-3 \u00b7 A078-3 \u00b7 A079-3 \u00b7 A080-3 \u00b7 A081-3 \u00b7 A082-3 \u00b7 A083-3",
+      "reference": "A069-3 \u00b7 A070-3 \u00b7 A071-3 \u00b7 A072-3 \u00b7 A073-3 \u00b7 A075-3 \u00b7 A076-3 \u00b7 A077-3 \u00b7 A078-3 \u00b7 A079-3 \u00b7 A080-3 \u00b7 A081-3 \u00b7 A082-3 \u00b7 A083-3 \u00b7 A084-3",
       "description": "A bent rotor splits marbles in a selectable force field. Watch the flow change as the chamber fills. Pack the chamber to shatter the rim.",
       "objective": "A bent rotor splits marbles in a selectable force field. Watch the flow change as the chamber fills. Pack the chamber to shatter the rim.",
       "parameters": [
@@ -30769,6 +30788,116 @@
         "pull": 55,
         "gravity": 240,
         "speed": 1.4,
+        "gap": 64,
+        "bounce": 0.98,
+        "palette": "Aurora",
+        "background": "#090d1b",
+        "trails": true,
+        "glow": true,
+        "sparks": true,
+        "hud": true,
+        "caption": "",
+        "zoom": 1,
+        "audio": true,
+        "volume": 0.65,
+        "pitch": 0,
+        "width": 1080,
+        "height": 1920,
+        "fps": 30,
+        "duration": 10,
+        "quality": 19,
+        "format": "mp4"
+      }
+    },
+    {
+      "id": "rainbow_store",
+      "name": "Rainbow Reservoir",
+      "category": "Optics",
+      "reference": "B084-1 \u00b7 B084-2",
+      "description": "Gather a fan of reflected rays at the lower focus. Return the colors up the axis in sequence and empty the reservoir.",
+      "objective": "Will every color fit up the middle?",
+      "parameters": [
+        "goal",
+        "count",
+        "spread",
+        "speed"
+      ],
+      "body_limit": 240,
+      "axes": [
+        [
+          "count",
+          98,
+          190,
+          1
+        ],
+        [
+          "spread",
+          62,
+          100,
+          100
+        ],
+        [
+          "speed",
+          82,
+          158,
+          100
+        ]
+      ],
+      "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "orbit_shape": "Ellipse",
+        "duel_layout": "Diagonal",
+        "ring_value": "Bonus",
+        "claim_shape": "Ring",
+        "brick_shape": "Wall",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
+        "shell_layout": "Independent",
+        "focal_length": 46,
+        "slit_width": 7,
+        "pin_shape": "Circle",
+        "target_shape": "Star",
+        "step_path": "Alternating",
+        "paint_mode": "Duel",
+        "crank_style": "Straight",
+        "prism_exit": "Roof",
+        "strike_goal": 124,
+        "after_burst": "Settle",
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
+        "goal": "Finish",
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
+        "schema_version": "1.0",
+        "template": "rainbow_store",
+        "fuse_shape": "Cherry",
+        "housing": "Round",
+        "arms": 4,
+        "rounds": 4,
+        "stroke": 175,
+        "rings": 5,
+        "bend": 0.8,
+        "cooldown": 0.4,
+        "version": "1.0",
+        "name": "Rainbow Reservoir",
+        "seed": 42,
+        "count": 144,
+        "radius": 9,
+        "rows": 8,
+        "tiles": 16,
+        "spread": 0.91,
+        "pull": 55,
+        "gravity": 240,
+        "speed": 1.2,
         "gap": 64,
         "bounce": 0.98,
         "palette": "Aurora",

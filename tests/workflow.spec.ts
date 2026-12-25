@@ -524,3 +524,23 @@ test("recovered wave cut loads the complete wave challenge", async ({
   });
   await page.screenshot({ path: "storage/meeting-waves.png" });
 });
+
+test("reservoir stores the reviewed final fan and accepts a custom size", async ({
+  page,
+}) => {
+  const base = process.env.STUDIO_URL || "http://127.0.0.1:8118";
+  await page.goto(base + "/#/templates");
+  await page.getByLabel("Search templates").fill("B084-2");
+  await page.getByText("Customize", { exact: true }).click();
+  const count = page.getByRole("spinbutton", {
+    name: "Final rays",
+    exact: true,
+  });
+  await expect(count).toHaveValue("144");
+  await count.fill("212");
+  await page.keyboard.press("Tab");
+  await page.getByRole("button", { name: "Check ending" }).click();
+  await expect(page.getByText(/ALL 212 HOME/).first()).toBeVisible({
+    timeout: 20000,
+  });
+});

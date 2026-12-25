@@ -200,3 +200,11 @@ The corrected slit export had 44 cues and an audio correlation of 0.99930. All 2
 361 cuts sampled across 166 folders include one partial recovery. The empty file B081-3 remains separate. The 227 recipes use 160 of 246 templates. All three new settings reached their goals at seeds 40–51. The three ten-second 270×480 MP4s at 24 fps passed QA and were inspected at one frame per second. Audio correlations were 0.99822–0.99995. The build and all 843 Vitest tests passed in two groups (628 and 215). In Chromium the recovered cut opened with 184 final pairs and the ending check reported 287 meetings at 9.32 seconds.
 
 All 22 Python checks passed.
+
+## Visual review through A084 and B084
+
+The first 168 numbered folders contain 366 visually sampled clips and the empty B081-3. The 230 reviewed recipes use 161 of 247 installed templates. All three new recipes reached their goals with seeds 40–51. The tower landed eighteen floors, the rotor burst between 6.83 and 7.42 seconds and the last reservoir return landed at 9.34–9.43 seconds in ten-second runs.
+
+All three ten-second 270×480 MP4s at 24 fps passed QA. I checked one frame per second from each export. Audio correlations were 0.99927–0.99954. Chromium matched all 230 saved preflight signatures for score, burst time, result and warnings. The two focused browser tests passed, including editing the final fan to 212 rays. All 22 Python tests passed.
+
+The strict production build, lint, Ruff, mypy and all 849 Vitest cases passed in three groups of 219, 251 and 379.

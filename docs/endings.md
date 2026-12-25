@@ -128,3 +128,5 @@ Chasing the Light uses a fixed slit for the single ray and eight-ray fan, then s
 Mirror Homecoming requires every ray to return to the top focus after a wall strike, a reflection at the second focus and another wall strike. The counter stays at zero on the outward leg. A misdirected ray leaves the result incomplete.
 
 Where Waves Meet uses five paired launches. Every pair scores once as the two opposing pulses cross the symmetry line. The final group must also finish its return trip to the opposing foci. With 184 pairs in the last group the cumulative score is 287.
+
+Rainbow Reservoir launches groups of 1, 8, 32 and a configurable final count. Each ray must reach the lower focus to enter storage. Rays leave in sequence and score on reaching the upper focus. Emptying storage alone does not end the simulation. All rays from the final fan must get home.

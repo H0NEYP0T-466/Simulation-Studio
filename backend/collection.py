@@ -435,7 +435,7 @@ add(
     "parabola",
     "Solar Furnace",
     "Optics",
-    "B084 · B086",
+    "B086",
     "A parabolic dish concentrates parallel rays at its focus.",
     count=55,
     speed=1.4,
@@ -2109,7 +2109,7 @@ add(
     "shear_tower",
     "Overhang Tower",
     "Arcade",
-    "A056-1 · A056-2 · A070-1 · A070-2",
+    "A056-1 · A056-2 · A070-1 · A070-2 · A084-1 · A084-2",
     "Slide floors in from alternating sides. Only the supported overlap survives. Build every floor before running out of width.",
     rounds=14,
     spread=0.85,
@@ -2442,7 +2442,7 @@ add(
 drive(
     "field_rotor",
     "Field Rotor",
-    "A069-3 · A070-3 · A071-3 · A072-3 · A073-3 · A075-3 · A076-3 · A077-3 · A078-3 · A079-3 · A080-3 · A081-3 · A082-3 · A083-3",
+    "A069-3 · A070-3 · A071-3 · A072-3 · A073-3 · A075-3 · A076-3 · A077-3 · A078-3 · A079-3 · A080-3 · A081-3 · A082-3 · A083-3 · A084-3",
     "A bent rotor splits marbles in a selectable force field. Watch the flow change as the chamber fills.",
     field_mode="Dipole",
     arms=4,
@@ -2530,4 +2530,15 @@ add(
     count=184,
     spread=0.97,
     focal_length=46,
+)
+
+add(
+    "rainbow_store",
+    "Rainbow Reservoir",
+    "Optics",
+    "B084-1 · B084-2",
+    "Gather a fan of reflected rays at the lower focus. Return the colors up the axis in sequence and empty the reservoir.",
+    count=144,
+    spread=0.91,
+    speed=1.2,
 )

@@ -92,3 +92,7 @@ Keep the optical round trip separate from the aperture trials and the multiplyin
 ### 083
 
 Keep the wave experiment separate from elliptical reflections. The parabolic paths have equal length from one focus to the opposite focus. Count crossings and display the accumulated meeting points. Include partially playable cuts in the sampled total and flag their limitations in the coverage output.
+
+### 084
+
+Keep the reservoir distinct from the mirror return. Both use the ellipse intersection, but the receiver holds a complete group and releases its colors along the axis. Store occupancy decreases when a ray leaves, and scoring waits until it reaches the upper focus. Reuse the existing tower with eighteen floors.

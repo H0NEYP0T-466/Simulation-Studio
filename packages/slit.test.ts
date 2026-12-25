@@ -6,6 +6,7 @@ import {
   SlitFocus,
   roundTrip,
   MirrorHome,
+  RainbowStore,
 } from "./collection/slit";
 import { SilkLoop } from "./collection/folds";
 import ledger from "./review.json";
@@ -218,4 +219,63 @@ test("the rotating saddle splits on contact and releases", () => {
   const p = preflight(scene("A083-3"));
   expect(p.warnings).toEqual([]);
   expect(p.chamber?.burstAt).toBeGreaterThan(4);
+}, 15000);
+
+test("each reflected fan fills the store and every ray is accounted for during release", () => {
+  const w = new World(scene("B084-2")),
+    s = w.system as RainbowStore;
+  for (const [t, n] of [
+    [0.76, 1],
+    [2.88, 8],
+    [5.18, 32],
+    [7.93, 144],
+  ]) {
+    w.advance(t);
+    expect(s.stored).toBe(n);
+    expect(s.home).toBe(0);
+  }
+  w.advance(8.75);
+  expect(s.stored).toBeGreaterThan(0);
+  expect(s.home).toBeGreaterThan(0);
+  const returning = s.rays.filter((r) => r.state === "returning");
+  expect(returning.length).toBeGreaterThan(0);
+  expect(returning.every((r) => r.x === 0)).toBe(true);
+  expect(s.stored + returning.length + s.home).toBe(144);
+  const replay = World.restore(w.serialize());
+  expect((replay.system as RainbowStore).rays).toEqual(s.rays);
+  w.advance(9.1);
+  expect(s.stored).toBe(0);
+  expect(w.result).toBeUndefined();
+  w.advance(10);
+  expect(s.home).toBe(144);
+  expect(w.score).toBe(185);
+  expect(w.result?.label).toBe("ALL 144 HOME");
+});
+test("a missed reflection never enters the reservoir", () => {
+  const w = new World(scene("B084-1")),
+    s = w.system as RainbowStore;
+  w.advance(6.9);
+  s.rays[0].rx += 0.05;
+  w.advance(10);
+  expect(s.home).toBe(143);
+  expect(w.result?.success).toBe(false);
+});
+test("release speed alters the queue without losing rays", () => {
+  const c = scene("B084-1");
+  const times = [0.4, 3.4].map((speed) => {
+    const w = new World({ ...c, count: 240, speed });
+    w.advance(10);
+    expect(w.result?.success).toBe(true);
+    expect(w.score).toBe(281);
+    return w.result!.at;
+  });
+  expect(times[0]).toBeGreaterThan(times[1]);
+});
+test("the reviewed tower has eighteen supported landings and the twin currents release", () => {
+  const tower = preflight(scene("A084-1"));
+  expect(tower.score).toBe(18);
+  expect(tower.warnings).toEqual([]);
+  const rotor = preflight(scene("A084-3"));
+  expect(rotor.chamber?.burstAt).toBeGreaterThan(4);
+  expect(rotor.warnings).toEqual([]);
 }, 15000);

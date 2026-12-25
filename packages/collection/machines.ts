@@ -725,6 +725,14 @@ export class Machine extends System {
           const q = compassAngle(this);
           b.vx += c.gravity * dt * cos(q);
           b.vy += c.gravity * dt * sin(q);
+        } else if (c.field_mode === "Twin currents") {
+          for (const side of [-1, 1]) {
+            const dx = side * 95 - b.x,
+              dy = -b.y;
+            const f = (c.pull * dt * 1050) / (dx * dx + dy * dy + 2200);
+            b.vx += f * (dx + 1.6 * side * dy);
+            b.vy += f * (dy - 1.6 * side * dx);
+          }
         } else if (c.field_mode === "Turning saddle") {
           // Rotate the saddle's two principal axes with the guide curves.
           const q = 0.76 * this.a,

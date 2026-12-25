@@ -78,6 +78,7 @@ function orbitalField(mode: string) {
     "Compass",
     "Halo",
     "Shockwave",
+    "Twin currents",
     "Turning saddle",
     "Spiral",
   ].includes(mode);
@@ -532,7 +533,23 @@ export function drawCarousel(m: Machine, g: Pen, p: string[]) {
       ring(g, 0, 0, hypot(nodes[0].x, nodes[0].y), "#ca9fff55", 2);
       const hub = hubRadius(m);
       disk(g, 0, 0, hub, "#071825");
-      if (c.field_mode === "Turning saddle") {
+      if (c.field_mode === "Twin currents") {
+        for (const side of [-1, 1]) {
+          const x = side * 95,
+            color = side < 0 ? "#51caff" : "#ff71d1";
+          disk(g, x, 0, 30, "#0f1835");
+          ring(g, x, 0, 30, color, 3);
+          disk(g, x, 0, 6, color);
+          g.beginPath();
+          for (let j = 0; j <= 100; j++) {
+            const q = side * (2 * a + j * 0.14);
+            g.lineTo(x + (15 + 0.72 * j) * cos(q), (15 + 0.72 * j) * sin(q));
+          }
+          g.strokeStyle = color;
+          g.lineWidth = 1.5;
+          g.stroke();
+        }
+      } else if (c.field_mode === "Turning saddle") {
         g.save();
         g.rotate(0.38 * a);
         for (const side of [-1, 1]) {

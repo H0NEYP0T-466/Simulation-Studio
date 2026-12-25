@@ -241,3 +241,11 @@ The three A cuts, two complete B cuts and playable portion of B083-3 were sample
 The B challenge shows waves leaving the foci of two opposing dishes. Each crossing leaves a point on the center line. Cumulative totals of 1, 7, 31, 103 and 287 imply five groups of 1, 6, 24, 72 and 184 pairs. The reviewed recipe preserves the last group size. The focal length, spread, tilt and timing can vary.
 
 B083-3 is truncated. Its media payload matched the prefix of B083-1 byte for byte. I used the B083-1 index on a separate working copy of the truncated payload. The last complete packet is at 18.90 seconds. I inspected 57 chronological samples of that partial cut. The final count was read from B083-1. No original files were changed.
+
+### 084
+
+I inspected chronological samples at three frames per second from each of the five files, plus enlarged detail frames. A084-1 and A084-2 build eighteen floors with edge trimming. They share the existing Overhang Tower system. A084-3 has two fixed spirals under a moving four-arm rotor with four gold markers. The visual placement of the spirals is clear. Studio interprets them as two counter-rotating currents.
+
+Both B084 cuts show an ellipse with a small receptacle at the bottom. I read Stored 32 at 14.2 seconds and Stored 144 at 19.65 seconds in B084-1. By 20.5 seconds it shows 107, and at 24.3 it reads zero. The reflected paths stay visible as the colors stream back up the center. Rainbow Reservoir simulates those stages, with its own pacing and cues. I removed the old B084 hint from the single parabolic dish template.
+
+Use `./simstudio produce --folder A084,B084 --width 270 --height 480 --fps 24 --json` for the three short checks. The reference pins the group size. Use the inspector to change the release speed, spread or number of rays.

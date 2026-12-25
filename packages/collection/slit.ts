@@ -278,3 +278,170 @@ export class MirrorHome extends System {
     g.restore();
   }
 }
+
+// Store a fan at the lower focus, then serialize the colors onto the
+// central axis. A ray in transit has left the store but hasn't scored yet.
+export class RainbowStore extends System {
+  hideBodies = true;
+  tilt = this.variant * 0.42;
+  stage = -1;
+  stored = 0;
+  home = 0;
+  rays: (ReturnType<typeof wallReflection> & {
+    color: string;
+    release: number;
+    x: number;
+    y: number;
+    distance: number;
+    state: "reflecting" | "stored" | "returning" | "home";
+  })[] = [];
+  constructor(w: World) {
+    super(w);
+    this.step();
+  }
+  loadStage(stage: number) {
+    this.stage = stage;
+    this.home = 0;
+    this.stored = 0;
+    const n = [1, 8, 32, this.c.count][stage];
+    const interval = 0.2 + 0.11 / (0.5 + this.c.speed);
+    this.rays = Array.from({ length: n }, (_, i) => {
+      const f = n === 1 ? 0 : i / (n - 1);
+      const angle =
+        n === 1
+          ? 0.9 + this.variant * 0.28
+          : Math.PI / 2 +
+            (f - 0.5) * 3.36 * this.c.spread +
+            this.variant * 0.16;
+      return {
+        ...wallReflection(cos(angle), sin(angle), -focus),
+        release: 0.39 + interval * f ** (1 + 0.23 * this.variant),
+        color: hue(f * 302),
+        distance: 0,
+        x: 0,
+        y: -focus,
+        state: "reflecting",
+      };
+    });
+  }
+  step() {
+    const t = this.progress;
+    const bounds = [0, 0.21, 0.43, 0.68, 1];
+    const stage = t < bounds[1] ? 0 : t < bounds[2] ? 1 : t < bounds[3] ? 2 : 3;
+    if (stage !== this.stage) this.loadStage(stage);
+    const q = (t - bounds[stage]) / (bounds[stage + 1] - bounds[stage]);
+    for (const [i, r] of this.rays.entries()) {
+      const b = this.balls[i % this.balls.length];
+      if (r.state === "reflecting") {
+        r.distance = 2 * major * min(1, q / 0.32);
+        const extra = r.distance - r.length;
+        r.x = extra < 0 ? r.distance * r.dx : r.u + extra * r.rx;
+        r.y = extra < 0 ? -focus + r.distance * r.dy : r.v + extra * r.ry;
+        if (hypot(r.x, r.y - focus) < 1e-5) {
+          this.stored++;
+          r.state = "stored";
+          b.x = 0;
+          b.y = focus;
+          this.w.emit("impact", b);
+        }
+      }
+      if (r.state === "stored" && q >= r.release) {
+        r.state = "returning";
+        this.stored--;
+      }
+      if (r.state === "returning") {
+        r.x = 0;
+        r.y = focus * (1 - 2 * min(1, (q - r.release) / 0.15));
+        if (r.y <= -focus) {
+          r.state = "home";
+          this.home++;
+          b.x = 0;
+          b.y = -focus;
+          this.cue(b, undefined, true);
+        }
+      }
+      b.x = r.x;
+      b.y = r.y;
+    }
+    this.label =
+      "STORED " +
+      this.stored +
+      "   •   HOME " +
+      this.home +
+      "/" +
+      this.rays.length;
+    if (stage === 3 && this.home === this.rays.length && this.stored === 0)
+      this.w.finish("ALL " + this.home + " HOME");
+  }
+  paint(g: Pen) {
+    g.save();
+    g.rotate(this.tilt);
+    g.beginPath();
+    g.ellipse(0, 0, minor, major, 0, 0, T);
+    g.strokeStyle = "#60eeff";
+    g.lineWidth = 3;
+    g.stroke();
+    for (const r of this.rays) {
+      const dense = this.rays.length > 32;
+      g.globalAlpha = dense ? 0.39 : 0.82;
+      const width = dense ? 1.2 : 2.2;
+      if (r.distance <= r.length) line(g, 0, -focus, r.x, r.y, r.color, width);
+      else {
+        line(g, 0, -focus, r.u, r.v, r.color, width);
+        const flying = r.state === "reflecting";
+        line(
+          g,
+          r.u,
+          r.v,
+          flying ? r.x : 0,
+          flying ? r.y : focus,
+          r.color,
+          width,
+        );
+      }
+      g.globalAlpha = 1;
+      if (r.state === "reflecting") disk(g, r.x, r.y, 3, r.color);
+    }
+    const returned = this.rays.filter((r) => r.state === "returning");
+    if (this.home || returned.length) {
+      const top = this.home ? -focus : returned[0].y;
+      for (let i = 0; i < 72; i++) {
+        const y = focus - (2 * focus * i) / 72;
+        if (y < top) break;
+        line(
+          g,
+          0,
+          y,
+          0,
+          max(top, y - (2 * focus) / 72),
+          hue((i * 4 + this.t * 142) % 320),
+          3,
+        );
+      }
+    }
+    for (const r of returned) disk(g, 0, r.y, 4, r.color);
+    g.beginPath();
+    g.moveTo(0, focus);
+    g.lineTo(-20, focus + 22);
+    g.lineTo(20, focus + 22);
+    g.closePath();
+    g.fillStyle = this.stored ? "#ffce54" : "#142443";
+    g.fill();
+    g.strokeStyle = "#fff4c7";
+    g.lineWidth = 2;
+    g.stroke();
+    for (const sign of [-1, 1]) ring(g, 0, sign * focus, 10, "#ffe07a", 3);
+    if (this.stored)
+      ring(
+        g,
+        0,
+        focus,
+        18,
+        "#ffca58",
+        4,
+        0,
+        (T * this.stored) / this.rays.length,
+      );
+    g.restore();
+  }
+}
