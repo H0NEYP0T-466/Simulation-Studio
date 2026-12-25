@@ -208,7 +208,7 @@ def test_machine_goals():
 def test_finite_defaults_and_legacy_validation():
     recipes = api.get("templates").json()
     finite = [t for t in recipes if t["defaults"]["goal"] == "Finish"]
-    assert len(finite) == 136
+    assert len(finite) == 137
     assert all("goal" in t["parameters"] and t["objective"] for t in finite)
     for scene in (
         {"template": "planetary", "goal": "Finish"},
@@ -518,6 +518,7 @@ def test_offline_coverage_separates_cuts_templates_and_unreadable_files(monkeypa
         == 2094
     )
     assert "B081-3" in report["unreadable"]
+    assert "B083-3" in report["partial_among_sampled"]
     monkeypatch.setattr(
         cli, "reviewed", lambda: [{"files": ["B081-3"], "template": "sun_reel"}]
     )

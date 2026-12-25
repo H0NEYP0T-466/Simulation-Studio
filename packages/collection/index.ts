@@ -1,3 +1,4 @@
+import { MeetingWaves } from "./waves";
 import { SlitFocus, MirrorHome } from "./slit";
 import { GateDrop } from "./gateDrop";
 import { RippleGates } from "./ripple";
@@ -27,6 +28,8 @@ import { Challenge } from "./challenges";
 import type { Simulation } from "./system";
 export function createSystem(w: World): Simulation | undefined {
   switch (w.c.template) {
+    case "meeting_waves":
+      return new MeetingWaves(w);
     case "mirror_home":
       return new MirrorHome(w);
     case "slit_focus":

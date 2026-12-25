@@ -126,3 +126,5 @@ Split Seconds supports parallel tracks with one lit dot per clearance. In Gate D
 Chasing the Light uses a fixed slit for the single ray and eight-ray fan, then sweeps it for the two larger fans. The counter resets per trial. Only rays crossing inside the opening get through. The last trial requires every ray to reach the second focus after a wall reflection. An obstructed fan times out.
 
 Mirror Homecoming requires every ray to return to the top focus after a wall strike, a reflection at the second focus and another wall strike. The counter stays at zero on the outward leg. A misdirected ray leaves the result incomplete.
+
+Where Waves Meet uses five paired launches. Every pair scores once as the two opposing pulses cross the symmetry line. The final group must also finish its return trip to the opposing foci. With 184 pairs in the last group the cumulative score is 287.

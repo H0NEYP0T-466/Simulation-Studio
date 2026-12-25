@@ -725,5 +725,8 @@
   },
   "unreadable": {
     "B081-3": "Empty 48-byte MP4 container with no media payload."
+  },
+  "partial": {
+    "B083-3": "Truncated recording. Sampled through the last complete video packet at 18.9 seconds using the matching B083-1 container index."
   }
 }

@@ -2053,7 +2053,7 @@ add(
     "merge_grid",
     "Merge Mountain",
     "Arcade",
-    "A055-1 · A055-2 · A069-1 · A069-2",
+    "A055-1 · A055-2 · A069-1 · A069-2 · A083-1 · A083-2",
     "Start with the largest power of two that fits the body budget. Equal neighbors fold together along a seeded sequence of axes until one number remains.",
     merge_shape="Grid",
     count=32,
@@ -2442,7 +2442,7 @@ add(
 drive(
     "field_rotor",
     "Field Rotor",
-    "A069-3 · A070-3 · A071-3 · A072-3 · A073-3 · A075-3 · A076-3 · A077-3 · A078-3 · A079-3 · A080-3 · A081-3 · A082-3",
+    "A069-3 · A070-3 · A071-3 · A072-3 · A073-3 · A075-3 · A076-3 · A077-3 · A078-3 · A079-3 · A080-3 · A081-3 · A082-3 · A083-3",
     "A bent rotor splits marbles in a selectable force field. Watch the flow change as the chamber fills.",
     field_mode="Dipole",
     arms=4,
@@ -2519,4 +2519,15 @@ add(
     count=281,
     spread=0.91,
     spin=0.76,
+)
+
+add(
+    "meeting_waves",
+    "Where Waves Meet",
+    "Optics",
+    "B083-1 · B083-2 · B083-3 (partial)",
+    "Launch paired light pulses from opposing parabolic reflectors. Each matched pair leaves a point where the two waves cross.",
+    count=184,
+    spread=0.97,
+    focal_length=46,
 )

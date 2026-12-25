@@ -193,4 +193,10 @@ The first 164 folders contain 355 visually sampled cuts plus the empty B081-3. T
 
 A082 and B082 reached the expected goals at seeds 40–51. All three ten-second 270×480 exports at 24 fps passed QA. Inspected one frame per second per export. Audio correlations were 0.99709–0.99964. All 224 Chromium replay signatures matched on score, burst time, result and warnings before the slit cue fix. A regression test caught the lack of intermediate events in the slit simulation. It now emits a cue at the crossing or obstruction. The focused tests and repeat render passed.
 
-The corrected slit export had 44 cues and an audio correlation of 0.99930. All 22 Python tests and 17 Playwright workflows passed. The full Vitest retry was interrupted after 738 passes, including the corrected event checks.
+The corrected slit export had 44 cues and an audio correlation of 0.99930. All 22 Python tests and 17 Playwright workflows passed. The full Vitest retry was interrupted after 734 passes, including the corrected event checks.
+
+## Visual review through A083 and B083
+
+361 cuts sampled across 166 folders include one partial recovery. The empty file B081-3 remains separate. The 227 recipes use 160 of 246 templates. All three new settings reached their goals at seeds 40–51. The three ten-second 270×480 MP4s at 24 fps passed QA and were inspected at one frame per second. Audio correlations were 0.99822–0.99995. The build and all 843 Vitest tests passed in two groups (628 and 215). In Chromium the recovered cut opened with 184 final pairs and the ending check reported 287 meetings at 9.32 seconds.
+
+All 22 Python checks passed.

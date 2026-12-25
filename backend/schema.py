@@ -61,6 +61,7 @@ BODY_LIMITS = {
     "gate_drop": 2,
     "slit_focus": 256,
     "mirror_home": 320,
+    "meeting_waves": 256,
     "brick_orbit": 145,
     "diamond": 114,
     "tile_rivals": 197,
@@ -135,6 +136,7 @@ class Scene(Strict):
         "Pulse",
         "Compass",
         "Halo",
+        "Turning saddle",
         "Shockwave",
         "Spiral",
     ] = Field("Dipole", description="Gravity field")
@@ -145,6 +147,7 @@ class Scene(Strict):
     shell_layout: Literal["Independent", "Triads"] = Field(
         "Independent", description="Shell grouping"
     )
+    focal_length: int = Field(46, ge=28, le=66, description="Focal length")
     slit_width: int = Field(7, ge=2, le=30, description="Slit width")
     pin_shape: Literal["Circle", "Heart", "Butterfly"] = Field(
         "Circle", description="Pin shape"

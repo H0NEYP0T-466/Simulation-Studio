@@ -76,6 +76,7 @@ objectives = {
     "fusion": "Equal tiles merge. How high can they go?",
     "absorb": "Can one marble swallow all the others?",
     "mirror_home": "Will every reflection find its way home?",
+    "meeting_waves": "Where will the waves cross?",
     "slit_focus": "Can one slit pass the entire fan?",
     "ellipse": "Can every ray reach the opposite focus?",
     "parabola": "Watch the rays meet at one point",

@@ -53,6 +53,7 @@ function hubRadius({ c }: Machine) {
     case "Saddle":
     case "Whirlpool":
     case "Spiral":
+    case "Turning saddle":
     case "Shockwave":
     case "Halo":
     case "Compass":
@@ -77,6 +78,7 @@ function orbitalField(mode: string) {
     "Compass",
     "Halo",
     "Shockwave",
+    "Turning saddle",
     "Spiral",
   ].includes(mode);
 }
@@ -530,7 +532,22 @@ export function drawCarousel(m: Machine, g: Pen, p: string[]) {
       ring(g, 0, 0, hypot(nodes[0].x, nodes[0].y), "#ca9fff55", 2);
       const hub = hubRadius(m);
       disk(g, 0, 0, hub, "#071825");
-      if (c.field_mode === "Spiral") {
+      if (c.field_mode === "Turning saddle") {
+        g.save();
+        g.rotate(0.38 * a);
+        for (const side of [-1, 1]) {
+          for (const offset of [62, 108, 158]) {
+            g.beginPath();
+            for (let y = -148; y <= 148; y += 4)
+              g.lineTo(side * Math.hypot(offset, y), y);
+            g.strokeStyle = "#5ecfff66";
+            g.lineWidth = 2;
+            g.stroke();
+          }
+        }
+        g.restore();
+        for (const r of [16, 28, 38]) ring(g, 0, 0, r, "#59cdff", 2);
+      } else if (c.field_mode === "Spiral") {
         for (const side of [-1, 1]) {
           g.beginPath();
           for (let r = hub; r <= 292; r += 3) {

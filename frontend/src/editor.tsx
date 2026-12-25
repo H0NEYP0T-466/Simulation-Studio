@@ -87,17 +87,19 @@ export function Control({
   const labels: Partial<Record<Key, string>> =
     c.template === "gate_drop"
       ? { count: "Racers", rows: "Gates", gap: "Gate opening" }
-      : c.template === "mirror_home"
-        ? {
-            count: "Round trips",
-            spread: "Launch spread",
-            spin: "Mirror turn rate",
-          }
-        : c.template === "slit_focus"
-          ? { count: "Final rays", spread: "Fan spread" }
-          : c.goal === "Fill & burst"
-            ? { count: "Marble capacity", radius: "Starting radius" }
-            : {};
+      : c.template === "meeting_waves"
+        ? { count: "Final pairs", spread: "Wave spread" }
+        : c.template === "mirror_home"
+          ? {
+              count: "Round trips",
+              spread: "Launch spread",
+              spin: "Mirror turn rate",
+            }
+          : c.template === "slit_focus"
+            ? { count: "Final rays", spread: "Fan spread" }
+            : c.goal === "Fill & burst"
+              ? { count: "Marble capacity", radius: "Starting radius" }
+              : {};
   const title = labels[k] || p.description || k[0].toUpperCase() + k.slice(1);
   const numeric = typeof v === "number";
   const step = ["width", "height"].includes(k)

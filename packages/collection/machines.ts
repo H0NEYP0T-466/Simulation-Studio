@@ -725,6 +725,12 @@ export class Machine extends System {
           const q = compassAngle(this);
           b.vx += c.gravity * dt * cos(q);
           b.vy += c.gravity * dt * sin(q);
+        } else if (c.field_mode === "Turning saddle") {
+          // Rotate the saddle's two principal axes with the guide curves.
+          const q = 0.76 * this.a,
+            f = c.pull * dt * 0.2;
+          b.vx += f * (b.x * cos(q) + b.y * sin(q));
+          b.vy += f * (b.x * sin(q) - b.y * cos(q));
         } else if (c.field_mode === "Spiral") {
           const r = max(1, hypot(b.x, b.y));
           const q = spiralAngle(this.a, r);

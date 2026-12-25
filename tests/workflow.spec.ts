@@ -504,3 +504,23 @@ test("mirror homecoming can be customized by alternate cut ID", async ({
     JSON.parse(readFileSync(await (await file).path(), "utf8")),
   ).toMatchObject({ template: "mirror_home", count: 281, spin: -1.3 });
 });
+
+test("recovered wave cut loads the complete wave challenge", async ({
+  page,
+}) => {
+  const base = process.env.STUDIO_URL || "http://127.0.0.1:8118";
+  await page.goto(base + "/#/templates");
+  await page.getByLabel("Search templates").fill("B083-3");
+  await page.getByText("Customize", { exact: true }).click();
+  await expect(
+    page.getByRole("spinbutton", { name: "Final pairs", exact: true }),
+  ).toHaveValue("184");
+  await expect(
+    page.getByRole("spinbutton", { name: "Focal length", exact: true }),
+  ).toHaveValue("46");
+  await page.getByRole("button", { name: "Check ending" }).click();
+  await expect(page.getByText(/287 MEETINGS/).first()).toBeVisible({
+    timeout: 20000,
+  });
+  await page.screenshot({ path: "storage/meeting-waves.png" });
+});

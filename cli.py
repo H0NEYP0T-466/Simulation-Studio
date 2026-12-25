@@ -147,6 +147,7 @@ def coverage():
     if (
         len(sampled) != len(listed)
         or sampled & unavailable
+        or not set(index["partial"]) <= sampled
         or not (sampled | unavailable) <= inventory
         or not used <= installed
     ):
@@ -165,6 +166,7 @@ def coverage():
             "indexed_files": len(inventory),
             "visually_sampled": len(sampled),
             "unreadable": index["unreadable"],
+            "partial_among_sampled": index["partial"],
             "pending_files": len(pending),
             "numbered_folders": len(numbered),
             "numbered_folders_accounted_for": len(numbered - remaining),

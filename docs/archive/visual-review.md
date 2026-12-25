@@ -233,3 +233,11 @@ Inspected all five cuts as chronological frame samples at three per second plus 
 In B082-1 and B082-2 the first red ray starts at the upper focus. A mirror at the other focus redirects it into a blue return path. The return via a second point on the boundary is required for a point. I read 281 on the enlarged ending frame of B082-1. Studio accelerates the fan over the requested duration. The mirror angle, ellipse tilt and launch spread can vary.
 
 Use `./simstudio templates coverage --json` for the current totals. It reads only the manual ledger, installed contract and a frozen index of file counts per folder. The command cannot infer the contents of any clip. It lists unreadable files separately and checks for unknown or duplicate references.
+
+### 083
+
+The three A cuts, two complete B cuts and playable portion of B083-3 were sampled at three frames per second, with enlarged frames for the counters and paths. A083-1 and A083-2 start with 32 twos and end at 64. A083-3 shows rotating hyperbolic guides and two lobes of marbles. The rotating saddle force is an interpretation.
+
+The B challenge shows waves leaving the foci of two opposing dishes. Each crossing leaves a point on the center line. Cumulative totals of 1, 7, 31, 103 and 287 imply five groups of 1, 6, 24, 72 and 184 pairs. The reviewed recipe preserves the last group size. The focal length, spread, tilt and timing can vary.
+
+B083-3 is truncated. Its media payload matched the prefix of B083-1 byte for byte. I used the B083-1 index on a separate working copy of the truncated payload. The last complete packet is at 18.90 seconds. I inspected 57 chronological samples of that partial cut. The final count was read from B083-1. No original files were changed.

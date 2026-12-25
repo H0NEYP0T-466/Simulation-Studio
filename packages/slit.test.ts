@@ -1,3 +1,4 @@
+import { wavePoint } from "./collection/waves";
 import { expect, test } from "vitest";
 import { catalog, parse, World, preflight } from "./core";
 import {
@@ -165,3 +166,56 @@ test.each(["A082-1", "A082-3", "B082-1"])(
   },
   15000,
 );
+
+test("paired waves cross on the center line and arrive at opposite foci", () => {
+  for (const f of [28, 46, 66]) {
+    const h = 284 + f;
+    for (const x of [-170, -13, 0, 147]) {
+      expect(wavePoint(f, x, 0)).toEqual({ x: x * 0, y: f - 284 });
+      expect(wavePoint(f, x, h)).toEqual({ x, y: 0 });
+      expect(wavePoint(f, x, 2 * h).y).toBeCloseTo(284 - f, 9);
+      for (const t of [24, 117, h - 2]) {
+        expect(wavePoint(f, x, t).y).toBeCloseTo(
+          -wavePoint(f, x, 2 * h - t).y,
+          9,
+        );
+      }
+    }
+  }
+});
+test("meetings are counted once per pair, including skipped render frames", () => {
+  const w = new World(scene("B083-3"));
+  for (const [t, score] of [
+    [0.7, 0],
+    [1.4, 1],
+    [3.3, 7],
+    [5.7, 31],
+    [7.6, 103],
+    [8.5, 103],
+    [8.9, 287],
+  ]) {
+    w.advance(t);
+    expect(w.score).toBe(score);
+  }
+  expect(w.result).toBeUndefined();
+  const other = World.restore(w.serialize());
+  w.advance(10);
+  other.advance(10);
+  expect(w.score).toBe(287);
+  expect(w.result?.success).toBe(true);
+  expect(other.result).toEqual(w.result);
+  const small = new World({ ...w.c, count: 8 });
+  small.advance(10);
+  expect(small.score).toBe(111);
+});
+test("a 32-marble ring merges all the way to 64", () => {
+  const w = new World(scene("A083-2"));
+  w.advance(10);
+  expect(w.result?.label).toBe("64 REACHED");
+  expect(w.bodies.filter((b) => !b.hidden)).toHaveLength(1);
+});
+test("the rotating saddle splits on contact and releases", () => {
+  const p = preflight(scene("A083-3"));
+  expect(p.warnings).toEqual([]);
+  expect(p.chamber?.burstAt).toBeGreaterThan(4);
+}, 15000);

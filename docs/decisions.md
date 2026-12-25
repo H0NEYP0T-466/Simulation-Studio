@@ -88,3 +88,7 @@ Use exact geometric intersections for the optics challenge. Sample the aperture 
 ### 082
 
 Keep the optical round trip separate from the aperture trials and the multiplying ellipse. All three route rays through foci but each rewards a different event. Reuse the exact reflection calculation in both single-pass and return trials. Keep the retrieval and spiral variants inside Solar Retriever and Field Rotor.
+
+### 083
+
+Keep the wave experiment separate from elliptical reflections. The parabolic paths have equal length from one focus to the opposite focus. Count crossings and display the accumulated meeting points. Include partially playable cuts in the sampled total and flag their limitations in the coverage output.
