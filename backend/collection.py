@@ -152,7 +152,7 @@ add(
     "quadrupole",
     "Four Poles",
     "Fields",
-    "A085",
+    "Field study",
     "Two attractors and two repulsors stretch the cloud across rotating axes.",
     count=72,
     pull=75,
@@ -2148,11 +2148,12 @@ add(
     "cup_vote",
     "Lucky Seven",
     "Competition",
-    "A057-1 · A057-2 · A071-1 · A071-2",
-    "Marbles drop through a staggered peg board. Predict which cup catches the most. Equal leaders share the result.",
+    "A057-1 · A057-2 · A071-1 · A071-2 · A085-1 · A085-2",
+    "Marbles drop through staggered pegs with adjustable sideways sway. Predict which cup catches the most. Equal leaders share the result.",
     count=7,
     arms=7,
     rows=9,
+    peg_sway=0,
     radius=9,
     gravity=580,
     bounce=0.79,
@@ -2442,7 +2443,7 @@ add(
 drive(
     "field_rotor",
     "Field Rotor",
-    "A069-3 · A070-3 · A071-3 · A072-3 · A073-3 · A075-3 · A076-3 · A077-3 · A078-3 · A079-3 · A080-3 · A081-3 · A082-3 · A083-3 · A084-3",
+    "A069-3 · A070-3 · A071-3 · A072-3 · A073-3 · A075-3 · A076-3 · A077-3 · A078-3 · A079-3 · A080-3 · A081-3 · A082-3 · A083-3 · A084-3 · A085-3",
     "A bent rotor splits marbles in a selectable force field. Watch the flow change as the chamber fills.",
     field_mode="Dipole",
     arms=4,
@@ -2541,4 +2542,15 @@ add(
     count=144,
     spread=0.91,
     speed=1.2,
+)
+
+add(
+    "confocal_duet",
+    "Confocal Duet",
+    "Optics",
+    "B085-1 · B085-2 · B085-3",
+    "Two colors bounce off different elliptical mirrors. The longer path needs a faster pulse to land both colors at the shared focus together.",
+    count=160,
+    spread=0.92,
+    path_ratio=1.24,
 )

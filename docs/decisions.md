@@ -96,3 +96,7 @@ Keep the wave experiment separate from elliptical reflections. The parabolic pat
 ### 084
 
 Keep the reservoir distinct from the mirror return. Both use the ellipse intersection, but the receiver holds a complete group and releases its colors along the axis. Store occupancy decreases when a ray leaves, and scoring waits until it reaches the upper focus. Reuse the existing tower with eighteen floors.
+
+### 085
+
+Model each mirror with the same two foci and its own major radius. Use the reflection normal to compute the outgoing ray and scale the speed by the ratio of the path lengths. A pair must reach the lower focus together to score. Missing an early pair also prevents completion. Peg sway is opt-in and excluded from automatic variation to preserve older seeded cup drops.

@@ -1,3 +1,4 @@
+import { ConfocalDuet } from "./duet";
 import { MeetingWaves } from "./waves";
 import { SlitFocus, MirrorHome, RainbowStore } from "./slit";
 import { GateDrop } from "./gateDrop";
@@ -28,6 +29,8 @@ import { Challenge } from "./challenges";
 import type { Simulation } from "./system";
 export function createSystem(w: World): Simulation | undefined {
   switch (w.c.template) {
+    case "confocal_duet":
+      return new ConfocalDuet(w);
     case "rainbow_store":
       return new RainbowStore(w);
     case "meeting_waves":

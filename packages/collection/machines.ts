@@ -4,6 +4,7 @@ import {
   stream,
   carousel,
   fieldNodes,
+  orbitingPoles,
   compassAngle,
   spiralAngle,
   drawCarousel,
@@ -635,6 +636,10 @@ export class Machine extends System {
       return;
     }
     chamber?.prepare();
+    const poles =
+      k === "field_rotor" && c.field_mode === "Orbiting poles"
+        ? orbitingPoles(this)
+        : [];
     const nodes =
       k === "field_rotor" &&
       (c.field_mode === "Binary" || c.field_mode === "Vortices")
@@ -725,6 +730,15 @@ export class Machine extends System {
           const q = compassAngle(this);
           b.vx += c.gravity * dt * cos(q);
           b.vy += c.gravity * dt * sin(q);
+        } else if (poles.length) {
+          for (const pole of poles) {
+            const dx = pole.x - b.x,
+              dy = pole.y - b.y;
+            const f =
+              (pole.sign * c.pull * dt * 1500) / (dx * dx + dy * dy + 1600);
+            b.vx += f * dx;
+            b.vy += f * dy;
+          }
         } else if (c.field_mode === "Twin currents") {
           for (const side of [-1, 1]) {
             const dx = side * 95 - b.x,

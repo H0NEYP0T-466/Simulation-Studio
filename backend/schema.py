@@ -63,6 +63,7 @@ BODY_LIMITS = {
     "mirror_home": 320,
     "meeting_waves": 256,
     "rainbow_store": 240,
+    "confocal_duet": 240,
     "brick_orbit": 145,
     "diamond": 114,
     "tile_rivals": 197,
@@ -137,6 +138,7 @@ class Scene(Strict):
         "Pulse",
         "Compass",
         "Halo",
+        "Orbiting poles",
         "Twin currents",
         "Turning saddle",
         "Shockwave",
@@ -150,6 +152,8 @@ class Scene(Strict):
         "Independent", description="Shell grouping"
     )
     focal_length: int = Field(46, ge=28, le=66, description="Focal length")
+    peg_sway: int = Field(0, ge=0, le=24, description="Peg sway")
+    path_ratio: float = Field(1.24, ge=1.05, le=1.34, description="Path ratio")
     slit_width: int = Field(7, ge=2, le=30, description="Slit width")
     pin_shape: Literal["Circle", "Heart", "Butterfly"] = Field(
         "Circle", description="Pin shape"

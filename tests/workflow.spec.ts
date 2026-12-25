@@ -544,3 +544,26 @@ test("reservoir stores the reviewed final fan and accepts a custom size", async 
     timeout: 20000,
   });
 });
+
+test("confocal duet loads a partial cut and verifies the custom pair count", async ({
+  page,
+}) => {
+  const base = process.env.STUDIO_URL || "http://127.0.0.1:8118";
+  await page.goto(base + "/#/templates");
+  await page.getByLabel("Search templates").fill("B085-3");
+  await page.getByText("Customize", { exact: true }).click();
+  const count = page.getByRole("spinbutton", {
+    name: "Final pairs",
+    exact: true,
+  });
+  await expect(count).toHaveValue("160");
+  await expect(
+    page.getByRole("spinbutton", { name: "Path ratio", exact: true }),
+  ).toHaveValue("1.24");
+  await count.fill("194");
+  await page.keyboard.press("Tab");
+  await page.getByRole("button", { name: "Check ending" }).click();
+  await expect(page.getByText(/ALL 194 PAIRS TOGETHER/).first()).toBeVisible({
+    timeout: 20000,
+  });
+});

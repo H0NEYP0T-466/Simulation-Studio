@@ -98,6 +98,7 @@ export class ShearTower extends System {
 }
 
 export class CupVote extends System {
+  rest = obstacles(this.c.rows);
   cups: number[] = Array(this.c.arms).fill(0);
   winners: number[] = [];
   constructor(w: World) {
@@ -113,14 +114,18 @@ export class CupVote extends System {
   }
   step() {
     const { w, c } = this;
+    const steps = this.progress > 0.7 ? 4 : 2;
+    if (c.peg_sway) {
+      for (const [i, pin] of w.pegs.entries()) {
+        const phase = this.t * 2.8 + pin.y * 0.022 + this.variant;
+        pin.x = this.rest[i].x + c.peg_sway * Math.sin(phase);
+        pin.vx = (c.peg_sway * 2.8 * Math.cos(phase)) / steps;
+      }
+    }
     for (const b of this.balls) {
       if (b.level || this.t < b.ready!) continue;
       b.hidden = false;
-      for (
-        let step = 0;
-        step < (this.progress > 0.7 ? 4 : 2) && b.y <= 285;
-        step++
-      )
+      for (let step = 0; step < steps && b.y <= 285; step++)
         dropThroughPegs(w, b);
       if (b.y <= 285) continue;
       const cup = min(c.arms - 1, max(0, floor(((b.x + 300) * c.arms) / 600)));

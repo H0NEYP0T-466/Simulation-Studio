@@ -1,3 +1,5 @@
+import { ConfocalDuet } from "./collection/duet";
+import { CupVote } from "./collection/tower";
 import { wavePoint } from "./collection/waves";
 import { expect, test } from "vitest";
 import { catalog, parse, World, preflight } from "./core";
@@ -276,6 +278,73 @@ test("the reviewed tower has eighteen supported landings and the twin currents r
   expect(tower.score).toBe(18);
   expect(tower.warnings).toEqual([]);
   const rotor = preflight(scene("A084-3"));
+  expect(rotor.chamber?.burstAt).toBeGreaterThan(4);
+  expect(rotor.warnings).toEqual([]);
+}, 15000);
+
+test("two path lengths from the same focus land together at either path ratio limit", () => {
+  for (const path_ratio of [1.05, 1.34]) {
+    const w = new World({ ...scene("B085-3"), path_ratio });
+    const s = w.system as ConfocalDuet;
+    for (const [t, count] of [
+      [1.9, 1],
+      [4, 7],
+      [6.3, 29],
+      [9.8, 160],
+    ]) {
+      w.advance(t);
+      expect(s.matched).toBe(count);
+      for (const { blue, pink } of s.pairs) {
+        expect(blue.lengthToTarget / pink.lengthToTarget).toBeCloseTo(
+          path_ratio,
+          8,
+        );
+        expect(blue.arrival).toBeCloseTo(pink.arrival, 8);
+        expect(blue.y).toBeCloseTo(208, 8);
+        expect(pink.y).toBeCloseTo(208, 8);
+      }
+    }
+    expect(w.result?.success).toBe(true);
+    expect(w.score).toBe(197);
+  }
+});
+test("a late pair or a missed reflection costs the duet its ending", () => {
+  for (const fault of ["late", "miss"]) {
+    const w = new World(scene("B085-2"));
+    w.advance(6.6);
+    const s = w.system as ConfocalDuet;
+    const ray = s.pairs[4].pink;
+    if (fault === "late") ray.speed *= 0.98;
+    else ray.ry += 0.01;
+    w.advance(10);
+    expect(ray.landed).toBe(fault === "late");
+    expect(s.matched).toBe(159);
+    expect(w.result?.success).toBe(false);
+  }
+});
+test("seed changes the duet geometry, replay retains each reflected path", () => {
+  const w = new World(scene("B085-1"));
+  const other = new World(scene("B085-1", 43));
+  w.advance(7.9);
+  other.advance(7.9);
+  const rays = (v: World) =>
+    (v.system as ConfocalDuet).pairs.map((p) => [p.blue.x, p.pink.y]);
+  expect(rays(w)).not.toEqual(rays(other));
+  expect(rays(w)).toEqual(rays(World.restore(w.serialize())));
+});
+test("moving pin contacts change the vote while every marble counts once", () => {
+  const c = scene("A085-1");
+  const w = new World(c),
+    fixed = new World({ ...c, peg_sway: 0 });
+  w.advance(3);
+  expect(w.pegs[0].x).not.toEqual(fixed.pegs[0].x);
+  w.advance(10);
+  fixed.advance(10);
+  const vote = w.system as CupVote;
+  expect(vote.cups.reduce((a, b) => a + b, 0)).toBe(11);
+  expect(vote.cups).not.toEqual((fixed.system as CupVote).cups);
+  expect(w.result?.success).toBe(true);
+  const rotor = preflight(scene("A085-3"));
   expect(rotor.chamber?.burstAt).toBeGreaterThan(4);
   expect(rotor.warnings).toEqual([]);
 }, 15000);

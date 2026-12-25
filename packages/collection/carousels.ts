@@ -78,10 +78,17 @@ function orbitalField(mode: string) {
     "Compass",
     "Halo",
     "Shockwave",
+    "Orbiting poles",
     "Twin currents",
     "Turning saddle",
     "Spiral",
   ].includes(mode);
+}
+export function orbitingPoles(m: Machine) {
+  return Array.from({ length: 4 }, (_, i) => {
+    const angle = -0.53 * m.a + (i * PI) / 2 + m.variant;
+    return { x: 101 * cos(angle), y: 101 * sin(angle), sign: i % 2 ? -1 : 1 };
+  });
 }
 export function fieldNodes(m: Machine) {
   const mode = m.c.field_mode,
@@ -533,7 +540,19 @@ export function drawCarousel(m: Machine, g: Pen, p: string[]) {
       ring(g, 0, 0, hypot(nodes[0].x, nodes[0].y), "#ca9fff55", 2);
       const hub = hubRadius(m);
       disk(g, 0, 0, hub, "#071825");
-      if (c.field_mode === "Twin currents") {
+      if (c.field_mode === "Orbiting poles") {
+        const poles = orbitingPoles(m);
+        for (const [i, b] of poles.entries()) {
+          const other = poles[(i + 1) % 4];
+          line(g, b.x, b.y, other.x, other.y, "#80caff44", 2);
+        }
+        for (const b of poles) {
+          const color = b.sign > 0 ? "#47dfff" : "#ff3975";
+          disk(g, b.x, b.y, 21, "#121832");
+          ring(g, b.x, b.y, 21, color, 3);
+          disk(g, b.x, b.y, 7, color);
+        }
+      } else if (c.field_mode === "Twin currents") {
         for (const side of [-1, 1]) {
           const x = side * 95,
             color = side < 0 ? "#51caff" : "#ff71d1";

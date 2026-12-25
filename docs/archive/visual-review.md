@@ -249,3 +249,13 @@ I inspected chronological samples at three frames per second from each of the fi
 Both B084 cuts show an ellipse with a small receptacle at the bottom. I read Stored 32 at 14.2 seconds and Stored 144 at 19.65 seconds in B084-1. By 20.5 seconds it shows 107, and at 24.3 it reads zero. The reflected paths stay visible as the colors stream back up the center. Rainbow Reservoir simulates those stages, with its own pacing and cues. I removed the old B084 hint from the single parabolic dish template.
 
 Use `./simstudio produce --folder A084,B084 --width 270 --height 480 --fps 24 --json` for the three short checks. The reference pins the group size. Use the inspector to change the release speed, spread or number of rays.
+
+### 085
+
+I checked the six cuts in chronological strips at three frames per second and enlarged details of the counters and field markers. Both A085 peg cuts finish with 0, 3, 1, 1, 3, 2 and 1 in the seven cups. Horizontal shifts are visible between rows. The new sway control affects the velocity of a rebounding marble. Studio lets the tally follow the collisions, so a different seed can yield a different tie or a single winner.
+
+A085-3 shows four alternating blue and red inner nodes rotating under a four-arm bent rotor. Smaller outer markers follow a second orbit. The signs and strengths of the inner forces are an interpretation. The earlier general Four Poles field lacks the rotor and burst, so its old A085 discovery hint was removed.
+
+In B085-1 the Together counter shows denominators 1, 7, 29 and 160 at 2, 8.5, 12.8 and 18.9 seconds. The final display reads 160 of 160 at 22.7 seconds. The blue fan reaches the outer mirror while the pink fan reflects sooner off the inner mirror. B085-2 shows the same sequence in a smaller frame. B085-3 had no usable MP4 index. Its media bytes exactly matched the beginning of B085-1. Using the matching index on a separate working copy yielded 63 visual samples from the truncated stream. Its last complete packet is at 21.116667 seconds. The final outcome comes from the complete cuts.
+
+Run `./simstudio produce --folder A085,B085 --width 270 --height 480 --fps 24 --json` with the API and worker running. For variations of the optical challenge use `./simstudio produce --reference B085-1 --count 5 --seed 40 --json`. The reviewed preset keeps the final group and path ratio fixed. Changing the seed varies the spread, tilt, launch angles and flight timing.

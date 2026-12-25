@@ -113,7 +113,7 @@ export class World {
 
   system?: Simulation;
   mode?: Mechanic;
-  pegs: Point[] = [];
+  pegs: (Point & { vx?: number })[] = [];
   grid: number[] = [];
   winner?: number;
   result?: { at: number; label: string; success: boolean };

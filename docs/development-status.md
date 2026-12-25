@@ -208,3 +208,11 @@ The first 168 numbered folders contain 366 visually sampled clips and the empty 
 All three ten-second 270×480 MP4s at 24 fps passed QA. I checked one frame per second from each export. Audio correlations were 0.99927–0.99954. Chromium matched all 230 saved preflight signatures for score, burst time, result and warnings. The two focused browser tests passed, including editing the final fan to 212 rays. All 22 Python tests passed.
 
 The strict production build, lint, Ruff, mypy and all 849 Vitest cases passed in three groups of 219, 251 and 379.
+
+## Visual review through A085 and B085
+
+The ledger now covers 372 sampled cuts, including two partial recoveries. One additional file is empty. The 233 reviewed recipes use 162 of 248 templates. The offline planner returned twelve batches at size twenty. At seeds 40–51 all eleven balls landed by 7.87 seconds, all the rotors released by 7.45 seconds and all the duet runs scored 197 pairs by 9.49 seconds.
+
+I inspected one frame per second of the three ten-second 270×480 MP4s at 24 fps. All passed QA and audio correlation ranged from 0.99958 to 0.99970. Cup five won the first export outright. The original is a tie. The rotor burst at 7.425 seconds. The last group of 160 pairs arrived together.
+
+Strict build, ESLint, mypy, Ruff, 22 Python tests and two focused browser tests passed. The editor accepted 194 pairs for B085-3. Vitest passed 33 ending and optics tests, a local 36-run seed check and 14 selected replay and trajectory tests. Late and misdirected rays independently prevent a win.

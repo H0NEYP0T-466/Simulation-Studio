@@ -39,7 +39,12 @@ export function dropThroughPegs(w: World, b: Body) {
     if (d >= r) continue;
     b.x = pin.x - (r * dx) / d;
     b.y = pin.y - (r * dy) / d;
-    if (reflect(b, dx / d, dy / d, w.c.bounce) > 8) w.emit("impact", b);
+    // Resolve in the moving pin's frame, then restore world velocity.
+    const vx = pin.vx ?? 0;
+    b.vx -= vx;
+    const speed = reflect(b, dx / d, dy / d, w.c.bounce);
+    b.vx += vx;
+    if (speed > 8) w.emit("impact", b);
   }
   walls(w, b, false);
   if (b.y < -315) {

@@ -30,9 +30,19 @@ export function reflectedRay(x: number) {
 }
 
 function wallReflection(dx: number, dy: number, source: number) {
+  return ellipseReflection(dx, dy, source, major, minor);
+}
+
+export function ellipseReflection(
+  dx: number,
+  dy: number,
+  source: number,
+  major: number,
+  minor: number,
+) {
   const a = (dx / minor) ** 2 + (dy / major) ** 2;
   const b = (source * dy) / major ** 2;
-  const length = (sqrt(b * b + a * (1 - (focus / major) ** 2)) - b) / a;
+  const length = (sqrt(b * b + a * (1 - (source / major) ** 2)) - b) / a;
   const u = dx * length,
     v = source + dy * length;
   const nx = u / minor ** 2,
