@@ -116,3 +116,7 @@ Use one track radius function for the marble, lane and checkpoints in Orbit Spri
 ## Independent paddle tint and mirror geometry
 
 Keep the same template ID when changing the paddle surface, arm shape or mirror arrangement while preserving the objective. Palette and Single preserve the former defaults. Paddle color affects drawing only. Trefoil and Quatrefoil reuse the ellipse reflection calculation and require a complete circuit for each score.
+
+## Stable cut IDs
+
+Append newly discovered exports to each folder. Never sort old IDs into a new order. The path snapshot stores relative paths keyed by cut ID so each reviewer can verify which physical file a preset references. A feed export remains pending until visually checked.

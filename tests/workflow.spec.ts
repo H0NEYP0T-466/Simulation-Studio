@@ -659,3 +659,20 @@ test("leaf relay supports four mirrors in the editor", async ({ page }) => {
     timeout: 20000,
   });
 });
+
+test("a feed cut selects the correct pivot chain and permits a different bend", async ({
+  page,
+}) => {
+  await page.goto(
+    (process.env.STUDIO_URL || "http://127.0.0.1:8118") + "/#/templates",
+  );
+  await page.getByLabel("Search templates").fill("B091-6");
+  await page.getByText("Customize", { exact: true }).click();
+  const mode = page.getByRole("combobox", { name: "Chain mode", exact: true });
+  await expect(mode).toHaveValue("Gapped");
+  await mode.selectOption("Joined");
+  await page.getByRole("button", { name: "Check ending" }).click();
+  await expect(page.getByText(/63 TILES DOWN/).first()).toBeVisible({
+    timeout: 20000,
+  });
+});

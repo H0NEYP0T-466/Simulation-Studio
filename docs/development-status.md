@@ -252,3 +252,9 @@ Production build, ESLint, Ruff, mypy, 24 Python tests, 35 focused Vitest checks 
 All three recipes reached their endpoints at seeds 40–51. Three ten-second MP4 exports at 270×480 and 24 fps passed QA. I checked one frame per second and saw the 128-light wave, a rotor burst (recorded at 7.45 seconds) and 121 completed mirror laps. Audio correlations against Studio synthesis ranged from 0.99936 to 0.99997. Reference audio remains unverified.
 
 Production build, TypeScript, ESLint, Ruff, mypy, 38 focused Vitest checks, 24 Python tests and four targeted Playwright workflows passed. The latter include switching B089-2 to four leaves and checking the final score.
+
+## 090–091 and additional feed cuts
+
+430 of 2,906 MP4 paths sampled, including two partial recoveries. One empty file and 2,475 pending. The updated inventory reopens previously sampled folders. 59 numbered folders have all current paths accounted for. 252 presets across 166 of 250 installed templates. Reviewers also collected preliminary observations for 092–095, outside this tally.
+
+Seven new presets finished across seeds 40–51. The shutter initially finished at 9.74 seconds and was moved earlier. Production build, ESLint, Ruff, mypy, 20 focused Vitest tests, 25 Python tests and two focused browser workflows passed. Seven ten-second 270×480 24 fps exports passed QA. I checked frames every second. Studio audio correlations ranged from 0.99698 to 0.99972.

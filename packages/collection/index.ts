@@ -1,3 +1,5 @@
+import { PivotChain } from "./pivot";
+import { ShutterDish } from "./shutter";
 import { BentFocus, FlatFocus } from "./facets";
 import { ConfocalDuet, Quartets } from "./duet";
 import { MeetingWaves } from "./waves";
@@ -30,6 +32,12 @@ import { Challenge } from "./challenges";
 import type { Simulation } from "./system";
 export function createSystem(w: World): Simulation | undefined {
   switch (w.c.template) {
+    case "parabola":
+      return w.c.dish_mode === "Shutter" ? new ShutterDish(w) : new Pattern(w);
+    case "domino":
+      return w.c.chain_mode === "Classic"
+        ? new Challenge(w)
+        : new PivotChain(w);
     case "quartets":
       return new Quartets(w);
     case "flat_focus":
@@ -291,7 +299,6 @@ export function createSystem(w: World): Simulation | undefined {
     case "ellipse":
     case "prism":
     case "mirror":
-    case "parabola":
     case "fountain":
     case "fireworks":
     case "warp":
@@ -311,7 +318,6 @@ export function createSystem(w: World): Simulation | undefined {
     case "lift":
     case "sprint":
     case "thread":
-    case "domino":
     case "shell_game":
     case "gold_star":
     case "odd":

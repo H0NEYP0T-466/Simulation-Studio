@@ -206,6 +206,31 @@ export function carousel(m: Machine, bar: Segment) {
   } else if (k === "field_rotor") {
     if (m.chamber?.released) return true;
     const hub = hubRadius(m);
+    // Stationary pins deflect marbles but never trigger multiplication.
+    const pin = (x: number, y: number) => bar(x, y, x, y, 4, 2);
+    if (c.rotor_pins === "Rings") {
+      for (const n of [6, 12])
+        for (let i = 0; i < n; i++) {
+          const t = (T * i) / n,
+            r = n === 6 ? 98 : 191;
+          pin(r * cos(t), r * sin(t));
+        }
+    } else if (c.rotor_pins === "Spiral") {
+      for (let i = 0; i < 27; i++) {
+        const t = i * 2.399963,
+          r = 72 + i * 6.8;
+        pin(r * cos(t), r * sin(t));
+      }
+    } else if (c.rotor_pins === "Rows" || c.rotor_pins === "Spectrum") {
+      const rows = c.rotor_pins === "Rows" ? 2 : 3;
+      for (let i = -rows; i <= rows; i++)
+        for (let j = -4; j <= 4; j++) {
+          const x = j * 58,
+            y = (i * 201) / rows,
+            d = hypot(x, y);
+          if (d > hub + 12 && d < 266) pin(x, y);
+        }
+    }
     if (c.field_mode !== "Binary") bar(0, 0, 0, 0, hub, 2);
     if (c.field_mode === "Binary" || orbitalField(c.field_mode)) {
       for (const node of fieldNodes(m)) {

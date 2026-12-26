@@ -57,6 +57,7 @@ BODY_LIMITS = {
     "ripple_gates": 760,
     "infection": 139,
     "brick": 183,
+    "parabola": 322,
     "heart": 156,
     "gate_drop": 2,
     "slit_focus": 256,
@@ -122,13 +123,25 @@ class Scene(Strict):
     orbit_shape: Literal["Ellipse", "Wave", "Crosscourt"] = Field(
         "Ellipse", description="Harvest path"
     )
-    duel_layout: Literal["Diagonal", "Parallel"] = Field(
+    duel_layout: Literal["Diagonal", "Parallel", "Stacked"] = Field(
         "Diagonal", description="Racer layout"
     )
     ring_value: Literal["Bonus", "Single"] = Field("Bonus", description="Ring scoring")
     claim_shape: Literal["Ring", "Wall"] = Field("Ring", description="Claim layout")
-    brick_shape: Literal["Wall", "Potion"] = Field("Wall", description="Brick layout")
+    brick_shape: Literal["Wall", "Potion", "Rocket"] = Field(
+        "Wall", description="Brick layout"
+    )
     race_track: Literal["Lobes", "Diamond"] = Field("Lobes", description="Track shape")
+    rotor_pins: Literal["None", "Rings", "Spiral", "Rows", "Spectrum"] = Field(
+        "None", description="Pin layout"
+    )
+    starters: int = Field(1, ge=1, le=4, description="Starting marbles")
+    dish_mode: Literal["Continuous", "Shutter"] = Field(
+        "Continuous", description="Dish mode"
+    )
+    chain_mode: Literal["Classic", "Joined", "Gapped"] = Field(
+        "Classic", description="Chain mode"
+    )
     mirror_mode: Literal["Flat", "Bent"] = Field("Flat", description="Mirror mode")
     mirror_layout: Literal["Single", "Trefoil", "Quatrefoil"] = Field(
         "Single", description="Mirror layout"

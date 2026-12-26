@@ -314,6 +314,12 @@ type Brick = {
   hp: number;
   tone: number;
 };
+const rocketColors: Record<number, string> = {
+  351: "#ff2646",
+  50: "#fff9df",
+  189: "#23d4f3",
+  44: "#ffc528",
+};
 export class Demolition extends System {
   teams = [0, 0];
   get ice() {
@@ -328,6 +334,9 @@ export class Demolition extends System {
   get potion() {
     return this.kind === "brick" && this.c.brick_shape === "Potion";
   }
+  get rocket() {
+    return this.kind === "brick" && this.c.brick_shape === "Rocket";
+  }
   get heartGrid() {
     return this.kind === "heart" && this.c.wall_mode === "Convert";
   }
@@ -335,24 +344,27 @@ export class Demolition extends System {
     return (
       this.heartGrid ||
       this.potion ||
+      this.rocket ||
       this.claimWall ||
       (this.kind === "brick" && this.c.wall_mode === "Convert")
     );
   }
   get gridRows() {
+    if (this.rocket) return this.c.tiles + 3;
     return (
       this.c.tiles +
       (this.claimWall ? -2 : this.heartGrid ? -1 : this.potion ? 2 : 1)
     );
   }
   get tileWidth() {
+    if (this.rocket) return 232 / this.c.tiles;
     return (
       (this.claimWall || this.heartGrid || this.potion ? 238 : 271) /
       this.c.tiles
     );
   }
   get tileHeight() {
-    return 145 / this.gridRows;
+    return (this.rocket ? 193 : 145) / this.gridRows;
   }
   get falling() {
     return (
@@ -389,7 +401,28 @@ export class Demolition extends System {
     const k = this.kind,
       n = this.c.tiles;
     this.blocks = [];
-    if (this.claimWall || this.heartGrid || this.potion) {
+    if (this.rocket) {
+      // Scale the 15 × 18 silhouette with the tile control.
+      const widths = [1, 3, 5, 7, 7, 7, 7, 7, 7, 7, 7, 15, 15, 15, 15, 5, 3, 1];
+      for (let j = 0; j < this.gridRows; j++) {
+        const v = (j + 0.5) / this.gridRows;
+        const row = floor(v * widths.length);
+        for (let i = 0; i < n; i++) {
+          const u = (i + 0.5) / n - 0.5;
+          const col = abs(u * 15);
+          if (col >= widths[row] / 2) continue;
+          const tone =
+            row >= 15
+              ? 44
+              : row < 4 || col > 3.5
+                ? 351
+                : col + abs(row - 7) < 2.5
+                  ? 189
+                  : 50;
+          this.blocks.push({ x: 500 * u, y: 444 * v - 234, hp: 1, tone });
+        }
+      }
+    } else if (this.claimWall || this.heartGrid || this.potion) {
       const potion = [
         7, 5, 5, 5, 5, 11, 13, 13, 15, 15, 15, 13, 13, 11, 11, 7, 3,
       ];
@@ -745,7 +778,9 @@ export class Demolition extends System {
       b.vx *= 385 / d;
       b.vy *= 385 / d;
     }
-    this.label = this.blocks.length + " / " + this.initial + " LEFT";
+    this.label = this.rocket
+      ? this.blocks.length + " BRICKS LEFT"
+      : this.blocks.length + " / " + this.initial + " LEFT";
     const [left, right] = this.teams;
     if (this.kind === "tile_rivals")
       this.label =
@@ -770,7 +805,8 @@ export class Demolition extends System {
               " • " +
               right,
           );
-        } else
+        } else if (this.rocket) this.w.finish("LIFTOFF");
+        else
           this.w.finish(
             this.ice
               ? "ICE CLEARED"
@@ -816,8 +852,9 @@ export class Demolition extends System {
       disk(g, -7, -7, 14, "#ffef9d");
     }
     for (const b of this.blocks) {
-      const col =
-          this.kind === "melon_break"
+      const col = this.rocket
+          ? rocketColors[b.tone]
+          : this.kind === "melon_break"
             ? melon[b.tone]
             : this.kind === "tile_rivals"
               ? "#bbc5dc"

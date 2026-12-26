@@ -506,7 +506,7 @@ def test_offline_coverage_separates_cuts_templates_and_unreadable_files(monkeypa
     report = {}
     monkeypatch.setattr(cli, "emit", report.update)
     cli.coverage()
-    assert report["indexed_files"] == 2094
+    assert report["indexed_files"] == 2906
     assert report["numbered_folders"] == 720
     assert report["installed_templates"] == len(registry())
     assert report["recipes"] == len(cli.reviewed())
@@ -515,7 +515,7 @@ def test_offline_coverage_separates_cuts_templates_and_unreadable_files(monkeypa
     )
     assert (
         report["visually_sampled"] + report["pending_files"] + len(report["unreadable"])
-        == 2094
+        == 2906
     )
     assert "B081-3" in report["unreadable"]
     assert "B083-3" in report["partial_among_sampled"]
@@ -567,3 +567,16 @@ def test_paddle_choices_override_reviewed_arms(monkeypatch, capsys):
     assert api.post("simulations/validate", json=scene).status_code == 200
     with pytest.raises(ValueError, match="paddle template"):
         cli.produce(template="flat_focus", paddle="Fork", preflight_only=True)
+
+
+def test_cut_paths_preserve_archive_identity_and_cover_all_inventory_slots():
+    paths = json.loads((ROOT / "docs/archive/cut-paths.json").read_text())
+    counts = json.loads((ROOT / "packages/archive-index.json").read_text())["cut_counts"]
+    assert set(paths) == {
+        f"{folder}-{n}" for folder, count in counts.items() for n in range(1, count + 1)
+    }
+    assert len({(key[0], path) for key, path in paths.items()}) == len(paths)
+    assert paths["A090-3"].endswith("/final.mp4")
+    assert paths["A090-4"].endswith("/arcade/instagram-feed.mp4")
+    assert paths["B091-5"].endswith("/connected-16/instagram-feed.mp4")
+    assert paths["B091-6"].endswith("/original-16/instagram-feed.mp4")

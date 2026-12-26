@@ -140,7 +140,7 @@ export function draw(canvas: HTMLCanvasElement, w: World) {
       const color =
           c.template === "bass_drop" && c.step_path === "Moons"
             ? "#ffbf34"
-            : c.template === "ring_duel" && c.duel_layout === "Parallel"
+            : c.template === "ring_duel" && c.duel_layout !== "Diagonal"
               ? b.id % 2
                 ? "#ff375b"
                 : "#38dfff"
@@ -162,7 +162,7 @@ export function draw(canvas: HTMLCanvasElement, w: World) {
                         ? prismColors[b.tint ?? 0]
                         : c.template === "infinity_break" ||
                             (c.template === "brick" &&
-                              c.brick_shape === "Potion") ||
+                              c.brick_shape !== "Wall") ||
                             ([
                               "brick",
                               "heart",
@@ -170,9 +170,13 @@ export function draw(canvas: HTMLCanvasElement, w: World) {
                               "brick_orbit",
                             ].includes(c.template) &&
                               c.wall_mode === "Convert")
-                          ? b.tint === undefined
-                            ? "#fffcef"
-                            : "hsl(" + b.tint + " 94% 65%)"
+                          ? c.template === "brick" &&
+                            c.brick_shape === "Rocket" &&
+                            b.tint === 50
+                            ? "#fff9df"
+                            : b.tint === undefined
+                              ? "#fffcef"
+                              : "hsl(" + b.tint + " 94% 65%)"
                           : c.template === "rotor_duel"
                             ? b.tint === 1
                               ? "#ff693b"

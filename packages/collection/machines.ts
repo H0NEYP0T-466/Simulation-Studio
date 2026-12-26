@@ -1116,6 +1116,23 @@ export class Machine extends System {
               ? prism[index]
               : p[index % p.length];
       if (x === u && y === v) {
+        if (k === "field_rotor" && r === 4) {
+          const layout = this.c.rotor_pins;
+          disk(
+            g,
+            x,
+            y,
+            r,
+            layout === "Rings"
+              ? "#ffc24f"
+              : layout === "Spiral"
+                ? "#50acff"
+                : layout === "Rows"
+                  ? "#ff555e"
+                  : "hsl(" + (x + 260) * 0.63 + " 96% 66%)",
+          );
+          continue;
+        }
         if (k === "planetary")
           for (let j = 0; j < 14; j++) {
             const a = o.spin * this.t + (j * T) / 14;

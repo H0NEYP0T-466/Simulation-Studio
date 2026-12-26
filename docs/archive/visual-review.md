@@ -289,3 +289,13 @@ All three presets use existing templates. Run `./simstudio produce --folder A088
 I inspected chronological samples at three frames per second from each of five files, with additional close views of the counters. A089-1 and A089-2 show seven successive doublings into a wave of 128 marbles. A089-3 has four red bent paddles and gold markers around a blue and gold hub. The mass expands around a central opening before bursting. Elbow Halo with Coral paddles approximates that motion.
 
 B089-1 and B089-2 show three connected elliptical mirrors in different framing. The single pulse passes through each leaf in sequence. B089-1 shows 1/1 at 8.3 seconds, 9/9 at 13 seconds, 33/33 at 16.6 seconds and 121/121 at 24.8 seconds. The Studio version compresses these rounds into ten seconds. The four-leaf option is an original variation.
+
+## Inventory correction and 090–091
+
+The current local inventory contains 2,906 MP4 paths. All 2,094 previously recorded paths remain present. The additional 812 are feed exports. IDs in docs/archive/cut-paths.json append those files after each folder's existing cuts. Preserve these IDs when new files appear. Earlier coverage figures describe the previous inventory. Feed files require individual inspection even if they share a directory with an existing preset.
+
+Three GPT-6.3 Astra reviewers at low effort inspected chronological frame samples. I cross-checked their findings against frames and the implementation. Feed cuts A036-4 through A044-4, A045-6 and A045-7 match the existing bolt, nested escape, ring rivals, star, catcher, race, scoring rings, skull, spiral, cherries and solar shield recipes respectively. B001-3 through B010-3 match the corresponding press and die presets. No new rule was inferred from the export names.
+
+A090-1/2/4 show 134 rocket bricks, a cyan window and cream cabin, released marbles and liftoff. A091-1/2/4 stack two nine-gate courses vertically. A090-3 and A091-3 share a coral elbow rotor. The former starts with one marble among two amber pin rings. The latter starts with two among blue spiral pins. Pin collisions deflect and paddle contacts can split. The precise forces and population limits are Studio interpretations.
+
+B090-1/2/3 show two widening apertures above a parabolic dish. The cumulative counts reach 1, 22, 64, 186 and 508. B091-1/2/5 show a five-row chain with two extra pivots per bend, 63 total. B091-3/4/6 jump each gap directly for 55. The blue marker lights in the second row. Sequential tipping uses a threshold and a stalled tile blocks the remaining chain.

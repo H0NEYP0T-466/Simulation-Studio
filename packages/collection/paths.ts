@@ -128,12 +128,27 @@ export class RingDuel extends System {
   get parallel() {
     return this.c.duel_layout === "Parallel";
   }
+  get stacked() {
+    return this.c.duel_layout === "Stacked";
+  }
+  centerY(side: number) {
+    return this.stacked
+      ? side
+        ? 164
+        : -164
+      : this.parallel
+        ? 0
+        : this.center(side);
+  }
   center(side: number) {
+    if (this.stacked) return 0;
     if (this.parallel) return side ? 166 : -166;
     return side ? 146 : -146;
   }
   radius(i: number) {
-    return 51 + ((this.parallel ? 95 : 107) * i) / (this.c.rings - 1);
+    return (
+      51 + ((this.parallel || this.stacked ? 95 : 107) * i) / (this.c.rings - 1)
+    );
   }
   gate(side: number, i: number) {
     const angle =
@@ -156,7 +171,7 @@ export class RingDuel extends System {
     for (const b of this.balls) {
       const side = b.id % 2;
       b.x = this.center(side);
-      b.y = this.parallel ? 0 : b.x;
+      b.y = this.centerY(side);
       b.tint = side;
       b.trail = [];
       b.size = min(this.c.radius, 44 / Math.sqrt(Math.ceil(this.c.count / 2)));
@@ -182,7 +197,7 @@ export class RingDuel extends System {
       b.x += b.vx * dt * pace;
       b.y += b.vy * dt * pace;
       const x = b.x - center,
-        y = b.y - (this.parallel ? 0 : center),
+        y = b.y - this.centerY(side),
         d = hypot(x, y);
       if (d < r) continue;
       const nx = x / d,
@@ -201,7 +216,7 @@ export class RingDuel extends System {
         }
       } else {
         b.x = center + nx * r;
-        b.y = (this.parallel ? 0 : center) + ny * r;
+        b.y = this.centerY(side) + ny * r;
         if (this.bounce(b, -nx, -ny, 0, 1)) {
           this.hits[side]++;
           this.cue(b, side ? 5 : 2);
@@ -217,8 +232,13 @@ export class RingDuel extends System {
   paint(g: Pen, p: string[]) {
     for (const side of [0, 1]) {
       const o = this.center(side),
-        cy = this.parallel ? 0 : o,
-        col = this.parallel ? (side ? "#ff375b" : "#38dfff") : p[side];
+        cy = this.centerY(side),
+        col =
+          this.parallel || this.stacked
+            ? side
+              ? "#ff375b"
+              : "#38dfff"
+            : p[side];
       if (this.parallel)
         for (let j = 0; j < this.c.rings; j++) {
           disk(
@@ -231,8 +251,8 @@ export class RingDuel extends System {
         }
       text(
         g,
-        this.parallel ? o : -o,
-        this.parallel ? -200 : o,
+        this.stacked ? -232 : this.parallel ? o : -o,
+        this.stacked ? cy : this.parallel ? -200 : o,
         (side ? "B" : "A") + "   " + this.cleared[side] + " / " + this.c.rings,
         col,
         28,

@@ -36,25 +36,26 @@ export class Chamber {
     const { kind, c, balls, w } = m;
     this.initial = m.active = min(
       c.count,
-      [
-        "planetary",
-        "square_orbit",
-        "split_vanes",
-        "eight_swarm",
-        "field_rotor",
-        "tripod",
-        "spiral_mill",
-        "eccentric",
-        "bumper_capsule",
-        "flip_capsule",
-      ].includes(kind) ||
-        (kind === "orbit_cross" && c.crank_style === "Swept")
-        ? 1
-        : kind === "tier_rotor"
-          ? 2
-          : kind === "blade_bloom"
-            ? 4
-            : 5,
+      kind === "field_rotor"
+        ? c.starters
+        : [
+              "planetary",
+              "square_orbit",
+              "split_vanes",
+              "eight_swarm",
+              "tripod",
+              "spiral_mill",
+              "eccentric",
+              "bumper_capsule",
+              "flip_capsule",
+            ].includes(kind) ||
+            (kind === "orbit_cross" && c.crank_style === "Swept")
+          ? 1
+          : kind === "tier_rotor"
+            ? 2
+            : kind === "blade_bloom"
+              ? 4
+              : 5,
     );
     this.radius = c.radius;
     for (const b of balls) {
