@@ -91,6 +91,10 @@ export class Challenge extends System {
           this.c.count
       : this.a * 0.85 * this.c.count;
   }
+  // The needle enters at the edge, half a bar before the first center.
+  get readIndex() {
+    return floor(this.scan - (this.c.bar_style === "Needle" ? 0.5 : 0));
+  }
   get reveal() {
     return this.progress > 0.82 || this.progress < 0.13;
   }
@@ -107,7 +111,7 @@ export class Challenge extends System {
       turn = min(c.rounds - 1, floor(cycles));
     const beat = floor(
       k === "barcode"
-        ? this.scan
+        ? this.readIndex
         : k === "domino"
           ? min(this.fall, n)
           : q * c.rounds,
@@ -305,7 +309,7 @@ export class Challenge extends System {
     if (k === "domino" && this.balls.at(-1)!.lane === 1)
       w.finish(n + " DOMINOES DOWN");
     if (k === "barcode") {
-      this.label = "READING  " + (floor(this.scan) + 1) + " / " + n;
+      this.label = "READING  " + (this.readIndex + 1) + " / " + n;
       if (this.scan >= n - 0.001)
         w.finish(n + (c.bar_style === "Needle" ? " NOTES" : " BARS READ"));
     }
@@ -720,11 +724,11 @@ export class Challenge extends System {
         disk(g, x, y, c.radius + 3, abs(x) < 34 ? p[0] : p[p.length - 1]);
       } else if (k === "barcode") {
         const left = ((i + 0.5) / n - 0.5) * 552,
-          active = floor(this.scan) % n === i;
+          active = this.readIndex % n === i;
         if (c.bar_style === "Needle") {
           const scan = this.scan % n,
             top = 132 - b.lane * 341,
-            passed = i <= scan;
+            passed = i + 0.5 <= scan;
           line(
             g,
             left,

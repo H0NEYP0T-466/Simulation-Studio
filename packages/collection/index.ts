@@ -1,3 +1,5 @@
+import { Citrus } from "./citrus";
+import { RailWave } from "./railWave";
 import { BootGarden } from "./bootGarden";
 import { EyePairs } from "./eyes";
 import { Glider } from "./glider";
@@ -55,6 +57,8 @@ export function createSystem(w: World): Simulation | undefined {
       return new Repair(w);
     case "train":
       return new Train(w);
+    case "citrus":
+      return new Citrus(w);
     case "boot_garden":
       return new BootGarden(w);
     case "one_line":
@@ -363,6 +367,8 @@ export function createSystem(w: World): Simulation | undefined {
     case "breath":
     case "vault":
     case "alignment":
-      return new Challenge(w);
+      return w.c.template === "alignment" && w.c.alignment_mode === "Rail wave"
+        ? new RailWave(w)
+        : new Challenge(w);
   }
 }

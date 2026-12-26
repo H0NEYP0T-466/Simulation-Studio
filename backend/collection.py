@@ -2693,3 +2693,14 @@ add(
     tiles=12,
     speed=1.0,
 )
+add(
+    "citrus",
+    "One Clean Peel",
+    "Scenes",
+    "A115-4 · A115-5 · A115-7",
+    "Watch a single ribbon unwind around a citrus wheel and settle beneath its wedges.",
+    count=1,
+    tiles=10,
+    rounds=5,
+    speed=1.0,
+)

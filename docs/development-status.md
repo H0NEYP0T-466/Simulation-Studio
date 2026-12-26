@@ -314,3 +314,7 @@ Verified all 123 grouped choices through deterministic API generation and editor
 332 recipes reference 756 cuts. Production build, targeted lint and ten focused Vitest checks passed. Produced four ten-second 270 × 480 MP4s at 24 fps with the command below. Inspected sampled frames and endings. The rotor burst, racer three won with six, twelve petals opened and the puzzle selected C.
 
 `./simstudio produce --folder A114,B114 --width 270 --height 480 --fps 24 --seed 114 --output storage/check114 --json`
+
+### A115 and B115
+
+336 recipes reference 766 cuts. Ten Python and fourteen TypeScript checks passed. Inspected four 270 × 480, 24 fps exports in storage/check115. The results were 96 marbles bursting, 16 aligned lanes, ten exposed wedges and fourteen notes. Re-exported B115 at seed 118 to storage/check115fixed after correcting the missing first cue. The event test checks all fourteen bar IDs and crossing times.

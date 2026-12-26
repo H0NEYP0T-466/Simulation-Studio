@@ -343,3 +343,7 @@ The [A111](A111.md), [B111](B111.md), [A112](A112.md) and [B112](B112.md) notes 
 ## A114 and B114
 
 [Seven A files](A114.md) and [three B files](B114.md) map to four recipes. The source folder names do not identify the depicted mechanics.
+
+## A115 and B115
+
+[Seven A cuts](A115.md) and [three B cuts](B115.md) add four recipes. The first needle cue now waits for the bar center to avoid the startup sound limiter.

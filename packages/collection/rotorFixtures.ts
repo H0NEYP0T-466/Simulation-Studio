@@ -7,6 +7,31 @@ export function rotorFixtures(m: Machine, bar: Segment) {
   const { a, c } = m;
   const pin = (x: number, y: number) => bar(x, y, x, y, 4, 2);
   switch (c.rotor_pins) {
+    case "Needles":
+      for (const side of [-1, 1]) {
+        // Four paired funnels. The short inner guides point in opposite directions.
+        for (const [x, y, u, v] of [
+          [32, -133, 137, -178],
+          [20, -61, 155, -102],
+          [102, 46, 180, 4],
+          [15, 155, 125, 112],
+        ]) {
+          bar(side * x, y, side * u, v, 4, 2);
+        }
+        bar(side * 42, 9, side * 72, 50, 4, 2);
+        for (const [x, y] of [
+          [38, -219],
+          [69, -193],
+          [25, -172],
+          [50, -108],
+          [104, -56],
+          [67, 72],
+          [65, 166],
+          [34, 191],
+        ])
+          bar(side * x, y, side * x, y, 7, 2);
+      }
+      break;
     case "Chimes":
       // Side guides leave room for the four markers orbiting the hub.
       for (const side of [-1, 1]) {

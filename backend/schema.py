@@ -140,7 +140,9 @@ class Scene(Strict):
         "Diagonal", description="Racer layout"
     )
     ring_value: Literal["Bonus", "Single"] = Field("Bonus", description="Ring scoring")
-    claim_shape: Literal["Ring", "Wall", "Mosaic"] = Field("Ring", description="Claim layout")
+    claim_shape: Literal["Ring", "Wall", "Mosaic"] = Field(
+        "Ring", description="Claim layout"
+    )
     brick_shape: Literal["Wall", "Potion", "Rocket", "Butterfly"] = Field(
         "Wall", description="Brick layout"
     )
@@ -172,6 +174,7 @@ class Scene(Strict):
         "Honeycomb",
         "Triangles",
         "Chimes",
+        "Needles",
     ] = Field("None", description="Pin layout")
     radial_gauge: bool = Field(False, description="Radial lines and measuring gauge")
     equal_groups: bool = Field(False, description="Compare equal groups")
@@ -182,9 +185,9 @@ class Scene(Strict):
     radial_clock: bool = Field(False, description="Link beads on radial spokes")
     fold: bool = Field(False, description="One bead per mirrored track")
     retain_rotor: bool = Field(False, description="Keep rotor after burst")
-    alignment_mode: Literal["Tracks", "Gold", "Bridge", "Heart", "Signals"] = Field(
-        "Tracks", description="Alignment layout"
-    )
+    alignment_mode: Literal[
+        "Tracks", "Gold", "Bridge", "Heart", "Signals", "Rail wave"
+    ] = Field("Tracks", description="Alignment layout")
     shell_style: Literal["Cups", "Cards"] = Field("Cups", description="Shuffle objects")
     odd_mode: Literal["Original", "Subtle", "Dotted"] = Field(
         "Original", description="Ring difference"
@@ -224,7 +227,7 @@ class Scene(Strict):
     mirror_layout: Literal["Single", "Trefoil", "Quatrefoil"] = Field(
         "Single", description="Mirror layout"
     )
-    paddle_color: Literal["Palette", "Coral", "Ice", "Gold", "Violet"] = Field(
+    paddle_color: Literal["Palette", "Coral", "Ice", "Gold", "Violet", "Mint"] = Field(
         "Palette", description="Paddle color"
     )
     paddle: Literal[

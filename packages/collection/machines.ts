@@ -445,6 +445,7 @@ export class Machine extends System {
           "Honeycomb",
           "Triangles",
           "Chimes",
+          "Needles",
         ].includes(this.c.rotor_pins)
       )
         this.lastFlash.set(this.bars.indexOf(bar), this.t);
@@ -1174,13 +1175,15 @@ export class Machine extends System {
                 : (x !== u || y !== v) &&
                     this.c.paddle_color !== "Palette" &&
                     ["propeller", "blade_bloom", "field_rotor"].includes(k)
-                  ? this.c.paddle_color === "Violet"
-                    ? "#ca94ff"
-                    : this.c.paddle_color === "Coral"
-                      ? "#ff536b"
-                      : this.c.paddle_color === "Ice"
-                        ? "#8feaff"
-                        : "#ffca48"
+                  ? this.c.paddle_color === "Mint"
+                    ? "#22ce93"
+                    : this.c.paddle_color === "Violet"
+                      ? "#ca94ff"
+                      : this.c.paddle_color === "Coral"
+                        ? "#ff536b"
+                        : this.c.paddle_color === "Ice"
+                          ? "#8feaff"
+                          : "#ffca48"
                   : k === "chroma_shift"
                     ? prism[index]
                     : p[index % p.length];
@@ -1195,11 +1198,17 @@ export class Machine extends System {
           "Honeycomb",
           "Triangles",
           "Chimes",
+          "Needles",
         ].includes(this.c.rotor_pins)
       ) {
         const lit =
           this.t - (this.lastFlash.get(this.bars.indexOf(o)) ?? -1) < 0.16;
         if (x === u && y === v) {
+          if (this.c.rotor_pins === "Needles") {
+            disk(g, x, y, r, lit ? "white" : "#0dacca");
+            disk(g, x - 1.5, y - 2, 2, "#a1fbff");
+            continue;
+          }
           if (this.c.rotor_pins === "Chimes") {
             const color = y > 150 ? "#27baff" : y > 0 ? "#ffcf47" : "#ff9c21";
             disk(g, x, y, r, lit ? "white" : color);
@@ -1228,6 +1237,9 @@ export class Machine extends System {
                   ? "#ff5499"
                   : "#ffb434",
           );
+        } else if (this.c.rotor_pins === "Needles") {
+          line(g, x, y, u, v, lit ? "white" : "#5beabc", 2 * r);
+          disk(g, x, y, 4, "#ffe18b");
         } else
           line(
             g,
