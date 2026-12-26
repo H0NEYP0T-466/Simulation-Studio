@@ -393,7 +393,9 @@ def produce(
             raise ValueError(f"No reviewed recipe for {key}. See templates reviewed")
     names = [cuts[key]["template"] for key in refs] if refs else template.split(",")
     if count is None:
-        count = len(names) if folder else 1
+        count = len(names) if refs else 1
+    if count > 200:
+        raise ValueError("Split production into batches of at most 200")
     if len(names) > count:
         raise ValueError("Set --count at least as high as the number of inputs")
     opts = {

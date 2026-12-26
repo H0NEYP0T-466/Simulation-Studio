@@ -21,9 +21,13 @@ export class PivotChain extends System {
   pivots: Pivot[] = [];
   down = 0;
   locked = false;
+  readonly vertical: boolean;
+  private socket?: { index: number; x: number; offset: number };
 
   constructor(w: World) {
     super(w);
+    this.vertical = this.c.chain_mode === "Vertical";
+    const turnSteps = this.vertical ? 2 : 3;
     const n = this.balls.length,
       rows = min(this.c.rows, max(1, floor(n / 2))),
       rise = 510 / max(1, rows - 1);
@@ -32,7 +36,9 @@ export class PivotChain extends System {
         cols = floor(((row + 1) * n) / rows) - start,
         sign = row % 2 ? -1 : 1,
         span = 510 / max(1, cols - 1),
-        lockColumn = Math.round((cols - 1) * (0.6 + this.variant * 0.16));
+        lockColumn = Math.round(
+          (cols - 1) * (this.vertical ? 0.5 : 0.6 + this.variant * 0.16),
+        );
       for (let j = 0; j < cols; j++) {
         const body = this.balls[start + j],
           turn = j === cols - 1 && row < rows - 1;
@@ -42,19 +48,36 @@ export class PivotChain extends System {
         this.pivots.push({
           body,
           dx: turn ? 0 : sign * min(span, 62),
-          dy: turn ? rise / 3 : 0,
-          lock: row === 1 && j === lockColumn,
+          dy: turn ? rise / turnSteps : 0,
+          lock:
+            row === (this.vertical ? max(0, rows - 2) : 1) && j === lockColumn,
         });
-        // Joined turns insert two relay tiles between the horizontal rows.
-        if (turn && this.c.chain_mode === "Joined") {
-          for (const k of [1, 2]) {
+
+        if (turn && (this.vertical || this.c.chain_mode === "Joined")) {
+          for (let k = 1; k < turnSteps; k++) {
             this.pivots.push({
-              body: { ...body, y: body.y + (k * rise) / 3 },
+              body: { ...body, y: body.y + (k * rise) / turnSteps },
               dx: 0,
-              dy: rise / 3,
+              dy: rise / turnSteps,
               lock: false,
             });
           }
+        }
+      }
+    }
+    if (this.vertical) {
+      // Rotate the path so it begins at bottom left and snakes upwards.
+      for (const [index, tile] of this.pivots.entries()) {
+        const b = tile.body;
+        [b.x, b.y] = [b.y, -b.x];
+        [tile.dx, tile.dy] = [tile.dy, -tile.dx];
+        if (index === this.pivots.length - 1) {
+          tile.dx = min(51, rise / 2);
+          tile.dy = 0;
+        }
+        if (tile.lock) {
+          this.socket = { index, x: b.x, offset: rise / 2 };
+          b.x += rise / 2;
         }
       }
     }
@@ -75,11 +98,22 @@ export class PivotChain extends System {
       this.down = 0;
       this.locked = false;
       this.resetAt = Infinity;
+      if (this.socket)
+        this.pivots[this.socket.index].body.x =
+          this.socket.x + this.socket.offset;
+    }
+    // The approaching chain draws the loose piece into its empty socket.
+    const socket = this.socket;
+    if (socket && !this.locked && this.active >= socket.index - 4) {
+      const b = this.pivots[socket.index].body;
+      b.x = max(socket.x, b.x - (socket.offset * increment) / (3 * threshold));
+      this.locked = b.x === socket.x;
     }
     // Transfer only the fraction of the tick after the preceding pivot
     // tipped. Gapped turns transfer directly to the next row.
     let delta = increment;
     for (let i = this.down; i < this.active; i++) {
+      if (socket && i === socket.index && !this.locked) break;
       const tile = this.pivots[i],
         angle = tile.body.lane + delta;
       tile.body.lane = min(1, angle);
@@ -97,14 +131,18 @@ export class PivotChain extends System {
     }
     this.w.score = this.down;
     this.label =
-      (this.locked ? "LOCKED" : "CROSSING") + "   " + this.down + " / " + n;
+      (this.locked ? "LOCKED" : this.vertical ? "WATCH THE GAP" : "CROSSING") +
+      "   " +
+      this.down +
+      " / " +
+      n;
     if (this.down === n)
       this.w.finish(n + " TILES DOWN", true, this.pivots[n - 1].body);
   }
 
   paint(g: Pen) {
-    const blue = "#569cff",
-      green = "#b5ff4c";
+    const accent = this.vertical ? "#bf59ff" : "#569cff",
+      green = this.vertical ? "#41ffab" : "#b5ff4c";
     for (const {
       body: { x, y, lane },
       dx,
@@ -113,10 +151,12 @@ export class PivotChain extends System {
     } of this.pivots) {
       const reach = 0.13 + 0.87 * sin((lane * PI) / 2),
         width = min(19, Math.hypot(dx, dy) * 0.47),
-        color = lock ? blue : lane === 1 ? "#e6fcd4" : green;
+        color = lock ? accent : lane === 1 ? "#e6fcd4" : green;
       line(g, x, y, x + dx * reach, y + dy * reach, color, width);
       disk(g, x, y, width * 0.62, color);
-      if (lock) ring(g, x, y, width * 0.87, blue, 3);
+      if (lock) ring(g, this.socket?.x ?? x, y, width * 0.87, accent, 3);
+      if (this.vertical && lane > 0 && lane < 1)
+        disk(g, x + dx * reach, y + dy * reach, width * 0.42, accent);
     }
     line(g, -264, 292, 264, 292, "#25303c", 6);
     if (this.down)

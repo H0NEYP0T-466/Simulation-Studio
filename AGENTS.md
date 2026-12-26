@@ -109,3 +109,14 @@ For a diamond race use A088-1. For four elbow blades in the vortex field use A08
 With API and worker running, use `./simstudio produce --folder A089,B089 --width 270 --height 480 --fps 24 --json` for three distinct presets. B089-1 uses `mirror_layout=Trefoil`. Select Quatrefoil for four leaves. A089-3 uses `paddle_color=Coral`. Other paddle colors are Palette, Ice and Gold. Keep shape, color and layout changes under existing template IDs when the objective stays the same.
 
 Use `./simstudio templates coverage --json` for the current inventory. Resolve exact IDs via docs/archive/cut-paths.json. A is videos/360 and B is videos2/360. Newly found exports are appended. Preserve existing IDs. For seven reference outputs use `./simstudio produce --folder A090,B090,A091,B091 --width 270 --height 480 --fps 24 --json` with API and worker active.
+
+For 23 presets through folders 100–105, start the API and worker, then run the following from the project root.
+
+```sh
+./simstudio produce --folder A100-A105,B100-B105 --width 270 --height 480 --fps 24 --json
+./simstudio templates review-page --json
+```
+
+Open storage/productions/review.html locally. Select just A103-2 with `--reference A103-2` in place of the folder option for Plus Arena. Use `--preflight-only` to check changed seeds before encoding. If a chamber cannot pack, try another seed or longer duration. Keep the preflight gate enabled.
+
+For selected cuts, use `./simstudio produce --reference A101-2,A102-4,A103-2 --json`. A reference list defaults to one output per listed cut in order. An explicit larger count cycles through that list. Split batches at 200 outputs.

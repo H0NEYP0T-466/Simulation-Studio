@@ -317,3 +317,9 @@ All A arcade edits and their feed variants agree within each folder. The jewel r
 All three B versions in each folder share a rule. B096 compares identical colors under striped surrounds. B097 compares nine and ten squares with different footprints. B098 reveals Japan among three choices. Studio selects the country by seed and draws two visually distinct distractors from the worldwide catalog. B099 dispatches twelve riders by sorted versus mixed boarding. Three riders per trip and the door dwell time are modeling choices. The same destination list drives both cars.
 
 See feeds-b031.md, feeds-b051.md and feeds-b071.md for the individual feed observations. B083-4 and B085-4 preserve the endings missing from the partial third files. B081-4 is playable and the empty B081-3 remains separately recorded.
+
+## A100–A105 and B100–B105
+
+The original visual observations in [100–101](100-101.md), [102–103](102-103.md) and [104–105](104-105.md) describe gaps at review time. See packages/review.json for current settings. We inspected chronological samples from 57 files. This brings the total to 666 sampled files, including two partial recoveries, plus one unreadable file. 2,239 indexed paths remain, including unnumbered material.
+
+The six Field Rotor variants share the split and burst rules. Choose Shallows, Staggered, Helix, Warped, Levers or Slopes with rotor_pins. retain_rotor keeps the mechanism visible during the finale. Studio caps these recipes at 96 balls. Plus Arena starts with three and adds one per qualifying contact up to 220. These capacities and timing are design choices. Strands resolves into alignment while the reference ends on arches. Smile uses staggered resting heights to suggest a pile. No claim of matching the source audio or exact forces.

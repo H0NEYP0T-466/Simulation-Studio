@@ -65,9 +65,11 @@ export class Challenge extends System {
           (i + 1 + floor(this.w.rng() * (this.c.count - 1))) % this.c.count;
       this.swaps.push([i, other]);
     }
-    if (this.kind === "odd")
-      this.marked = floor(this.w.rng() * this.c.tiles ** 2);
+    if (this.kind === "odd") this.marked = floor(this.w.rng() * this.grid ** 2);
     this.step();
+  }
+  get grid() {
+    return this.c.odd_mode === "Subtle" ? 5 : this.c.tiles;
   }
   get lockPhase() {
     const delta = this.progress - 0.72 - this.variant * 0.17;
@@ -194,7 +196,7 @@ export class Challenge extends System {
         b.y = sign * 116 * sin(PI * p);
         this.label =
           q > 0.82
-            ? "CUP  " +
+            ? (c.shell_style === "Cards" ? "QUEEN AT " : "CUP  ") +
               (1 +
                 Math.round(
                   this.slots[
@@ -205,7 +207,9 @@ export class Challenge extends System {
                         : this.marked
                   ],
                 ))
-            : "TRACK THE GOLD";
+            : c.shell_style === "Cards"
+              ? "TRACK THE QUEEN"
+              : "TRACK THE GOLD";
       } else if (k === "rhythm") {
         b.x = 540 * (f - 0.5);
         b.y =
@@ -225,7 +229,16 @@ export class Challenge extends System {
       } else {
         b.x = 233 * sin(T * (i + 1) * this.lockPhase * c.rounds);
         b.y = 490 * (f - 0.5);
-        if (k === "alignment")
+        if (k === "alignment" && c.alignment_mode === "Bridge") {
+          b.y = b.x * 0.78;
+          b.x = 0;
+          this.label = abs(b.y) < 10 ? "PERFECT" : "CONNECT THE TWO SIDES";
+        } else if (k === "alignment" && c.alignment_mode === "Gold") {
+          b.y = (f - 0.5) * 172;
+          this.label = this.balls.every((p) => abs(p.x) < 30)
+            ? "PERFECT"
+            : "STOP AT CENTER";
+        } else if (k === "alignment")
           this.label = this.balls.every((p) => abs(p.x) < 34)
             ? "LOCKED"
             : "PAUSE AT CENTER";
@@ -253,6 +266,13 @@ export class Challenge extends System {
     }
     if (w.winner !== undefined && k !== "thread") w.finish(this.label);
     if (k === "vault" || k === "alignment") {
+      if (
+        k === "alignment" &&
+        (c.alignment_mode === "Gold" || c.alignment_mode === "Bridge")
+      ) {
+        if (this.lockPhase === 0) w.finish("PERFECT");
+        return;
+      }
       this.label = "WAIT FOR THE LOCK";
       if (this.lockPhase === 0)
         w.finish(k === "vault" ? "VAULT OPEN" : "LOCKED");
@@ -261,7 +281,8 @@ export class Challenge extends System {
       w.finish(n + " DOMINOES DOWN");
     if (k === "barcode") {
       this.label = "READING  " + (floor(this.scan) + 1) + " / " + n;
-      if (this.scan >= n - 0.001) w.finish(n + " BARS READ");
+      if (this.scan >= n - 0.001)
+        w.finish(n + (c.bar_style === "Needle" ? " NOTES" : " BARS READ"));
     }
     if (q > 0.82) {
       if (k === "rhythm" || k === "shell_game") w.finish(this.label);
@@ -270,9 +291,9 @@ export class Challenge extends System {
       if (k === "odd")
         w.finish(
           "ROW " +
-            (floor(this.marked / c.tiles) + 1) +
+            (floor(this.marked / this.grid) + 1) +
             "  COLUMN " +
-            ((this.marked % c.tiles) + 1),
+            ((this.marked % this.grid) + 1),
         );
     }
     if (k === "breath" || k === "blink") {
@@ -347,17 +368,35 @@ export class Challenge extends System {
       n = c.count,
       a = this.a;
     if (k === "odd") {
-      const m = c.tiles,
+      const m = this.grid,
+        subtle = c.odd_mode === "Subtle",
         s = 556 / m;
       for (let j = 0; j < m * m; j++) {
         const u =
-          0.28 * sin(a) + this.variant * PI + (j === this.marked ? PI : 0);
+          c.odd_mode === "Subtle"
+            ? PI - (j === this.marked ? PI / 4 : 0)
+            : 0.28 * sin(a) + this.variant * PI + (j === this.marked ? PI : 0);
+        if (subtle && q > 0.82 && j === this.marked)
+          ring(
+            g,
+            ((j % m) + 0.5 - m / 2) * s,
+            (floor(j / m) + 0.5 - m / 2) * s,
+            s * 0.47,
+            "white",
+            4,
+          );
         ring(
           g,
           ((j % m) + 0.5 - m / 2) * s,
           (floor(j / m) + 0.5 - m / 2) * s,
           s * 0.31,
-          q > 0.82 && j === this.marked ? p[p.length - 1] : p[0],
+          subtle
+            ? q > 0.82 && j === this.marked
+              ? "#ffe947"
+              : "#eb58ee"
+            : q > 0.82 && j === this.marked
+              ? p[p.length - 1]
+              : p[0],
           min(c.radius, s * 0.11),
           u + 0.47,
           u + T - 0.47,
@@ -372,7 +411,9 @@ export class Challenge extends System {
               (floor(this.marked / m) + 1) +
               "    COLUMN " +
               ((this.marked % m) + 1)
-          : "FIND THE REVERSED RING",
+          : subtle
+            ? "ONE IS TURNED"
+            : "FIND THE REVERSED RING",
       );
     } else if (k === "breath") {
       const cycle = (this.finite ? min(1, q / 0.91) : q) * T * c.rounds,
@@ -519,6 +560,40 @@ export class Challenge extends System {
           );
         disk(g, 300 * cos(u), 300 * sin(u), 6, col);
       } else if (k === "shell_game") {
+        if (c.shell_style === "Cards") {
+          const r = min(82, 232 / n);
+          text(
+            g,
+            544 * ((i + 0.5) / n - 0.5),
+            235,
+            String(i + 1),
+            "#ffcb53",
+            29,
+          );
+          g.save();
+          g.translate(x, y);
+          g.beginPath();
+          g.roundRect(-r, -1.42 * r, 2 * r, 2.84 * r, r * 0.14);
+          g.fillStyle = this.reveal ? "#fff6de" : "#a274fb";
+          g.fill();
+          g.strokeStyle = "#fff6de";
+          g.lineWidth = 7;
+          g.stroke();
+          if (this.reveal && i === this.marked) {
+            text(g, -r * 0.66, -r, "Q", "#fa445d", r * 0.4);
+            text(g, 0, 0, "♥", "#fa445d", r * 1.4);
+          } else {
+            g.rotate(this.reveal ? PI / 4 : 0.39);
+            g.fillStyle = "#111328";
+            g.fillRect(-r * 0.37, -r * 0.37, r * 0.74, r * 0.74);
+            if (!this.reveal) {
+              g.strokeStyle = "#ffcb53";
+              g.strokeRect(-r * 0.37, -r * 0.37, r * 0.74, r * 0.74);
+            }
+          }
+          g.restore();
+          continue;
+        }
         const r = min(50, 211 / n),
           lift = this.reveal ? 88 : 0;
         if (this.reveal && i === this.marked)
@@ -545,12 +620,64 @@ export class Challenge extends System {
           c.radius * 1.5,
         );
       } else if (k === "alignment") {
+        if (c.alignment_mode === "Bridge") {
+          if (i) continue;
+          for (const dx of [-300, 146]) {
+            g.fillStyle = "#336f92";
+            g.fillRect(dx, 0, 154, 235);
+            g.fillStyle = "#fff6de";
+            g.fillRect(dx, -13, 154, 26);
+          }
+          g.fillStyle = abs(y) < 10 ? "#45e29a" : "#ffbb32";
+          g.fillRect(-146, y - 13, 292, 26);
+          continue;
+        }
+        if (c.alignment_mode === "Gold") {
+          const h = min(62, 132 / n);
+          g.fillStyle = "#2e405f";
+          g.fillRect(-273, y - h / 2, 546, h);
+          g.fillStyle = "#23755c";
+          g.fillRect(-30, y - h / 2, 60, h);
+          line(g, 0, -172, 0, 172, "#fff6de", 3);
+          const r = min(h * 0.4, c.radius + 10);
+          disk(g, x, y, r, "#d6951a");
+          ring(g, x, y, r, "#ffe584", 2);
+          disk(g, x - r * 0.3, y - r * 0.38, r * 0.3, "#fff5ac");
+          continue;
+        }
         line(g, -270, y, 270, y, "#5d709466", min(38, 400 / n));
         line(g, 0, y - 14, 0, y + 14, p[0], 5);
         disk(g, x, y, c.radius + 3, abs(x) < 34 ? p[0] : p[p.length - 1]);
       } else if (k === "barcode") {
         const left = ((i + 0.5) / n - 0.5) * 552,
           active = floor(this.scan) % n === i;
+        if (c.bar_style === "Needle") {
+          const scan = this.scan % n,
+            top = 132 - b.lane * 341,
+            passed = i <= scan;
+          line(
+            g,
+            left,
+            194,
+            left,
+            top,
+            passed ? "hsl(" + (42 + 104 * b.lane) + " 95% 65%)" : "#283147",
+            min(22, 288 / n),
+          );
+          disk(g, left, top, min(10, 155 / n), passed ? "white" : "#8795a8");
+          if (active) ring(g, left, top, min(22, 310 / n), "#ff58ae", 4);
+          if (i === n - 1)
+            line(
+              g,
+              (scan / n - 0.5) * 552,
+              -240,
+              (scan / n - 0.5) * 552,
+              225,
+              "white",
+              4,
+            );
+          continue;
+        }
         line(
           g,
           left,

@@ -1,6 +1,9 @@
 """Viewer prompts for finite scenes. Keep answers out of these strings."""
 
 objectives = {
+    "strands": "When will the two waves line up?",
+    "cloud_fish": "Where did the fish go?",
+    "plus_arena": "Hit a plus to add a marble",
     "corner_twins": "Hit a corner to make twins",
     "ripple_gates": "Cross an oval gate to split",
     "boost_race": "Who will reach the stripe first?",

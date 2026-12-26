@@ -62,6 +62,17 @@ export class Vignette extends System {
         b.y = 152 + 32 * w.rng();
         b.vx = b.vy = 0;
         b.ready = 0.05 + 0.72 * w.rng();
+        if (this.c.kernel_finale === "Smile") {
+          if (b.id === this.c.count - 1) {
+            b.x = 0;
+            b.y = 158;
+            b.size = 30;
+            b.ready = 0.82;
+          } else {
+            b.ready *= 0.9;
+            b.x = Math.sign(b.x) * (38 + 0.82 * abs(b.x));
+          }
+        }
       }
       if (this.kind === "fireflies") {
         b.x = 340 * (w.rng() - 0.5);
@@ -160,10 +171,33 @@ export class Vignette extends System {
     if (k === "popcorn") {
       for (const b of this.balls) {
         if (this.progress < (b.ready ?? 0)) continue;
+        if (c.kernel_finale === "Smile" && b.id === c.count - 1) {
+          // The last kernel waits for the pan to pop, then lands on the pile.
+          if (!b.level) {
+            if (this.w.score < c.count - 1) continue;
+            b.level = 1;
+            b.vy = -Math.sqrt(2 * max(500, c.gravity) * 300);
+            this.cue(b, 16, true);
+          }
+          this.move(b, max(500, c.gravity));
+          b.size = 30 + 108 * ease((this.progress - 0.82) / 0.065);
+          const top =
+            150 - min(114, floor(max(0, c.count - 2) / 11) * 3.5 * c.radius);
+          if (b.vy > 0 && b.y + b.size > top) {
+            b.y = top - b.size;
+            b.vy = b.vy > 35 ? -0.25 * b.vy : 0;
+          }
+          continue;
+        }
         if (!b.level) {
           b.level = 1;
           b.vy = -Math.sqrt(2 * c.gravity * (140 + 244 * b.lane)) - 28;
           b.vx = 120 * (this.w.rng() - 0.5);
+          if (c.kernel_finale === "Smile") {
+            const landingX = 42 * ((b.id % 11) - 5) + 8 * (b.lane - 0.5);
+            const flight = (-2 * b.vy) / max(1, c.gravity);
+            b.vx = (landingX - b.x) / flight;
+          }
           this.cue(b, 4 + (b.id % 13), true);
         }
         if (b.y < -285) b.vy = abs(b.vy);
@@ -172,10 +206,14 @@ export class Vignette extends System {
           b.x = Math.sign(b.x) * 229;
           b.vx *= -1;
         }
-        if (b.y > 172) {
-          b.y = 172;
+        const floorY =
+          c.kernel_finale === "Smile"
+            ? 166 - min(114, floor(b.id / 11) * 3.5 * c.radius)
+            : 172;
+        if (b.y > floorY && (c.kernel_finale !== "Smile" || b.vy > 0)) {
+          b.y = floorY;
           b.vy = -0.47 * abs(b.vy);
-          b.vx *= 0.7;
+          b.vx *= c.kernel_finale === "Smile" ? 0.08 : 0.7;
         }
       }
       this.label = this.w.score + " / " + c.count + " POPPED";
@@ -229,6 +267,41 @@ export class Vignette extends System {
       line(g, -261, 190, 261, 190, "#bec6df", 9);
       line(g, 214, 221, 314, 194, "#fc9053", 13);
       for (const b of this.balls) {
+        if (c.kernel_finale === "Smile" && b.id === c.count - 1) {
+          const r = b.size ?? 30;
+          if (b.level) {
+            for (let i = 0; i < 5; i++) {
+              const a = (i * T) / 5;
+              disk(
+                g,
+                b.x + r * 0.48 * cos(a),
+                b.y + r * 0.48 * sin(a),
+                r * 0.52,
+                "#fff4d5",
+              );
+            }
+          }
+          const face = b.level ? r * 0.37 : r;
+          disk(g, b.x, b.y, face, gold);
+          for (const side of [-1, 1]) {
+            const x = b.x + side * face * 0.67,
+              y = b.y - face * 0.17;
+            disk(g, x, y, face * 0.45, "#fffdf2");
+            disk(g, x, y, face * 0.32, "#17152a");
+            disk(g, x - face * 0.08, y - face * 0.09, face * 0.1, "white");
+          }
+          ring(
+            g,
+            b.x,
+            b.y + face * 0.08,
+            face * 0.45,
+            "#17152a",
+            face * 0.14,
+            0.18 * PI,
+            0.82 * PI,
+          );
+          continue;
+        }
         if (b.level) {
           for (let i = 0; i < 5; i++) {
             const a = (i * T) / 5 + b.x * 0.042;

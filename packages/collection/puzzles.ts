@@ -44,6 +44,24 @@ export const branchPath = [
   [0, 2],
   [-1, 2],
 ].map(([x, y]) => [(x - 0.5) * 133, (y - 1.5) * 133]);
+export const elbowPath = [
+  [2, 3],
+  [2, 2],
+  [2, 1],
+  [2, 0],
+  [3, 0],
+  [3, 1],
+  [3, 2],
+  [3, 3],
+  [2, 3],
+  [1, 3],
+  [0, 3],
+  [0, 2],
+  [0, 1],
+  [1, 1],
+  [2, 1],
+  [3, 1],
+].map(([x, y]) => [(x - 1.5) * 133, (y - 1.5) * 133]);
 const house = [
   [-173, 217],
   [173, -81],
@@ -100,14 +118,23 @@ export class Puzzle extends System {
     return this.pick % 3;
   }
   get fit() {
-    if (this.c.fit_motion === "Turn") {
-      const pieces = [
-        [1, 2, 3, 4, 5, 7],
-        [0, 1, 3, 4, 5, 6],
-        [0, 2, 3, 4, 5, 7],
-        [0, 1, 2, 3, 6, 7],
-        [0, 1, 2, 4, 7, 8],
-      ];
+    if (this.c.fit_motion !== "Slide") {
+      const pieces =
+        this.c.fit_motion === "Seven"
+          ? [
+              [0, 1, 2, 3, 4, 5, 7],
+              [0, 1, 2, 3, 5, 6, 8],
+              [0, 1, 3, 4, 5, 7, 8],
+              [0, 1, 2, 3, 4, 6, 7],
+              [0, 1, 2, 4, 6, 7, 8],
+            ]
+          : [
+              [1, 2, 3, 4, 5, 7],
+              [0, 1, 3, 4, 5, 6],
+              [0, 2, 3, 4, 5, 7],
+              [0, 1, 2, 3, 6, 7],
+              [0, 1, 2, 4, 7, 8],
+            ];
       const target = this.pick % 3;
       const shape = (this.c.seed + floor(this.cycle)) % pieces.length;
       return {
@@ -149,8 +176,9 @@ export class Puzzle extends System {
     switch (k) {
       case "one_line":
         w.finish(
-          c.stroke_layout === "Branch"
-            ? "ABC"[this.startLetter] + " / 14 EDGES"
+          c.stroke_layout === "Branch" || c.stroke_layout === "Elbow"
+            ? "ABC"[this.startLetter] +
+                (c.stroke_layout === "Elbow" ? " / 15 EDGES" : " / 14 EDGES")
             : "PATH COMPLETE",
         );
         break;
@@ -227,9 +255,12 @@ export class Puzzle extends System {
       r = c.radius;
     this.label = "ROUND " + (1 + floor(this.cycle)) + " / " + c.rounds;
     if (k === "one_line") {
-      const branch = c.stroke_layout === "Branch",
+      const elbow = c.stroke_layout === "Elbow",
+        branch = c.stroke_layout === "Branch" || elbow,
         path = branch
-          ? branchPath
+          ? elbow
+            ? elbowPath
+            : branchPath
           : (paths[this.cards[floor(this.cycle)]] ?? house),
         edges = path.length - 1,
         v = edges * unit((f - 0.2) / 0.68),
@@ -256,7 +287,7 @@ export class Puzzle extends System {
       }
       for (const [x, y] of path) disk(g, x, y, r, p[1]);
       if (branch)
-        for (const [j, index] of [0, 2, 13].entries()) {
+        for (const [j, index] of (elbow ? [0, 13, 10] : [0, 2, 13]).entries()) {
           const [x, y] = path[index];
           const active = !v || j === 0;
           disk(g, x, y, 30, active ? "#bdff46" : "#3e4659");
@@ -309,13 +340,22 @@ export class Puzzle extends System {
         (target - 1) * 188 * ease((f - 0.51) * 4),
         -155 + 295 * ease((f - 0.65) * 4),
       );
-      if (c.fit_motion === "Turn") {
+      if (c.fit_motion !== "Slide") {
         const quarter = unit(f / 0.58) * 4;
         g.rotate(((floor(quarter) + ease((quarter % 1) * 2)) * PI) / 2);
         const scale = 1.4 - 0.4 * ease((f - 0.58) * 4);
         g.scale(scale, scale);
       }
-      piece(target, 0, 0, c.fit_motion === "Turn" ? "#ffb449" : p[0]);
+      piece(
+        target,
+        0,
+        0,
+        c.fit_motion === "Seven"
+          ? "#adff49"
+          : c.fit_motion === "Turn"
+            ? "#ffb449"
+            : p[0],
+      );
       g.restore();
       text(g, 0, -263, f > 0.9 ? "FIT   " + "ABC"[target] : "WHICH SLOT?");
     } else if (k === "contrast" && c.contrast_mode === "Stripes") {

@@ -110,10 +110,18 @@ export function fieldNodes(m: Machine) {
     rate,
   }));
 }
+// After release the packing solver needs a clear chamber. Once the
+// burst starts, disperse() ignores the fixtures, so they can be drawn again.
+function visibleCarousel(m: Machine) {
+  if (!carousels.has(m.kind)) return false;
+  if (m.chamber?.burstAt != null)
+    return m.kind === "field_rotor" && m.c.retain_rotor;
+  return m.kind !== "field_rotor" || !m.chamber?.released;
+}
 export function carousel(m: Machine, bar: Segment) {
   const { kind: k, c, a } = m;
   if (!carousels.has(k)) return false;
-  if (m.chamber?.burstAt != null) return true;
+  if (!visibleCarousel(m)) return true;
   const { speed: s, arms: n, stroke } = c;
   const point = (t: number, r: number, size: number, i: number) => {
     const x = r * cos(t),
@@ -205,7 +213,6 @@ export function carousel(m: Machine, bar: Segment) {
       }
     }
   } else if (k === "field_rotor") {
-    if (m.chamber?.released) return true;
     const hub = hubRadius(m);
     rotorFixtures(m, bar);
     // Stationary pins deflect marbles but never trigger multiplication.
@@ -541,7 +548,7 @@ export function stream(m: Machine, b: Marble, x: number, y: number) {
 }
 export function drawCarousel(m: Machine, g: Pen, p: string[]) {
   const { kind: k, a, c } = m;
-  if (!carousels.has(k) || m.chamber?.burstAt != null) return;
+  if (!visibleCarousel(m)) return;
   if (k === "rotor_duel") {
     for (const b of m.bars) {
       const col = b.index ? "#ff693b" : "#54e4ff";
@@ -579,7 +586,6 @@ export function drawCarousel(m: Machine, g: Pen, p: string[]) {
   }
   if (
     k === "field_rotor" &&
-    !m.chamber?.released &&
     c.field_mode !== "Dipole" &&
     c.field_mode !== "Toroid"
   ) {

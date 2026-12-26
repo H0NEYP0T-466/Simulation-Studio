@@ -120,3 +120,7 @@ Keep the same template ID when changing the paddle surface, arm shape or mirror 
 ## Stable cut IDs
 
 Append newly discovered exports to each folder. Never sort old IDs into a new order. The path snapshot stores relative paths keyed by cut ID so each reviewer can verify which physical file a preset references. A feed export remains pending until visually checked.
+
+## Physical variations and independent systems through 105
+
+Keep fixture geometry and post-burst visibility independent from the Field Rotor goal. Keep one-line paths, card faces and alignment styles as options. Plus Arena needs its own contact and capacity rules. Strands coordinates paired rails and Cloud Fish uses a timed crossing with occlusion. Each has a distinct completion condition and an independent catalog entry.

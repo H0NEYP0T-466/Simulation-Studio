@@ -705,3 +705,17 @@ test("split spokes retain the preset's fixed ramps and can change pin layout", a
     arms: 4,
   });
 });
+
+test("plus arena resolves the contact goal from a gallery cut", async ({
+  page,
+}) => {
+  await page.goto(
+    (process.env.STUDIO_URL || "http://127.0.0.1:8118") + "/#/templates",
+  );
+  await page.getByLabel("Search templates").fill("A103-2");
+  await page.getByText("Customize", { exact: true }).click();
+  await page.getByRole("button", { name: "Check ending" }).click();
+  await expect(page.getByText(/NO ROOM LEFT/).first()).toBeVisible({
+    timeout: 20000,
+  });
+});

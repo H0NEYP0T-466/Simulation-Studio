@@ -7,6 +7,96 @@ export function rotorFixtures(m: Machine, bar: Segment) {
   const { a, c } = m;
   const pin = (x: number, y: number) => bar(x, y, x, y, 4, 2);
   switch (c.rotor_pins) {
+    case "Levers":
+    case "Slopes":
+      for (const side of [-1, 1]) {
+        const long = c.rotor_pins === "Slopes";
+        const ys = long ? [-156, 0, 156] : [-190, -87, 39, 160];
+        for (const y of ys) {
+          const x = long ? 28 : y < 0 ? 25 : 72,
+            span = long ? 180 : 90;
+          bar(x * side, y + 34, (x + span) * side, y - 28, 4, 2);
+          for (const dx of [0, span / 2, span]) pin((x + dx) * side, y + 56);
+        }
+      }
+      break;
+    case "Shallows":
+      // The two halves of each shallow V slide together.
+      for (let i = 0; i < 4; i++) {
+        const y = [-160, -65, 65, 160][i];
+        const span = [178, 198, 185, 168][i];
+        const phase = (1 + 0.2 * i) * a;
+        const dx = 18 * sin(phase);
+        const vx = 18 * (1 + 0.2 * i) * c.speed * cos(phase);
+        for (const side of [-1, 1]) {
+          bar(dx, y, dx + side * span, y - 16, 3, 2, vx);
+          pin(side * (span + 4), y - 6);
+        }
+      }
+      for (const side of [-1, 1]) {
+        pin(side * 78, -202);
+        pin(side * 104, -117);
+        pin(side * 98, -6);
+        pin(side * 104, 111);
+        pin(side * 59, 216);
+      }
+      for (const y of [-247, -117, 111]) pin(0, y);
+      break;
+    case "Staggered":
+      for (const side of [-1, 1]) {
+        for (const x of [123, 208]) pin(x * side, 0);
+        for (const sign of [-1, 1]) {
+          for (const x of [39, 117]) pin(x * side, 215 * sign);
+          for (const x of [78, 156]) pin(x * side, 150 * sign);
+          for (const x of [97, 189]) pin(x * side, 85 * sign);
+        }
+        pin(0, 150 * side);
+      }
+      break;
+    case "Helix":
+      // Five intervals per half turn. The strands share each crossing.
+      for (let i = 0; i <= 15; i++) {
+        const y = (i - 7.5) * 30.4;
+        if (i % 5 === 0) pin(0, y);
+        else {
+          const x = 150 * sin((PI * i) / 5);
+          pin(x, y);
+          pin(-x, y);
+        }
+      }
+      for (const side of [-1, 1]) {
+        pin(side * 98, -156);
+        pin(side * 98, 156);
+      }
+      break;
+    case "Warped":
+      // Ripple both coordinates and pass their derivatives to the solver.
+      for (const side of [-1, 1]) {
+        const point = (x: number, y: number) => {
+          const ax = 1.4 * a + y / 52;
+          const ay = 1.7 * a + x / 65;
+          const u = x + 18 * sin(ax),
+            v = y + 12 * cos(ay);
+          bar(
+            u,
+            v,
+            u,
+            v,
+            4,
+            2,
+            25.2 * c.speed * cos(ax),
+            -20.4 * c.speed * sin(ay),
+          );
+        };
+        for (let i = -2; i <= 2; i++) point(65 * i, side * 205);
+        for (let i = 0; i < 6; i++) point(65 * (i - 2.5), side * 116);
+        for (const sign of [-1, 1]) {
+          point(104 * sign, side * 39);
+          point(182 * sign, side * 39);
+          point(226 * sign, side * 85);
+        }
+      }
+      break;
     case "Pinwheels":
       for (const side of [-1, 1]) {
         for (const j of [-1, 0, 1]) {

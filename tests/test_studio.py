@@ -208,7 +208,7 @@ def test_machine_goals():
 def test_finite_defaults_and_legacy_validation():
     recipes = api.get("templates").json()
     finite = [t for t in recipes if t["defaults"]["goal"] == "Finish"]
-    assert len(finite) == 141
+    assert len(finite) == 144
     assert all("goal" in t["parameters"] and t["objective"] for t in finite)
     for scene in (
         {"template": "planetary", "goal": "Finish"},
@@ -580,3 +580,21 @@ def test_cut_paths_preserve_archive_identity_and_cover_all_inventory_slots():
     assert paths["A090-4"].endswith("/arcade/instagram-feed.mp4")
     assert paths["B091-5"].endswith("/connected-16/instagram-feed.mp4")
     assert paths["B091-6"].endswith("/original-16/instagram-feed.mp4")
+
+
+def test_reference_list_defaults_to_one_video_per_cut(monkeypatch):
+    import cli
+
+    def check_request(path, opts):
+        assert path == "simulations/generate"
+        assert opts["count"] == 2
+        assert opts["templates"] == ["strands", "cloud_fish"]
+        raise StopIteration
+
+    monkeypatch.setattr(cli, "call", check_request)
+    with pytest.raises(StopIteration):
+        cli.produce(reference="A101-2,A102-4")
+    with pytest.raises(ValueError, match="200"):
+        cli.produce(reference=",".join(["A101-2"] * 201))
+    with pytest.raises(ValueError, match="at least"):
+        cli.produce(reference="A101-2,A102-4", count=1)

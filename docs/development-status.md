@@ -270,3 +270,13 @@ Each of twelve presets finished across seeds 40–51. Twelve 270×480 24 fps exp
 The refreshed ledger accounts for all 198 numbered folders through 099. There are 609 visually sampled paths including two partial recoveries, one empty file, and 2,296 pending paths. 276 recipes use 174 of 250 templates. The additional feeds through 089 are now recorded.
 
 The 12 presets reached their endpoints at seeds 40–51. Each CLI export at 270×480, 24 fps completed with no QA warnings. I inspected chronological one-second samples from each export. The B098 export showed New Zealand. Three browser checks, 25 Python tests, 16 focused Vitest checks and the production build passed. A063 was rendered again with stacked geometry.
+
+## Archive through 105
+
+Added Strands, Cloud Fish and Plus Arena. There are now 253 installed templates. 299 archive recipes use 183 of them. The inventory covers 210 of 720 numbered folders. See the [visual review](archive/visual-review.md) for sampling limits. The next four folders have preliminary observations only.
+
+Preflight caught A105 reaching 96 marbles without packing. The retained obstacles prevented coverage in the full chamber. The fixtures now clear during packing and return for the burst when enabled. The existing physical density test still decides whether a burst occurs.
+
+Verification through 105 included 25 passing backend tests, 39 passing tests across six simulation suites and three passing Chromium workflows. The browser tests covered a feed cut, editing rotor geometry and checking the Plus Arena ending. All 23 ten-second 270 × 480 MP4s at 24 fps passed technical QA without warnings. Visual inspection of one frame per second caught the rotor disappearing despite the retained rim. The corrected rendering path has a regression assertion on the post-burst fixtures. All eight archive105 tests passed again after the correction.
+
+Rebuilt the app and runtime, rendered five replacement rotor MP4s and checked the one-second strips again. All five show the mechanism after release and passed QA without warnings. The offline gallery holds 299 clips. All 23 final exports for these folders passed the encoded audio comparison against replayed Studio cues, with minimum waveform correlation 0.99402. This compares generated audio to Studio's own mix. It does not measure similarity to reference music. The separate CLI test passed for reference lists with implicit counts, explicit undersized counts and the 200-output limit.

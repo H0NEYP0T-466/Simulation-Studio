@@ -25,4 +25,6 @@ The original 100 templates have [documented ending rules](endings.md). Nine mach
 
 Work through each root in numbered order, including every cut, then the unnumbered extras. Compare motion, causal contacts and endings to existing mechanisms. Maintain packages/review.json and docs/archive/visual-review.md. Verify new drives with simulation tests, real exports and visual comparisons. Keep full-playback coverage distinct from frame sampling.
 
-252 reviewed recipes cover the original cuts through 091. Continue 092–095 and backfill feeds from A046 and B011, check all their cuts independently and preserve identifying parameters when adding new recipes. Track the unnumbered clips separately and compare sound and full playback in a follow-up pass.
+299 reviewed recipes cover visual samples through A105 and B105, including feed cuts. Continue at A106 and B106. Track the unnumbered clips separately and compare sound and full playback in a follow-up pass.
+
+Preliminary visual notes for [106](archive/106.md) and [107](archive/107.md) cover 20 more files. Keep these out of recipe coverage until the variants are implemented and tested. Check the rising bridge and final train car, the winner of the last ring independent of score, and the equal-count reveal.

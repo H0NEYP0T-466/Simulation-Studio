@@ -148,6 +148,7 @@ export class Machine extends System {
 
   lit = new Set<number>();
   hits = new Map<number, number>();
+  pinLights = new Set<number>();
   get strength() {
     return this.kind === "chime" ? 3 : this.kind === "repulsor" ? 11 : 1;
   }
@@ -423,6 +424,15 @@ export class Machine extends System {
         (vx - py * localSpin) * nx + (vy + px * localSpin) * ny,
       )
     ) {
+      if (
+        this.kind === "field_rotor" &&
+        index === 2 &&
+        r === 4 &&
+        ["Staggered", "Helix", "Warped", "Levers", "Slopes"].includes(
+          this.c.rotor_pins,
+        )
+      )
+        this.pinLights.add(this.bars.indexOf(bar));
       if (this.kind === "planetary") {
         b.vx -= ny * spin * r * 0.44;
         b.vy += nx * spin * r * 0.44;
@@ -1101,6 +1111,8 @@ export class Machine extends System {
     }
     fixtures(this, g, p);
     if (k === "clover_cam" || k === "twin_cams") return;
+    if (k === "field_rotor" && this.c.retain_rotor && this.chamber?.released)
+      ring(g, 0, 0, this.wall, "#edbc67", 2);
     for (const o of this.bars) {
       const { x, y, u, v, r, index } = o,
         col =
@@ -1139,6 +1151,15 @@ export class Machine extends System {
       if (x === u && y === v) {
         if (k === "field_rotor" && r === 4) {
           const layout = this.c.rotor_pins;
+          if (
+            ["Staggered", "Helix", "Warped", "Levers", "Slopes"].includes(
+              layout,
+            )
+          ) {
+            const lit = this.pinLights.has(this.bars.indexOf(o));
+            disk(g, x, y, lit ? 6 : 4, lit ? "#ffca48" : "#486174");
+            continue;
+          }
           disk(
             g,
             x,

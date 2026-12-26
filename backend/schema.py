@@ -53,6 +53,7 @@ class Strict(BaseModel):
 
 # Larger pools require bounded contact work. Heart formation uses a spatial grid.
 BODY_LIMITS = {
+    "plus_arena": 260,
     "corner_twins": 420,
     "ripple_gates": 760,
     "infection": 139,
@@ -132,7 +133,7 @@ class Scene(Strict):
         "Classic", description="Brick rule"
     )
     merge_shape: Literal["Grid", "Ring"] = Field("Grid", description="Merge layout")
-    orbit_shape: Literal["Ellipse", "Wave", "Crosscourt"] = Field(
+    orbit_shape: Literal["Ellipse", "Wave", "Crosscourt", "Circle"] = Field(
         "Ellipse", description="Harvest path"
     )
     duel_layout: Literal["Diagonal", "Parallel", "Stacked"] = Field(
@@ -156,7 +157,28 @@ class Scene(Strict):
         "Cascade",
         "Trapdoors",
         "Chutes",
+        "Shallows",
+        "Staggered",
+        "Helix",
+        "Warped",
+        "Levers",
+        "Slopes",
     ] = Field("None", description="Pin layout")
+    retain_rotor: bool = Field(False, description="Keep rotor after burst")
+    alignment_mode: Literal["Tracks", "Gold", "Bridge"] = Field(
+        "Tracks", description="Alignment layout"
+    )
+    shell_style: Literal["Cups", "Cards"] = Field("Cups", description="Shuffle objects")
+    odd_mode: Literal["Original", "Subtle"] = Field(
+        "Original", description="Ring difference"
+    )
+    bar_style: Literal["Original", "Needle"] = Field(
+        "Original", description="Scan style"
+    )
+    kernel_finale: Literal["Classic", "Smile"] = Field(
+        "Classic", description="Final kernel"
+    )
+    sky_mode: Literal["Moons", "Choir"] = Field("Moons", description="Orbital pattern")
     starters: int = Field(1, ge=1, le=4, description="Starting marbles")
     dispatch_mode: Literal["Sprint", "Dispatch"] = Field(
         "Sprint", description="Lift mode"
@@ -168,13 +190,17 @@ class Scene(Strict):
         "Lights", description="Counting task"
     )
     flag_choices: bool = Field(False, description="Show three choices")
-    stroke_layout: Literal["Deck", "Branch"] = Field("Deck", description="Path puzzle")
-    fit_motion: Literal["Slide", "Turn"] = Field("Slide", description="Piece motion")
+    stroke_layout: Literal["Deck", "Branch", "Elbow", "Skyline"] = Field(
+        "Deck", description="Path puzzle"
+    )
+    fit_motion: Literal["Slide", "Turn", "Seven"] = Field(
+        "Slide", description="Piece motion"
+    )
     beat_shape: Literal["Ball", "Square"] = Field("Ball", description="Beat shape")
     dish_mode: Literal["Continuous", "Shutter"] = Field(
         "Continuous", description="Dish mode"
     )
-    chain_mode: Literal["Classic", "Joined", "Gapped"] = Field(
+    chain_mode: Literal["Classic", "Joined", "Gapped", "Vertical"] = Field(
         "Classic", description="Chain mode"
     )
     mirror_mode: Literal["Flat", "Bent"] = Field("Flat", description="Mirror mode")

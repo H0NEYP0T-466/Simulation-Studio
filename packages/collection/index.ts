@@ -1,3 +1,7 @@
+import { CloudFish } from "./fish";
+import { SolarChoir, Skyline } from "./choir";
+import { PlusArena } from "./pluses";
+import { Strands } from "./strands";
 import { DispatchRace } from "./dispatch";
 import { PivotChain } from "./pivot";
 import { ShutterDish } from "./shutter";
@@ -33,6 +37,16 @@ import { Challenge } from "./challenges";
 import type { Simulation } from "./system";
 export function createSystem(w: World): Simulation | undefined {
   switch (w.c.template) {
+    case "one_line":
+      return w.c.stroke_layout === "Skyline" ? new Skyline(w) : new Puzzle(w);
+    case "orrery":
+      return w.c.sky_mode === "Choir" ? new SolarChoir(w) : new Puzzle(w);
+    case "cloud_fish":
+      return new CloudFish(w);
+    case "strands":
+      return new Strands(w);
+    case "plus_arena":
+      return new PlusArena(w);
     case "lift":
       return w.c.dispatch_mode === "Dispatch"
         ? new DispatchRace(w)
@@ -75,7 +89,6 @@ export function createSystem(w: World): Simulation | undefined {
     case "combination":
     case "wrap":
       return new Vignette(w);
-    case "one_line":
     case "fit":
     case "contrast":
     case "parallel":
@@ -87,7 +100,6 @@ export function createSystem(w: World): Simulation | undefined {
     case "mosaic":
     case "pair":
     case "gasket":
-    case "orrery":
     case "eclipse":
     case "snow":
       return new Puzzle(w);

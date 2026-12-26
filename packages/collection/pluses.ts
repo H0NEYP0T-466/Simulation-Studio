@@ -1,0 +1,186 @@
+import type { World } from "../core";
+import {
+  System,
+  type Pen,
+  T,
+  sin,
+  cos,
+  min,
+  max,
+  dt,
+  disk,
+  ring,
+  line,
+  hue,
+} from "./system";
+
+export class PlusArena extends System {
+  hideBodies = true;
+  active: number;
+  readonly radius: number;
+  readonly targets: { x: number; y: number; ready: number }[];
+  private heads = new Int32Array(32 * 32);
+  private next: Int32Array;
+
+  constructor(w: World) {
+    super(w);
+    this.active = min(3, this.balls.length);
+    this.radius = min(this.c.radius, 14.5, 218 / Math.sqrt(this.c.count));
+    this.targets = Array.from({ length: this.c.arms }, () => ({
+      x: 0,
+      y: 0,
+      ready: 0,
+    }));
+    this.next = new Int32Array(this.balls.length);
+    this.orbit();
+    for (const b of this.balls) {
+      b.hidden = b.id >= this.active;
+      const t = (T * b.id) / this.active - 0.75;
+      b.x = 89 * cos(t);
+      b.y = 89 * sin(t);
+      b.vx = 238 * cos(t) - 175 * sin(t);
+      b.vy = 238 * sin(t) + 175 * cos(t);
+    }
+    this.label = String(this.active);
+  }
+
+  private orbit() {
+    for (let i = 0; i < this.targets.length; i++) {
+      const t = this.a + (i * T) / this.targets.length - 0.75;
+      this.targets[i].x = 146 * cos(t);
+      this.targets[i].y = 146 * sin(t);
+    }
+  }
+
+  private hit(i: number, j: number) {
+    const b = this.balls[i],
+      p = this.targets[j];
+    const x = b.x - p.x,
+      y = b.y - p.y,
+      reach = 28 + this.radius;
+    if (x * x + y * y >= reach * reach) return;
+    const d = Math.sqrt(x * x + y * y) || 1,
+      nx = x / d,
+      ny = y / d;
+    b.x = p.x + reach * nx;
+    b.y = p.y + reach * ny;
+    const speed = this.c.speed * (ny * p.x - nx * p.y);
+    if (
+      !this.bounce(b, nx, ny, speed, 0.91) ||
+      this.t < p.ready ||
+      this.active >= this.balls.length
+    )
+      return;
+    const child = this.balls[this.active++];
+    p.ready =
+      this.t + (this.c.duration / 10) * max(0.07, 0.2 / Math.sqrt(this.active));
+    const angle = Math.atan2(y, x) + (this.w.rng() < 0.5 ? -1 : 1) * 0.93;
+    child.x = p.x + (reach + 1) * cos(angle);
+    child.y = p.y + (reach + 1) * sin(angle);
+    child.vx = 320 * cos(angle);
+    child.vy = 320 * sin(angle);
+    child.hidden = false;
+    child.ready = this.t + 0.14;
+    this.w.emit("split", child);
+  }
+
+  private separate() {
+    // A 32-unit cell is wider than the largest allowed marble.
+    this.heads.fill(-1);
+    const width = 2 * this.radius;
+    for (let i = 0; i < this.active; i++) {
+      const b = this.balls[i];
+      const cell = 16 + Math.floor(b.x / 32) + 32 * (16 + Math.floor(b.y / 32));
+      for (let row = cell - 32; row <= cell + 32; row += 32)
+        for (let k = row - 1; k <= row + 1; k++)
+          for (let j = this.heads[k]; j >= 0; j = this.next[j]) {
+            const q = this.balls[j],
+              x = b.x - q.x,
+              y = b.y - q.y,
+              d2 = x * x + y * y;
+            if (d2 >= width * width || !d2) continue;
+            const d = Math.sqrt(d2),
+              nx = x / d,
+              ny = y / d,
+              shift = (width - d) * 0.5;
+            b.x += shift * nx;
+            b.y += shift * ny;
+            q.x -= shift * nx;
+            q.y -= shift * ny;
+            const impulse =
+              min(0, (b.vx - q.vx) * nx + (b.vy - q.vy) * ny) *
+              (this.w.result?.success ? 0.55 : 0.93);
+            b.vx -= nx * impulse;
+            b.vy -= ny * impulse;
+            q.vx += nx * impulse;
+            q.vy += ny * impulse;
+          }
+      this.next[i] = this.heads[cell];
+      this.heads[cell] = i;
+    }
+  }
+
+  step() {
+    this.orbit();
+    const n = this.active;
+    for (let i = 0; i < n; i++) {
+      const b = this.balls[i];
+      if (this.w.result) {
+        this.move(b, 1500);
+        continue;
+      }
+      // The orbiting bumpers pull in stragglers as the deadline approaches.
+      const pull =
+        20 + 160 * max(0, this.progress - this.active / this.balls.length);
+      const target = this.targets[i % this.targets.length];
+      b.vx += dt * pull * (target.x - b.x - 0.06 * this.c.speed * target.y);
+      b.vy += dt * pull * (target.y - b.y + 0.06 * this.c.speed * target.x);
+      this.move(b, 235);
+      this.contain(b, 305);
+      for (let j = 0; j < this.targets.length; j++) this.hit(i, j);
+    }
+    this.separate();
+    // Resolving overlaps can push the bottom layer back through the floor.
+    if (this.w.result) {
+      for (const b of this.balls) {
+        if (Math.abs(b.x) > 340 - this.radius) {
+          b.x = Math.sign(b.x) * (340 - this.radius);
+          if (b.x * b.vx > 0) b.vx *= -0.66;
+        }
+        if (b.y > 409 - this.radius) {
+          b.y = 409 - this.radius;
+          if (b.vy > 0) b.vy *= -0.33;
+          b.vx *= 0.91;
+        }
+      }
+    }
+    this.label = String(this.active);
+    if (this.finite && !this.w.result && this.active === this.balls.length) {
+      this.w.finish("NO ROOM LEFT");
+      for (const b of this.balls) {
+        const scale = 610 / (Math.hypot(b.x, b.y) || 1);
+        b.vx = scale * b.x;
+        b.vy = scale * b.y - 120;
+      }
+    }
+  }
+
+  paint(g: Pen) {
+    if (!this.w.result) {
+      ring(g, 0, 0, 305, "#fff6de", 4);
+      for (const { x, y, ready } of this.targets) {
+        disk(g, x, y, 28, ready > this.t ? "#158471" : "#111426");
+        ring(g, x, y, 28, "#fff6de", 4);
+        line(g, x - 13, y, x + 13, y, "#42f1c3", 8);
+        line(g, x, y - 13, x, y + 13, "#42f1c3", 8);
+      }
+    }
+    for (let i = 0; i < this.active; i++) {
+      const b = this.balls[i],
+        r = this.radius;
+      disk(g, b.x, b.y, r, hue(170 + (360 * i) / this.c.count, 54));
+      disk(g, b.x - r * 0.31, b.y - r * 0.35, r * 0.29, "#ffffffa6");
+      if ((b.ready ?? 0) > this.t) ring(g, b.x, b.y, r + 3, "#fff6dc", 2);
+    }
+  }
+}
