@@ -1,3 +1,4 @@
+import fieldNames from "../../packages/control-labels.json";
 import { useState, useEffect, useRef, useMemo } from "react";
 import {
   Play,
@@ -38,6 +39,7 @@ import { preload } from "../../packages/flags";
 import { answers, flagPool, countries, remix } from "../../packages/variation";
 import { unlock, sound } from "./audio";
 type Key = keyof Scene;
+const controlLabels: Record<string, Partial<Record<Key, string>>> = fieldNames;
 const fields: Record<
   string,
   {
@@ -84,34 +86,7 @@ export function Control({
       });
     } else edit({ [k]: val });
   };
-  const labels: Partial<Record<Key, string>> =
-    c.template === "gate_drop"
-      ? { count: "Racers", rows: "Gates", gap: "Gate opening" }
-      : c.template === "confocal_duet"
-        ? {
-            count: "Final pairs",
-            spread: "Fan spread",
-            path_ratio: "Path ratio",
-          }
-        : c.template === "rainbow_store"
-          ? {
-              count: "Final rays",
-              spread: "Fan spread",
-              speed: "Release speed",
-            }
-          : c.template === "meeting_waves"
-            ? { count: "Final pairs", spread: "Wave spread" }
-            : c.template === "mirror_home"
-              ? {
-                  count: "Round trips",
-                  spread: "Launch spread",
-                  spin: "Mirror turn rate",
-                }
-              : c.template === "slit_focus"
-                ? { count: "Final rays", spread: "Fan spread" }
-                : c.goal === "Fill & burst"
-                  ? { count: "Marble capacity", radius: "Starting radius" }
-                  : {};
+  const labels = controlLabels[c.template] ?? controlLabels[c.goal] ?? {};
   const title = labels[k] || p.description || k[0].toUpperCase() + k.slice(1);
   const numeric = typeof v === "number";
   const step = ["width", "height"].includes(k)

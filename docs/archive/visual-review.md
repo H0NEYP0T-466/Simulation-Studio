@@ -259,3 +259,11 @@ A085-3 shows four alternating blue and red inner nodes rotating under a four-arm
 In B085-1 the Together counter shows denominators 1, 7, 29 and 160 at 2, 8.5, 12.8 and 18.9 seconds. The final display reads 160 of 160 at 22.7 seconds. The blue fan reaches the outer mirror while the pink fan reflects sooner off the inner mirror. B085-2 shows the same sequence in a smaller frame. B085-3 had no usable MP4 index. Its media bytes exactly matched the beginning of B085-1. Using the matching index on a separate working copy yielded 63 visual samples from the truncated stream. Its last complete packet is at 21.116667 seconds. The final outcome comes from the complete cuts.
 
 Run `./simstudio produce --folder A085,B085 --width 270 --height 480 --fps 24 --json` with the API and worker running. For variations of the optical challenge use `./simstudio produce --reference B085-1 --count 5 --seed 40 --json`. The reviewed preset keeps the final group and path ratio fixed. Changing the seed varies the spread, tilt, launch angles and flight timing.
+
+### 086
+
+I inspected all five cuts at three frames per second plus larger samples for the counts and the mirror segments. A086-1 and A086-2 show a single silver bead crossing the center repeatedly as it gathers four orbits from the inside out. The last frame sequence shows 94 of 94 and the coil scatters. Crosscourt alternates halves of each orbit and visits each point once even for odd counts. The four circulating gold satellites, hollow center and burst in A086-3 are already represented by Halo. The preset increases capacity and repulsion. These values are an interpretation of the visible density.
+
+B086-1 and B086-2 show a tilted oval with short white straight segments on the right. On the full-size cut I read 1 of 3 hits at 8.2 seconds, 5 of 25 at 13.3, 5 of 5 at 17.2 and 322 of 322 at 23.8. The earlier Solar Furnace hint for B086 was inaccurate. The new Flat Mirror Focus uses flat tangents at the centers of the mirror segments. Off-center rays strike the same plane as the central ray and miss the lower focus.
+
+Use `./simstudio produce --folder A086,B086 --width 270 --height 480 --fps 24 --json` for all three recipes. For the mirror experiment alone, select `--reference B086-1`. The preset fixes the final count while the seed varies the arc, tilt, panel positions and timing.

@@ -216,3 +216,13 @@ The ledger now covers 372 sampled cuts, including two partial recoveries. One ad
 I inspected one frame per second of the three ten-second 270×480 MP4s at 24 fps. All passed QA and audio correlation ranged from 0.99958 to 0.99970. Cup five won the first export outright. The original is a tie. The rotor burst at 7.425 seconds. The last group of 160 pairs arrived together.
 
 Strict build, ESLint, mypy, Ruff, 22 Python tests and two focused browser tests passed. The editor accepted 194 pairs for B085-3. Vitest passed 33 ending and optics tests, a local 36-run seed check and 14 selected replay and trajectory tests. Late and misdirected rays independently prevent a win.
+
+## Visual review through A086 and B086
+
+The 172 numbered folders account for 377 visually sampled cuts plus the empty B081-3. The ledger holds 236 recipes using 163 of 249 installed templates. It includes two partial recoveries. The planner returned twelve batches at size twenty. There are still 1,716 pending paths, including 66 outside numbered folders.
+
+At seeds 40–51, Crosscourt collected all 94 orbs at 8.65 seconds, the Halo rotor burst between 6.97 and 7.88 seconds and the last 322-mirror fan focused between 9.40 and 9.57 seconds. All three ten-second 270×480 MP4s at 24 fps passed QA. I checked frames at one-second intervals from all three. Audio correlations were 0.99904–0.99989.
+
+The strict production build, ESLint, Ruff and mypy passed. Vitest passed 36 ending and optics cases plus nine selected trajectory and replay checks. The 23 Python tests passed. The live CLI compact schema for flat_focus returned three controls and the correct limit of 400. The local review page listed 236 QA-passing exports across the saved builds.
+
+All 21 Playwright workflows passed, including playback and download. The current Chromium build matched all 236 saved score, burst time, ending and warning signatures.

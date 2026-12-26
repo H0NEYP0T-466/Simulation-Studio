@@ -88,3 +88,7 @@ The listing works offline. It returns one reference and template ID per distinct
 ## Check archive progress
 
 Run `./simstudio templates coverage --json` offline for inventory, sampled clips, unreadable paths, installed templates, production recipes and the next pending folders. The count of installed templates includes entries outside the visual review. Use `templates reviewed` to find a playable cut. Keep unreadable IDs out of `packages/review.json`. The file `packages/archive-index.json` contains counts from the original inventory, with no source paths. When replacing an unreadable cut, check its frames and remove the exception only after review.
+
+## Small context lookup
+
+With the service running, use `./simstudio templates schema flat_focus --brief --json` for just the editable simulation parameters, labels, authored defaults, static bounds and objective. Omit `--brief` for full scene validation rules. To reproduce the reviewed experiment directly, run `./simstudio produce --reference B086-1 --json` with a worker running. Use `--preflight-only` to check it without encoding. For the peg vote, look up `cup_vote` and use reference `A085-1` to activate sideways peg motion. Set custom editor labels in packages/control-labels.json.

@@ -100,3 +100,7 @@ Keep the reservoir distinct from the mirror return. Both use the ellipse interse
 ### 085
 
 Model each mirror with the same two foci and its own major radius. Use the reflection normal to compute the outgoing ray and scale the speed by the ratio of the path lengths. A pair must reach the lower focus together to score. Missing an early pair also prevents completion. Peg sway is opt-in and excluded from automatic variation to preserve older seeded cup drops.
+
+### 086
+
+Use the ellipse to place flat mirrors. Each mirror has one normal shared by every ray that hits its surface. This lets the simulation demonstrate why sharing one mirror loses focus even though a ray directed at its center reaches the target. Share template-specific field names between the editor and compact API response in packages/control-labels.json.

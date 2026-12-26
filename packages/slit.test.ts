@@ -1,3 +1,5 @@
+import { FlatFocus } from "./collection/facets";
+import { Harvest } from "./collection/harvest";
 import { ConfocalDuet } from "./collection/duet";
 import { CupVote } from "./collection/tower";
 import { wavePoint } from "./collection/waves";
@@ -347,4 +349,53 @@ test("moving pin contacts change the vote while every marble counts once", () =>
   const rotor = preflight(scene("A085-3"));
   expect(rotor.chamber?.burstAt).toBeGreaterThan(4);
   expect(rotor.warnings).toEqual([]);
+}, 15000);
+
+test("flat mirrors keep one tangent per panel and only their centered rays hit", () => {
+  for (const spread of [0.2, 1]) {
+    const w = new World({ ...scene("B086-1"), spread });
+    const s = w.system as FlatFocus;
+    for (const [t, panels, rays, hits] of [
+      [1.6, 1, 1, 1],
+      [3.4, 1, 3, 1],
+      [5.4, 5, 25, 5],
+      [7.2, 5, 5, 5],
+      [9.9, 322, 322, 322],
+    ]) {
+      w.advance(t);
+      expect(s.mirrors).toHaveLength(panels);
+      expect(s.rays).toHaveLength(rays);
+      expect(s.rays.filter((r) => r.hit)).toHaveLength(hits);
+      expect(w.score).toBe(hits);
+      for (const r of s.rays) expect(Math.hypot(r.rx, r.ry)).toBeCloseTo(1, 9);
+    }
+    expect(w.result?.success).toBe(true);
+  }
+});
+test("a deflected ray costs the final mirror fan a win", () => {
+  const w = new World({ ...scene("B086-2"), count: 400 });
+  w.advance(7.5);
+  const s = w.system as FlatFocus;
+  s.rays[11].rx += 0.04;
+  w.advance(10);
+  expect(w.score).toBe(399);
+  expect(w.result?.success).toBe(false);
+});
+test("a crosscourt pickup alternates opposite halves, finishing at the outer ring", () => {
+  const w = new World(scene("A086-1"));
+  const s = w.system as Harvest;
+  expect(s.targets).toHaveLength(94);
+  expect(s.targets[0].radius).toBe(99);
+  expect(s.targets.at(-1)?.radius).toBe(294);
+  expect(new Set(s.targets.map((p) => p.radius + "/" + p.angle)).size).toBe(94);
+  for (let i = 1; i < 94; i++) {
+    const a = s.targets[i - 1],
+      b = s.targets[i];
+    if (a.radius === b.radius)
+      expect(Math.cos(a.angle - b.angle)).toBeLessThan(-0.8);
+  }
+  w.advance(10);
+  expect(w.score).toBe(94);
+  expect(w.result?.success).toBe(true);
+  expect(preflight(scene("A086-3")).warnings).toEqual([]);
 }, 15000);

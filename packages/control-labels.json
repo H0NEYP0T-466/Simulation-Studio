@@ -1,0 +1,28 @@
+{
+  "gate_drop": { "count": "Racers", "rows": "Gates", "gap": "Gate opening" },
+  "flat_focus": { "count": "Final mirrors", "spread": "Mirror arc" },
+  "confocal_duet": {
+    "count": "Final pairs",
+    "spread": "Fan spread",
+    "path_ratio": "Path ratio"
+  },
+  "rainbow_store": {
+    "count": "Final rays",
+    "spread": "Fan spread",
+    "speed": "Release speed"
+  },
+  "meeting_waves": { "count": "Final pairs", "spread": "Wave spread" },
+  "mirror_home": {
+    "count": "Round trips",
+    "spread": "Launch spread",
+    "spin": "Mirror turn rate"
+  },
+  "slit_focus": { "count": "Final rays", "spread": "Fan spread" },
+  "orbit_harvest": {
+    "count": "Orbs",
+    "rings": "Orbits",
+    "spread": "Height ratio"
+  },
+  "cup_vote": { "count": "Marbles", "arms": "Cups", "rows": "Peg rows" },
+  "Fill & burst": { "count": "Marble capacity", "radius": "Starting radius" }
+}

@@ -17,7 +17,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from .db import DATA, engine, ident, initialize, jobs, projects, read, settings
 from .media import inspect, runtime
-from .schema import ROOT, Field, Scene, Strict, registry
+from .schema import ROOT, Field, Scene, Strict, control_summary, registry
 from .variation import (
     FLAG_DIR,
     by_code,
@@ -99,8 +99,11 @@ api.get("/templates/{k}")(find)
 
 
 @api.get("/templates/{k}/schema")
-def schema(k: str):
-    return {**Scene.model_json_schema(), "templateDefaults": find(k)["defaults"]}
+def schema(k: str, brief: bool = False):
+    template = find(k)
+    if brief:
+        return control_summary(template)
+    return {**Scene.model_json_schema(), "templateDefaults": template["defaults"]}
 
 
 def get(t, i):

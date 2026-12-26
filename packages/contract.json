@@ -182,6 +182,22 @@
         "if": {
           "properties": {
             "template": {
+              "const": "flat_focus"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "count": {
+              "maximum": 400
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "template": {
               "const": "brick_orbit"
             }
           }
@@ -441,6 +457,7 @@
                 "meeting_waves",
                 "rainbow_store",
                 "confocal_duet",
+                "flat_focus",
                 "brick_orbit",
                 "diamond",
                 "tile_rivals",
@@ -510,7 +527,8 @@
         "description": "Harvest path",
         "enum": [
           "Ellipse",
-          "Wave"
+          "Wave",
+          "Crosscourt"
         ],
         "title": "Orbit Shape",
         "type": "string"
@@ -1089,7 +1107,8 @@
           "mirror_home",
           "meeting_waves",
           "rainbow_store",
-          "confocal_duet"
+          "confocal_duet",
+          "flat_focus"
         ],
         "title": "Template",
         "type": "string"
@@ -6299,7 +6318,7 @@
       "id": "parabola",
       "name": "Solar Furnace",
       "category": "Optics",
-      "reference": "B086",
+      "reference": "Parabolic study",
       "description": "A parabolic dish concentrates parallel rays at its focus.",
       "objective": "Watch the rays meet at one point",
       "parameters": [
@@ -27437,8 +27456,8 @@
       "id": "orbit_harvest",
       "name": "Saturn Shuffle",
       "category": "Arcade",
-      "reference": "A058-1 \u00b7 A058-2 \u00b7 A072-1 \u00b7 A072-2",
-      "description": "Sweep ellipses from the outside in or follow rippling rings from the center out. Scatter the coil after the last pickup.",
+      "reference": "A058-1 \u00b7 A058-2 \u00b7 A072-1 \u00b7 A072-2 \u00b7 A086-1 \u00b7 A086-2",
+      "description": "Sweep ellipses, follow ripples or crisscross each orbit from the center out. Scatter the coil after the last pickup.",
       "objective": "Collect every orbit",
       "parameters": [
         "goal",
@@ -30359,7 +30378,7 @@
       "id": "field_rotor",
       "name": "Field Rotor",
       "category": "Machines",
-      "reference": "A069-3 \u00b7 A070-3 \u00b7 A071-3 \u00b7 A072-3 \u00b7 A073-3 \u00b7 A075-3 \u00b7 A076-3 \u00b7 A077-3 \u00b7 A078-3 \u00b7 A079-3 \u00b7 A080-3 \u00b7 A081-3 \u00b7 A082-3 \u00b7 A083-3 \u00b7 A084-3 \u00b7 A085-3",
+      "reference": "A069-3 \u00b7 A070-3 \u00b7 A071-3 \u00b7 A072-3 \u00b7 A073-3 \u00b7 A075-3 \u00b7 A076-3 \u00b7 A077-3 \u00b7 A078-3 \u00b7 A079-3 \u00b7 A080-3 \u00b7 A081-3 \u00b7 A082-3 \u00b7 A083-3 \u00b7 A084-3 \u00b7 A085-3 \u00b7 A086-3",
       "description": "A bent rotor splits marbles in a selectable force field. Watch the flow change as the chamber fills. Pack the chamber to shatter the rim.",
       "objective": "A bent rotor splits marbles in a selectable force field. Watch the flow change as the chamber fills. Pack the chamber to shatter the rim.",
       "parameters": [
@@ -31537,6 +31556,111 @@
         "rows": 8,
         "tiles": 16,
         "spread": 0.92,
+        "pull": 55,
+        "gravity": 240,
+        "speed": 1.4,
+        "gap": 64,
+        "bounce": 0.98,
+        "palette": "Aurora",
+        "background": "#090d1b",
+        "trails": true,
+        "glow": true,
+        "sparks": true,
+        "hud": true,
+        "caption": "",
+        "zoom": 1,
+        "audio": true,
+        "volume": 0.65,
+        "pitch": 0,
+        "width": 1080,
+        "height": 1920,
+        "fps": 30,
+        "duration": 10,
+        "quality": 19,
+        "format": "mp4"
+      }
+    },
+    {
+      "id": "flat_focus",
+      "name": "Flat Mirror Focus",
+      "category": "Optics",
+      "reference": "B086-1 \u00b7 B086-2",
+      "description": "Send several rays to one flat mirror and watch the off-center rays miss. Give each ray its own tilted mirror to focus the entire fan.",
+      "objective": "Can flat mirrors focus light?",
+      "parameters": [
+        "goal",
+        "count",
+        "spread"
+      ],
+      "body_limit": 400,
+      "axes": [
+        [
+          "count",
+          219,
+          400,
+          1
+        ],
+        [
+          "spread",
+          59,
+          100,
+          100
+        ]
+      ],
+      "defaults": {
+        "wall_mode": "Classic",
+        "merge_shape": "Grid",
+        "orbit_shape": "Ellipse",
+        "duel_layout": "Diagonal",
+        "ring_value": "Bonus",
+        "claim_shape": "Ring",
+        "brick_shape": "Wall",
+        "field_mode": "Dipole",
+        "formation": "Orbit",
+        "oval_layers": 3,
+        "shell_layout": "Independent",
+        "focal_length": 46,
+        "peg_sway": 0,
+        "path_ratio": 1.24,
+        "slit_width": 7,
+        "pin_shape": "Circle",
+        "target_shape": "Star",
+        "step_path": "Alternating",
+        "paint_mode": "Duel",
+        "crank_style": "Straight",
+        "prism_exit": "Roof",
+        "strike_goal": 124,
+        "after_burst": "Settle",
+        "spin": 0.0,
+        "transit_goal": 97,
+        "focus_mode": "Cascade",
+        "wells": 1,
+        "goal": "Finish",
+        "distinct_flags": false,
+        "question_order": "",
+        "variation": "Dynamic",
+        "region": "World",
+        "difficulty": "All",
+        "countries": "",
+        "reveal": "Mixed",
+        "schema_version": "1.0",
+        "template": "flat_focus",
+        "fuse_shape": "Cherry",
+        "housing": "Round",
+        "arms": 4,
+        "rounds": 4,
+        "stroke": 175,
+        "rings": 5,
+        "bend": 0.8,
+        "cooldown": 0.4,
+        "version": "1.0",
+        "name": "Flat Mirror Focus",
+        "seed": 42,
+        "count": 322,
+        "radius": 9,
+        "rows": 8,
+        "tiles": 16,
+        "spread": 0.87,
         "pull": 55,
         "gravity": 240,
         "speed": 1.4,

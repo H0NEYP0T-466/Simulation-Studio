@@ -62,8 +62,10 @@ def catalog():
 
 
 @templates.command()
-def schema(template: str):
-    emit(call(f"templates/{template}/schema"))
+def schema(template: str, brief: bool = False):
+    """Use --brief for one template's editable parameters and bounds."""
+    suffix = "?brief=true" if brief else ""
+    emit(call(f"templates/{template}/schema{suffix}"))
 
 
 @app.command()

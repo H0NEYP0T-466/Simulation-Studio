@@ -132,3 +132,5 @@ Where Waves Meet uses five paired launches. Every pair scores once as the two op
 Rainbow Reservoir launches groups of 1, 8, 32 and a configurable final count. Each ray must reach the lower focus to enter storage. Rays leave in sequence and score on reaching the upper focus. Emptying storage alone does not end the simulation. All rays from the final fan must get home.
 
 Confocal Duet scores one point per simultaneous landing across all four rounds. Its HUD resets at each round. With 160 final pairs, 197 total points are required. A ray that lands alone, arrives late or misses the lower focus costs the simulation its win.
+
+Flat Mirror Focus resets its score for each of five trials. A single ray hits, three aimed at different parts of one plane produce one hit, 25 on five planes produce five hits, and five centered rays produce five hits. The final trial needs every ray to reach the second focus. Adjust Final mirrors to change the fan size.

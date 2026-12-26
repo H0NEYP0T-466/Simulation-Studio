@@ -567,3 +567,23 @@ test("confocal duet loads a partial cut and verifies the custom pair count", asy
     timeout: 20000,
   });
 });
+
+test("flat mirror challenge loads its fan and checks the edited mirror count", async ({
+  page,
+}) => {
+  const base = process.env.STUDIO_URL || "http://127.0.0.1:8118";
+  await page.goto(base + "/#/templates");
+  await page.getByLabel("Search templates").fill("B086-2");
+  await page.getByText("Customize", { exact: true }).click();
+  const count = page.getByRole("spinbutton", {
+    name: "Final mirrors",
+    exact: true,
+  });
+  await expect(count).toHaveValue("322");
+  await count.fill("369");
+  await page.keyboard.press("Tab");
+  await page.getByRole("button", { name: "Check ending" }).click();
+  await expect(page.getByText(/369 \/ 369 FOCUSED/).first()).toBeVisible({
+    timeout: 20000,
+  });
+});

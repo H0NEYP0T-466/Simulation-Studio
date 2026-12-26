@@ -435,7 +435,7 @@ add(
     "parabola",
     "Solar Furnace",
     "Optics",
-    "B086",
+    "Parabolic study",
     "A parabolic dish concentrates parallel rays at its focus.",
     count=55,
     speed=1.4,
@@ -2193,8 +2193,8 @@ add(
     "orbit_harvest",
     "Saturn Shuffle",
     "Arcade",
-    "A058-1 · A058-2 · A072-1 · A072-2",
-    "Sweep ellipses from the outside in or follow rippling rings from the center out. Scatter the coil after the last pickup.",
+    "A058-1 · A058-2 · A072-1 · A072-2 · A086-1 · A086-2",
+    "Sweep ellipses, follow ripples or crisscross each orbit from the center out. Scatter the coil after the last pickup.",
     orbit_shape="Ellipse",
     count=82,
     rings=4,
@@ -2443,7 +2443,7 @@ add(
 drive(
     "field_rotor",
     "Field Rotor",
-    "A069-3 · A070-3 · A071-3 · A072-3 · A073-3 · A075-3 · A076-3 · A077-3 · A078-3 · A079-3 · A080-3 · A081-3 · A082-3 · A083-3 · A084-3 · A085-3",
+    "A069-3 · A070-3 · A071-3 · A072-3 · A073-3 · A075-3 · A076-3 · A077-3 · A078-3 · A079-3 · A080-3 · A081-3 · A082-3 · A083-3 · A084-3 · A085-3 · A086-3",
     "A bent rotor splits marbles in a selectable force field. Watch the flow change as the chamber fills.",
     field_mode="Dipole",
     arms=4,
@@ -2553,4 +2553,14 @@ add(
     count=160,
     spread=0.92,
     path_ratio=1.24,
+)
+
+add(
+    "flat_focus",
+    "Flat Mirror Focus",
+    "Optics",
+    "B086-1 · B086-2",
+    "Send several rays to one flat mirror and watch the off-center rays miss. Give each ray its own tilted mirror to focus the entire fan.",
+    count=322,
+    spread=0.87,
 )

@@ -53,3 +53,7 @@ GET /templates returns the viewer prompt in `objective`. Use `defaults.goal` for
 Use the defaults from GET /templates/planetary and adjust seed or duration. The nine chamber recipes use `Fill & burst` by default. In a chamber recipe, count is capacity and radius is the initial radius. A preflight report includes `chamber.active`, `chamber.splits`, `chamber.coverage` (sampled fraction) and `chamber.burstAt` (seconds or null). A completed job stores these under `report.simulation.chamber`. Check warnings before rendering a batch. A valid video may finish before the wall breaks.
 
 Templates expose `body_limit` for the maximum allowed `count`. A configuration for a specific template must also satisfy the conditional rules under `allOf` in the scene schema. The global maximum alone is insufficient. The per-template schema endpoint returns the full scene schema and `templateDefaults`. In Focal Relay, choose `focus_mode` of `Transit` for a separate `transit_goal`, or `Cascade` to release at capacity.
+
+## Compact template controls
+
+`GET /api/v1/templates/flat_focus/schema?brief=true` returns the template ID, name, objective and a controls object keyed by parameter name. Each control includes its label, type, authored default and any static bounds or options. For example, count means Final mirrors and ranges from 1 to 400 with a default of 322. The compact response omits unrelated scene fields and conditional rules. Use the full schema for validation and run preflight on the generated scene.

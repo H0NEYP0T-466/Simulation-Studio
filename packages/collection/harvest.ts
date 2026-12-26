@@ -36,11 +36,20 @@ export class Harvest extends System {
           ),
         ),
       );
-      for (let j = 0; j < n; j++)
-        this.targets.push({ angle: phase + (direction * T * j) / n, radius });
+      for (let j = 0; j < n; j++) {
+        // Alternate between the two halves. This visits every bead once, including odd rings.
+        const slot =
+          this.c.orbit_shape === "Crosscourt"
+            ? floor(j / 2) + (j % 2) * Math.ceil(n / 2)
+            : j;
+        this.targets.push({
+          angle: phase + (direction * T * slot) / n,
+          radius,
+        });
+      }
       left -= n;
     }
-    if (this.c.orbit_shape === "Wave") this.targets.reverse();
+    if (this.c.orbit_shape !== "Ellipse") this.targets.reverse();
     this.step();
   }
   wave(angle: number, radius: number) {
@@ -109,6 +118,11 @@ export class Harvest extends System {
       g.strokeStyle = "#97c3ea60";
       g.lineWidth = 3;
       g.stroke();
+    }
+    if (this.c.orbit_shape === "Crosscourt" && this.w.score > 0) {
+      const last = this.getPoint(this.w.score - 1);
+      line(g, last.x, last.y, this.seeker.x, this.seeker.y, "#ffe4aa98", 6);
+      ring(g, last.x, last.y, 15, "#91eeffc9", 3);
     }
     disk(g, this.seeker.x, this.seeker.y, 14, "white");
     ring(g, this.seeker.x, this.seeker.y, 20, "#ffd794", 3);

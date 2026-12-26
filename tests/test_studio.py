@@ -208,7 +208,7 @@ def test_machine_goals():
 def test_finite_defaults_and_legacy_validation():
     recipes = api.get("templates").json()
     finite = [t for t in recipes if t["defaults"]["goal"] == "Finish"]
-    assert len(finite) == 139
+    assert len(finite) == 140
     assert all("goal" in t["parameters"] and t["objective"] for t in finite)
     for scene in (
         {"template": "planetary", "goal": "Finish"},
@@ -525,3 +525,21 @@ def test_offline_coverage_separates_cuts_templates_and_unreadable_files(monkeypa
     )
     with pytest.raises(ValueError, match="conflicts"):
         cli.coverage()
+
+
+def test_control_summary_uses_template_limits_and_editor_labels():
+    data = api.get("templates/flat_focus/schema?brief=true").json()
+    assert set(data["controls"]) == {"goal", "count", "spread"}
+    assert data["controls"]["count"] == {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 400,
+        "label": "Final mirrors",
+        "default": 322,
+    }
+    assert data["controls"]["goal"]["enum"] == ["Finish", "Continuous"]
+    rotor = api.get("templates/field_rotor/schema?brief=true").json()["controls"]
+    assert "Orbiting poles" in rotor["field_mode"]["enum"]
+    assert rotor["count"]["label"] == "Marble capacity"
+    assert "Finish" not in rotor["goal"]["enum"]
+    assert api.get("templates/missing/schema?brief=true").status_code == 404

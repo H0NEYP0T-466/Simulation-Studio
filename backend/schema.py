@@ -64,6 +64,7 @@ BODY_LIMITS = {
     "meeting_waves": 256,
     "rainbow_store": 240,
     "confocal_duet": 240,
+    "flat_focus": 400,
     "brick_orbit": 145,
     "diamond": 114,
     "tile_rivals": 197,
@@ -117,7 +118,7 @@ class Scene(Strict):
         "Classic", description="Brick rule"
     )
     merge_shape: Literal["Grid", "Ring"] = Field("Grid", description="Merge layout")
-    orbit_shape: Literal["Ellipse", "Wave"] = Field(
+    orbit_shape: Literal["Ellipse", "Wave", "Crosscourt"] = Field(
         "Ellipse", description="Harvest path"
     )
     duel_layout: Literal["Diagonal", "Parallel"] = Field(
@@ -319,6 +320,38 @@ def registry():
         }
         for k, (n, c, d, p) in templates.items()
     ]
+
+
+CONTROL_LABELS = json.loads((ROOT / "packages/control-labels.json").read_text())
+
+
+def control_summary(template: dict[str, Any]) -> dict[str, Any]:
+    """Describe the authored controls, leaving full scene validation to Scene."""
+    defaults = template["defaults"]
+    goal = defaults["goal"]
+    labels = CONTROL_LABELS.get(template["id"], CONTROL_LABELS.get(goal, {}))
+    fields = Scene.model_json_schema()["properties"]
+    controls = {}
+    for key in template["parameters"]:
+        spec = fields[key]
+        details = {
+            field: spec[field]
+            for field in ("type", "minimum", "maximum", "enum", "maxLength")
+            if field in spec
+        }
+        details["default"] = defaults[key]
+        details["label"] = labels.get(key, spec.get("description", key.capitalize()))
+        if key == "count":
+            details["maximum"] = template["body_limit"]
+        if key == "goal":
+            details["enum"] = list(dict.fromkeys([goal, "Continuous"]))
+        controls[key] = details
+    return {
+        "template": template["id"],
+        "name": template["name"],
+        "objective": template["objective"],
+        "controls": controls,
+    }
 
 
 if __name__ == "__main__":

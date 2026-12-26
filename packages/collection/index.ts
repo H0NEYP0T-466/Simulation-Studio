@@ -1,3 +1,4 @@
+import { FlatFocus } from "./facets";
 import { ConfocalDuet } from "./duet";
 import { MeetingWaves } from "./waves";
 import { SlitFocus, MirrorHome, RainbowStore } from "./slit";
@@ -29,6 +30,8 @@ import { Challenge } from "./challenges";
 import type { Simulation } from "./system";
 export function createSystem(w: World): Simulation | undefined {
   switch (w.c.template) {
+    case "flat_focus":
+      return new FlatFocus(w);
     case "confocal_duet":
       return new ConfocalDuet(w);
     case "rainbow_store":
