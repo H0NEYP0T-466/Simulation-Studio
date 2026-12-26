@@ -633,7 +633,8 @@
         "description": "Claim layout",
         "enum": [
           "Ring",
-          "Wall"
+          "Wall",
+          "Mosaic"
         ],
         "title": "Claim Shape",
         "type": "string"
@@ -687,7 +688,8 @@
           "Shelves",
           "Wheels",
           "Flippers",
-          "Honeycomb"
+          "Honeycomb",
+          "Triangles"
         ],
         "title": "Rotor Pins",
         "type": "string"
@@ -843,7 +845,8 @@
         "description": "Counting task",
         "enum": [
           "Lights",
-          "Compare"
+          "Compare",
+          "Eyes"
         ],
         "title": "Count Mode",
         "type": "string"
@@ -11375,7 +11378,7 @@
       "id": "rhythm",
       "name": "Off Beat",
       "category": "Perception",
-      "reference": "B093 \u00b7 B103 \u00b7 A318 remake-v2",
+      "reference": "B093 \u00b7 B103 \u00b7 B113 \u00b7 A318 remake-v2",
       "description": "One bouncing beat drifts out of sync. Spot its lane before the reveal.",
       "objective": "Which lane drifts off beat?",
       "parameters": [
@@ -12866,7 +12869,7 @@
       "name": "Count the Lights",
       "category": "Puzzles",
       "reference": "B097 \u00b7 B107 \u00b7 B117",
-      "description": "Count lit cells or compare two groups of tiles before they regroup.",
+      "description": "Count lit cells, blinking eye pairs, or compare two groups of tiles before they regroup.",
       "objective": "Count the lights",
       "parameters": [
         "goal",
@@ -25559,7 +25562,7 @@
       "id": "tile_rivals",
       "name": "Claim the Ring",
       "category": "Demolition",
-      "reference": "A038-2 \u00b7 A038-3 \u00b7 B073-1 \u00b7 B073-2",
+      "reference": "A038-2 \u00b7 A038-3 \u00b7 B073-1 \u00b7 B073-2 \u00b7 A113-2",
       "description": "Two teams fight over a ring or wall of bricks. Each claim adds a teammate up to capacity. Highest score wins.",
       "objective": "Which side can claim more bricks?",
       "parameters": [

@@ -140,7 +140,7 @@ class Scene(Strict):
         "Diagonal", description="Racer layout"
     )
     ring_value: Literal["Bonus", "Single"] = Field("Bonus", description="Ring scoring")
-    claim_shape: Literal["Ring", "Wall"] = Field("Ring", description="Claim layout")
+    claim_shape: Literal["Ring", "Wall", "Mosaic"] = Field("Ring", description="Claim layout")
     brick_shape: Literal["Wall", "Potion", "Rocket", "Butterfly"] = Field(
         "Wall", description="Brick layout"
     )
@@ -170,6 +170,7 @@ class Scene(Strict):
         "Wheels",
         "Flippers",
         "Honeycomb",
+        "Triangles",
     ] = Field("None", description="Pin layout")
     radial_gauge: bool = Field(False, description="Radial lines and measuring gauge")
     equal_groups: bool = Field(False, description="Compare equal groups")
@@ -201,7 +202,7 @@ class Scene(Strict):
     contrast_mode: Literal["Panels", "Stripes"] = Field(
         "Panels", description="Contrast layout"
     )
-    count_mode: Literal["Lights", "Compare"] = Field(
+    count_mode: Literal["Lights", "Compare", "Eyes"] = Field(
         "Lights", description="Counting task"
     )
     flag_choices: bool = Field(False, description="Show three choices")

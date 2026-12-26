@@ -136,3 +136,7 @@ Share the flag and lift recipes across folders. A request for either alias resol
 ## Archive 111–112
 
 Use the same socket transfer gate for vertical and horizontal slides in PivotChain. Keep the seven-row chain as a Drop variation. Use Strands for radial and linear waves, Alignment for signal synchronization, and Field Rotor for the two new collision layouts. A glider has a separate path and a return-to-launch finish condition.
+
+## Archive 113
+
+Use modes of the existing Field Rotor, Claim the Ring and Count the Lights systems. A different drifting lane is a seed variation. Index all cut aliases in the offline gallery but keep a single latest passing export per rule.

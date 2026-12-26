@@ -329,7 +329,7 @@ export class Demolition extends System {
     return this.kind === "brick_orbit" && this.c.wall_mode === "Convert";
   }
   get claimWall() {
-    return this.kind === "tile_rivals" && this.c.claim_shape === "Wall";
+    return this.kind === "tile_rivals" && this.c.claim_shape !== "Ring";
   }
   get potion() {
     return this.kind === "brick" && this.c.brick_shape === "Potion";
@@ -461,6 +461,12 @@ export class Demolition extends System {
         for (let i = 0; i < n; i++) {
           const u = (i + 0.5) / n - 0.5,
             v = (j + 0.5) / rows;
+          if (
+            this.claimWall &&
+            this.c.claim_shape === "Mosaic" &&
+            (i + j) % 3 === 0
+          )
+            continue;
           const col = 15 * abs(u),
             widths = this.potion ? potion : heart;
           const row = floor(v * widths.length);
@@ -887,7 +893,9 @@ export class Demolition extends System {
           : this.kind === "melon_break"
             ? melon[b.tone]
             : this.kind === "tile_rivals"
-              ? "#bbc5dc"
+              ? this.c.claim_shape === "Mosaic"
+                ? "hsl(196 35% " + (73 - b.y * 0.13) + "%)"
+                : "#bbc5dc"
               : hue(b.tone),
         x = this.wallGrid ? this.tileWidth : 250 / this.c.tiles,
         y = this.wallGrid ? this.tileHeight : 185 / this.c.tiles;

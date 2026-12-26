@@ -298,3 +298,7 @@ All twelve exports for 108–110 passed technical QA without warnings at 270 × 
 Eight ten-second 270 × 480 exports at 24 fps passed technical QA without warnings. Reviewed one frame per second. The dynamic Ladder export started at A, while the Classic test reproduces B. Visual inspection caught a stale PERFECT caption after the signal lamps resumed. The HUD now uses the live lamp label while retaining the first successful synchronization in the event history. 34 focused simulation tests, 27 backend tests and two browser workflows passed. After the caption fix, all nine tests in archive112 passed again. The browser changed Drop to Joined and verified 83 and 89 tiles respectively.
 
 The corrected A112-2 export showed PERFECT on three greens and CATCH 3 GREENS on both red and mixed states. Final gallery audio correlations against regenerated cues were at least 0.99591 for all eight clips.
+
+## Archive through 113
+
+226 of 720 numbered folders accounted for. Of 2,906 files, 746 have visual samples, one is empty and 2,159 await review. There are 328 presets using 191 of 257 installed templates. The four ten-second 270 × 480 exports at 24 fps passed QA. Reviewed frames at one-second intervals. Lowest encoded audio correlation against regenerated cues was 0.99868. The mosaic resolved 86–84 and the drifting beat was lane three. The editor test changed the answer from 12 to 16 pairs. Four simulation tests and 27 backend tests passed. Production build passed with a chunk size warning.

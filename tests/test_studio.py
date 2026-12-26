@@ -265,6 +265,7 @@ def test_review_page_keeps_distinct_cuts_and_filters_failed_jobs(tmp_path):
     from scripts.review_page import build
 
     rows = json.loads((ROOT / "packages/review.json").read_text())
+    next(row for row in rows if "A036-1" in row["files"])["files"].append("A999-7")
     batch = tmp_path / ("produce-" + "a" * 64)
     batch.mkdir()
     scenes = []
@@ -295,6 +296,7 @@ def test_review_page_keeps_distinct_cuts_and_filters_failed_jobs(tmp_path):
     html = (tmp_path / "review.html").read_text()
     assert "A036-1" in html and "A036-2" in html
     assert "<unsafe>" not in html and "&lt;unsafe&gt;1" in html
+    assert "Covered cuts · A036-1, A999-7" in html
     assert "FULL CHARGE" in html and "Burst at 7.00s" in html
     assert jobs[2] not in html
     (tmp_path / "review.html").write_text("other page")

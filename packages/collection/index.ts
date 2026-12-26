@@ -1,3 +1,4 @@
+import { EyePairs } from "./eyes";
 import { Glider } from "./glider";
 import { RippleClock } from "./rippleClock";
 import { Hatch } from "./hatch";
@@ -104,11 +105,12 @@ export function createSystem(w: World): Simulation | undefined {
     case "combination":
     case "wrap":
       return new Vignette(w);
+    case "tile_count":
+      return w.c.count_mode === "Eyes" ? new EyePairs(w) : new Puzzle(w);
     case "fit":
     case "contrast":
     case "parallel":
     case "size_trick":
-    case "tile_count":
     case "flag":
     case "memory":
     case "landscape":

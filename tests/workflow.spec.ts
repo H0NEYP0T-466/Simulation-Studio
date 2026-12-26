@@ -782,3 +782,27 @@ test("the drop chain crosses its socket and exposes the joined alternative", asy
     timeout: 20000,
   });
 });
+
+test("eye counting uses pairs and accepts a different reveal count", async ({
+  page,
+}) => {
+  await page.goto(
+    (process.env.STUDIO_URL || "http://127.0.0.1:8118") + "/#/templates",
+  );
+  await page.getByLabel("Search templates").fill("A113-7");
+  await page.getByText("Customize", { exact: true }).click();
+  await expect(
+    page.getByRole("combobox", { name: "Counting task", exact: true }),
+  ).toHaveValue("Eyes");
+  const pairs = page.getByRole("spinbutton", {
+    name: "Eye pairs",
+    exact: true,
+  });
+  await expect(pairs).toHaveValue("12");
+  await pairs.fill("16");
+  await pairs.blur();
+  await page.getByRole("button", { name: "Check ending" }).click();
+  await expect(page.getByText(/16 PAIRS/).first()).toBeVisible({
+    timeout: 20000,
+  });
+});

@@ -7,6 +7,35 @@ export function rotorFixtures(m: Machine, bar: Segment) {
   const { a, c } = m;
   const pin = (x: number, y: number) => bar(x, y, x, y, 4, 2);
   switch (c.rotor_pins) {
+    case "Triangles":
+      for (const side of [-1, 1]) {
+        for (const j of [-1, 0, 1]) {
+          const x = side * (j === 0 ? 156 : 116),
+            y = 132 * j;
+          const angle = side * (j * 0.68) + (side > 0 ? PI : 0);
+          const corners = Array.from({ length: 3 }, (_, i) => [
+            x + 38 * cos(angle + (i * 2 * PI) / 3),
+            y + 38 * sin(angle + (i * 2 * PI) / 3),
+          ]);
+          for (let i = 0; i < 3; i++) {
+            const [u, v] = corners[i],
+              [r, s] = corners[(i + 1) % 3];
+            bar(u, v, r, s, 3, 2);
+          }
+        }
+        for (const [x, y] of [
+          [110, -209],
+          [215, -83],
+          [215, 78],
+          [156, 164],
+          [66, 227],
+        ])
+          pin(side * x, y);
+        for (const j of [-1, 1])
+          bar(84 * side, 95 * j, 84 * side, 95 * j, 17, 2);
+      }
+      pin(0, 252);
+      break;
     case "Flippers":
     case "Honeycomb": {
       bar(-77, -274, -32, -232, 3, 2);

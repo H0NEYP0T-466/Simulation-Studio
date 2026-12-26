@@ -335,3 +335,7 @@ See [108](108.md), [109](109.md) and [110](110.md) for the chronological visual 
 ## A111–A112 and B111–B112
 
 The [A111](A111.md), [B111](B111.md), [A112](A112.md) and [B112](B112.md) notes cover 20 files. The two Field Rotor layouts use 96 marbles. The Ripple Clock preset links adjacent points on fixed spokes. Signals cycles three lamps and reports their first simultaneous green state. Ladder uses an 18-edge route. Classic uses B and the source orientation. Dynamic can reflect the path and vary its starting letter. The glider follows a seeded curved flight path and finishes on its return. Source audio and uninterrupted source playback remain unverified.
+
+## A113 and B113
+
+[Seven A cuts](A113.md) and [three B cuts](B113.md) give three new presets and one reuse of the square drifting beat. The offline gallery includes the complete list of covered cuts in each reference rule, so searching B103 and B113 finds the same entry.

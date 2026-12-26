@@ -126,3 +126,5 @@ For all eight 106–107 presets run `./simstudio produce --folder A106-A107,B106
 For the 108–110 group run `./simstudio produce --folder A108-A110,B108-B110 --width 270 --height 480 --fps 24 --json`. For just gear repair, mirrored pluses and the hatchling use `./simstudio produce --reference A109-7,A110-6,A110-7 --json`. B108 and B109 reuse older rules. Folder batches deduplicate by rule, keeping the first requested cut.
 
 For eight examples through 112, run `./simstudio produce --folder A111-A112,B111-B112 --width 270 --height 480 --fps 24 --json` with the API and worker active. Use `--reference B111-3,A112-7` instead of the folder selection to generate only the drop chain and the returning paper plane.
+
+Use `./simstudio produce --folder A113,B113 --width 270 --height 480 --fps 24 --json` with a running API and worker to render four rules. In the editor, search A113-7 and change Eye pairs to set the answer. B113 and B103 share one rule. Search either ID in storage/productions/review.html after `./simstudio templates review-page --json`.

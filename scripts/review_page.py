@@ -73,7 +73,7 @@ def build(root: Path, ledger: list[dict]) -> dict:
                 ] = f"""<article><video playsinline controls preload="none" src="{path}.mp4"></video><section>
 <b>{escape(str(scene["name"]))}</b><small>{escape(ref)} · Seed {int(scene["seed"])} · {note}</small>
 <a href="{path}.mp4" download>MP4</a><a href="{path}.json">Scene</a><a href="{path}.qa.json">QA</a>
-<details><summary>Reference rule</summary>{escape(row["observation"])}</details></section></article>"""
+<details><summary>Reference rule</summary>{escape(row["observation"])}<small>Covered cuts · {escape(", ".join(row["files"]))}</small></details></section></article>"""
         except (OSError, ValueError, IndexError, TypeError, KeyError, AttributeError):
             skipped.append(str(manifest))
     if not clips:

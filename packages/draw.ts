@@ -152,7 +152,7 @@ export function draw(canvas: HTMLCanvasElement, w: World) {
                   : b.id
                     ? "#ff355f"
                     : "#31dfff"
-                : c.template === "tile_rivals" && c.claim_shape === "Wall"
+                : c.template === "tile_rivals" && c.claim_shape !== "Ring"
                   ? b.tint
                     ? "#ff335e"
                     : "#41dfff"
@@ -306,13 +306,15 @@ export function draw(canvas: HTMLCanvasElement, w: World) {
     : "white";
   const prompt =
     w.finite && c.hud
-      ? c.template === "ring_points" && c.last_ring
-        ? "FIRST OUT WINS"
-        : c.template === "alignment" && c.alignment_mode === "Signals"
-          ? "CATCH " + c.count + " GREENS"
-          : c.template === "strands" && c.radial_clock
-            ? "Watch the ripple return"
-            : catalog.find((t) => t.id === c.template)?.objective
+      ? c.template === "tile_count" && c.count_mode === "Eyes"
+        ? "HOW MANY PAIRS?"
+        : c.template === "ring_points" && c.last_ring
+          ? "FIRST OUT WINS"
+          : c.template === "alignment" && c.alignment_mode === "Signals"
+            ? "CATCH " + c.count + " GREENS"
+            : c.template === "strands" && c.radial_clock
+              ? "Watch the ripple return"
+              : catalog.find((t) => t.id === c.template)?.objective
       : undefined;
   if (edge > 425) {
     g.font = "bold 34px sans-serif";
