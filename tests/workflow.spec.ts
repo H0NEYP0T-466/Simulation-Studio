@@ -761,3 +761,24 @@ test("a feed cut selects a seeded gear and the chosen tooth count", async ({
     timeout: 20000,
   });
 });
+
+test("the drop chain crosses its socket and exposes the joined alternative", async ({
+  page,
+}) => {
+  await page.goto(
+    (process.env.STUDIO_URL || "http://127.0.0.1:8118") + "/#/templates",
+  );
+  await page.getByLabel("Search templates").fill("B111-3");
+  await page.getByText("Customize", { exact: true }).click();
+  const mode = page.getByRole("combobox", { name: "Chain mode", exact: true });
+  await expect(mode).toHaveValue("Drop");
+  await page.getByRole("button", { name: "Check ending" }).click();
+  await expect(page.getByText(/83 TILES DOWN/).first()).toBeVisible({
+    timeout: 20000,
+  });
+  await mode.selectOption("Joined");
+  await page.getByRole("button", { name: "Check ending" }).click();
+  await expect(page.getByText(/89 TILES DOWN/).first()).toBeVisible({
+    timeout: 20000,
+  });
+});

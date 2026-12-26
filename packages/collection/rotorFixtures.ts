@@ -7,6 +7,65 @@ export function rotorFixtures(m: Machine, bar: Segment) {
   const { a, c } = m;
   const pin = (x: number, y: number) => bar(x, y, x, y, 4, 2);
   switch (c.rotor_pins) {
+    case "Flippers":
+    case "Honeycomb": {
+      bar(-77, -274, -32, -232, 3, 2);
+      bar(14, -274, -9, -232, 3, 2);
+      if (c.rotor_pins === "Honeycomb") {
+        for (let j = -5; j <= 5; j++) {
+          const y = 48 * j;
+          for (let x = -248 + (Math.abs(j) % 2) * 27.5; x <= 250; x += 55) {
+            const d = Math.hypot(x, y);
+            if (d > 65 && d < 259 && !(j === -5 && x < 20)) pin(x, y);
+          }
+        }
+        for (const side of [-1, 1]) {
+          for (const sign of [-1, 1])
+            bar(162 * side, 64 * sign, 214 * side, 116 * sign, 4, 2);
+          bar(39 * side, 247, 131 * side, 207, 4, 2);
+        }
+      } else {
+        for (const side of [-1, 1]) {
+          for (let j = -2; j <= 2; j++) {
+            const y = j * 84;
+            bar(
+              (j === -1 ? (side < 0 ? -25 : 103) : j === 0 ? 109 : 40) * side,
+              y - 6 * Math.sign(j),
+              (j === 0 ? 222 : 202 - 10 * (j % 2)) * side,
+              y + 7 * Math.sign(j),
+              4,
+              2,
+            );
+            pin(
+              [116, 176, 228, 176, 116][j + 2] * side,
+              y + (j < 0 ? -38 : 44),
+            );
+          }
+          pin(39 * side, 251);
+        }
+        for (let j = 0; j < 4; j++) {
+          const x = (j % 2 ? 1 : -1) * 84,
+            y = -129 + j * 86;
+          const angle = 0.86 * sin(a + j),
+            omega = 0.86 * c.speed * cos(a + j);
+          const dx = 25 * cos(angle),
+            dy = 25 * sin(angle);
+          bar(
+            x - dx,
+            y - dy,
+            x + dx,
+            y + dy,
+            3,
+            2,
+            omega * y,
+            -omega * x,
+            omega,
+          );
+          pin(x, y);
+        }
+      }
+      break;
+    }
     case "Halos":
       for (const side of [-1, 1]) {
         bar(38 * side, -265, 16 * side, -228, 3, 2);

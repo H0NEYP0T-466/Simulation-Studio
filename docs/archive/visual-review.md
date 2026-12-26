@@ -331,3 +331,7 @@ The six Field Rotor variants share the split and burst rules. Choose Shallows, S
 ## A108–A110 and B108–B110
 
 See [108](108.md), [109](109.md) and [110](110.md) for the chronological visual samples and the comparison before implementation. Thirty files map to ten new presets plus two existing ones. Flag choices and dispatch requests remain seeded. B108 shares the B098 rule and B109 shares B099. The gallery indexes each of these by its earliest reference. The new Field Rotor layouts use 96 marbles. White flashes indicate actual deflections. We did not infer magnetic forces from the footage. Plus Arena uses the last visible count of 302 as the selected capacity. Source timing varies, so these ten-second exports are adaptations.
+
+## A111–A112 and B111–B112
+
+The [A111](A111.md), [B111](B111.md), [A112](A112.md) and [B112](B112.md) notes cover 20 files. The two Field Rotor layouts use 96 marbles. The Ripple Clock preset links adjacent points on fixed spokes. Signals cycles three lamps and reports their first simultaneous green state. Ladder uses an 18-edge route. Classic uses B and the source orientation. Dynamic can reflect the path and vary its starting letter. The glider follows a seeded curved flight path and finishes on its return. Source audio and uninterrupted source playback remain unverified.

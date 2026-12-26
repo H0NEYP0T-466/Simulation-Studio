@@ -291,10 +291,14 @@ export function draw(canvas: HTMLCanvasElement, w: World) {
     g.fillText(value, 0, y, limit);
   };
   const counter =
-    w.result?.label ??
-    (c.template === "paint_flood" && w.finite
+    c.template === "alignment" &&
+    c.alignment_mode === "Signals" &&
+    w.result?.success
       ? label
-      : label + "    " + (c.duration - w.time).toFixed(1) + "s");
+      : (w.result?.label ??
+        (c.template === "paint_flood" && w.finite
+          ? label
+          : label + "    " + (c.duration - w.time).toFixed(1) + "s"));
   const resultColor = w.result
     ? w.result.success
       ? "#fff4b4"
@@ -304,7 +308,11 @@ export function draw(canvas: HTMLCanvasElement, w: World) {
     w.finite && c.hud
       ? c.template === "ring_points" && c.last_ring
         ? "FIRST OUT WINS"
-        : catalog.find((t) => t.id === c.template)?.objective
+        : c.template === "alignment" && c.alignment_mode === "Signals"
+          ? "CATCH " + c.count + " GREENS"
+          : c.template === "strands" && c.radial_clock
+            ? "Watch the ripple return"
+            : catalog.find((t) => t.id === c.template)?.objective
       : undefined;
   if (edge > 425) {
     g.font = "bold 34px sans-serif";

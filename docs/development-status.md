@@ -290,3 +290,11 @@ Rebuilt the app and runtime, rendered five replacement rotor MP4s and checked th
 220 numbered folders accounted for. Of 2,906 indexed files, 716 have chronological visual samples, one has no media payload and 2,189 await review. The gallery has 317 recipes using 189 of 256 installed templates. Five hundred numbered folders remain, plus the unnumbered material. Continue at A111 and B111.
 
 All twelve exports for 108–110 passed technical QA without warnings at 270 × 480, 24 fps. Reviewed one frame per second and checked the last landing frame for the mirrored pluses. The lowest correlation against regenerated audio was 0.99452. The flag seed drew Mauritania. Sorted won the lift race. The rendered plus arena reached 302 at 8.833 seconds and released the pile. Frame zero of A109-1 confirmed two starters. Production build, type checks, lint, 27 backend tests, 40 focused simulation tests and three Chromium workflows passed. The editor workflow changed gear teeth from 14 to 17 and checked the ending. These checks cover the local adaptations and do not establish uninterrupted reference playback.
+
+## Archive through 112
+
+224 of 720 numbered folders accounted for, including feed cuts. Of 2,906 indexed files, 736 have visual samples, one is empty and 2,169 are pending. The 325 reviewed presets use 191 of 257 installed templates. Continue at A113 and B113.
+
+Eight ten-second 270 × 480 exports at 24 fps passed technical QA without warnings. Reviewed one frame per second. The dynamic Ladder export started at A, while the Classic test reproduces B. Visual inspection caught a stale PERFECT caption after the signal lamps resumed. The HUD now uses the live lamp label while retaining the first successful synchronization in the event history. 34 focused simulation tests, 27 backend tests and two browser workflows passed. After the caption fix, all nine tests in archive112 passed again. The browser changed Drop to Joined and verified 83 and 89 tiles respectively.
+
+The corrected A112-2 export showed PERFECT on three greens and CATCH 3 GREENS on both red and mixed states. Final gallery audio correlations against regenerated cues were at least 0.99591 for all eight clips.

@@ -124,3 +124,5 @@ For selected cuts, use `./simstudio produce --reference A101-2,A102-4,A103-2 --j
 For all eight 106–107 presets run `./simstudio produce --folder A106-A107,B106-B107 --width 270 --height 480 --fps 24 --json` with the API and worker running. The single reference A107-2 uses last_ring. Seed 4 at nine seconds exercises a 5–4 upset in the default simulation settings. Use A106-7 for the train and A106-6 for the butterfly.
 
 For the 108–110 group run `./simstudio produce --folder A108-A110,B108-B110 --width 270 --height 480 --fps 24 --json`. For just gear repair, mirrored pluses and the hatchling use `./simstudio produce --reference A109-7,A110-6,A110-7 --json`. B108 and B109 reuse older rules. Folder batches deduplicate by rule, keeping the first requested cut.
+
+For eight examples through 112, run `./simstudio produce --folder A111-A112,B111-B112 --width 270 --height 480 --fps 24 --json` with the API and worker active. Use `--reference B111-3,A112-7` instead of the folder selection to generate only the drop chain and the returning paper plane.

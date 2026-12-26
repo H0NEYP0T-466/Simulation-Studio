@@ -168,6 +168,8 @@ class Scene(Strict):
         "Halos",
         "Shelves",
         "Wheels",
+        "Flippers",
+        "Honeycomb",
     ] = Field("None", description="Pin layout")
     radial_gauge: bool = Field(False, description="Radial lines and measuring gauge")
     equal_groups: bool = Field(False, description="Compare equal groups")
@@ -175,9 +177,10 @@ class Scene(Strict):
     last_ring: bool = Field(False, description="Final crossing wins")
     mirror_targets: bool = Field(False, description="Mirror targets horizontally")
     storm: bool = Field(False, description="Collect water into a thundercloud")
+    radial_clock: bool = Field(False, description="Link beads on radial spokes")
     fold: bool = Field(False, description="One bead per mirrored track")
     retain_rotor: bool = Field(False, description="Keep rotor after burst")
-    alignment_mode: Literal["Tracks", "Gold", "Bridge", "Heart"] = Field(
+    alignment_mode: Literal["Tracks", "Gold", "Bridge", "Heart", "Signals"] = Field(
         "Tracks", description="Alignment layout"
     )
     shell_style: Literal["Cups", "Cards"] = Field("Cups", description="Shuffle objects")
@@ -202,7 +205,7 @@ class Scene(Strict):
         "Lights", description="Counting task"
     )
     flag_choices: bool = Field(False, description="Show three choices")
-    stroke_layout: Literal["Deck", "Branch", "Elbow", "Skyline"] = Field(
+    stroke_layout: Literal["Deck", "Branch", "Elbow", "Skyline", "Ladder"] = Field(
         "Deck", description="Path puzzle"
     )
     fit_motion: Literal["Slide", "Turn", "Seven"] = Field(
@@ -212,7 +215,7 @@ class Scene(Strict):
     dish_mode: Literal["Continuous", "Shutter"] = Field(
         "Continuous", description="Dish mode"
     )
-    chain_mode: Literal["Classic", "Joined", "Gapped", "Vertical"] = Field(
+    chain_mode: Literal["Classic", "Joined", "Gapped", "Vertical", "Drop"] = Field(
         "Classic", description="Chain mode"
     )
     mirror_mode: Literal["Flat", "Bent"] = Field("Flat", description="Mirror mode")

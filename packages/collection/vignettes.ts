@@ -358,6 +358,7 @@ export class Vignette extends System {
         const r = 31 + (256 * (j + 1)) / c.rings,
           shade = hue(166 + j * 16);
         ring(g, 0, 0, r, shade, 2);
+        if (f > 0.82) continue;
         const segments = 24 + 4 * j + 2 * Math.round(5 * this.variant);
         for (let i = 0; i < segments; i++) {
           const u = (T * i) / segments + j * 0.1;

@@ -132,3 +132,7 @@ Reuse Gold Ring Rally's collision solver for the final-crossing rule. Award poin
 ## Archive 108–110
 
 Share the flag and lift recipes across folders. A request for either alias resolves to its own cut ID, while a batch covering both selects the first occurrence only. Fold is a one-bead variant of Strands. Mirrored plus targets use their actual horizontal and vertical velocities in the collision response. The 302-ball preset shortens target cooldown to allow enough accepted contacts within the clip. The filled count still depends on successful hits.
+
+## Archive 111–112
+
+Use the same socket transfer gate for vertical and horizontal slides in PivotChain. Keep the seven-row chain as a Drop variation. Use Strands for radial and linear waves, Alignment for signal synchronization, and Field Rotor for the two new collision layouts. A glider has a separate path and a return-to-launch finish condition.

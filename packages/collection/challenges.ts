@@ -233,7 +233,15 @@ export class Challenge extends System {
       } else {
         b.x = 233 * sin(T * (i + 1) * this.lockPhase * c.rounds);
         b.y = 490 * (f - 0.5);
-        if (k === "alignment" && c.alignment_mode === "Heart") {
+        if (k === "alignment" && c.alignment_mode === "Signals") {
+          const phase = (q - 0.38 - 0.06 * this.variant) * (c.rounds + i);
+          b.x = 0;
+          b.y = (f - 0.5) * 464;
+          b.lane = cos(T * phase) > 0.52 ? 1 : 0;
+          this.label = this.balls.every((p) => p.lane === 1)
+            ? "PERFECT"
+            : "CATCH " + n + " GREENS";
+        } else if (k === "alignment" && c.alignment_mode === "Heart") {
           const phase = q - 0.78;
           b.x = 0;
           b.y = (i ? -1 : 1) * 139 * sin(T * phase * c.rounds);
@@ -274,6 +282,10 @@ export class Challenge extends System {
       }
     }
     if (w.winner !== undefined && k !== "thread") w.finish(this.label);
+    if (k === "alignment" && c.alignment_mode === "Signals") {
+      if (this.balls.every((b) => b.lane === 1)) w.finish("PERFECT");
+      return;
+    }
     if (k === "alignment" && c.alignment_mode === "Heart") {
       if (q >= 0.78) w.finish("PERFECT");
       return;
@@ -647,6 +659,22 @@ export class Challenge extends System {
           c.radius * 1.5,
         );
       } else if (k === "alignment") {
+        if (c.alignment_mode === "Signals") {
+          const r = min(69, 200 / n);
+          if (i === 0) {
+            g.beginPath();
+            g.roundRect(-r - 30, -252, 2 * r + 60, 504, r + 28);
+            g.fillStyle = "#222e49";
+            g.fill();
+            g.strokeStyle = "#455875";
+            g.lineWidth = 5;
+            g.stroke();
+          }
+          disk(g, 0, y, r + 6, "#0b1220");
+          disk(g, 0, y, r, b.lane ? "#19e891" : "#ff415c");
+          disk(g, -r * 0.32, y - r * 0.38, r * 0.22, "#ffffff87");
+          continue;
+        }
         if (c.alignment_mode === "Heart") {
           if (i > 1) continue;
           g.save();

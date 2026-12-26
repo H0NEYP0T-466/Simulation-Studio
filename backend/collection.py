@@ -2617,6 +2617,7 @@ add(
     "A101-2 · A101-3 · A101-6",
     "Pairs of beads oscillate on horizontal tracks at adjacent frequencies. Watch for the instant all pairs cross the center.",
     fold=False,
+    radial_clock=False,
     count=34,
     speed=1.4,
     spread=0.94,
@@ -2671,4 +2672,14 @@ add(
     "An egg rocks and cracks before a winged hatchling lifts the cap away.",
     count=10,
     speed=1.2,
+)
+add(
+    "glider",
+    "Paper Glider",
+    "Scenes",
+    "A112-4 · A112-5 · A112-7",
+    "A folded plane dives toward the mountain peaks, banks and climbs back to the clouds.",
+    count=1,
+    speed=1.2,
+    spread=0.9,
 )

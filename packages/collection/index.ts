@@ -1,3 +1,5 @@
+import { Glider } from "./glider";
+import { RippleClock } from "./rippleClock";
 import { Hatch } from "./hatch";
 import { Repair } from "./repair";
 import { Storm } from "./storm";
@@ -41,6 +43,8 @@ import { Challenge } from "./challenges";
 import type { Simulation } from "./system";
 export function createSystem(w: World): Simulation | undefined {
   switch (w.c.template) {
+    case "glider":
+      return new Glider(w);
     case "rain":
       return w.c.storm ? new Storm(w) : new Vignette(w);
     case "hatch":
@@ -56,7 +60,7 @@ export function createSystem(w: World): Simulation | undefined {
     case "cloud_fish":
       return new CloudFish(w);
     case "strands":
-      return new Strands(w);
+      return w.c.radial_clock ? new RippleClock(w) : new Strands(w);
     case "plus_arena":
       return new PlusArena(w);
     case "lift":
