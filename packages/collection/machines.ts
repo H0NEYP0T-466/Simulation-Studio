@@ -444,6 +444,7 @@ export class Machine extends System {
           "Flippers",
           "Honeycomb",
           "Triangles",
+          "Chimes",
         ].includes(this.c.rotor_pins)
       )
         this.lastFlash.set(this.bars.indexOf(bar), this.t);
@@ -1193,11 +1194,19 @@ export class Machine extends System {
           "Flippers",
           "Honeycomb",
           "Triangles",
+          "Chimes",
         ].includes(this.c.rotor_pins)
       ) {
         const lit =
           this.t - (this.lastFlash.get(this.bars.indexOf(o)) ?? -1) < 0.16;
         if (x === u && y === v) {
+          if (this.c.rotor_pins === "Chimes") {
+            const color = y > 150 ? "#27baff" : y > 0 ? "#ffcf47" : "#ff9c21";
+            disk(g, x, y, r, lit ? "white" : color);
+            ring(g, x, y, r + (lit ? 7 : 2), lit ? color : color + "66", 2);
+            disk(g, x, y, r * 0.43, "white");
+            continue;
+          }
           if (this.c.rotor_pins === "Triangles" && r === 17) {
             disk(g, x, y, r, lit ? "white" : "#ffba36");
             ring(g, x, y, r, "#fff0c6", 2);

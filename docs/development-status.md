@@ -308,3 +308,9 @@ The corrected A112-2 export showed PERFECT on three greens and CATCH 3 GREENS on
 Machines now shows 27 cards for 127 designs, Demolition 6 for 13. The gallery has 150 cards across 257 concrete designs. Batch checkboxes are grouped, favorites remain per design, and archive searches retain individual matches. The underlying rendering systems remain separate where physics differ.
 
 Verified all 123 grouped choices through deterministic API generation and editor configuration switching, CLI generation of planetary-42.json, and focused Chromium checks for gallery selection, undo, paddle controls, archive folders, Planetary Mill and batch preflight. These checks do not constitute a new video render of every design.
+
+### A114 and B114
+
+332 recipes reference 756 cuts. Production build, targeted lint and ten focused Vitest checks passed. Produced four ten-second 270 × 480 MP4s at 24 fps with the command below. Inspected sampled frames and endings. The rotor burst, racer three won with six, twelve petals opened and the puzzle selected C.
+
+`./simstudio produce --folder A114,B114 --width 270 --height 480 --fps 24 --seed 114 --output storage/check114 --json`

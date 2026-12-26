@@ -2683,3 +2683,13 @@ add(
     speed=1.2,
     spread=0.9,
 )
+add(
+    "boot_garden",
+    "A Garden in a Boot",
+    "Scenes",
+    "A114-4 · A114-5 · A114-7",
+    "Follow a seedling as it unfurls leaves and opens a flower above a rain boot.",
+    count=1,
+    tiles=12,
+    speed=1.0,
+)

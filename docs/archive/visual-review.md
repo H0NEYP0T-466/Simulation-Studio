@@ -339,3 +339,7 @@ The [A111](A111.md), [B111](B111.md), [A112](A112.md) and [B112](B112.md) notes 
 ## A113 and B113
 
 [Seven A cuts](A113.md) and [three B cuts](B113.md) give three new presets and one reuse of the square drifting beat. The offline gallery includes the complete list of covered cuts in each reference rule, so searching B103 and B113 finds the same entry.
+
+## A114 and B114
+
+[Seven A files](A114.md) and [three B files](B114.md) map to four recipes. The source folder names do not identify the depicted mechanics.

@@ -7,6 +7,28 @@ export function rotorFixtures(m: Machine, bar: Segment) {
   const { a, c } = m;
   const pin = (x: number, y: number) => bar(x, y, x, y, 4, 2);
   switch (c.rotor_pins) {
+    case "Chimes":
+      // Side guides leave room for the four markers orbiting the hub.
+      for (const side of [-1, 1]) {
+        for (const [x, y, u, v] of [
+          [42, -218, 101, -255],
+          [125, -111, 203, -124],
+          [79, 20, 143, 0],
+          [85, 149, 153, 128],
+        ])
+          bar(side * x, y, side * u, v, 3, 2);
+      }
+      for (const [y, n, step] of [
+        [-182, 4, 74],
+        [-82, 5, 74],
+        [65, 6, 65],
+        [178, 7, 56],
+      ])
+        for (let i = 0; i < n; i++) {
+          const x = (i - (n - 1) / 2) * step;
+          bar(x, y, x, y, y === 178 ? 11 : 14, 2);
+        }
+      break;
     case "Triangles":
       for (const side of [-1, 1]) {
         for (const j of [-1, 0, 1]) {

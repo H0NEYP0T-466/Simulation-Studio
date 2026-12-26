@@ -101,6 +101,12 @@ const pieces = [
   [0, 3, 4, 5],
   [0, 1, 4, 5],
 ];
+// Four-column masks, distinct under all four quarter turns.
+const octominoes = [
+  [0, 1, 4, 5, 8, 9, 10, 11],
+  [2, 3, 6, 9, 10, 12, 13, 14],
+  [1, 2, 4, 5, 6, 8, 9, 10],
+];
 const fruits = ["APPLE", "ORANGE", "PEAR"];
 const unit = (v: number) => min(1, max(0, v));
 const ease = (v: number) => (1 - cos(PI * unit(v))) / 2;
@@ -153,6 +159,16 @@ export class Puzzle extends System {
     return this.pick % 3;
   }
   get fit() {
+    if (this.c.fit_motion === "Eight") {
+      const round = floor(this.cycle);
+      const target = (floor(this.c.seed / 3) + round + 2) % 3;
+      return {
+        target,
+        candidates: [0, 1, 2].map(
+          (i) => octominoes[(this.c.seed + round + i - target + 3) % 3],
+        ),
+      };
+    }
     if (this.c.fit_motion !== "Slide") {
       const pieces =
         this.c.fit_motion === "Seven"
@@ -386,6 +402,50 @@ export class Puzzle extends System {
             ? "START AT A, B OR C?"
             : "ONE LINE   •   NO RETRACING",
       );
+    } else if (k === "fit" && c.fit_motion === "Eight") {
+      const { target, candidates } = this.fit;
+      const mint = "#49ffce",
+        pink = "#ef6aff";
+      const drawPiece = (cells: number[], color: string) => {
+        const cx = (1 + max(...cells.map((cell) => cell % 4))) / 2;
+        const cy = (1 + max(...cells.map((cell) => floor(cell / 4)))) / 2;
+        g.fillStyle = color;
+        for (const cell of cells)
+          g.fillRect(
+            ((cell % 4) - cx) * 36 + 1,
+            (floor(cell / 4) - cy) * 36 + 1,
+            34,
+            34,
+          );
+      };
+      const drop = ease((f - 0.68) / 0.2);
+      candidates.forEach((cells, i) => {
+        g.save();
+        g.translate((i - 1) * 198, 135);
+        drawPiece(cells, "#314156");
+        text(g, 0, 105, "ABC"[i], pink, 32);
+        g.restore();
+      });
+      const turns = unit(f / 0.66) * 5;
+      const angle =
+        ((floor(turns) + ease(((turns % 1) - 0.54) / 0.46) - 1) * PI) / 2;
+      g.save();
+      g.translate((target - 1) * 198 * drop, -108 + 243 * drop);
+      g.rotate(angle);
+      const scale = 1.44 - 0.44 * drop;
+      g.scale(scale, scale);
+      drawPiece(candidates[target], mint);
+      g.restore();
+      text(
+        g,
+        0,
+        -280,
+        drop === 1 ? "EXACT FIT" : "WHICH SLOT FITS?",
+        drop === 1 ? pink : "white",
+        32,
+      );
+      line(g, -270, 291, 270, 291, "#314156", 5);
+      line(g, -270, 291, -270 + 540 * unit(f / 0.88), 291, mint, 5);
     } else if (k === "fit") {
       const { target, candidates } = this.fit;
       const piece = (i: number, x: number, y: number, col: string) => {

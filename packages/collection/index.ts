@@ -1,3 +1,4 @@
+import { BootGarden } from "./bootGarden";
 import { EyePairs } from "./eyes";
 import { Glider } from "./glider";
 import { RippleClock } from "./rippleClock";
@@ -54,6 +55,8 @@ export function createSystem(w: World): Simulation | undefined {
       return new Repair(w);
     case "train":
       return new Train(w);
+    case "boot_garden":
+      return new BootGarden(w);
     case "one_line":
       return w.c.stroke_layout === "Skyline" ? new Skyline(w) : new Puzzle(w);
     case "orrery":

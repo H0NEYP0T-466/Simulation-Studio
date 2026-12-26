@@ -171,6 +171,7 @@ class Scene(Strict):
         "Flippers",
         "Honeycomb",
         "Triangles",
+        "Chimes",
     ] = Field("None", description="Pin layout")
     radial_gauge: bool = Field(False, description="Radial lines and measuring gauge")
     equal_groups: bool = Field(False, description="Compare equal groups")
@@ -209,7 +210,7 @@ class Scene(Strict):
     stroke_layout: Literal["Deck", "Branch", "Elbow", "Skyline", "Ladder"] = Field(
         "Deck", description="Path puzzle"
     )
-    fit_motion: Literal["Slide", "Turn", "Seven"] = Field(
+    fit_motion: Literal["Slide", "Turn", "Seven", "Eight"] = Field(
         "Slide", description="Piece motion"
     )
     beat_shape: Literal["Ball", "Square"] = Field("Ball", description="Beat shape")
