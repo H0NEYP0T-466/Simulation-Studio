@@ -1,3 +1,4 @@
+import { ellipseReflection } from "./slit";
 import type { World } from "../core";
 import {
   System,
@@ -149,6 +150,110 @@ export class FlatFocus extends System {
         dense ? 4 : 6,
       );
     for (const s of [-1, 1]) ring(g, 0, s * focus, 10, "#ffdb78", 3);
+    if (this.w.score) disk(g, 0, focus, 6, "white");
+    g.restore();
+  }
+}
+
+// In the final part of each reflected path a transverse field adds drift.
+// A second, opposite deflection cancels the drift in the calibrated trials.
+function beam(angle: number, color: string) {
+  return {
+    ...ellipseReflection(sin(angle), cos(angle), -focus, a, b),
+    color,
+    hit: false,
+    bounced: false,
+  };
+}
+type Beam = ReturnType<typeof beam>;
+export class BentFocus extends System {
+  hideBodies = true;
+  stage = -1;
+  rays: Beam[] = [];
+  distance = 0;
+  tilt = -0.14 + 0.16 * this.variant;
+  drift = 32 + this.variant * 8;
+  correction = 0;
+  constructor(w: World) {
+    super(w);
+    this.step();
+  }
+  load(stage: number) {
+    this.stage = stage;
+    this.w.score = 0;
+    this.correction = stage >= 3 ? 1 : 0;
+    const n = [1, 9, 31, 81, this.c.count][stage];
+    this.rays = Array.from({ length: n }, (_, i) => {
+      const f = n === 1 ? 0.5 : i / (n - 1);
+      const side = i % 2 === 0 ? 1 : -1;
+      const angle =
+        side * (0.4 + this.c.spread * (0.22 + 1.21 * f) + 0.07 * this.variant);
+      return beam(angle, hue(292 * f));
+    });
+  }
+  point(ray: Beam, d: number) {
+    if (d <= ray.length) return { x: d * ray.dx, y: -focus + d * ray.dy };
+    const s = d - ray.length;
+    const q = max(0, (s / (2 * a - ray.length) - 0.52) / 0.48);
+    const offset =
+      this.stage === 0 ? 0 : this.drift * q * q * (1 - this.correction * q * q);
+    return { x: ray.u + s * ray.rx + offset, y: ray.v + s * ray.ry };
+  }
+  step() {
+    const t = this.progress * 5;
+    const stage = min(4, Math.floor(t));
+    if (this.stage !== stage) this.load(stage);
+    this.distance = 2 * a * min(1, (t - stage) / (0.74 + 0.03 * this.variant));
+    for (const [i, ray] of this.rays.entries()) {
+      const body = this.balls[i % this.balls.length];
+      Object.assign(body, this.point(ray, this.distance));
+      if (!ray.bounced && this.distance >= ray.length) {
+        ray.bounced = true;
+        this.cue(body, i % 12);
+      }
+      if (!ray.hit && ray.bounced && hypot(body.x, body.y - focus) < 1e-5) {
+        ray.hit = true;
+        this.cue(body, 12, true);
+      }
+    }
+    this.label = "HITS " + this.w.score + " / " + this.rays.length;
+    if (stage === 4 && this.w.score === this.c.count)
+      this.w.finish(this.w.score + " / " + this.c.count + " FOCUSED");
+  }
+  paint(g: Pen) {
+    g.save();
+    g.rotate(this.tilt);
+    g.beginPath();
+    g.ellipse(0, 0, b, a, 0, 0, T);
+    g.strokeStyle = "#66eafa";
+    g.lineWidth = 3;
+    g.stroke();
+    line(g, -88, focus - 101, 88, focus - 101, "#d4a33d", 2);
+    disk(g, 0, focus - 101, 4, "#ffca44");
+    const dense = this.rays.length > 50;
+    for (const r of this.rays) {
+      const p = this.point(r, this.distance);
+      g.globalAlpha = dense ? 0.32 : 0.78;
+      g.beginPath();
+      g.moveTo(0, -focus);
+      if (r.bounced) {
+        g.lineTo(r.u, r.v);
+        for (let j = 1; j < 25; j++) {
+          const sample = this.point(
+            r,
+            r.length + ((this.distance - r.length) * j) / 25,
+          );
+          g.lineTo(sample.x, sample.y);
+        }
+      }
+      g.lineTo(p.x, p.y);
+      g.strokeStyle = r.color;
+      g.lineWidth = dense ? 1.4 : 2;
+      g.stroke();
+      g.globalAlpha = 1;
+      disk(g, p.x, p.y, dense ? 2 : 3, r.color);
+    }
+    for (const sign of [-1, 1]) ring(g, 0, sign * focus, 9, "#ffca44", 3);
     if (this.w.score) disk(g, 0, focus, 6, "white");
     g.restore();
   }

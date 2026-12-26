@@ -86,7 +86,10 @@ export function Control({
       });
     } else edit({ [k]: val });
   };
-  const labels = controlLabels[c.template] ?? controlLabels[c.goal] ?? {};
+  const labels: Partial<Record<Key, string>> =
+    c.template === "flat_focus" && c.mirror_mode === "Bent"
+      ? { count: "Final rays", spread: "Fan spread" }
+      : (controlLabels[c.template] ?? controlLabels[c.goal] ?? {});
   const title = labels[k] || p.description || k[0].toUpperCase() + k.slice(1);
   const numeric = typeof v === "number";
   const step = ["width", "height"].includes(k)
@@ -567,6 +570,9 @@ export function Editor() {
       [
         ...(t.parameters as Key[]).filter(
           (k) =>
+            (k !== "arms" ||
+              c.template !== "orbit_race" ||
+              c.race_track !== "Diamond") &&
             (k !== "tiles" ||
               c.template !== "cherry_fuse" ||
               c.fuse_shape !== "Moon") &&

@@ -78,7 +78,7 @@ objectives = {
     "mirror_home": "Will every reflection find its way home?",
     "meeting_waves": "Where will the waves cross?",
     "quartets": "Can all four directions hit gold?",
-    "flat_focus": "Can flat mirrors focus light?",
+    "flat_focus": "Can every ray hit the gold target?",
     "confocal_duet": "Will both colors land together?",
     "rainbow_store": "Will every color fit up the middle?",
     "slit_focus": "Can one slit pass the entire fan?",

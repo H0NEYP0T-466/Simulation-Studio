@@ -597,8 +597,9 @@ add(
     "orbit_race",
     "Orbit Sprint",
     "Race",
-    "A151 · A046 arcade · A060 arcade · A074-1 · A074-2 · A088 arcade",
-    "Staggered runners circle an undulating track. The first finisher takes the crown.",
+    "A151 · A046 arcade · A060 arcade · A074-1 · A074-2 · A088-1 · A088-2",
+    "Race three laps on lobed or diamond lanes. The first finisher takes the crown.",
+    race_track="Lobes",
     count=6,
     arms=4,
     speed=1.5,
@@ -2445,7 +2446,7 @@ add(
 drive(
     "field_rotor",
     "Field Rotor",
-    "A069-3 · A070-3 · A071-3 · A072-3 · A073-3 · A075-3 · A076-3 · A077-3 · A078-3 · A079-3 · A080-3 · A081-3 · A082-3 · A083-3 · A084-3 · A085-3 · A086-3 · A087-3",
+    "A069-3 · A070-3 · A071-3 · A072-3 · A073-3 · A075-3 · A076-3 · A077-3 · A078-3 · A079-3 · A080-3 · A081-3 · A082-3 · A083-3 · A084-3 · A085-3 · A086-3 · A087-3 · A088-3",
     "A bent rotor splits marbles in a selectable force field. Watch the flow change as the chamber fills.",
     field_mode="Dipole",
     paddle="Original",
@@ -2560,10 +2561,11 @@ add(
 
 add(
     "flat_focus",
-    "Flat Mirror Focus",
+    "Mirror Focus",
     "Optics",
-    "B086-1 · B086-2",
-    "Send several rays to one flat mirror and watch the off-center rays miss. Give each ray its own tilted mirror to focus the entire fan.",
+    "B086-1 · B086-2 · B088-1 · B088-2",
+    "Focus a fan using flat mirror segments or correct bent paths after reflection from an ellipse.",
+    mirror_mode="Flat",
     count=322,
     spread=0.87,
 )

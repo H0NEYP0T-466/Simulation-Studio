@@ -1,4 +1,4 @@
-import { FlatFocus } from "./facets";
+import { BentFocus, FlatFocus } from "./facets";
 import { ConfocalDuet, Quartets } from "./duet";
 import { MeetingWaves } from "./waves";
 import { SlitFocus, MirrorHome, RainbowStore } from "./slit";
@@ -33,7 +33,7 @@ export function createSystem(w: World): Simulation | undefined {
     case "quartets":
       return new Quartets(w);
     case "flat_focus":
-      return new FlatFocus(w);
+      return w.c.mirror_mode === "Bent" ? new BentFocus(w) : new FlatFocus(w);
     case "confocal_duet":
       return new ConfocalDuet(w);
     case "rainbow_store":

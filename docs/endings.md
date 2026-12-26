@@ -136,3 +136,5 @@ Confocal Duet scores one point per simultaneous landing across all four rounds. 
 Flat Mirror Focus resets its score for each of five trials. A single ray hits, three aimed at different parts of one plane produce one hit, 25 on five planes produce five hits, and five centered rays produce five hits. The final trial needs every ray to reach the second focus. Adjust Final mirrors to change the fan size.
 
 Moon uses 120 connected crescent tiles and eighteen isolated star tiles. The spark transfers ignition after the crescent is gone. Golden Quartets counts only groups whose four reflected rays arrive together at the gold focus. The first launches contribute 1, 6 and 20 groups. Every group in the last launch must also arrive.
+
+Mirror Focus in Bent mode runs groups of 1, 9, 31, 81 and a configurable final count. The middle two uncorrected groups miss. A ray only scores when its reflected endpoint reaches the target. Removing the correction from the last fan prevents completion. The bent paths are a procedural illustration.

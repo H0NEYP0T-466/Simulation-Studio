@@ -529,7 +529,8 @@ def test_offline_coverage_separates_cuts_templates_and_unreadable_files(monkeypa
 
 def test_control_summary_uses_template_limits_and_editor_labels():
     data = api.get("templates/flat_focus/schema?brief=true").json()
-    assert set(data["controls"]) == {"goal", "count", "spread"}
+    assert set(data["controls"]) == {"goal", "count", "spread", "mirror_mode"}
+    assert data["controls"]["mirror_mode"]["enum"] == ["Flat", "Bent"]
     assert data["controls"]["count"] == {
         "type": "integer",
         "minimum": 1,

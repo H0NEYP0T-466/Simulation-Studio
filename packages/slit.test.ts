@@ -1,4 +1,5 @@
-import { FlatFocus } from "./collection/facets";
+import { Challenge } from "./collection/challenges";
+import { BentFocus, FlatFocus } from "./collection/facets";
 import { Harvest } from "./collection/harvest";
 import { Fuse } from "./collection/transport";
 import { ConfocalDuet, Quartets } from "./collection/duet";
@@ -435,4 +436,51 @@ test("the last 18 gold tiles wait for a second ignition", () => {
   const rotor = preflight(scene("A087-3"));
   expect(rotor.chamber?.burstAt).toBeGreaterThan(4);
   expect(rotor.warnings).toEqual([]);
+}, 15000);
+
+test("bent rays miss together before calibration and only corrected beams score", () => {
+  const w = new World(scene("B088-1"));
+  const s = w.system as BentFocus;
+  for (const [time, total, hits] of [
+    [1.8, 1, 1],
+    [3.8, 9, 0],
+    [5.8, 31, 0],
+    [7.8, 81, 81],
+    [9.8, 221, 221],
+  ]) {
+    w.advance(time);
+    expect(s.rays).toHaveLength(total);
+    expect(w.score).toBe(hits);
+    if (!hits)
+      expect(
+        s.rays.every(
+          (r) => Math.abs(s.point(r, s.distance).x - s.drift) < 1e-6,
+        ),
+      ).toBe(true);
+  }
+  expect(w.result?.success).toBe(true);
+  const miss = new World(scene("B088-2"));
+  miss.advance(8.5);
+  (miss.system as BentFocus).correction = 0;
+  miss.advance(10);
+  expect(miss.score).toBe(0);
+  expect(miss.result?.success).toBe(false);
+});
+test("diamond lanes match the marble positions and require three laps", () => {
+  const w = new World(scene("A088-1"));
+  const race = w.system as Challenge;
+  w.advance(3);
+  for (const b of w.bodies) {
+    expect(Math.hypot(b.x, b.y)).toBeCloseTo(
+      race.trackRadius(Math.atan2(b.y, b.x), (b.id + 0.5) / 4),
+      8,
+    );
+  }
+  expect(race.trackRadius(0, 0.5)).toBeGreaterThan(
+    race.trackRadius(Math.PI / 4, 0.5),
+  );
+  w.advance(10);
+  expect(race.laps[w.winner!]).toBe(3);
+  expect(w.result?.success).toBe(true);
+  expect(preflight(scene("A088-3")).warnings).toEqual([]);
 }, 15000);

@@ -19,6 +19,17 @@ import {
 import type { World } from "../core";
 const months = "JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split(" ");
 export class Challenge extends System {
+  trackRadius(angle: number, lane: number) {
+    const base = 150 + 124 * lane;
+    if (this.c.race_track === "Diamond") {
+      // Rounded diamond with a cusp at each axis and clearance between scaled lanes.
+      return (
+        (base * 1.12) /
+        (abs(cos(angle)) ** 1.28 + abs(sin(angle)) ** 1.28) ** (1 / 1.28)
+      );
+    }
+    return base + 23 * cos(angle * this.c.arms);
+  }
   slots: number[] = [];
   laps: number[] = [];
   swaps: number[][] = [];
@@ -126,7 +137,7 @@ export class Challenge extends System {
         if (k === "orbit_race") {
           this.laps[i] = max(this.laps[i] ?? 0, floor(3 * progress));
           const u = -PI / 2 + T * progress * 3,
-            r = 150 + 124 * f + 23 * cos(u * c.arms);
+            r = this.trackRadius(u, f);
           b.x = r * cos(u);
           b.y = r * sin(u);
         } else {
@@ -408,7 +419,7 @@ export class Challenge extends System {
         g.beginPath();
         for (let j = 0; j <= 180; j++) {
           const u = (T * j) / 180,
-            r = 150 + (124 * (lanes ? i + 0.5 : i)) / n + 23 * cos(u * c.arms);
+            r = this.trackRadius(u, (lanes ? i + 0.5 : i) / n);
           g.lineTo(r * cos(u), r * sin(u));
         }
         if (lanes) {
@@ -422,7 +433,7 @@ export class Challenge extends System {
         if (lanes)
           for (let j = 0; j < 12; j++) {
             const u = (T * j) / 12 - PI / 2,
-              r = 150 + (124 * (i + 0.5)) / n + 23 * cos(u * c.arms);
+              r = this.trackRadius(u, (i + 0.5) / n);
             disk(
               g,
               r * cos(u),

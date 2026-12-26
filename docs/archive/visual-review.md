@@ -275,3 +275,11 @@ I inspected all five cuts at three frames per second with additional enlarged fr
 Both B cuts show four colors leaving one point at right angles, turning gradually with later launches. The full-size counter shows one quartet at 5.5 seconds, seven at 10.4, 27 at 15.6 and 207 at 21.6. Golden Quartets uses the shared ellipse reflection routine. The final launch contains 180 groups by default. Studio compresses the four launches into a configurable duration.
 
 Run `./simstudio produce --folder A087,B087 --width 270 --height 480 --fps 24 --json` to produce three examples.
+
+### 088
+
+I checked the five cuts in chronological strips at three frames per second plus enlarged details. A088-1 and A088-2 use four nested diamond lanes with three lap indicators per runner. Blue wins in the footage. Studio uses the seeded race outcome. A088-3 shows four elbow paddles, a circular hub, moving gold markers and two dense arcs before the chamber fills and bursts. The Vortices setting is an interpretation of the movement.
+
+B088-1 and B088-2 show a single red reflection followed by two failed and two successful fans. In the larger cut the first ray hits at 4.5 seconds. At 9.6 seconds the nine rays meet to the right of the target. At 14.9 seconds 31 rays curve to the same offset point. The next counters show 81 of 81 and 221 of 221 at 19.8 and 24.7 seconds. Studio approximates the bending by adding lateral drift late in the reflected path. The last two fans apply a compensating curve. The cause of the bending cannot be identified from the pictures alone.
+
+All three presets use existing templates. Run `./simstudio produce --folder A088,B088 --width 270 --height 480 --fps 24 --json` with the service and worker active.

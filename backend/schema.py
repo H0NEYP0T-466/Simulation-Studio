@@ -128,6 +128,8 @@ class Scene(Strict):
     ring_value: Literal["Bonus", "Single"] = Field("Bonus", description="Ring scoring")
     claim_shape: Literal["Ring", "Wall"] = Field("Ring", description="Claim layout")
     brick_shape: Literal["Wall", "Potion"] = Field("Wall", description="Brick layout")
+    race_track: Literal["Lobes", "Diamond"] = Field("Lobes", description="Track shape")
+    mirror_mode: Literal["Flat", "Bent"] = Field("Flat", description="Mirror mode")
     paddle: Literal[
         "Original", "Straight", "Elbow", "Whirl", "Hook", "Ripple", "Fork", "Seeded"
     ] = Field("Original", description="Paddle shape")

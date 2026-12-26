@@ -103,3 +103,5 @@ Reuse `propeller` for ordinary spinning paddles. Use `field_rotor` for force fie
 ```
 
 Use `--preflight-only` to check outcomes first. Seeded cycles Straight, Elbow, Whirl, Hook, Ripple and Fork. Original preserves the old geometry. Both overrides apply to every requested input and require a supported paddle machine. Variations in blade shape, arm count or bend belong under the same mechanic. Add a reviewed preset to packages/review.json for a new reference. Extend packages/collection/paddles.ts and the schema for genuinely new blade outlines. Preserve old profiles and test collisions and release.
+
+For a diamond race use A088-1. For four elbow blades in the vortex field use A088-3. Mirror Focus keeps the ID `flat_focus` for both modes. Select B086-1 for flat mirrors or B088-1 for bent paths. In Bent mode `count` is the final ray count and `spread` controls the fan. The compact schema labels describe the Flat default. To inspect the actual settings of either preset use `./simstudio produce --reference B088-1 --preflight-only --json`.

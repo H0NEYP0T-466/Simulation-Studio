@@ -236,3 +236,11 @@ All three 087 recipes reached the goal at seeds 40–51. The 138 tiles cleared b
 The first Ripple profile held a Spiral Bloom run too long. Reducing the wave amplitude let all 18 tested profile and machine combinations finish without warnings. The CLI ran six three-arm propeller variations with consecutive seeds 42–47, one of each shape. The six ten-second 270×480 MP4s at 24 fps passed QA and burst at 7.025–7.725 seconds. Other seeded settings also varied. These examples are local under storage/paddle-samples/index.html. Extreme combinations remain untested.
 
 Strict build, lint, Ruff, mypy, 24 Python tests and 42 focused Vitest cases passed. The new browser test initially failed to locate a nested label. Locating the combobox by its accessible role and name fixed the test. All four selected browser workflows passed. I inspected the editor showing three Whirl arms after loading the straight four-arm cut. The full browser and Vitest suites have not been rerun on this build.
+
+## Review through A088 and B088
+
+The ledger covers 387 visually sampled files across 176 folders, including two partial recoveries. One file is empty and 1,706 paths remain pending. There are 242 reviewed recipes across 164 of 250 templates. No new template IDs were needed for this pair.
+
+All three presets finished at seeds 40–51. The first timing sweep exposed a late result for some fans. The updated travel timing produced the last hit at 9.43–9.54 seconds. The exported ten-second 270×480 MP4s at 24 fps passed QA. I inspected frames every second. Runner four won, the rotor burst at 6.825 seconds and all 221 final rays reached the gold focus. Audio correlation ranged from 0.99967 to 0.99993.
+
+Production build, ESLint, Ruff, mypy, 24 Python tests, 35 focused Vitest checks plus the local seed sweep, and three focused Playwright checks passed. The browser loaded B088-2, checked the 221-ray result and switched modes without losing the count.
