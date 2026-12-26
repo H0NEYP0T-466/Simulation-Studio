@@ -17,7 +17,9 @@ export function draw(canvas: HTMLCanvasElement, w: World) {
     s = Math.min(W, H) / 720,
     P =
       c.template === "paint_flood" && c.palette === "Chrome"
-        ? ["#41dbff", "#9ca4cf", "#ff4c65"]
+        ? c.paint_mode === "Quartet"
+          ? ["#41dbff", "#ff4c65", "#9bff6c", "#ffcd48"]
+          : ["#41dbff", "#9ca4cf", "#ff4c65"]
         : colors[c.palette];
   g.save();
   g.fillStyle = c.background;

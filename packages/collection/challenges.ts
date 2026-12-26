@@ -40,15 +40,17 @@ export class Challenge extends System {
   constructor(w: World) {
     super(w);
     this.marked = floor(this.w.rng() * this.c.count);
-    this.hideBodies = [
-      "odd",
-      "domino",
-      "blink",
-      "barcode",
-      "breath",
-      "shell_game",
-      "alignment",
-    ].includes(this.kind);
+    this.hideBodies =
+      (this.kind === "rhythm" && this.c.beat_shape === "Square") ||
+      [
+        "odd",
+        "domino",
+        "blink",
+        "barcode",
+        "breath",
+        "shell_game",
+        "alignment",
+      ].includes(this.kind);
     this.slots = this.balls.map((b) => b.id);
     for (const b of this.balls) {
       b.vx = 0;
@@ -559,8 +561,24 @@ export class Challenge extends System {
           min(38, 394 / n),
         );
         if (active) disk(g, left, 230, c.radius, p[0]);
-      } else if (k === "rhythm")
-        line(g, x - 170 / n, 184, x + 170 / n, 184, col, 6);
+      } else if (k === "rhythm") {
+        const square = c.beat_shape === "Square";
+        const tint = square
+          ? this.progress > 0.82 && i === this.marked
+            ? "#ff62cc"
+            : "#60fbea"
+          : col;
+        line(g, x - 170 / n, 184, x + 170 / n, 184, tint, 6);
+        if (square) {
+          const size = min(c.radius * 1.5, 196 / n);
+          g.strokeStyle = tint;
+          g.lineWidth = 4;
+          g.strokeRect(x - size, y - size, 2 * size, 2 * size);
+          g.fillStyle = tint;
+          g.fillRect(x - size * 0.55, y - size * 0.55, size * 1.1, size * 1.1);
+          text(g, x, 235, String(i + 1), tint, 24);
+        }
+      }
     }
   }
 }

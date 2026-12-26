@@ -258,3 +258,9 @@ Production build, TypeScript, ESLint, Ruff, mypy, 38 focused Vitest checks, 24 P
 430 of 2,906 MP4 paths sampled, including two partial recoveries. One empty file and 2,475 pending. The updated inventory reopens previously sampled folders. 59 numbered folders have all current paths accounted for. 252 presets across 166 of 250 installed templates. Reviewers also collected preliminary observations for 092–095, outside this tally.
 
 Seven new presets finished across seeds 40–51. The shutter initially finished at 9.74 seconds and was moved earlier. Production build, ESLint, Ruff, mypy, 20 focused Vitest tests, 25 Python tests and two focused browser workflows passed. Seven ten-second 270×480 24 fps exports passed QA. I checked frames every second. Studio audio correlations ranged from 0.99698 to 0.99972.
+
+## 092–095 checkpoint
+
+522 sampled files, one empty and 2,383 pending in the updated snapshot. 264 recipes, 170 template IDs used, 250 installed. Original archive review through 095, with feed backfill through A089 and B030. No new template IDs for this checkpoint.
+
+Each of twelve presets finished across seeds 40–51. Twelve 270×480 24 fps exports passed QA. I inspected frames at one-second intervals. Audio correlations ranged from 0.99813 to 0.99998. 28 focused Vitest tests, 25 Python tests, three browser workflows, production builds, type checks and lint passed. The first validation run caught an excessive radius and a palette pin outside the template controls. Both were corrected before export.

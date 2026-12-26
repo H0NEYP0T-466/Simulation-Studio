@@ -111,6 +111,18 @@ def pool_rules():
             "then": {"properties": {"count": {"minimum": 3}}},
         }
     )
+    rules.append(
+        {
+            "if": {
+                "required": ["paint_mode"],
+                "properties": {
+                    "template": {"const": "paint_flood"},
+                    "paint_mode": {"const": "Quartet"},
+                },
+            },
+            "then": {"properties": {"count": {"minimum": 4}}},
+        }
+    )
     return {"allOf": rules}
 
 
@@ -132,10 +144,13 @@ class Scene(Strict):
         "Wall", description="Brick layout"
     )
     race_track: Literal["Lobes", "Diamond"] = Field("Lobes", description="Track shape")
-    rotor_pins: Literal["None", "Rings", "Spiral", "Rows", "Spectrum"] = Field(
-        "None", description="Pin layout"
-    )
+    rotor_pins: Literal[
+        "None", "Rings", "Spiral", "Rows", "Spectrum", "Rails", "Funnels"
+    ] = Field("None", description="Pin layout")
     starters: int = Field(1, ge=1, le=4, description="Starting marbles")
+    stroke_layout: Literal["Deck", "Branch"] = Field("Deck", description="Path puzzle")
+    fit_motion: Literal["Slide", "Turn"] = Field("Slide", description="Piece motion")
+    beat_shape: Literal["Ball", "Square"] = Field("Ball", description="Beat shape")
     dish_mode: Literal["Continuous", "Shutter"] = Field(
         "Continuous", description="Dish mode"
     )
@@ -150,7 +165,15 @@ class Scene(Strict):
         "Palette", description="Paddle color"
     )
     paddle: Literal[
-        "Original", "Straight", "Elbow", "Whirl", "Hook", "Ripple", "Fork", "Seeded"
+        "Original",
+        "Straight",
+        "Elbow",
+        "Whirl",
+        "Hook",
+        "Ripple",
+        "Fork",
+        "Split",
+        "Seeded",
     ] = Field("Original", description="Paddle shape")
     field_mode: Literal[
         "Dipole",
@@ -182,7 +205,7 @@ class Scene(Strict):
     peg_sway: int = Field(0, ge=0, le=24, description="Peg sway")
     path_ratio: float = Field(1.24, ge=1.05, le=1.34, description="Path ratio")
     slit_width: int = Field(7, ge=2, le=30, description="Slit width")
-    pin_shape: Literal["Circle", "Heart", "Butterfly"] = Field(
+    pin_shape: Literal["Circle", "Heart", "Butterfly", "Lotus"] = Field(
         "Circle", description="Pin shape"
     )
     target_shape: Literal["Star", "Candy", "Meteor"] = Field(
@@ -191,7 +214,9 @@ class Scene(Strict):
     step_path: Literal["Alternating", "Staircase", "Moons"] = Field(
         "Alternating", description="Note path"
     )
-    paint_mode: Literal["Duel", "Trio"] = Field("Duel", description="Paint teams")
+    paint_mode: Literal["Duel", "Trio", "Quartet"] = Field(
+        "Duel", description="Paint teams"
+    )
     crank_style: Literal["Straight", "Swept"] = Field(
         "Straight", description="Crank style"
     )
@@ -235,7 +260,7 @@ class Scene(Strict):
     )
     housing: Literal["Round", "Rounded square"] = "Round"
     arms: int = Field(4, ge=2, le=12, description="Arms / repeats")
-    rounds: int = Field(4, ge=1, le=18, description="Cycles")
+    rounds: int = Field(4, ge=1, le=20, description="Cycles")
     stroke: int = Field(175, ge=50, le=212, description="Travel")
     rings: int = Field(5, ge=2, le=15, description="Layers")
     bend: float = Field(0.8, ge=0, le=1.7, description="Curvature")
@@ -285,6 +310,12 @@ class Scene(Strict):
             and self.count < 3
         ):
             raise ValueError("Trio needs at least three brushes")
+        if (
+            self.template == "paint_flood"
+            and self.paint_mode == "Quartet"
+            and self.count < 4
+        ):
+            raise ValueError("Quartet needs at least four brushes")
         limit = BODY_LIMITS.get(self.template, 100)
         if self.count > limit:
             raise ValueError(f"This template supports at most {limit} bodies")

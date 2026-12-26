@@ -65,15 +65,20 @@ export function Control({
         ? {
             ...fields[k],
             minimum:
-              c.template === "paint_flood" && c.paint_mode === "Trio"
-                ? 3
-                : fields[k].minimum,
+              c.template === "paint_flood" && c.paint_mode === "Quartet"
+                ? 4
+                : c.template === "paint_flood" && c.paint_mode === "Trio"
+                  ? 3
+                  : fields[k].minimum,
             maximum: catalog.find((t) => t.id === c.template)!.body_limit,
           }
         : fields[k];
   const change = (val: unknown) => {
     if (k === "paint_mode") {
-      edit({ paint_mode: String(val), count: val === "Trio" ? 3 : 2 });
+      edit({
+        paint_mode: String(val),
+        count: val === "Quartet" ? 4 : val === "Trio" ? 3 : 2,
+      });
       return;
     }
     if (k === "seed" && typeof val === "number" && vary && val !== c.seed) {

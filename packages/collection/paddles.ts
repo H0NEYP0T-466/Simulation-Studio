@@ -35,6 +35,11 @@ export function paddle(
     bar(from.x, from.y, to.x, to.y, radius, index, 0, 0, c.speed);
   }
   const start = point(0, 0);
+  if (shape === "Split") {
+    link(start, point(0.39, 0));
+    link(point(0.66, 0), point(1, 0));
+    return;
+  }
   if (shape === "Straight") {
     link(start, point(1, 0));
     return;

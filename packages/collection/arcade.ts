@@ -127,9 +127,12 @@ export class PaintFlood extends System {
   get trio() {
     return this.c.paint_mode === "Trio";
   }
-  totals = this.trio ? [0, 0, 0] : [0, 0];
+  get quartet() {
+    return this.c.paint_mode === "Quartet";
+  }
+  totals = this.quartet ? [0, 0, 0, 0] : this.trio ? [0, 0, 0] : [0, 0];
   tint(team: number) {
-    return this.trio ? team : team * 2;
+    return this.trio || this.quartet ? team : team * 2;
   }
   get deadline() {
     return this.c.duration * 0.83;
@@ -152,7 +155,11 @@ export class PaintFlood extends System {
         b.y = -b.y;
         b.vy = -b.vy;
       }
-      b.mark = "ABC"[side];
+      if (side === 3) {
+        b.x = -b.x;
+        b.vx = -b.vx;
+      }
+      b.mark = "ABCD"[side];
       b.tint = this.tint(side);
       b.lane = -1;
     }
@@ -197,7 +204,7 @@ export class PaintFlood extends System {
     const leader = this.totals.indexOf(high);
     if (this.totals.lastIndexOf(high) === leader) this.w.winner = leader;
     this.w.finish(
-      (this.w.winner === undefined ? "DRAW" : "ABC"[leader] + " WINS") +
+      (this.w.winner === undefined ? "DRAW" : "ABCD"[leader] + " WINS") +
         "   " +
         this.totals.join(" • "),
     );
@@ -221,15 +228,21 @@ export class PaintFlood extends System {
       text(
         g,
         0,
-        this.trio ? -362 : -326,
+        this.trio || this.quartet ? -362 : -326,
         (this.deadline - this.t).toFixed(1) + " SEC",
       );
     for (const [side, count] of this.totals.entries()) {
       text(
         g,
-        this.trio ? 209 * (side - 1) : side ? 180 : -180,
+        this.quartet
+          ? 150 * (side - 1.5)
+          : this.trio
+            ? 209 * (side - 1)
+            : side
+              ? 180
+              : -180,
         -326,
-        "ABC"[side] + "  " + count,
+        "ABCD"[side] + "  " + count,
         p[this.tint(side)],
         25,
       );

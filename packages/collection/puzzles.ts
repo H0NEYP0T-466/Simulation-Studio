@@ -25,6 +25,24 @@ const flags = [
   ["ROMANIA", "#002b7f", "#fcd116", "#ce1126"],
   ["MALI", "#14b53a", "#fcd116", "#ce1126"],
 ];
+// Two odd vertices. Only the upper endpoint is among the three offered starts.
+export const branchPath = [
+  [1, 0],
+  [2, 0],
+  [2, 1],
+  [2, 2],
+  [1, 2],
+  [1, 1],
+  [0, 1],
+  [-1, 1],
+  [-1, 2],
+  [-1, 3],
+  [0, 3],
+  [1, 3],
+  [1, 2],
+  [0, 2],
+  [-1, 2],
+].map(([x, y]) => [(x - 0.5) * 133, (y - 1.5) * 133]);
 const house = [
   [-173, 217],
   [173, -81],
@@ -73,7 +91,27 @@ export class Puzzle extends System {
   get finalRound() {
     return this.cycle >= this.c.rounds - 1;
   }
+  get startLetter() {
+    return this.pick % 3;
+  }
   get fit() {
+    if (this.c.fit_motion === "Turn") {
+      const pieces = [
+        [1, 2, 3, 4, 5, 7],
+        [0, 1, 3, 4, 5, 6],
+        [0, 2, 3, 4, 5, 7],
+        [0, 1, 2, 3, 6, 7],
+        [0, 1, 2, 4, 7, 8],
+      ];
+      const target = this.pick % 3;
+      const shape = (this.c.seed + floor(this.cycle)) % pieces.length;
+      return {
+        target,
+        candidates: [0, 1, 2].map(
+          (i) => pieces[(shape + ((i - target + 3) % 3)) % pieces.length],
+        ),
+      };
+    }
     return this.cards.length
       ? options(this.cards[floor(this.cycle)], this.c.seed + floor(this.cycle))
       : { target: this.pick % 3, candidates: pieces };
@@ -105,7 +143,11 @@ export class Puzzle extends System {
     const index = this.pick % (m * m);
     switch (k) {
       case "one_line":
-        w.finish("PATH COMPLETE");
+        w.finish(
+          c.stroke_layout === "Branch"
+            ? "ABC"[this.startLetter] + " / 14 EDGES"
+            : "PATH COMPLETE",
+        );
         break;
       case "fit":
         w.finish("SLOT " + "ABC"[this.fit.target]);
@@ -175,7 +217,10 @@ export class Puzzle extends System {
       r = c.radius;
     this.label = "ROUND " + (1 + floor(this.cycle)) + " / " + c.rounds;
     if (k === "one_line") {
-      const path = paths[this.cards[floor(this.cycle)]] ?? house,
+      const branch = c.stroke_layout === "Branch",
+        path = branch
+          ? branchPath
+          : (paths[this.cards[floor(this.cycle)]] ?? house),
         edges = path.length - 1,
         v = edges * unit((f - 0.2) / 0.68),
         flip = this.pick % 2 ? 1 : -1;
@@ -186,11 +231,38 @@ export class Puzzle extends System {
           [u, w] = path[i + 1],
           t = unit(v - i);
         line(g, x, y, u, w, "#526082", 6);
-        if (t > 0) line(g, x, y, x + (u - x) * t, y + (w - y) * t, p[0], 7);
+        if (t > 0)
+          line(
+            g,
+            x,
+            y,
+            x + (u - x) * t,
+            y + (w - y) * t,
+            branch ? "#ff54cb" : p[0],
+            7,
+          );
         if (v >= i && v < i + 1)
           disk(g, x + (u - x) * t, y + (w - y) * t, r + 7, "white");
       }
       for (const [x, y] of path) disk(g, x, y, r, p[1]);
+      if (branch)
+        for (const [j, index] of [0, 2, 13].entries()) {
+          const [x, y] = path[index];
+          const active = !v || j === 0;
+          disk(g, x, y, 30, active ? "#bdff46" : "#3e4659");
+
+          g.save();
+          g.scale(flip, 1);
+          text(
+            g,
+            x * flip,
+            y,
+            "ABC"[(this.startLetter + j) % 3],
+            "#101320",
+            26,
+          );
+          g.restore();
+        }
       g.restore();
       text(
         g,
@@ -198,7 +270,9 @@ export class Puzzle extends System {
         -292,
         v === edges
           ? edges + " / " + edges + "   COMPLETE"
-          : "ONE LINE   •   NO RETRACING",
+          : branch
+            ? "START AT A, B OR C?"
+            : "ONE LINE   •   NO RETRACING",
       );
     } else if (k === "fit") {
       const { target, candidates } = this.fit;
@@ -220,12 +294,19 @@ export class Puzzle extends System {
         piece(i, x, 140, c.background);
         text(g, x, 248, "ABC"[i]);
       }
-      piece(
-        target,
-        (target - 1) * 188 * ease((f - 0.43) * 4),
-        -171 + 311 * ease((f - 0.65) * 4),
-        p[0],
+      g.save();
+      g.translate(
+        (target - 1) * 188 * ease((f - 0.51) * 4),
+        -155 + 295 * ease((f - 0.65) * 4),
       );
+      if (c.fit_motion === "Turn") {
+        const quarter = unit(f / 0.58) * 4;
+        g.rotate(((floor(quarter) + ease((quarter % 1) * 2)) * PI) / 2);
+        const scale = 1.4 - 0.4 * ease((f - 0.58) * 4);
+        g.scale(scale, scale);
+      }
+      piece(target, 0, 0, c.fit_motion === "Turn" ? "#ffb449" : p[0]);
+      g.restore();
       text(g, 0, -263, f > 0.9 ? "FIT   " + "ABC"[target] : "WHICH SLOT?");
     } else if (k === "contrast" || k === "size_trick") {
       const shade = k === "contrast";

@@ -208,7 +208,21 @@ export function carousel(m: Machine, bar: Segment) {
     const hub = hubRadius(m);
     // Stationary pins deflect marbles but never trigger multiplication.
     const pin = (x: number, y: number) => bar(x, y, x, y, 4, 2);
-    if (c.rotor_pins === "Rings") {
+    if (c.rotor_pins === "Rails") {
+      for (let i = 0; i < 6; i++) {
+        const y = -200 + i * 80,
+          sign = i % 2 ? 1 : -1;
+        const span = i === 0 || i === 5 ? 108 : 162;
+        bar(-span, y - sign * 29, span, y + sign * 29, 4, 2);
+        pin(-span - 16, y);
+        pin(span + 16, y);
+      }
+    } else if (c.rotor_pins === "Funnels") {
+      for (const y of [-161, 0, 161])
+        for (const side of [-1, 1]) {
+          bar(182 * side, y - 54, 45 * side, y + 44, 4, 2);
+        }
+    } else if (c.rotor_pins === "Rings") {
       for (const n of [6, 12])
         for (let i = 0; i < n; i++) {
           const t = (T * i) / n,

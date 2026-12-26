@@ -408,6 +408,9 @@ test("the paint race switches team count and preserves it in exports", async ({
   await expect(mode).toHaveValue("Trio");
   await expect(count).toHaveValue("3");
   await expect(count).toHaveAttribute("min", "3");
+  await mode.selectOption("Quartet");
+  await expect(count).toHaveValue("4");
+  await expect(count).toHaveAttribute("min", "4");
   await mode.selectOption("Duel");
   await expect(count).toHaveValue("2");
   await mode.selectOption("Trio");
@@ -674,5 +677,31 @@ test("a feed cut selects the correct pivot chain and permits a different bend", 
   await page.getByRole("button", { name: "Check ending" }).click();
   await expect(page.getByText(/63 TILES DOWN/).first()).toBeVisible({
     timeout: 20000,
+  });
+});
+
+test("split spokes retain the preset's fixed ramps and can change pin layout", async ({
+  page,
+}) => {
+  await page.goto(
+    (process.env.STUDIO_URL || "http://127.0.0.1:8118") + "/#/templates",
+  );
+  await page.getByLabel("Search templates").fill("A094-3");
+  await page.getByText("Customize", { exact: true }).click();
+  await expect(
+    page.getByRole("combobox", { name: "Paddle shape", exact: true }),
+  ).toHaveValue("Split");
+  const pins = page.getByRole("combobox", { name: "Pin layout", exact: true });
+  await expect(pins).toHaveValue("Rails");
+  await pins.selectOption("Funnels");
+  const file = page.waitForEvent("download");
+  await page.getByTitle("Export JSON").click();
+  expect(
+    JSON.parse(readFileSync(await (await file).path(), "utf8")),
+  ).toMatchObject({
+    template: "field_rotor",
+    rotor_pins: "Funnels",
+    paddle: "Split",
+    arms: 4,
   });
 });
