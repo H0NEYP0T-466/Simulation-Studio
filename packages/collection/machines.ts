@@ -1104,17 +1104,38 @@ export class Machine extends System {
     for (const o of this.bars) {
       const { x, y, u, v, r, index } = o,
         col =
+          k === "field_rotor" &&
+          index === 2 &&
           (x !== u || y !== v) &&
-          this.c.paddle_color !== "Palette" &&
-          ["propeller", "blade_bloom", "field_rotor"].includes(k)
-            ? this.c.paddle_color === "Coral"
-              ? "#ff536b"
-              : this.c.paddle_color === "Ice"
-                ? "#8feaff"
-                : "#ffca48"
-            : k === "chroma_shift"
-              ? prism[index]
-              : p[index % p.length];
+          this.c.rotor_pins === "Pinwheels"
+            ? x < 0
+              ? "#ffca48"
+              : "#fe606d"
+            : k === "field_rotor" &&
+                index === 2 &&
+                (x !== u || y !== v) &&
+                this.c.rotor_pins === "Cascade"
+              ? "#8feaff"
+              : k === "field_rotor" &&
+                  index === 2 &&
+                  (x !== u || y !== v) &&
+                  this.c.rotor_pins === "Chutes"
+                ? Math.round((y + 250) / 104) % 2
+                  ? "#ffca48"
+                  : "#8feaff"
+                : (x !== u || y !== v) &&
+                    this.c.paddle_color !== "Palette" &&
+                    ["propeller", "blade_bloom", "field_rotor"].includes(k)
+                  ? this.c.paddle_color === "Violet"
+                    ? "#ca94ff"
+                    : this.c.paddle_color === "Coral"
+                      ? "#ff536b"
+                      : this.c.paddle_color === "Ice"
+                        ? "#8feaff"
+                        : "#ffca48"
+                  : k === "chroma_shift"
+                    ? prism[index]
+                    : p[index % p.length];
       if (x === u && y === v) {
         if (k === "field_rotor" && r === 4) {
           const layout = this.c.rotor_pins;
@@ -1123,13 +1144,21 @@ export class Machine extends System {
             x,
             y,
             r,
-            layout === "Rings"
-              ? "#ffc24f"
-              : layout === "Spiral"
-                ? "#50acff"
-                : layout === "Rows"
-                  ? "#ff555e"
-                  : "hsl(" + (x + 260) * 0.63 + " 96% 66%)",
+            layout === "Pinwheels"
+              ? "#5acaff"
+              : layout === "Trapdoors"
+                ? "#ffcb49"
+                : layout === "Cascade"
+                  ? Math.round((y + 220) / 92) % 2
+                    ? "#c285ff"
+                    : "#55edff"
+                  : layout === "Rings"
+                    ? "#ffc24f"
+                    : layout === "Spiral"
+                      ? "#50acff"
+                      : layout === "Rows"
+                        ? "#ff555e"
+                        : "hsl(" + (x + 260) * 0.63 + " 96% 66%)",
           );
           continue;
         }

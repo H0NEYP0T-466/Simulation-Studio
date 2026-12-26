@@ -1,8 +1,18 @@
 import { type Pen, T, text, cos, sin } from "./system";
-import { byCode, decks, shuffle } from "../variation";
+import { byCode, decks, shuffle, countries } from "../variation";
 import { flagImage } from "../flags";
 import type { Scene } from "../core";
 
+export function flagChoices(code: string, seed: number, round: number) {
+  const answer = byCode.get(code)!;
+  const start = 1 + ((seed + round * 131) % 2147483646);
+  const candidates = countries.filter(
+    (c) => c.design === c.code && c.design !== answer.design,
+  );
+  const options = shuffle(candidates, start).slice(0, 2);
+  options.splice(start % 3, 0, answer);
+  return options;
+}
 export function paintFlag(
   g: Pen,
   c: Scene,
@@ -16,15 +26,25 @@ export function paintFlag(
     return;
   }
   const n = c.tiles;
+  const rows = c.flag_choices ? Math.round((n * 2) / 3) : n;
+  if (c.flag_choices) {
+    g.save();
+    g.translate(0, -95);
+    g.scale(0.9, 0.76);
+  }
   const styles = shuffle(
     ["Shutters", "Blinds", "Tiles", "Iris"],
     1 + (c.seed % 2147483646),
   );
-  const style = c.reveal === "Mixed" ? styles[round % styles.length] : c.reveal;
+  const style = c.flag_choices
+    ? "Tiles"
+    : c.reveal === "Mixed"
+      ? styles[round % styles.length]
+      : c.reveal;
   const fade = (u: number) =>
     0.5 - 0.5 * cos(Math.PI * Math.max(0, Math.min(1, u)));
   const ranks = shuffle(
-    Array.from({ length: n * n }, (_, i) => i),
+    Array.from({ length: n * rows }, (_, i) => i),
     1 + ((c.seed + round * 113) % 2147483646),
   );
   g.save();
@@ -38,8 +58,8 @@ export function paintFlag(
   }
   g.drawImage(flag, 0, 0, 528, 396);
   if (style !== "Iris") {
-    for (let i = 0; i < (style === "Tiles" ? n * n : n); i++) {
-      const t = fade((f - (0.55 * ranks[i]) / (n * n)) / 0.23);
+    for (let i = 0; i < (style === "Tiles" ? n * rows : n); i++) {
+      const t = fade((f - (0.55 * ranks[i]) / (n * rows)) / 0.23);
       if (t >= 1) continue;
       const d = 1 - t;
       g.fillStyle = i % 2 ? "#273656" : "#33486e";
@@ -48,9 +68,9 @@ export function paintFlag(
           y = Math.floor(i / n);
         g.fillRect(
           ((x + t * 0.5) * 528) / n,
-          ((y + t * 0.5) * 396) / n,
+          ((y + t * 0.5) * 396) / rows,
           (528 / n) * d + 0.55,
-          (396 / n) * d + 0.55,
+          (396 / rows) * d + 0.55,
         );
       } else if (style === "Blinds")
         g.fillRect(i % 2 ? 0 : 528 * t, (i * 396) / n, 528 * d, 396 / n + 0.5);
@@ -62,6 +82,22 @@ export function paintFlag(
   g.strokeStyle = "#ffffff44";
   g.lineWidth = 2;
   g.strokeRect(-264, -198, 528, 396);
+  if (c.flag_choices) {
+    g.restore();
+    text(g, 0, -287, "NAME THE FLAG", "white", 25);
+    for (const [i, option] of flagChoices(code, c.seed, round).entries()) {
+      const label = "ABC"[i] + "   " + option.name.toUpperCase();
+      text(
+        g,
+        0,
+        112 + 54 * i,
+        label,
+        f < 0.81 ? "white" : option.code === code ? "#86ffac" : "#68738c",
+        Math.min(24, Math.floor(920 / label.length)),
+      );
+    }
+    return;
+  }
   text(
     g,
     0,

@@ -163,6 +163,20 @@ export class SunReel extends System {
         g.fill();
         continue;
       }
+      if (this.c.target_shape === "Jewel") {
+        const color = hue((360 * b.id) / this.c.count + this.variant * 80);
+        g.beginPath();
+        for (let i = 0; i < 8; i++) {
+          const a = (T * i) / 8,
+            r = i % 2 ? s * 0.4 : s;
+          g.lineTo(b.x + r * cos(a), b.y + r * sin(a));
+        }
+        g.closePath();
+        g.fillStyle = color;
+        g.fill();
+        disk(g, b.x, b.y, s * 0.22, "white");
+        continue;
+      }
       if (this.c.target_shape === "Candy") {
         const color = p[b.id % p.length];
         disk(g, b.x, b.y, s, color);

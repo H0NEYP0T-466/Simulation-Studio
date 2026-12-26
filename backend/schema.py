@@ -145,9 +145,29 @@ class Scene(Strict):
     )
     race_track: Literal["Lobes", "Diamond"] = Field("Lobes", description="Track shape")
     rotor_pins: Literal[
-        "None", "Rings", "Spiral", "Rows", "Spectrum", "Rails", "Funnels"
+        "None",
+        "Rings",
+        "Spiral",
+        "Rows",
+        "Spectrum",
+        "Rails",
+        "Funnels",
+        "Pinwheels",
+        "Cascade",
+        "Trapdoors",
+        "Chutes",
     ] = Field("None", description="Pin layout")
     starters: int = Field(1, ge=1, le=4, description="Starting marbles")
+    dispatch_mode: Literal["Sprint", "Dispatch"] = Field(
+        "Sprint", description="Lift mode"
+    )
+    contrast_mode: Literal["Panels", "Stripes"] = Field(
+        "Panels", description="Contrast layout"
+    )
+    count_mode: Literal["Lights", "Compare"] = Field(
+        "Lights", description="Counting task"
+    )
+    flag_choices: bool = Field(False, description="Show three choices")
     stroke_layout: Literal["Deck", "Branch"] = Field("Deck", description="Path puzzle")
     fit_motion: Literal["Slide", "Turn"] = Field("Slide", description="Piece motion")
     beat_shape: Literal["Ball", "Square"] = Field("Ball", description="Beat shape")
@@ -161,7 +181,7 @@ class Scene(Strict):
     mirror_layout: Literal["Single", "Trefoil", "Quatrefoil"] = Field(
         "Single", description="Mirror layout"
     )
-    paddle_color: Literal["Palette", "Coral", "Ice", "Gold"] = Field(
+    paddle_color: Literal["Palette", "Coral", "Ice", "Gold", "Violet"] = Field(
         "Palette", description="Paddle color"
     )
     paddle: Literal[
@@ -208,7 +228,7 @@ class Scene(Strict):
     pin_shape: Literal["Circle", "Heart", "Butterfly", "Lotus"] = Field(
         "Circle", description="Pin shape"
     )
-    target_shape: Literal["Star", "Candy", "Meteor"] = Field(
+    target_shape: Literal["Star", "Candy", "Meteor", "Jewel"] = Field(
         "Star", description="Capture target"
     )
     step_path: Literal["Alternating", "Staircase", "Moons"] = Field(

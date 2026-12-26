@@ -264,3 +264,9 @@ Seven new presets finished across seeds 40–51. The shutter initially finished 
 522 sampled files, one empty and 2,383 pending in the updated snapshot. 264 recipes, 170 template IDs used, 250 installed. Original archive review through 095, with feed backfill through A089 and B030. No new template IDs for this checkpoint.
 
 Each of twelve presets finished across seeds 40–51. Twelve 270×480 24 fps exports passed QA. I inspected frames at one-second intervals. Audio correlations ranged from 0.99813 to 0.99998. 28 focused Vitest tests, 25 Python tests, three browser workflows, production builds, type checks and lint passed. The first validation run caught an excessive radius and a palette pin outside the template controls. Both were corrected before export.
+
+## 096–099 checkpoint
+
+The refreshed ledger accounts for all 198 numbered folders through 099. There are 609 visually sampled paths including two partial recoveries, one empty file, and 2,296 pending paths. 276 recipes use 174 of 250 templates. The additional feeds through 089 are now recorded.
+
+The 12 presets reached their endpoints at seeds 40–51. Each CLI export at 270×480, 24 fps completed with no QA warnings. I inspected chronological one-second samples from each export. The B098 export showed New Zealand. Three browser checks, 25 Python tests, 16 focused Vitest checks and the production build passed. A063 was rendered again with stacked geometry.

@@ -4,6 +4,7 @@ import { paintFlag, paths, options, fruitColor } from "./quiz";
 import {
   System,
   type Pen,
+  hue,
   sin,
   cos,
   PI,
@@ -91,6 +92,10 @@ export class Puzzle extends System {
   get finalRound() {
     return this.cycle >= this.c.rounds - 1;
   }
+  get groups() {
+    const base = min(19, this.c.tiles + 1);
+    return this.pick % 2 ? [base + 1, base] : [base, base + 1];
+  }
   get startLetter() {
     return this.pick % 3;
   }
@@ -167,6 +172,11 @@ export class Puzzle extends System {
         );
         break;
       case "tile_count":
+        if (c.count_mode === "Compare") {
+          const [a, b] = this.groups;
+          w.finish((a > b ? "A" : "B") + " WINS  " + a + " / " + b);
+          break;
+        }
         w.finish(
           Array.from({ length: m * m }, (_, j) => this.lit(j)).filter(Boolean)
             .length + " LIGHTS",
@@ -308,6 +318,46 @@ export class Puzzle extends System {
       piece(target, 0, 0, c.fit_motion === "Turn" ? "#ffb449" : p[0]);
       g.restore();
       text(g, 0, -263, f > 0.9 ? "FIT   " + "ABC"[target] : "WHICH SLOT?");
+    } else if (k === "contrast" && c.contrast_mode === "Stripes") {
+      const color = hue(105 + this.variant * 64, 60);
+      const slide = sin(f * 4 * T) * c.stroke * 0.7 * (1 - q);
+      for (const side of [-1, 1]) {
+        const y = side * 154;
+        for (let j = 0; j < 12; j++) {
+          const v = side < 0 ? (j % 2 ? 247 : 215) : j % 2 ? 48 : 12;
+          const value = Math.round(v + (146 - v) * q);
+          g.fillStyle = "rgb(" + [value, value, value + 5].join(",") + ")";
+          g.fillRect(-252 + j * 42, y - 139, 43, 278);
+        }
+        g.fillStyle = color;
+        g.fillRect(slide - 67, y * (1 - q) - 67, 134, 134);
+      }
+      text(g, 0, -326, q === 1 ? "RGB MATCH" : "WHICH IS DARKER?");
+    } else if (k === "tile_count" && c.count_mode === "Compare") {
+      const numbers = this.groups;
+      for (const [side, n] of numbers.entries()) {
+        const x = side ? 151 : -151,
+          col = side ? "#9afa50" : "#ff5b86";
+        const cols = side ? Math.ceil(Math.sqrt(n)) : 5;
+        const pitch = side ? 226 / cols : 42;
+        for (let j = 0; j < n; j++) {
+          const u = x + ((j % cols) - (cols - 1) / 2) * pitch;
+          const v = (floor(j / cols) - (Math.ceil(n / cols) - 1) / 2) * pitch;
+          const endX = x + ((j % 5) - 2) * 43,
+            endY = (floor(j / 5) - 1) * 43;
+          const size = (pitch - 5) * (1 - q) + 37 * q;
+          g.fillStyle = col;
+          g.fillRect(
+            u + (endX - u) * q - size / 2,
+            v + (endY - v) * q - size / 2,
+            size,
+            size,
+          );
+        }
+        text(g, x, -190, "AB"[side], col, 34);
+        text(g, x, 210, q === 1 ? String(n) : "?", col, 39);
+      }
+      text(g, 0, -268, "WHICH HAS MORE?");
     } else if (k === "contrast" || k === "size_trick") {
       const shade = k === "contrast";
       const radius = 39 + this.variant * 10;

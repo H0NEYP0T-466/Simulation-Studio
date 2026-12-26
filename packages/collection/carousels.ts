@@ -1,3 +1,4 @@
+import { rotorFixtures } from "./rotorFixtures";
 import { paddle } from "./paddles";
 import type { Machine } from "./machines";
 import type { Segment } from "./drives";
@@ -206,6 +207,7 @@ export function carousel(m: Machine, bar: Segment) {
   } else if (k === "field_rotor") {
     if (m.chamber?.released) return true;
     const hub = hubRadius(m);
+    rotorFixtures(m, bar);
     // Stationary pins deflect marbles but never trigger multiplication.
     const pin = (x: number, y: number) => bar(x, y, x, y, 4, 2);
     if (c.rotor_pins === "Rails") {

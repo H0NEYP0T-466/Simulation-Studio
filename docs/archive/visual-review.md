@@ -309,3 +309,11 @@ A092 races through the maze. A093 counts twenty platform landings. A094 uses fou
 The A046–055 feed cuts show the concentric race, branching tree, watermelon break, diagonal escape race, central maze, bouncing steps, two-brush board, circle chords, orbit collection and grid mergers in order. A056–065 show trimming floors, falling votes, orbit harvesting, crown break, lobed track, doubling tree, infinity bricks, stacked race, maze and scrolling platforms. I rechecked all three arcade cuts of A063 and corrected the earlier diagonal layout to stacked.
 
 B011–020 feed cuts show the concave, coil, shelf-crossing and venting presses, three versions of the opposed vertical walls, funnel, comb and waves. B021–030 show the split bed, hinged jaw, fixed center, diagonal vice, cam, rectangular bellows, splitter, staged jaws, central spine and orbiting well. See feeds-a066-a089.md for the following A feed results.
+
+## 096–099
+
+All A arcade edits and their feed variants agree within each folder. The jewel retrieval, 8×8 grid merger, twenty-floor tower and thirteen-ball cup vote reuse their parent templates. The four separate drum cuts introduce six turning crosses, a cascade ending in a comb, hinged trapdoors and five rows of chutes. Those fixtures deflect. The main split rotor multiplies the marbles. The cap of 96 is a Studio setting.
+
+All three B versions in each folder share a rule. B096 compares identical colors under striped surrounds. B097 compares nine and ten squares with different footprints. B098 reveals Japan among three choices. Studio selects the country by seed and draws two visually distinct distractors from the worldwide catalog. B099 dispatches twelve riders by sorted versus mixed boarding. Three riders per trip and the door dwell time are modeling choices. The same destination list drives both cars.
+
+See feeds-b031.md, feeds-b051.md and feeds-b071.md for the individual feed observations. B083-4 and B085-4 preserve the endings missing from the partial third files. B081-4 is playable and the empty B081-3 remains separately recorded.

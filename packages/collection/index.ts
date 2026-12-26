@@ -1,3 +1,4 @@
+import { DispatchRace } from "./dispatch";
 import { PivotChain } from "./pivot";
 import { ShutterDish } from "./shutter";
 import { BentFocus, FlatFocus } from "./facets";
@@ -32,6 +33,10 @@ import { Challenge } from "./challenges";
 import type { Simulation } from "./system";
 export function createSystem(w: World): Simulation | undefined {
   switch (w.c.template) {
+    case "lift":
+      return w.c.dispatch_mode === "Dispatch"
+        ? new DispatchRace(w)
+        : new Challenge(w);
     case "parabola":
       return w.c.dish_mode === "Shutter" ? new ShutterDish(w) : new Pattern(w);
     case "domino":
@@ -315,7 +320,6 @@ export function createSystem(w: World): Simulation | undefined {
     case "music_box":
       return new Pattern(w);
     case "orbit_race":
-    case "lift":
     case "sprint":
     case "thread":
     case "shell_game":
