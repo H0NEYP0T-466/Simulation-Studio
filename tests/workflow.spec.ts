@@ -638,3 +638,24 @@ test("bent and flat trials share a template and switch controls", async ({
     page.getByRole("spinbutton", { name: "Final mirrors", exact: true }),
   ).toHaveValue("221");
 });
+
+test("leaf relay supports four mirrors in the editor", async ({ page }) => {
+  await page.goto(
+    (process.env.STUDIO_URL || "http://127.0.0.1:8118") + "/#/templates",
+  );
+  await page.getByLabel("Search templates").fill("B089-2");
+  await page.getByText("Customize", { exact: true }).click();
+  const mode = page.getByRole("combobox", {
+    name: "Mirror layout",
+    exact: true,
+  });
+  await expect(mode).toHaveValue("Trefoil");
+  await mode.selectOption("Quatrefoil");
+  await expect(
+    page.getByRole("spinbutton", { name: "Final laps", exact: true }),
+  ).toHaveValue("121");
+  await page.getByRole("button", { name: "Check ending" }).click();
+  await expect(page.getByText(/121 LAPS HOME/).first()).toBeVisible({
+    timeout: 20000,
+  });
+});

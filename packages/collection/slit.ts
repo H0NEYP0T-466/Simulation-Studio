@@ -455,3 +455,131 @@ export class RainbowStore extends System {
     g.restore();
   }
 }
+
+type LeafPath = ReturnType<typeof roundTrip> & {
+  distance: number;
+  color: string;
+};
+type Pulse = { paths: LeafPath[]; leg: number };
+function position(path: LeafPath, leg: number, distance: number) {
+  const r = leg ? path.back : path.out;
+  const extra = distance - r.length;
+  return {
+    x: extra < 0 ? distance * r.dx : r.u + extra * r.rx,
+    y:
+      extra < 0 ? (leg ? focus : -focus) + distance * r.dy : r.v + extra * r.ry,
+  };
+}
+
+// A pulse may leave a leaf only through its shared focus. Sweep all crossed
+// endpoints even if one fixed step straddles a reflection or relay boundary.
+export class LeafRelay extends System {
+  hideBodies = true;
+  leaves = this.c.mirror_layout === "Trefoil" ? 3 : 4;
+  tilt = Math.PI + 0.18 + this.variant * 0.23;
+  stage = -1;
+  pulses: Pulse[] = [];
+  constructor(w: World) {
+    super(w);
+    this.step();
+  }
+  load(stage: number) {
+    this.stage = stage;
+    this.w.score = 0;
+    const count = [1, 9, 33, this.c.count][stage];
+    this.pulses = Array.from({ length: count }, (_, i) => {
+      const f = count === 1 ? 0.5 : i / (count - 1);
+      const angle =
+        1.04 + (f - 0.5) * 1.52 * this.c.spread + 0.09 * this.variant;
+      return {
+        leg: 0,
+        paths: Array.from({ length: this.leaves }, (_, j) => ({
+          ...roundTrip(
+            angle + 0.1 * sin(j + this.variant),
+            this.c.spin * (f - 0.5) * 0.32,
+          ),
+          distance: 0,
+          color:
+            count === 1
+              ? "#ff6258"
+              : hue(((j * 300) / this.leaves + f * 91) % 360),
+        })),
+      };
+    });
+  }
+  step() {
+    const p = this.progress;
+    const bounds = [0, 0.32, 0.52, 0.72, 1];
+    const stage = p < 0.32 ? 0 : p < 0.52 ? 1 : p < 0.72 ? 2 : 3;
+    if (stage !== this.stage) this.load(stage);
+    const q = (p - bounds[stage]) / (bounds[stage + 1] - bounds[stage]);
+    const legs = 2 * this.leaves;
+    const progress = min(1, q / (0.8 + 0.03 * this.variant)) * legs;
+    for (const [i, pulse] of this.pulses.entries()) {
+      const body = this.balls[i % this.balls.length];
+      while (pulse.leg < legs && progress > pulse.leg) {
+        const j = Math.floor(pulse.leg / 2),
+          back = pulse.leg % 2;
+        const path = pulse.paths[j];
+        const d = 2 * major * min(1, progress - pulse.leg);
+        path.distance = back * 2 * major + d;
+        const point = position(path, back, d);
+        const a = this.tilt + (T * j) / this.leaves;
+        body.x = (point.x * cos(a) - (point.y + focus) * sin(a)) * 0.54;
+        body.y = (point.x * sin(a) + (point.y + focus) * cos(a)) * 0.54;
+        if (
+          d < 2 * major ||
+          hypot(point.x, point.y - (back ? -focus : focus)) > 1e-5
+        )
+          break;
+        pulse.leg++;
+        this.cue(body, 4 * j + back, pulse.leg === legs);
+      }
+    }
+    this.label = "LAPS " + this.w.score + " / " + this.pulses.length;
+    if (this.stage === 3 && this.w.score === this.pulses.length)
+      this.w.finish(this.w.score + " LAPS HOME");
+  }
+  paint(g: Pen) {
+    g.save();
+    g.scale(0.54, 0.54);
+    for (let j = 0; j < this.leaves; j++) {
+      g.save();
+      g.rotate(this.tilt + (T * j) / this.leaves);
+      g.translate(0, focus);
+      g.beginPath();
+      g.ellipse(0, 0, minor, major, 0, 0, T);
+      g.strokeStyle = this.pulses.some((p) => p.paths[j].distance > 0)
+        ? "#63e8ff"
+        : "#295b70";
+      g.lineWidth = 4;
+      g.stroke();
+      const dense = this.pulses.length > 24;
+      for (const pulse of this.pulses) {
+        const path = pulse.paths[j];
+        if (!path.distance) continue;
+        g.globalAlpha = dense ? 0.32 : 0.85;
+        for (const leg of [0, 1]) {
+          const d = min(2 * major, path.distance - leg * 2 * major);
+          if (d <= 0) break;
+          const r = leg ? path.back : path.out;
+          const pt = position(path, leg, d);
+          g.beginPath();
+          g.moveTo(0, leg ? focus : -focus);
+          if (d >= r.length) g.lineTo(r.u, r.v);
+          g.lineTo(pt.x, pt.y);
+          g.strokeStyle = path.color;
+          g.lineWidth = dense ? 2.2 : 3.4;
+          g.stroke();
+          if (d < 2 * major) disk(g, pt.x, pt.y, dense ? 4 : 7, path.color);
+        }
+      }
+      g.globalAlpha = 1;
+      ring(g, 0, focus, 15, "#ffcd57", 5);
+      g.restore();
+    }
+    ring(g, 0, 0, 20, "white", 4);
+    if (this.w.score) disk(g, 0, 0, 10, "#ffec95");
+    g.restore();
+  }
+}

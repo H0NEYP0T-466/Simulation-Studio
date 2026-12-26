@@ -283,3 +283,9 @@ I checked the five cuts in chronological strips at three frames per second plus 
 B088-1 and B088-2 show a single red reflection followed by two failed and two successful fans. In the larger cut the first ray hits at 4.5 seconds. At 9.6 seconds the nine rays meet to the right of the target. At 14.9 seconds 31 rays curve to the same offset point. The next counters show 81 of 81 and 221 of 221 at 19.8 and 24.7 seconds. Studio approximates the bending by adding lateral drift late in the reflected path. The last two fans apply a compensating curve. The cause of the bending cannot be identified from the pictures alone.
 
 All three presets use existing templates. Run `./simstudio produce --folder A088,B088 --width 270 --height 480 --fps 24 --json` with the service and worker active.
+
+## A089 and B089
+
+I inspected chronological samples at three frames per second from each of five files, with additional close views of the counters. A089-1 and A089-2 show seven successive doublings into a wave of 128 marbles. A089-3 has four red bent paddles and gold markers around a blue and gold hub. The mass expands around a central opening before bursting. Elbow Halo with Coral paddles approximates that motion.
+
+B089-1 and B089-2 show three connected elliptical mirrors in different framing. The single pulse passes through each leaf in sequence. B089-1 shows 1/1 at 8.3 seconds, 9/9 at 13 seconds, 33/33 at 16.6 seconds and 121/121 at 24.8 seconds. The Studio version compresses these rounds into ten seconds. The four-leaf option is an original variation.

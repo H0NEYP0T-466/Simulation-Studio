@@ -1,7 +1,7 @@
 import { BentFocus, FlatFocus } from "./facets";
 import { ConfocalDuet, Quartets } from "./duet";
 import { MeetingWaves } from "./waves";
-import { SlitFocus, MirrorHome, RainbowStore } from "./slit";
+import { SlitFocus, MirrorHome, LeafRelay, RainbowStore } from "./slit";
 import { GateDrop } from "./gateDrop";
 import { RippleGates } from "./ripple";
 import { Fanout } from "./fanout";
@@ -41,7 +41,9 @@ export function createSystem(w: World): Simulation | undefined {
     case "meeting_waves":
       return new MeetingWaves(w);
     case "mirror_home":
-      return new MirrorHome(w);
+      return w.c.mirror_layout === "Single"
+        ? new MirrorHome(w)
+        : new LeafRelay(w);
     case "slit_focus":
       return new SlitFocus(w);
     case "zipper":

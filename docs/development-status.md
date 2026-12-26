@@ -244,3 +244,11 @@ The ledger covers 387 visually sampled files across 176 folders, including two p
 All three presets finished at seeds 40–51. The first timing sweep exposed a late result for some fans. The updated travel timing produced the last hit at 9.43–9.54 seconds. The exported ten-second 270×480 MP4s at 24 fps passed QA. I inspected frames every second. Runner four won, the rotor burst at 6.825 seconds and all 221 final rays reached the gold focus. Audio correlation ranged from 0.99967 to 0.99993.
 
 Production build, ESLint, Ruff, mypy, 24 Python tests, 35 focused Vitest checks plus the local seed sweep, and three focused Playwright checks passed. The browser loaded B088-2, checked the 221-ray result and switched modes without losing the count.
+
+## A089 and B089
+
+392 files visually sampled across 178 numbered folders, including two partial recoveries. One file is empty and 1,701 paths remain pending. The local review page contains 245 rendered recipes across 164 of 250 installed templates.
+
+All three recipes reached their endpoints at seeds 40–51. Three ten-second MP4 exports at 270×480 and 24 fps passed QA. I checked one frame per second and saw the 128-light wave, a rotor burst (recorded at 7.45 seconds) and 121 completed mirror laps. Audio correlations against Studio synthesis ranged from 0.99936 to 0.99997. Reference audio remains unverified.
+
+Production build, TypeScript, ESLint, Ruff, mypy, 38 focused Vitest checks, 24 Python tests and four targeted Playwright workflows passed. The latter include switching B089-2 to four leaves and checking the final score.

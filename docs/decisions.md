@@ -112,3 +112,7 @@ Group references by scoring, contact and release behavior. A change in arm count
 ### 088
 
 Use one track radius function for the marble, lane and checkpoints in Orbit Sprint. Keep the existing field and paddle controls for the second A mechanic. Retain the flat_focus ID and original Flat default. Its new gallery name is Mirror Focus. Select Bent for a lateral drift and correction experiment. Both modes use five trials, reset the hit count per fan and require every final ray to hit.
+
+## Independent paddle tint and mirror geometry
+
+Keep the same template ID when changing the paddle surface, arm shape or mirror arrangement while preserving the objective. Palette and Single preserve the former defaults. Paddle color affects drawing only. Trefoil and Quatrefoil reuse the ellipse reflection calculation and require a complete circuit for each score.

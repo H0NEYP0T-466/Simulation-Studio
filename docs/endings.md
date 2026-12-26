@@ -138,3 +138,5 @@ Flat Mirror Focus resets its score for each of five trials. A single ray hits, t
 Moon uses 120 connected crescent tiles and eighteen isolated star tiles. The spark transfers ignition after the crescent is gone. Golden Quartets counts only groups whose four reflected rays arrive together at the gold focus. The first launches contribute 1, 6 and 20 groups. Every group in the last launch must also arrive.
 
 Mirror Focus in Bent mode runs groups of 1, 9, 31, 81 and a configurable final count. The middle two uncorrected groups miss. A ray only scores when its reflected endpoint reaches the target. Removing the correction from the last fan prevents completion. The bent paths are a procedural illustration.
+
+For linked Mirror Homecoming layouts, each round resets the counter. A pulse must reach each distant focus and return to the shared hub before entering the next leaf. A miss leaves that pulse incomplete. The final round requires every pulse to return.

@@ -130,6 +130,12 @@ class Scene(Strict):
     brick_shape: Literal["Wall", "Potion"] = Field("Wall", description="Brick layout")
     race_track: Literal["Lobes", "Diamond"] = Field("Lobes", description="Track shape")
     mirror_mode: Literal["Flat", "Bent"] = Field("Flat", description="Mirror mode")
+    mirror_layout: Literal["Single", "Trefoil", "Quatrefoil"] = Field(
+        "Single", description="Mirror layout"
+    )
+    paddle_color: Literal["Palette", "Coral", "Ice", "Gold"] = Field(
+        "Palette", description="Paddle color"
+    )
     paddle: Literal[
         "Original", "Straight", "Elbow", "Whirl", "Hook", "Ripple", "Fork", "Seeded"
     ] = Field("Original", description="Paddle shape")

@@ -12,6 +12,7 @@ import {
   SlitFocus,
   roundTrip,
   MirrorHome,
+  LeafRelay,
   RainbowStore,
 } from "./collection/slit";
 import { SilkLoop } from "./collection/folds";
@@ -484,3 +485,45 @@ test("diamond lanes match the marble positions and require three laps", () => {
   expect(w.result?.success).toBe(true);
   expect(preflight(scene("A088-3")).warnings).toEqual([]);
 }, 15000);
+
+test("a lap requires every mirror and is independent of preview scheduling", () => {
+  for (const layout of ["Trefoil", "Quatrefoil"] as const) {
+    const c = { ...scene("B089-2"), mirror_layout: layout };
+    const w = new World(c);
+    for (const [time, score] of [
+      [2.95, 1],
+      [5, 9],
+      [7.05, 33],
+      [9.9, 121],
+    ]) {
+      w.advance(time);
+      expect(w.score).toBe(score);
+      expect((w.system as LeafRelay).pulses[0].leg).toBe(
+        layout === "Trefoil" ? 6 : 8,
+      );
+    }
+    const replay = new World(c);
+    replay.advance(9.9);
+    expect(replay.result).toEqual(w.result);
+    expect(w.result?.success).toBe(true);
+  }
+});
+test("a missed return blocks the next leaf and the final win", () => {
+  const w = new World(scene("B089-1"));
+  w.advance(7.35);
+  const pulse = (w.system as LeafRelay).pulses[0];
+  pulse.paths[1].back.rx += 0.1;
+  w.advance(10);
+  expect(pulse.leg).toBe(3);
+  expect(pulse.paths[2].distance).toBe(0);
+  expect(w.score).toBe(120);
+  expect(w.result?.success).not.toBe(true);
+});
+test("seven doublings yield 128 lights and rotor tint preserves the ending", () => {
+  const w = new World(scene("A089-1"));
+  w.advance(10);
+  expect(w.score).toBe(127);
+  expect(w.result?.label).toBe("128 LIGHTS");
+  const c = scene("A089-3");
+  expect(preflight(c)).toEqual(preflight({ ...c, paddle_color: "Ice" }));
+});

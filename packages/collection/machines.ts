@@ -1103,7 +1103,18 @@ export class Machine extends System {
     if (k === "clover_cam" || k === "twin_cams") return;
     for (const o of this.bars) {
       const { x, y, u, v, r, index } = o,
-        col = k === "chroma_shift" ? prism[index] : p[index % p.length];
+        col =
+          (x !== u || y !== v) &&
+          this.c.paddle_color !== "Palette" &&
+          ["propeller", "blade_bloom", "field_rotor"].includes(k)
+            ? this.c.paddle_color === "Coral"
+              ? "#ff536b"
+              : this.c.paddle_color === "Ice"
+                ? "#8feaff"
+                : "#ffca48"
+            : k === "chroma_shift"
+              ? prism[index]
+              : p[index % p.length];
       if (x === u && y === v) {
         if (k === "planetary")
           for (let j = 0; j < 14; j++) {
