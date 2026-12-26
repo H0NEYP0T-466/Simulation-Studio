@@ -792,8 +792,9 @@ add(
     "size_trick",
     "Size Trap",
     "Illusions",
-    "B096 series",
+    "B096 series · B116",
     "Two equal discs sit among different sized neighbors. Watch the measuring lines appear.",
+    size_layout="Horizontal",
     arms=6,
     rounds=2,
 )
@@ -2702,5 +2703,16 @@ add(
     count=1,
     tiles=10,
     rounds=5,
+    speed=1.0,
+)
+add(
+    "bottle_flip",
+    "Bottle Flip",
+    "Scenes",
+    "A116-4 · A116-5 · A116-7",
+    "A bottle spins through the air and rocks on landing before settling on the platform.",
+    count=1,
+    rounds=1,
+    gravity=540,
     speed=1.0,
 )

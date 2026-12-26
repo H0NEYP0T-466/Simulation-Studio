@@ -347,3 +347,7 @@ The [A111](A111.md), [B111](B111.md), [A112](A112.md) and [B112](B112.md) notes 
 ## A115 and B115
 
 [Seven A cuts](A115.md) and [three B cuts](B115.md) add four recipes. The first needle cue now waits for the bar center to avoid the startup sound limiter.
+
+## A116 and B116
+
+[Seven A files](A116.md) and [three B files](B116.md) add four recipes. The two alignment challenges at A115 and A116 share Dead Center. Only Bottle Flip adds a new gallery card in this pair.

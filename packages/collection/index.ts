@@ -1,3 +1,5 @@
+import { BottleFlip } from "./bottleFlip";
+import { Notches } from "./notches";
 import { Citrus } from "./citrus";
 import { RailWave } from "./railWave";
 import { BootGarden } from "./bootGarden";
@@ -57,6 +59,8 @@ export function createSystem(w: World): Simulation | undefined {
       return new Repair(w);
     case "train":
       return new Train(w);
+    case "bottle_flip":
+      return new BottleFlip(w);
     case "citrus":
       return new Citrus(w);
     case "boot_garden":
@@ -366,8 +370,10 @@ export function createSystem(w: World): Simulation | undefined {
     case "blink":
     case "breath":
     case "vault":
+      return new Challenge(w);
     case "alignment":
-      return w.c.template === "alignment" && w.c.alignment_mode === "Rail wave"
+      if (w.c.alignment_mode === "Notches") return new Notches(w);
+      return w.c.alignment_mode === "Rail wave"
         ? new RailWave(w)
         : new Challenge(w);
   }

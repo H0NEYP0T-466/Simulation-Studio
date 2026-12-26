@@ -222,6 +222,10 @@ export class Puzzle extends System {
         w.finish(k === "orrery" ? "PLANETS ALIGNED" : c.arms + " PAIRS UNITED");
       return;
     }
+    if (k === "size_trick" && c.size_layout === "Stacked") {
+      if (this.finalRound && this.phase >= 0.8) w.finish("SAME SIZE");
+      return;
+    }
     if (!this.finalRound || this.phase < 0.92) return;
     const index = this.pick % (m * m);
     switch (k) {
@@ -295,6 +299,9 @@ export class Puzzle extends System {
     }
   }
   get phase() {
+    // Keep the stacked illusion's eight-second countdown on the source clock.
+    if (this.kind === "size_trick" && this.c.size_layout === "Stacked")
+      return (min(this.progress, 0.999999) * this.c.rounds) % 1;
     return this.cycle % 1;
   }
   get pick() {
@@ -550,6 +557,50 @@ export class Puzzle extends System {
         text(g, x, 210, q === 1 ? String(n) : "?", col, 39);
       }
       text(g, 0, -268, "WHICH HAS MORE?");
+    } else if (k === "size_trick" && c.size_layout === "Stacked") {
+      const portrait = c.height / c.width >= 1.5;
+      if (!c.caption)
+        text(
+          g,
+          0,
+          portrait ? -410 : -314,
+          "WHICH IS BIGGER?",
+          "white",
+          portrait ? 34 : 23,
+        );
+      const orbit = portrait ? 128 : 103;
+      const radius = portrait ? 57 : 46;
+      const reveal = ease((f - 0.64) / 0.11);
+      const angle = this.variant * PI + this.t * (0.44 + 0.12 * this.variant);
+      for (const sign of [-1, 1]) {
+        const y = portrait ? sign * 175 - 35 : sign * 150;
+        // Limit the larger neighbors to half a chord to avoid overlap.
+        const neighbor =
+          sign < 0
+            ? min(orbit * 0.375, orbit * sin(PI / c.arms) - 1)
+            : orbit * 0.133;
+        if (reveal < 1) {
+          for (let i = 0; i < c.arms; i++) {
+            const theta = (T * i) / c.arms + sign * angle;
+            disk(
+              g,
+              orbit * sin(theta),
+              y + orbit * cos(theta),
+              neighbor * (1 - reveal),
+              "#9caab2",
+            );
+          }
+        }
+        disk(g, 0, y, radius, "#6751ff");
+        if (reveal > 0) ring(g, 0, y, radius, "white", 4 * reveal);
+      }
+      if (reveal > 0.75)
+        text(g, 0, portrait ? 305 : 260, "RADIUS = " + radius, "#ff995e", 25);
+      const bar = portrait ? 343 : 300;
+      line(g, -270, bar, 270, bar, "#34354b", 4);
+      line(g, -270, bar, -270 + 540 * unit(f / 0.8), bar, "#6751ff", 5);
+      this.label = f >= 0.8 ? "SAME SIZE" : "COMPARE THE CENTERS";
+      return;
     } else if (k === "contrast" || k === "size_trick") {
       const shade = k === "contrast";
       const radius = 39 + this.variant * 10;

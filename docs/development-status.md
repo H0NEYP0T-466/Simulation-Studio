@@ -318,3 +318,8 @@ Verified all 123 grouped choices through deterministic API generation and editor
 ### A115 and B115
 
 336 recipes reference 766 cuts. Ten Python and fourteen TypeScript checks passed. Inspected four 270 × 480, 24 fps exports in storage/check115. The results were 96 marbles bursting, 16 aligned lanes, ten exposed wedges and fourteen notes. Re-exported B115 at seed 118 to storage/check115fixed after correcting the missing first cue. The event test checks all fourteen bar IDs and crossing times.
+
+### A116 and B116
+
+340 recipes reference 776 cuts across 232 numbered folders. The registry has 260 concrete designs. The gallery groups them into 153 cards. A116 uses Stepped, Notches and Bottle Flip. B116 adds Stacked to Size Trap. Eighteen focused TypeScript tests and ten Python checks passed, including first-contact continuity, notch timing and radius equality. The production build succeeded. Inspected four 270 × 480, 24 fps renders in storage/check116 and checked the mint alignment frame by frame around the first hold. The stacked preview revealed duplicated headings, so the generic title and objective are suppressed in that layout. Checked the decoded B115 correction separately and measured nonzero audio at all fourteen expected cue windows.
+The corrected B116 export in storage/check116final passed QA and shows one heading. Use this file instead of the earlier B116 render.

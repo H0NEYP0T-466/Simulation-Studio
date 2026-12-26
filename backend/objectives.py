@@ -1,6 +1,7 @@
 """Viewer prompts for finite scenes. Keep answers out of these strings."""
 
 objectives = {
+    "bottle_flip": "Can it land upright?",
     "citrus": "Can it peel in one strip?",
     "boot_garden": "What will grow in the boot?",
     "glider": "Will the plane climb again?",

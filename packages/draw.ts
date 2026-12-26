@@ -304,8 +304,9 @@ export function draw(canvas: HTMLCanvasElement, w: World) {
       ? "#fff4b4"
       : "#ffbaa4"
     : "white";
+  const stacked = c.template === "size_trick" && c.size_layout === "Stacked";
   const prompt =
-    w.finite && c.hud
+    w.finite && c.hud && !stacked
       ? c.template === "tile_count" && c.count_mode === "Eyes"
         ? "HOW MANY PAIRS?"
         : c.template === "ring_points" && c.last_ring
@@ -316,9 +317,22 @@ export function draw(canvas: HTMLCanvasElement, w: World) {
               ? "Watch the ripple return"
               : catalog.find((t) => t.id === c.template)?.objective
       : undefined;
-  if (edge > 425) {
+  if (c.hud && c.template === "alignment" && c.alignment_mode === "Notches") {
+    const tall = edge > 425;
+    g.font = tall ? "bold 40px sans-serif" : "bold 20px sans-serif";
+    g.fillStyle = label === "PERFECT" ? "#67ffd6" : "white";
+    lettering(label, tall ? -edge * 0.72 : -edge + 23, 600);
+    g.fillStyle = "#83ddff";
+    g.font = tall ? "bold 22px sans-serif" : "bold 16px sans-serif";
+    lettering(
+      c.caption || "ALIGN " + c.count + " NOTCHES AT THE TOP",
+      tall ? edge * 0.72 : edge - 17,
+      620,
+    );
+  } else if (edge > 425) {
     g.font = "bold 34px sans-serif";
-    lettering(c.caption || c.name, -edge * 0.72, 640);
+    if (!stacked || c.caption)
+      lettering(c.caption || c.name, -edge * 0.72, 640);
     if (c.hud) {
       if (prompt && !w.result) {
         g.font = "bold 23px sans-serif";

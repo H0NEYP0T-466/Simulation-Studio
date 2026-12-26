@@ -1,4 +1,5 @@
 {
+  "bottle_flip": { "rounds": "Flips", "speed": "Launch speed" },
   "citrus": { "tiles": "Fruit wedges", "rounds": "Peel turns", "speed": "Peeling speed" },
   "boot_garden": { "tiles": "Petals", "speed": "Growth speed" },
   "repair": { "tiles": "Gear teeth" },

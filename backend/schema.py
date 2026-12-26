@@ -175,6 +175,7 @@ class Scene(Strict):
         "Triangles",
         "Chimes",
         "Needles",
+        "Stepped",
     ] = Field("None", description="Pin layout")
     radial_gauge: bool = Field(False, description="Radial lines and measuring gauge")
     equal_groups: bool = Field(False, description="Compare equal groups")
@@ -186,11 +187,14 @@ class Scene(Strict):
     fold: bool = Field(False, description="One bead per mirrored track")
     retain_rotor: bool = Field(False, description="Keep rotor after burst")
     alignment_mode: Literal[
-        "Tracks", "Gold", "Bridge", "Heart", "Signals", "Rail wave"
+        "Tracks", "Gold", "Bridge", "Heart", "Signals", "Rail wave", "Notches"
     ] = Field("Tracks", description="Alignment layout")
     shell_style: Literal["Cups", "Cards"] = Field("Cups", description="Shuffle objects")
     odd_mode: Literal["Original", "Subtle", "Dotted"] = Field(
         "Original", description="Ring difference"
+    )
+    size_layout: Literal["Horizontal", "Stacked"] = Field(
+        "Horizontal", description="Disc layout"
     )
     bar_style: Literal["Original", "Needle"] = Field(
         "Original", description="Scan style"

@@ -140,3 +140,13 @@ Use `./simstudio templates families --json` to discover grouped choices. The fla
 ```
 
 Without a variant, generation cycles the designs starting at seed modulo family size. Schema inspection defaults to the first design, so pass the variant when inspecting a specific design. Reviewed cuts already select a design. Keep using their reference IDs directly.
+
+### Archive 114–116
+
+With the API and worker running, generate the twelve distinct recipes across these thirty files with one command.
+
+```sh
+./simstudio produce --folder A114-A116,B114-B116 --seed 114 --width 270 --height 480 --fps 24 --json
+```
+
+Use `--reference A116-4` in place of the folder option for just the bottle flip. The stacked size illusion is B116-1. To get the eight-cell puzzle with slot B use `--reference B114-1 --seed 114`. A folder batch increments seeds, so answers can change with order. Use `--preflight-only` to inspect outcomes before encoding.

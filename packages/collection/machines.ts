@@ -446,6 +446,7 @@ export class Machine extends System {
           "Triangles",
           "Chimes",
           "Needles",
+          "Stepped",
         ].includes(this.c.rotor_pins)
       )
         this.lastFlash.set(this.bars.indexOf(bar), this.t);
@@ -1199,11 +1200,17 @@ export class Machine extends System {
           "Triangles",
           "Chimes",
           "Needles",
+          "Stepped",
         ].includes(this.c.rotor_pins)
       ) {
         const lit =
           this.t - (this.lastFlash.get(this.bars.indexOf(o)) ?? -1) < 0.16;
         if (x === u && y === v) {
+          if (this.c.rotor_pins === "Stepped" && r === 8) {
+            disk(g, x, y, 8, lit ? "white" : "#e63762");
+            ring(g, x, y, 8, "#ffb1ad", 1.5);
+            continue;
+          }
           if (this.c.rotor_pins === "Needles") {
             disk(g, x, y, r, lit ? "white" : "#0dacca");
             disk(g, x - 1.5, y - 2, 2, "#a1fbff");
@@ -1237,6 +1244,17 @@ export class Machine extends System {
                   ? "#ff5499"
                   : "#ffb434",
           );
+        } else if (this.c.rotor_pins === "Stepped") {
+          line(
+            g,
+            x,
+            y,
+            u,
+            v,
+            lit ? "white" : r === 5 ? "#ffc94e" : "#19cee9",
+            2 * r,
+          );
+          if (r === 5) disk(g, u, v, 3, "#fffbd0");
         } else if (this.c.rotor_pins === "Needles") {
           line(g, x, y, u, v, lit ? "white" : "#5beabc", 2 * r);
           disk(g, x, y, 4, "#ffe18b");
