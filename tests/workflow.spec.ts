@@ -719,3 +719,24 @@ test("plus arena resolves the contact goal from a gallery cut", async ({
     timeout: 20000,
   });
 });
+
+test("a train feed cut exposes editable bridge sections and a rear-car finish", async ({
+  page,
+}) => {
+  await page.goto(
+    (process.env.STUDIO_URL || "http://127.0.0.1:8118") + "/#/templates",
+  );
+  await page.getByLabel("Search templates").fill("A106-7");
+  await page.getByText("Customize", { exact: true }).click();
+  const sections = page.getByRole("spinbutton", {
+    name: "Bridge sections",
+    exact: true,
+  });
+  await expect(sections).toHaveValue("7");
+  await sections.fill("9");
+  await sections.blur();
+  await page.getByRole("button", { name: "Check ending" }).click();
+  await expect(page.getByText(/TRAIN ACROSS/).first()).toBeVisible({
+    timeout: 20000,
+  });
+});

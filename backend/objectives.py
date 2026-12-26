@@ -1,6 +1,7 @@
 """Viewer prompts for finite scenes. Keep answers out of these strings."""
 
 objectives = {
+    "train": "Will the last car make it across?",
     "strands": "When will the two waves line up?",
     "cloud_fish": "Where did the fish go?",
     "plus_arena": "Hit a plus to add a marble",

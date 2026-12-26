@@ -120,3 +120,5 @@ For 23 presets through folders 100–105, start the API and worker, then run the
 Open storage/productions/review.html locally. Select just A103-2 with `--reference A103-2` in place of the folder option for Plus Arena. Use `--preflight-only` to check changed seeds before encoding. If a chamber cannot pack, try another seed or longer duration. Keep the preflight gate enabled.
 
 For selected cuts, use `./simstudio produce --reference A101-2,A102-4,A103-2 --json`. A reference list defaults to one output per listed cut in order. An explicit larger count cycles through that list. Split batches at 200 outputs.
+
+For all eight 106–107 presets run `./simstudio produce --folder A106-A107,B106-B107 --width 270 --height 480 --fps 24 --json` with the API and worker running. The single reference A107-2 uses last_ring. Seed 4 at nine seconds exercises a 5–4 upset in the default simulation settings. Use A106-7 for the train and A106-6 for the butterfly.

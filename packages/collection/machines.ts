@@ -594,6 +594,11 @@ export class Machine extends System {
         if (this.rally) this.points[b.id] += this.bonus(i) ? 2 : 1;
         if (++this.openings === this.c.rings) {
           if (this.rally && this.finite) {
+            if (this.c.last_ring) {
+              this.w.winner = b.id;
+              this.w.finish("#" + (b.id + 1) + " WINS  •  FIRST OUT", true, b);
+              return;
+            }
             const high = max(...this.points),
               winner = this.points.indexOf(high);
             if (this.points.lastIndexOf(high) === winner)
@@ -976,6 +981,8 @@ export class Machine extends System {
         this.points.length <= 5
           ? this.points.map((v, i) => "#" + (i + 1) + " " + v).join("   ")
           : "LEADER  " + max(...this.points) + " PTS";
+      if (this.c.last_ring)
+        this.label += "   " + (this.c.rings - this.openings) + " RINGS LEFT";
     } else if (k === "nested_escape") {
       this.label =
         this.c.shell_layout === "Triads"
@@ -1113,6 +1120,20 @@ export class Machine extends System {
     if (k === "clover_cam" || k === "twin_cams") return;
     if (k === "field_rotor" && this.c.retain_rotor && this.chamber?.released)
       ring(g, 0, 0, this.wall, "#edbc67", 2);
+    if (
+      k === "field_rotor" &&
+      this.c.rotor_pins === "Pockets" &&
+      this.bars.length
+    ) {
+      g.save();
+      g.font = "bold 15px sans-serif";
+      g.fillStyle = "#ffd667";
+      g.textAlign = "center";
+      [100, 50, 20, 10, 20, 50, 100].forEach((points, i) =>
+        g.fillText(String(points), 60 * (i - 3), 266 - 7 * (i - 3) ** 2),
+      );
+      g.restore();
+    }
     for (const o of this.bars) {
       const { x, y, u, v, r, index } = o,
         col =
@@ -1151,6 +1172,20 @@ export class Machine extends System {
       if (x === u && y === v) {
         if (k === "field_rotor" && r === 4) {
           const layout = this.c.rotor_pins;
+          if (layout === "Pockets" || layout === "Funnel") {
+            disk(
+              g,
+              x,
+              y,
+              5,
+              layout === "Funnel" || x === 0
+                ? "#ffc540"
+                : x < 0
+                  ? "#ff445d"
+                  : "#35e8fa",
+            );
+            continue;
+          }
           if (
             ["Staggered", "Helix", "Warped", "Levers", "Slopes"].includes(
               layout,

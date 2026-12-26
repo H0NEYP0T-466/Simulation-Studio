@@ -302,7 +302,9 @@ export function draw(canvas: HTMLCanvasElement, w: World) {
     : "white";
   const prompt =
     w.finite && c.hud
-      ? catalog.find((t) => t.id === c.template)?.objective
+      ? c.template === "ring_points" && c.last_ring
+        ? "FIRST OUT WINS"
+        : catalog.find((t) => t.id === c.template)?.objective
       : undefined;
   if (edge > 425) {
     g.font = "bold 34px sans-serif";

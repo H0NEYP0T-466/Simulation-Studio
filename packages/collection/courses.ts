@@ -334,6 +334,9 @@ export class Demolition extends System {
   get potion() {
     return this.kind === "brick" && this.c.brick_shape === "Potion";
   }
+  get butterfly() {
+    return this.kind === "brick" && this.c.brick_shape === "Butterfly";
+  }
   get rocket() {
     return this.kind === "brick" && this.c.brick_shape === "Rocket";
   }
@@ -345,11 +348,13 @@ export class Demolition extends System {
       this.heartGrid ||
       this.potion ||
       this.rocket ||
+      this.butterfly ||
       this.claimWall ||
       (this.kind === "brick" && this.c.wall_mode === "Convert")
     );
   }
   get gridRows() {
+    if (this.butterfly) return this.c.tiles;
     if (this.rocket) return this.c.tiles + 3;
     return (
       this.c.tiles +
@@ -364,7 +369,7 @@ export class Demolition extends System {
     );
   }
   get tileHeight() {
-    return (this.rocket ? 193 : 145) / this.gridRows;
+    return (this.butterfly ? 211 : this.rocket ? 193 : 145) / this.gridRows;
   }
   get falling() {
     return (
@@ -401,7 +406,31 @@ export class Demolition extends System {
     const k = this.kind,
       n = this.c.tiles;
     this.blocks = [];
-    if (this.rocket) {
+    if (this.butterfly) {
+      const widths = [
+        1, 11, 13, 15, 17, 17, 17, 15, 13, 11, 11, 13, 13, 13, 11, 9, 1,
+      ];
+      for (let j = 0; j < n; j++) {
+        const v = (j + 0.5) / n,
+          row = floor(v * 17);
+        for (let i = 0; i < n; i++) {
+          const u = (i + 0.5) / n - 0.5,
+            col = Math.round(abs(u) * 17);
+          if (col >= (widths[row] + 1) / 2) continue;
+          if (
+            (row === 1 && col > 0 && col <= 2) ||
+            ([2, 8, 9, 15].includes(row) && col === 1)
+          )
+            continue;
+          this.blocks.push({
+            x: 570 * u,
+            y: 450 * v - 239,
+            hp: 1,
+            tone: col === 0 ? 48 : 220 - 190 * v + col * 4,
+          });
+        }
+      }
+    } else if (this.rocket) {
       // Scale the 15 × 18 silhouette with the tile control.
       const widths = [1, 3, 5, 7, 7, 7, 7, 7, 7, 7, 7, 15, 15, 15, 15, 5, 3, 1];
       for (let j = 0; j < this.gridRows; j++) {
@@ -805,7 +834,8 @@ export class Demolition extends System {
               " • " +
               right,
           );
-        } else if (this.rocket) this.w.finish("LIFTOFF");
+        } else if (this.butterfly) this.w.finish("ALL CLEAR");
+        else if (this.rocket) this.w.finish("LIFTOFF");
         else
           this.w.finish(
             this.ice

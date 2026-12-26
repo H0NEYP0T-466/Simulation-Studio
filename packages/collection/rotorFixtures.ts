@@ -7,6 +7,50 @@ export function rotorFixtures(m: Machine, bar: Segment) {
   const { a, c } = m;
   const pin = (x: number, y: number) => bar(x, y, x, y, 4, 2);
   switch (c.rotor_pins) {
+    case "Pockets":
+      for (const side of [-1, 1]) {
+        for (const offset of [-1, 1])
+          bar(
+            side * 70 + offset * 46,
+            -264,
+            side * 70 + offset * 20,
+            -190,
+            3,
+            2,
+          );
+        for (const [x, y] of [
+          [154, -151],
+          [198, -92],
+          [114, -80],
+          [62, -21],
+          [222, 12],
+          [147, 27],
+          [95, 88],
+          [182, 125],
+          [38, 147],
+        ])
+          pin(side * x, y);
+        for (const x of [32, 96, 160])
+          bar(side * x, 177, side * x, Math.sqrt(289 ** 2 - x * x), 3, 2);
+      }
+      for (const y of [-146, 82, 172]) pin(0, y);
+      break;
+    case "Funnel":
+      for (const side of [-1, 1]) {
+        bar(83 * side, -268, 20 * side, -186, 4, 2);
+        bar(178 * side, 57, 96 * side, 117, 3, 2);
+        bar(39 * side, 161, 119 * side, 238, 4, 2);
+        for (const [x, y] of [
+          [201, 5],
+          [222, 101],
+          [155, 175],
+          [42, 118],
+        ])
+          pin(side * x, y);
+      }
+      for (let j = 0; j < 5; j++)
+        for (let i = 0; i <= j; i++) pin(71 * (i - j / 2), -164 + 32 * j);
+      break;
     case "Levers":
     case "Slopes":
       for (const side of [-1, 1]) {

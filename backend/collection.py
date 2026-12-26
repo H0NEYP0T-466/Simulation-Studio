@@ -784,6 +784,7 @@ add(
     "Illusions",
     "B096 series · A125 studio",
     "Offset checkerboard courses make parallel mortar lines appear to tilt. The grid realigns each cycle.",
+    radial_gauge=False,
     rows=8,
     rounds=2,
 )
@@ -803,6 +804,7 @@ add(
     "B097 · B107 · B117",
     "Count lit cells or compare two groups of tiles before they regroup.",
     count_mode="Lights",
+    equal_groups=False,
     tiles=8,
     rounds=2,
 )
@@ -880,6 +882,7 @@ add(
     "Focus",
     "A107 studio",
     "A moving lunar silhouette covers a glowing sun. The chromosphere appears at totality.",
+    transit=False,
     arms=10,
     rounds=2,
 )
@@ -1708,6 +1711,7 @@ add(
     "A042-2 · A042-3 · B072-1 · B072-2",
     "Race through shared spinning gaps. The first marble through claims the ring. Bonus mode doubles every third ring.",
     ring_value="Bonus",
+    last_ring=False,
     count=3,
     rings=9,
     radius=13,
@@ -2636,4 +2640,14 @@ add(
     radius=14,
     arms=3,
     speed=1.4,
+)
+add(
+    "train",
+    "Rising Bridge",
+    "Scenes",
+    "A106-4 · A106-5 · A106-7",
+    "The bridge rises section by section ahead of the locomotive. Watch the rear car clear the river.",
+    count=3,
+    rows=7,
+    speed=1.2,
 )

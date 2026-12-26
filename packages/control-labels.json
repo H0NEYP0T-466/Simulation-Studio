@@ -1,4 +1,5 @@
 {
+  "train": { "count": "Train cars", "rows": "Bridge sections" },
   "gate_drop": { "count": "Racers", "rows": "Gates", "gap": "Gate opening" },
   "quartets": { "count": "Final quartets", "spread": "Sweep arc" },
   "flat_focus": { "count": "Final mirrors", "spread": "Mirror arc" },

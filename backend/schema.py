@@ -57,7 +57,7 @@ BODY_LIMITS = {
     "corner_twins": 420,
     "ripple_gates": 760,
     "infection": 139,
-    "brick": 183,
+    "brick": 190,
     "parabola": 322,
     "heart": 156,
     "gate_drop": 2,
@@ -141,7 +141,7 @@ class Scene(Strict):
     )
     ring_value: Literal["Bonus", "Single"] = Field("Bonus", description="Ring scoring")
     claim_shape: Literal["Ring", "Wall"] = Field("Ring", description="Claim layout")
-    brick_shape: Literal["Wall", "Potion", "Rocket"] = Field(
+    brick_shape: Literal["Wall", "Potion", "Rocket", "Butterfly"] = Field(
         "Wall", description="Brick layout"
     )
     race_track: Literal["Lobes", "Diamond"] = Field("Lobes", description="Track shape")
@@ -163,7 +163,13 @@ class Scene(Strict):
         "Warped",
         "Levers",
         "Slopes",
+        "Pockets",
+        "Funnel",
     ] = Field("None", description="Pin layout")
+    radial_gauge: bool = Field(False, description="Radial lines and measuring gauge")
+    equal_groups: bool = Field(False, description="Compare equal groups")
+    transit: bool = Field(False, description="Continue past totality")
+    last_ring: bool = Field(False, description="Final crossing wins")
     retain_rotor: bool = Field(False, description="Keep rotor after burst")
     alignment_mode: Literal["Tracks", "Gold", "Bridge"] = Field(
         "Tracks", description="Alignment layout"

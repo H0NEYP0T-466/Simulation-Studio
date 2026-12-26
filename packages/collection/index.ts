@@ -1,3 +1,4 @@
+import { Train } from "./train";
 import { CloudFish } from "./fish";
 import { SolarChoir, Skyline } from "./choir";
 import { PlusArena } from "./pluses";
@@ -37,6 +38,8 @@ import { Challenge } from "./challenges";
 import type { Simulation } from "./system";
 export function createSystem(w: World): Simulation | undefined {
   switch (w.c.template) {
+    case "train":
+      return new Train(w);
     case "one_line":
       return w.c.stroke_layout === "Skyline" ? new Skyline(w) : new Puzzle(w);
     case "orrery":

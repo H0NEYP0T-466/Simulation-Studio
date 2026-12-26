@@ -124,3 +124,7 @@ Append newly discovered exports to each folder. Never sort old IDs into a new or
 ## Physical variations and independent systems through 105
 
 Keep fixture geometry and post-burst visibility independent from the Field Rotor goal. Keep one-line paths, card faces and alignment styles as options. Plus Arena needs its own contact and capacity rules. Strands coordinates paired rails and Cloud Fish uses a timed crossing with occlusion. Each has a distinct completion condition and an independent catalog entry.
+
+## Archive 106–107
+
+Reuse Gold Ring Rally's collision solver for the final-crossing rule. Award points as before but declare the winner from the ball crossing the last opening when last_ring is enabled. Keep the original points rule as default. Rising Bridge has a separate scene because it needs section-by-section lift timing and a rear-car clearance check.

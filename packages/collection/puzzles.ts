@@ -110,7 +110,17 @@ export class Puzzle extends System {
   get finalRound() {
     return this.cycle >= this.c.rounds - 1;
   }
+  get transitX() {
+    const phase = (min(0.999999, this.progress) * this.c.rounds) % 1;
+    return -308 * (1 - ease(phase / 0.67)) + 61 * ease((phase - 0.78) / 0.2);
+  }
+  get coverage() {
+    // Intersection of equal discs, expressed as a fraction of the solar area.
+    const d = min(1, Math.abs(this.transitX) / 308);
+    return Math.round((200 * (Math.acos(d) - d * Math.sqrt(1 - d * d))) / PI);
+  }
   get groups() {
+    if (this.c.equal_groups) return [28, 28];
     const base = min(19, this.c.tiles + 1);
     return this.pick % 2 ? [base + 1, base] : [base, base + 1];
   }
@@ -200,9 +210,13 @@ export class Puzzle extends System {
         );
         break;
       case "tile_count":
-        if (c.count_mode === "Compare") {
+        if (c.equal_groups || c.count_mode === "Compare") {
           const [a, b] = this.groups;
-          w.finish((a > b ? "A" : "B") + " WINS  " + a + " / " + b);
+          w.finish(
+            a === b
+              ? "A TIE  " + a + " / " + b
+              : (a > b ? "A" : "B") + " WINS  " + a + " / " + b,
+          );
           break;
         }
         w.finish(
@@ -223,7 +237,10 @@ export class Puzzle extends System {
         w.finish(c.arms + " BRANCHES");
         break;
       case "eclipse":
-        w.finish("TOTAL ECLIPSE");
+        if (c.transit) {
+          if (this.transitX > 0 && this.coverage === 75)
+            w.finish("TRANSIT  75% COVERED");
+        } else w.finish("TOTAL ECLIPSE");
         break;
     }
   }
@@ -373,18 +390,39 @@ export class Puzzle extends System {
         g.fillRect(slide - 67, y * (1 - q) - 67, 134, 134);
       }
       text(g, 0, -326, q === 1 ? "RGB MATCH" : "WHICH IS DARKER?");
-    } else if (k === "tile_count" && c.count_mode === "Compare") {
+    } else if (
+      k === "tile_count" &&
+      (c.count_mode === "Compare" || c.equal_groups)
+    ) {
       const numbers = this.groups;
       for (const [side, n] of numbers.entries()) {
         const x = side ? 151 : -151,
-          col = side ? "#9afa50" : "#ff5b86";
-        const cols = side ? Math.ceil(Math.sqrt(n)) : 5;
-        const pitch = side ? 226 / cols : 42;
+          col = c.equal_groups
+            ? side
+              ? "#48f4f2"
+              : "#ffdc54"
+            : side
+              ? "#9afa50"
+              : "#ff5b86";
+        const cols = c.equal_groups
+          ? side
+            ? 7
+            : 4
+          : side
+            ? Math.ceil(Math.sqrt(n))
+            : 5;
+        const pitch = c.equal_groups
+          ? side
+            ? 33
+            : 41
+          : side
+            ? 226 / cols
+            : 42;
         for (let j = 0; j < n; j++) {
           const u = x + ((j % cols) - (cols - 1) / 2) * pitch;
           const v = (floor(j / cols) - (Math.ceil(n / cols) - 1) / 2) * pitch;
           const endX = x + ((j % 5) - 2) * 43,
-            endY = (floor(j / 5) - 1) * 43;
+            endY = (floor(j / 5) - (c.equal_groups ? 2.5 : 1)) * 43;
           const size = (pitch - 5) * (1 - q) + 37 * q;
           g.fillStyle = col;
           g.fillRect(
@@ -436,6 +474,23 @@ export class Puzzle extends System {
             ? "WHICH IS LIGHTER?"
             : "WHICH IS BIGGER?",
       );
+    } else if (k === "parallel" && c.radial_gauge) {
+      g.save();
+      g.lineCap = "round";
+      for (let i = 0; i < 5; i++) {
+        const angle = (PI * i) / 5,
+          x = 295 * cos(angle),
+          y = 295 * sin(angle);
+        line(g, -x, -y, x, y, "rgba(216,239,245," + 0.7 * (1 - q) + ")", 3);
+      }
+      for (const y of [-84, 84]) line(g, -252, y, 252, y, "#4fe9ef", 10);
+      if (q > 0) {
+        const x = 235 * (2 * q - 1);
+        line(g, x, -84, x, 84, "#f353be", 9);
+        text(g, 0, 279, "FIXED DISTANCE", "#f353be", 24);
+      }
+      text(g, 0, -306, "DO THE LINES BEND?");
+      g.restore();
     } else if (k === "parallel") {
       g.save();
       g.beginPath();
@@ -596,10 +651,11 @@ export class Puzzle extends System {
       }
     } else if (k === "eclipse") {
       const total = this.finite && this.finalRound;
-      const x =
-          520 *
-          cos((total ? 0.5 * ease(f / 0.92) : f) * PI) *
-          (this.variant < 0 ? -1 : 1),
+      const x = c.transit
+          ? this.transitX
+          : 520 *
+            cos((total ? 0.5 * ease(f / 0.92) : f) * PI) *
+            (this.variant < 0 ? -1 : 1),
         corona = Math.exp(-0.0007 * x * x);
       for (let j = 0; j < 120; j++) {
         const a = (T * j) / 120 + this.t * 0.1,
@@ -619,10 +675,24 @@ export class Puzzle extends System {
       disk(
         g,
         x,
-        45 * this.variant * (total ? 1 - ease(f / 0.92) : 1),
-        total ? 155 : 151,
+        c.transit ? 0 : 45 * this.variant * (total ? 1 - ease(f / 0.92) : 1),
+        c.transit ? 154 : total ? 155 : 151,
         c.background,
       );
+      if (c.transit) {
+        if (corona > 0.01) {
+          disk(g, 154, 0, 25 * corona, "#ffb45580");
+          disk(g, 154, 0, 10 * corona, "white");
+        }
+        text(
+          g,
+          0,
+          306,
+          x === 0 ? "TOTALITY" : this.coverage + "% COVERED",
+          "#fff4d9",
+          27,
+        );
+      }
     } else if (k === "snow") {
       g.save();
       g.rotate((0.17 + 0.32 * this.variant) * this.t);
