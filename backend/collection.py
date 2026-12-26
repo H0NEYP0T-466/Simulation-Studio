@@ -923,6 +923,7 @@ add(
     "Scenes",
     "A108 studio",
     "Rain reverses direction as the cloud darkens and a bolt lights up the mountains.",
+    storm=False,
     count=82,
     rounds=3,
 )
@@ -2615,6 +2616,7 @@ add(
     "Harmonics",
     "A101-2 · A101-3 · A101-6",
     "Pairs of beads oscillate on horizontal tracks at adjacent frequencies. Watch for the instant all pairs cross the center.",
+    fold=False,
     count=34,
     speed=1.4,
     spread=0.94,
@@ -2636,6 +2638,7 @@ add(
     "Machines",
     "A103-2 · A103-3 · A103-6",
     "Strike moving plus signs to add one marble per hit. Fill the arena to break the shell.",
+    mirror_targets=False,
     count=220,
     radius=14,
     arms=3,
@@ -2649,5 +2652,23 @@ add(
     "The bridge rises section by section ahead of the locomotive. Watch the rear car clear the river.",
     count=3,
     rows=7,
+    speed=1.2,
+)
+add(
+    "repair",
+    "Missing Tooth",
+    "Machines",
+    "A109-4 · A109-5 · A109-7",
+    "A loose tooth circles the turning gear and locks into the moving gap.",
+    tiles=14,
+    speed=1.2,
+)
+add(
+    "hatch",
+    "The Egg Has Plans",
+    "Scenes",
+    "A110-4 · A110-5 · A110-7",
+    "An egg rocks and cracks before a winged hatchling lifts the cap away.",
+    count=10,
     speed=1.2,
 )

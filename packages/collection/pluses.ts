@@ -44,8 +44,16 @@ export class PlusArena extends System {
     this.label = String(this.active);
   }
 
+  private get mirrored() {
+    return this.c.mirror_targets && this.targets.length === 2;
+  }
   private orbit() {
     for (let i = 0; i < this.targets.length; i++) {
+      if (this.mirrored) {
+        this.targets[i].x = (i ? 1 : -1) * (145 + 64 * cos(this.a));
+        this.targets[i].y = 78 * sin(this.a);
+        continue;
+      }
       const t = this.a + (i * T) / this.targets.length - 0.75;
       this.targets[i].x = 146 * cos(t);
       this.targets[i].y = 146 * sin(t);
@@ -64,7 +72,11 @@ export class PlusArena extends System {
       ny = y / d;
     b.x = p.x + reach * nx;
     b.y = p.y + reach * ny;
-    const speed = this.c.speed * (ny * p.x - nx * p.y);
+    const speed =
+      this.c.speed *
+      (this.mirrored
+        ? nx * (j ? -64 : 64) * sin(this.a) + ny * 78 * cos(this.a)
+        : ny * p.x - nx * p.y);
     if (
       !this.bounce(b, nx, ny, speed, 0.91) ||
       this.t < p.ready ||
@@ -73,7 +85,9 @@ export class PlusArena extends System {
       return;
     const child = this.balls[this.active++];
     p.ready =
-      this.t + (this.c.duration / 10) * max(0.07, 0.2 / Math.sqrt(this.active));
+      this.t +
+      (this.c.duration / 10) *
+        max(this.mirrored ? 0.043 : 0.07, 0.2 / Math.sqrt(this.active));
     const angle = Math.atan2(y, x) + (this.w.rng() < 0.5 ? -1 : 1) * 0.93;
     child.x = p.x + (reach + 1) * cos(angle);
     child.y = p.y + (reach + 1) * sin(angle);
@@ -178,7 +192,13 @@ export class PlusArena extends System {
     for (let i = 0; i < this.active; i++) {
       const b = this.balls[i],
         r = this.radius;
-      disk(g, b.x, b.y, r, hue(170 + (360 * i) / this.c.count, 54));
+      disk(
+        g,
+        b.x,
+        b.y,
+        r,
+        hue((this.mirrored ? 218 : 170) + (360 * i) / this.c.count, 54),
+      );
       disk(g, b.x - r * 0.31, b.y - r * 0.35, r * 0.29, "#ffffffa6");
       if ((b.ready ?? 0) > this.t) ring(g, b.x, b.y, r + 3, "#fff6dc", 2);
     }

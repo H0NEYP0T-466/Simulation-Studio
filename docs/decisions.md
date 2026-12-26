@@ -128,3 +128,7 @@ Keep fixture geometry and post-burst visibility independent from the Field Rotor
 ## Archive 106–107
 
 Reuse Gold Ring Rally's collision solver for the final-crossing rule. Award points as before but declare the winner from the ball crossing the last opening when last_ring is enabled. Keep the original points rule as default. Rising Bridge has a separate scene because it needs section-by-section lift timing and a rear-car clearance check.
+
+## Archive 108–110
+
+Share the flag and lift recipes across folders. A request for either alias resolves to its own cut ID, while a batch covering both selects the first occurrence only. Fold is a one-bead variant of Strands. Mirrored plus targets use their actual horizontal and vertical velocities in the collision response. The 302-ball preset shortens target cooldown to allow enough accepted contacts within the clip. The filled count still depends on successful hits.

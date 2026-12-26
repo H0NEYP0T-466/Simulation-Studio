@@ -69,7 +69,11 @@ export class Challenge extends System {
     this.step();
   }
   get grid() {
-    return this.c.odd_mode === "Subtle" ? 5 : this.c.tiles;
+    return this.c.odd_mode === "Dotted"
+      ? 6
+      : this.c.odd_mode === "Subtle"
+        ? 5
+        : this.c.tiles;
   }
   get lockPhase() {
     const delta = this.progress - 0.72 - this.variant * 0.17;
@@ -229,7 +233,12 @@ export class Challenge extends System {
       } else {
         b.x = 233 * sin(T * (i + 1) * this.lockPhase * c.rounds);
         b.y = 490 * (f - 0.5);
-        if (k === "alignment" && c.alignment_mode === "Bridge") {
+        if (k === "alignment" && c.alignment_mode === "Heart") {
+          const phase = q - 0.78;
+          b.x = 0;
+          b.y = (i ? -1 : 1) * 139 * sin(T * phase * c.rounds);
+          this.label = abs(b.y) < 9 ? "PERFECT" : "PAUSE";
+        } else if (k === "alignment" && c.alignment_mode === "Bridge") {
           b.y = b.x * 0.78;
           b.x = 0;
           this.label = abs(b.y) < 10 ? "PERFECT" : "CONNECT THE TWO SIDES";
@@ -265,6 +274,10 @@ export class Challenge extends System {
       }
     }
     if (w.winner !== undefined && k !== "thread") w.finish(this.label);
+    if (k === "alignment" && c.alignment_mode === "Heart") {
+      if (q >= 0.78) w.finish("PERFECT");
+      return;
+    }
     if (k === "vault" || k === "alignment") {
       if (
         k === "alignment" &&
@@ -369,11 +382,21 @@ export class Challenge extends System {
       a = this.a;
     if (k === "odd") {
       const m = this.grid,
-        subtle = c.odd_mode === "Subtle",
+        dotted = c.odd_mode === "Dotted",
+        subtle = dotted || c.odd_mode === "Subtle",
         s = 556 / m;
       for (let j = 0; j < m * m; j++) {
-        const u =
-          c.odd_mode === "Subtle"
+        if (dotted)
+          disk(
+            g,
+            ((j % m) + 0.5 - m / 2) * s,
+            (floor(j / m) + 0.5 - m / 2) * s,
+            5,
+            "white",
+          );
+        const u = dotted
+          ? -PI / 2 + (j === this.marked ? PI / 4 : 0)
+          : c.odd_mode === "Subtle"
             ? PI - (j === this.marked ? PI / 4 : 0)
             : 0.28 * sin(a) + this.variant * PI + (j === this.marked ? PI : 0);
         if (subtle && q > 0.82 && j === this.marked)
@@ -392,8 +415,12 @@ export class Challenge extends System {
           s * 0.31,
           subtle
             ? q > 0.82 && j === this.marked
-              ? "#ffe947"
-              : "#eb58ee"
+              ? dotted
+                ? "#86ff52"
+                : "#ffe947"
+              : dotted
+                ? "#ff5278"
+                : "#eb58ee"
             : q > 0.82 && j === this.marked
               ? p[p.length - 1]
               : p[0],
@@ -620,6 +647,21 @@ export class Challenge extends System {
           c.radius * 1.5,
         );
       } else if (k === "alignment") {
+        if (c.alignment_mode === "Heart") {
+          if (i > 1) continue;
+          g.save();
+          g.translate(0, y);
+          g.scale(i ? 1 : -1, 1);
+          g.fillStyle = abs(y) < 9 ? "#68efbe" : i ? "#ff82bf" : "#ff3f62";
+          g.beginPath();
+          g.moveTo(0, -80);
+          g.bezierCurveTo(93, -220, 242, -62, 113, 63);
+          g.lineTo(0, 166);
+          g.closePath();
+          g.fill();
+          g.restore();
+          continue;
+        }
         if (c.alignment_mode === "Bridge") {
           if (i) continue;
           for (const dx of [-300, 146]) {

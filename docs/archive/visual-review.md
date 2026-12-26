@@ -327,3 +327,7 @@ The six Field Rotor variants share the split and burst rules. Choose Shallows, S
 ## A106–A107 and B106–B107
 
 [106](106.md) and [107](107.md) record observations from chronological frame samples for 20 files. Eight presets reproduce the main rules. The gallery uses ten-second adaptations. Pockets displays the seven values and deflects balls without inventing a points winner. Funnel and Pockets use a 96-ball capacity. Butterfly uses a 17-row mask containing 189 bricks. The train completes when the rear car clears the crossing. The remaining presets show the fixed-distance gauge, a final-gap victory independent of total points, an eclipse receding to 75% and a 28–28 tie. These are procedural interpretations. The original frame timing and audio have not been matched.
+
+## A108–A110 and B108–B110
+
+See [108](108.md), [109](109.md) and [110](110.md) for the chronological visual samples and the comparison before implementation. Thirty files map to ten new presets plus two existing ones. Flag choices and dispatch requests remain seeded. B108 shares the B098 rule and B109 shares B099. The gallery indexes each of these by its earliest reference. The new Field Rotor layouts use 96 marbles. White flashes indicate actual deflections. We did not infer magnetic forces from the footage. Plus Arena uses the last visible count of 302 as the selected capacity. Source timing varies, so these ten-second exports are adaptations.

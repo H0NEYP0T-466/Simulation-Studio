@@ -740,3 +740,24 @@ test("a train feed cut exposes editable bridge sections and a rear-car finish", 
     timeout: 20000,
   });
 });
+
+test("a feed cut selects a seeded gear and the chosen tooth count", async ({
+  page,
+}) => {
+  await page.goto(
+    (process.env.STUDIO_URL || "http://127.0.0.1:8118") + "/#/templates",
+  );
+  await page.getByLabel("Search templates").fill("A109-7");
+  await page.getByText("Customize", { exact: true }).click();
+  const teeth = page.getByRole("spinbutton", {
+    name: "Gear teeth",
+    exact: true,
+  });
+  await expect(teeth).toHaveValue("14");
+  await teeth.fill("17");
+  await teeth.blur();
+  await page.getByRole("button", { name: "Check ending" }).click();
+  await expect(page.getByText(/17 \/ 17 TEETH/).first()).toBeVisible({
+    timeout: 20000,
+  });
+});

@@ -1,3 +1,6 @@
+import { Hatch } from "./hatch";
+import { Repair } from "./repair";
+import { Storm } from "./storm";
 import { Train } from "./train";
 import { CloudFish } from "./fish";
 import { SolarChoir, Skyline } from "./choir";
@@ -38,6 +41,12 @@ import { Challenge } from "./challenges";
 import type { Simulation } from "./system";
 export function createSystem(w: World): Simulation | undefined {
   switch (w.c.template) {
+    case "rain":
+      return w.c.storm ? new Storm(w) : new Vignette(w);
+    case "hatch":
+      return new Hatch(w);
+    case "repair":
+      return new Repair(w);
     case "train":
       return new Train(w);
     case "one_line":
@@ -78,7 +87,6 @@ export function createSystem(w: World): Simulation | undefined {
       return new SlitFocus(w);
     case "zipper":
     case "popcorn":
-    case "rain":
     case "false_spiral":
     case "beacon":
     case "moire":

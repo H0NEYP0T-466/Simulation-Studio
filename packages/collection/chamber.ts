@@ -80,6 +80,13 @@ export class Chamber {
               ].includes(kind)
             ? 15
             : -253 + w.rng() * 28;
+      if (
+        kind === "field_rotor" &&
+        ["Wheels", "Shelves"].includes(c.rotor_pins)
+      ) {
+        b.x = -100 + (b.id % 2) * 19;
+        b.y = -254 + 23 * b.id;
+      }
       if (["springboard", "rocker_jaw", "split_bed", "cam_drop"].includes(kind))
         b.y = -102;
       if (["feed_mill", "hopper_gears", "chute_stamp"].includes(kind)) {

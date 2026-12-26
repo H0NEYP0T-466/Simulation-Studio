@@ -53,7 +53,7 @@ class Strict(BaseModel):
 
 # Larger pools require bounded contact work. Heart formation uses a spatial grid.
 BODY_LIMITS = {
-    "plus_arena": 260,
+    "plus_arena": 302,
     "corner_twins": 420,
     "ripple_gates": 760,
     "infection": 139,
@@ -165,17 +165,23 @@ class Scene(Strict):
         "Slopes",
         "Pockets",
         "Funnel",
+        "Halos",
+        "Shelves",
+        "Wheels",
     ] = Field("None", description="Pin layout")
     radial_gauge: bool = Field(False, description="Radial lines and measuring gauge")
     equal_groups: bool = Field(False, description="Compare equal groups")
     transit: bool = Field(False, description="Continue past totality")
     last_ring: bool = Field(False, description="Final crossing wins")
+    mirror_targets: bool = Field(False, description="Mirror targets horizontally")
+    storm: bool = Field(False, description="Collect water into a thundercloud")
+    fold: bool = Field(False, description="One bead per mirrored track")
     retain_rotor: bool = Field(False, description="Keep rotor after burst")
-    alignment_mode: Literal["Tracks", "Gold", "Bridge"] = Field(
+    alignment_mode: Literal["Tracks", "Gold", "Bridge", "Heart"] = Field(
         "Tracks", description="Alignment layout"
     )
     shell_style: Literal["Cups", "Cards"] = Field("Cups", description="Shuffle objects")
-    odd_mode: Literal["Original", "Subtle"] = Field(
+    odd_mode: Literal["Original", "Subtle", "Dotted"] = Field(
         "Original", description="Ring difference"
     )
     bar_style: Literal["Original", "Needle"] = Field(

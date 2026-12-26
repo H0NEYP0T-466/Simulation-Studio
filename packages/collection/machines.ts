@@ -148,6 +148,7 @@ export class Machine extends System {
 
   lit = new Set<number>();
   hits = new Map<number, number>();
+  lastFlash = new Map<number, number>();
   pinLights = new Set<number>();
   get strength() {
     return this.kind === "chime" ? 3 : this.kind === "repulsor" ? 11 : 1;
@@ -433,6 +434,12 @@ export class Machine extends System {
         )
       )
         this.pinLights.add(this.bars.indexOf(bar));
+      if (
+        this.kind === "field_rotor" &&
+        index === 2 &&
+        ["Halos", "Wheels", "Shelves"].includes(this.c.rotor_pins)
+      )
+        this.lastFlash.set(this.bars.indexOf(bar), this.t);
       if (this.kind === "planetary") {
         b.vx -= ny * spin * r * 0.44;
         b.vy += nx * spin * r * 0.44;
@@ -1169,6 +1176,33 @@ export class Machine extends System {
                   : k === "chroma_shift"
                     ? prism[index]
                     : p[index % p.length];
+      if (
+        k === "field_rotor" &&
+        index === 2 &&
+        ["Halos", "Wheels", "Shelves"].includes(this.c.rotor_pins)
+      ) {
+        const lit =
+          this.t - (this.lastFlash.get(this.bars.indexOf(o)) ?? -1) < 0.16;
+        if (x === u && y === v) {
+          const pink = this.c.rotor_pins === "Halos";
+          if (pink) ring(g, x, y, 15, lit ? "white" : "#ff559944", lit ? 3 : 1);
+          disk(g, x, y, 5, lit ? "white" : pink ? "#ff5499" : "#ffb434");
+        } else
+          line(
+            g,
+            x,
+            y,
+            u,
+            v,
+            lit || Math.min(y, v) < -235
+              ? "white"
+              : this.c.rotor_pins === "Shelves"
+                ? "#ffad34"
+                : "#44ddfa",
+            2 * r,
+          );
+        continue;
+      }
       if (x === u && y === v) {
         if (k === "field_rotor" && r === 4) {
           const layout = this.c.rotor_pins;

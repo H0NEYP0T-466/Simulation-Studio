@@ -7,6 +7,108 @@ export function rotorFixtures(m: Machine, bar: Segment) {
   const { a, c } = m;
   const pin = (x: number, y: number) => bar(x, y, x, y, 4, 2);
   switch (c.rotor_pins) {
+    case "Halos":
+      for (const side of [-1, 1]) {
+        bar(38 * side, -265, 16 * side, -228, 3, 2);
+        for (const [y, xs] of [
+          [206, [-75, 0, 75]],
+          [150, [-125, -44, 44, 125]],
+          [94, [-174, -87, 0, 87, 174]],
+          [37, [-137, -69, 69, 137]],
+        ] as const)
+          for (const x of xs) pin(x, side * y);
+      }
+      break;
+    case "Shelves":
+    case "Wheels":
+      bar(-135, -267, -107, -235, 3, 2);
+      bar(-73, -267, -94, -235, 3, 2);
+      if (c.rotor_pins === "Shelves") {
+        for (const [x, y, u, v] of [
+          [-200, -222, 88, -200],
+          [-88, -131, 200, -153],
+          [-187, -84, 56, -66],
+          [-56, 84, 187, 66],
+          [-174, 135, 88, 153],
+          [-75, 222, 163, 203],
+        ])
+          bar(x, y, u, v, 3, 2);
+        for (const [x, y] of [
+          [0, -232],
+          [50, -238],
+          [125, -194],
+          [163, -175],
+          [-44, -175],
+          [-125, -125],
+          [-162, -106],
+          [44, -106],
+          [100, -56],
+          [144, -37],
+          [-100, 87],
+          [-144, 106],
+          [125, 156],
+          [156, 175],
+          [-112, 219],
+          [-144, 237],
+          [0, 244],
+          [50, 237],
+        ])
+          pin(x, y);
+      } else {
+        for (const [x, y, u, v] of [
+          [-139, -95, 45, -63],
+          [-43, 60, 132, 20],
+          [-127, 152, 76, 194],
+        ])
+          bar(x, y, u, v, 3, 2);
+        for (const [x, y] of [
+          [0, -239],
+          [95, -212],
+          [146, -201],
+          [-161, -181],
+          [0, -175],
+          [159, -112],
+          [183, -70],
+          [-161, -36],
+          [-112, -12],
+          [-152, 52],
+          [114, 110],
+          [151, 86],
+          [-161, 193],
+          [-87, 240],
+          [-39, 231],
+          [0, 255],
+          [46, 231],
+          [87, 240],
+        ])
+          pin(x, y);
+        // Three diameters per wheel. Cancel the solver's rotation about the
+        // drum center so each wheel turns around its own stationary axle.
+        for (const [x, y, rate] of [
+          [-94, -144, 1.5],
+          [88, -32, -1.5],
+          [-82, 108, 1.5],
+        ]) {
+          const omega = rate * c.speed;
+          for (let i = 0; i < 3; i++) {
+            const theta = rate * a + (i * PI) / 3;
+            const dx = 40 * cos(theta),
+              dy = 40 * sin(theta);
+            bar(
+              x - dx,
+              y - dy,
+              x + dx,
+              y + dy,
+              3,
+              2,
+              omega * y,
+              -omega * x,
+              omega,
+            );
+          }
+        }
+      }
+      break;
     case "Pockets":
       for (const side of [-1, 1]) {
         for (const offset of [-1, 1])

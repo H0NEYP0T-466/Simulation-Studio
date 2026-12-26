@@ -1,4 +1,6 @@
 {
+  "repair": { "tiles": "Gear teeth" },
+  "hatch": { "count": "Shell spots" },
   "train": { "count": "Train cars", "rows": "Bridge sections" },
   "gate_drop": { "count": "Racers", "rows": "Gates", "gap": "Gate opening" },
   "quartets": { "count": "Final quartets", "spread": "Sweep arc" },

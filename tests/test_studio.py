@@ -208,7 +208,7 @@ def test_machine_goals():
 def test_finite_defaults_and_legacy_validation():
     recipes = api.get("templates").json()
     finite = [t for t in recipes if t["defaults"]["goal"] == "Finish"]
-    assert len(finite) == 145
+    assert len(finite) == 147
     assert all("goal" in t["parameters"] and t["objective"] for t in finite)
     for scene in (
         {"template": "planetary", "goal": "Finish"},
@@ -598,3 +598,11 @@ def test_reference_list_defaults_to_one_video_per_cut(monkeypatch):
         cli.produce(reference=",".join(["A101-2"] * 201))
     with pytest.raises(ValueError, match="at least"):
         cli.produce(reference="A101-2,A102-4", count=1)
+
+
+def test_archive_aliases_share_mechanics_across_folders():
+    import cli
+
+    rows = cli.reviewed()
+    assert cli.folder_references("B108,B109,B098,B099", rows) == ["B108-1", "B109-1"]
+    assert cli.folder_references("B098,B099,B108,B109", rows) == ["B098-1", "B099-1"]
