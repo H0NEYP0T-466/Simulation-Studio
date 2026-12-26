@@ -140,3 +140,9 @@ Use the same socket transfer gate for vertical and horizontal slides in PivotCha
 ## Archive 113
 
 Use modes of the existing Field Rotor, Claim the Ring and Count the Lights systems. A different drifting lane is a seed variation. Index all cut aliases in the offline gallery but keep a single latest passing export per rule.
+
+### Machine and demolition design selection
+
+Use packages/families.json for shared selection in the browser and API. A family groups an interaction and objective. Its design parameter resolves to an existing versioned scene ID before rendering. This preserves existing physics, saved JSON, direct CLI IDs and reference recipes. The editor resets mechanism-specific controls to safe defaults on a switch, retaining seed, custom name, styling, audio and video settings. Undo restores the whole scene. Folder queries deliberately show each matching design so an alternate cut remains directly accessible.
+
+GET /api/v1/templates/families lists groups and choices. POST /api/v1/simulations/generate accepts family IDs in templates and an optional variant string for a single family. Multiple inputs rotate round robin, advancing the design within each family on subsequent visits.

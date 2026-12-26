@@ -1,0 +1,211 @@
+{
+  "machine_rotor": {
+    "name": "Rotor Splitters",
+    "label": "Rotor mechanism",
+    "variants": [
+      "field_rotor",
+      "propeller",
+      "blade_bloom",
+      "elbow_wheel",
+      "petal_drive",
+      "hub_sweep",
+      "slot_star",
+      "tip_wheel",
+      "turbine",
+      "sickle",
+      "split_vanes",
+      "tier_rotor",
+      "tripod",
+      "spoke_maze",
+      "orbit_cross",
+      "piston_cross",
+      "flex_bar"
+    ]
+  },
+  "machine_orbits": {
+    "name": "Orbital Mixers",
+    "label": "Rotor arrangement",
+    "variants": [
+      "split_rotor",
+      "tri_rotor",
+      "crown_rotors",
+      "twin_satellites",
+      "eight_swarm",
+      "gyro_nodes",
+      "square_orbit"
+    ]
+  },
+  "machine_gears": {
+    "name": "Gear Mills",
+    "label": "Gear arrangement",
+    "variants": [
+      "planetary",
+      "twin_gears",
+      "gear_cluster",
+      "hopper_gears",
+      "geneva",
+      "escapement"
+    ]
+  },
+  "machine_jaws": {
+    "name": "Crushers",
+    "label": "Jaw layout",
+    "variants": [
+      "vice",
+      "cross_press",
+      "wedge_press",
+      "diagonal_vice",
+      "wave_press",
+      "stack_press",
+      "cup_press",
+      "coil_press",
+      "toggle_press",
+      "rocker_jaw",
+      "bellows",
+      "staged_jaws",
+      "spine_press",
+      "spring_jaws",
+      "air_curtain"
+    ]
+  },
+  "machine_stamp": {
+    "name": "Stamp Presses",
+    "label": "Stamp mechanism",
+    "variants": [
+      "anvil",
+      "bowl_press",
+      "sieve_press",
+      "through_press",
+      "vent_press",
+      "funnel_press",
+      "comb_press",
+      "split_bed",
+      "cam_drop",
+      "chute_stamp",
+      "anvil_rocker",
+      "wobble_piston"
+    ]
+  },
+  "machine_cams": {
+    "name": "Cam Drives",
+    "label": "Cam profile",
+    "variants": [
+      "eccentric",
+      "oval_cam",
+      "twin_cams",
+      "clover_cam",
+      "cam_follower",
+      "crank_slice",
+      "four_bar"
+    ]
+  },
+  "machine_iris": {
+    "name": "Closing Chambers",
+    "label": "Chamber mechanism",
+    "variants": [
+      "iris",
+      "pulse_die",
+      "pulse_ring",
+      "shutter_mill",
+      "annulus",
+      "curl_iris",
+      "portal_iris",
+      "sector_trap",
+      "scissor"
+    ]
+  },
+  "machine_gates": {
+    "name": "Rotating Gates",
+    "label": "Gate mechanism",
+    "variants": [
+      "aperture_swarm",
+      "vernier_lock",
+      "index_gate",
+      "variable_gate",
+      "polygon_lock",
+      "laser_drum"
+    ]
+  },
+  "machine_drum": {
+    "name": "Transfer Drums",
+    "label": "Drum layout",
+    "variants": [
+      "tiered_drum",
+      "spiral_drum",
+      "rocker_drum",
+      "trapdoor_drum",
+      "grade_drum",
+      "flipper_drum",
+      "chute_drum",
+      "flip_capsule"
+    ]
+  },
+  "machine_feed": {
+    "name": "Feed Mills",
+    "label": "Feed mechanism",
+    "variants": [
+      "feed_mill",
+      "scoop",
+      "screw_lift",
+      "spiral_mill",
+      "pocket_wheel",
+      "flywheel",
+      "snail_sluice",
+      "square_spiral",
+      "wave_rollers"
+    ]
+  },
+  "machine_strike": {
+    "name": "Impact Splitters",
+    "label": "Striker",
+    "variants": [
+      "pendulum_hammer",
+      "pendulum_bank",
+      "binary_bat",
+      "springboard",
+      "rim_bells",
+      "prism_striker",
+      "deflector",
+      "bumper_capsule",
+      "apex_spring"
+    ]
+  },
+  "machine_force": {
+    "name": "Force Fields",
+    "label": "Force mechanism",
+    "variants": ["orbit_well", "pole_motor"]
+  },
+  "break_shapes": {
+    "name": "Brick Breaker",
+    "label": "Target design",
+    "variants": [
+      "brick",
+      "heart",
+      "diamond",
+      "bolt_break",
+      "star_break",
+      "ice_skull",
+      "melon_break"
+    ]
+  },
+  "break_orbits": {
+    "name": "Orbital Breaker",
+    "label": "Target layout",
+    "variants": ["brick_orbit", "orb_spiral"]
+  },
+  "machine_walls": {
+    "name": "Wall Splitters",
+    "label": "Impact geometry",
+    "variants": [
+      "hourglass_split",
+      "cusp_triplets",
+      "stadium_split",
+      "corner_twins"
+    ]
+  },
+  "machine_spill": {
+    "name": "Overflow Mills",
+    "label": "Return path",
+    "variants": ["ferris_lift", "cam_door", "hydro_loop"]
+  }
+}

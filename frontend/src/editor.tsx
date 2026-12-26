@@ -1,3 +1,4 @@
+import { families, familyFor, switchDesign } from "../../packages/families";
 import fieldNames from "../../packages/control-labels.json";
 import { useState, useEffect, useRef, useMemo } from "react";
 import {
@@ -571,6 +572,7 @@ export function Editor() {
     [vary, auto] = useState(true),
     [right, R] = useState(true);
   const t = catalog.find((t) => t.id === c.template)!;
+  const family = familyFor(c.template);
   const cards = answers(c);
   const bodyLayer = useMemo(
     () => !new World(t.defaults).system?.hideBodies,
@@ -678,16 +680,19 @@ export function Editor() {
               <Still c={c} />
               <select
                 aria-label="Template"
-                value={c.template}
+                value={family.id}
                 onChange={(e) =>
-                  open(catalog.find((t) => t.id === e.target.value)!.defaults)
+                  open(
+                    families.find((t) => t.id === e.target.value)!.variants[0]
+                      .defaults,
+                  )
                 }
               >
                 {[...new Set(catalog.map((x) => x.category))]
                   .sort()
                   .map((category) => (
                     <optgroup key={category} label={category}>
-                      {catalog
+                      {families
                         .filter((x) => x.category === category)
                         .map((x) => (
                           <option key={x.id} value={x.id}>
@@ -697,6 +702,22 @@ export function Editor() {
                     </optgroup>
                   ))}
               </select>
+              {family.variants.length > 1 && (
+                <label className="block mt-2">
+                  {family.label}
+                  <select
+                    aria-label={family.label}
+                    value={c.template}
+                    onChange={(e) => edit(switchDesign(c, e.target.value))}
+                  >
+                    {family.variants.map((v) => (
+                      <option key={v.id} value={v.id}>
+                        {v.name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
               <p>
                 {t.defaults.goal === "Fill & burst" && c.goal === "Continuous"
                   ? "Continuous motion. Choose Fill & burst under Physics to add a collision-driven ending."

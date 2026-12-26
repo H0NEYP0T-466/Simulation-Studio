@@ -128,3 +128,15 @@ For the 108–110 group run `./simstudio produce --folder A108-A110,B108-B110 --
 For eight examples through 112, run `./simstudio produce --folder A111-A112,B111-B112 --width 270 --height 480 --fps 24 --json` with the API and worker active. Use `--reference B111-3,A112-7` instead of the folder selection to generate only the drop chain and the returning paper plane.
 
 Use `./simstudio produce --folder A113,B113 --width 270 --height 480 --fps 24 --json` with a running API and worker to render four rules. In the editor, search A113-7 and change Eye pairs to set the answer. B113 and B103 share one rule. Search either ID in storage/productions/review.html after `./simstudio templates review-page --json`.
+
+### Machine and demolition families
+
+Use `./simstudio templates families --json` to discover grouped choices. The flat list still includes every concrete design for replay. Choose one family per pinned variant.
+
+```sh
+./simstudio templates schema machine_gears --variant planetary --brief --json
+./simstudio generate --template break_shapes --seed 42 --count 7 --output storage/targets --json
+./simstudio produce --template machine_gears --variant planetary --count 2 --seed 42 --json
+```
+
+Without a variant, generation cycles the designs starting at seed modulo family size. Schema inspection defaults to the first design, so pass the variant when inspecting a specific design. Reviewed cuts already select a design. Keep using their reference IDs directly.

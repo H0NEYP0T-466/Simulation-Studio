@@ -95,12 +95,39 @@ def find(k):
     raise HTTPException(404, "unknown_template")
 
 
+FAMILIES = json.loads((ROOT / "packages/families.json").read_text())
+
+
+@api.get("/templates/families")
+def families():
+    return [
+        {
+            "id": key,
+            **family,
+            "category": find(family["variants"][0])["category"],
+            "choices": {v: find(v)["name"] for v in family["variants"]},
+        }
+        for key, family in FAMILIES.items()
+    ]
+
+
+def designs(key: str, variant: str = "") -> list[str]:
+    if key not in FAMILIES:
+        if variant:
+            raise HTTPException(422, "variant_requires_family")
+        return [key]
+    options: list[str] = FAMILIES[key]["variants"]
+    if variant and variant not in options:
+        raise HTTPException(422, "invalid_family_variant")
+    return [variant] if variant else options
+
+
 api.get("/templates/{k}")(find)
 
 
 @api.get("/templates/{k}/schema")
-def schema(k: str, brief: bool = False):
-    template = find(k)
+def schema(k: str, brief: bool = False, variant: str = ""):
+    template = find(designs(k, variant)[0])
     if brief:
         return control_summary(template)
     return {**Scene.model_json_schema(), "templateDefaults": template["defaults"]}
@@ -188,6 +215,7 @@ def validate(c: Scene):
 
 
 class Batch(Strict):
+    variant: str = Field("", max_length=80)
     flags: dict[str, Any] = Field(default_factory=dict)
     vary: bool = True
     unique: Literal["Scenes", "Questions", "Off"] = "Scenes"
@@ -214,7 +242,10 @@ def generate(b: Batch):
     }:
         raise HTTPException(422, "invalid_flag_options")
     result: list[Scene] = []
-    keys = [find(k) for k in b.templates]
+    if b.variant and len(b.templates) != 1:
+        raise HTTPException(422, "variant_requires_one_family")
+    groups = [designs(k, b.variant) for k in b.templates]
+    keys = [find(k) for k in dict.fromkeys(v for group in groups for v in group)]
     lookup = {t["id"]: t for t in keys}
     seen: set[tuple] = set()
     distinct = b.flags.get("distinct_flags", b.overrides.get("distinct_flags", True))
@@ -249,7 +280,9 @@ def generate(b: Batch):
         seed = b.seed + i
         if seed in b.exclude:
             continue
-        t = keys[i % len(keys)]
+        group = groups[i % len(groups)]
+        offset = b.seed if len(group) > 1 else 0
+        t = lookup[group[(offset + i // len(groups)) % len(group)]]
         for attempt in range(2048):
             if attempt:
                 seed = fallback % 2147483648

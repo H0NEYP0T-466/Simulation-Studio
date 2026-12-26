@@ -229,6 +229,7 @@ test("batch preflight warns about a clip too short to burst", async ({
   const base = process.env.STUDIO_URL || "http://127.0.0.1:8118";
   await page.goto(base + "/#/batch");
   await page.getByRole("checkbox", { name: "Orbit Break" }).uncheck();
+  await page.locator("summary").filter({ hasText: "Gear Mills" }).click();
   await page.getByRole("checkbox", { name: "Planetary Mill" }).check();
   await page.getByLabel("Variations").fill("1");
   await page
@@ -805,4 +806,32 @@ test("eye counting uses pairs and accepts a different reveal count", async ({
   await expect(page.getByText(/16 PAIRS/).first()).toBeVisible({
     timeout: 20000,
   });
+});
+
+test("family selection preserves designs through customization and undo", async ({
+  page,
+}) => {
+  const base = process.env.STUDIO_URL || "http://127.0.0.1:8118";
+  for (const [family, label, first, second] of [
+    ["machine_gears", "Gear arrangement", "planetary", "twin_gears"],
+    ["break_shapes", "Target design", "diamond", "heart"],
+  ]) {
+    await page.goto(base + "/#/templates");
+    await page.getByLabel("Search templates").fill(first);
+    const card = page
+      .locator(".gallery article")
+      .filter({ has: page.getByLabel(label) });
+    await expect(card.getByLabel(label)).toHaveValue(first);
+    await card.getByLabel(label).selectOption(second);
+    await card.getByText("Customize").click();
+    await expect(page.getByLabel("Template", { exact: true })).toHaveValue(
+      family,
+    );
+    await expect(page.getByLabel(label)).toHaveValue(second);
+    await page.getByLabel(label).selectOption(first);
+    await expect(page.getByLabel(label)).toHaveValue(first);
+    await page.getByTitle("Undo", { exact: true }).click();
+    await expect(page.getByLabel(label)).toHaveValue(second);
+    await page.screenshot({ path: "storage/" + family + ".png" });
+  }
 });

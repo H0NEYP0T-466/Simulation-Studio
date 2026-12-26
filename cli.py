@@ -62,14 +62,27 @@ def catalog():
 
 
 @templates.command()
-def schema(template: str, brief: bool = False):
+def families():
+    """List grouped templates and their selectable design IDs."""
+    emit(call("templates/families"))
+
+
+@templates.command()
+def schema(template: str, brief: bool = False, variant: str = ""):
     """Use --brief for one template's editable parameters and bounds."""
-    suffix = "?brief=true" if brief else ""
+    from urllib.parse import urlencode
+
+    suffix = (
+        "?" + urlencode({"brief": brief, "variant": variant})
+        if variant
+        else ("?brief=true" if brief else "")
+    )
     emit(call(f"templates/{template}/schema{suffix}"))
 
 
 @app.command()
 def generate(
+    variant: str = "",
     template: str = "escape_circle",
     count: int = 1,
     seed: int = 42,
@@ -93,6 +106,7 @@ def generate(
         "simulations/generate",
         {
             "templates": template.split(","),
+            **({"variant": variant} if variant else {}),
             "count": count,
             "seed": seed,
             "vary": vary,
@@ -349,6 +363,7 @@ def batches(
 
 @app.command()
 def produce(
+    variant: str = "",
     paddle: Annotated[
         str, typer.Option(help="Paddle profile, or Seeded to cycle profiles.")
     ] = "",
@@ -391,6 +406,8 @@ def produce(
     for key in refs:
         if key not in cuts:
             raise ValueError(f"No reviewed recipe for {key}. See templates reviewed")
+    if variant and not template:
+        raise ValueError("--variant requires --template")
     names = [cuts[key]["template"] for key in refs] if refs else template.split(",")
     if count is None:
         count = len(names) if refs else 1
@@ -400,6 +417,7 @@ def produce(
         raise ValueError("Set --count at least as high as the number of inputs")
     opts = {
         "templates": names,
+        **({"variant": variant} if variant else {}),
         "seed": seed,
         "count": count,
         "vary": True,
@@ -422,6 +440,7 @@ def produce(
             c.update(recipe.get("settings", {}))
     if paddle or arms is not None:
         # Explicit operator choices take precedence over reviewed preset settings.
+        names = [row["template"] for row in rows]
         supported = {
             name
             for name in set(names)

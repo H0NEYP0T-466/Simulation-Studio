@@ -1,3 +1,4 @@
+import { families } from "../../packages/families";
 import { createRoot } from "react-dom/client";
 import {
   HashRouter,
@@ -139,7 +140,7 @@ function Home() {
         <div className="metrics">
           {Object.entries({
             Projects: s.projects,
-            Templates: catalog.length,
+            Templates: families.length,
             Completed: s.counts.completed ?? 0,
             Active: (s.counts.running ?? 0) + (s.counts.queued ?? 0),
             Failed: s.counts.failed ?? 0,
@@ -232,12 +233,35 @@ function Gallery({ compact = false }: { compact?: boolean } = {}) {
     open = useStudio((s) => s.open);
   const cutId = search.trim().toUpperCase();
   const cut = reviewedCuts.get(cutId);
-  const filtered = catalog.filter(
-    (t) =>
-      (!category || category === t.category) &&
-      (!only || fav.includes(t.id)) &&
-      (cut ? t.id === cut.template : matches(t, search)),
-  );
+  const [selected, choose] = useState<Record<string, string>>({});
+  const term = search.trim().toLowerCase();
+  const filtered = families.flatMap((f) => {
+    if (category && category !== f.category) return [];
+    const options = f.variants.filter((t) => !only || fav.includes(t.id));
+    const hits = options.filter((t) =>
+      cut
+        ? t.id === cut.template
+        : matches(t, search) ||
+          f.name.toLowerCase().includes(term) ||
+          f.id === term,
+    );
+    if (!hits.length) return [];
+    if (/^[AB][0-9]{3}$/.test(cutId))
+      return hits.map((t) => ({ f, options: [t], t }));
+    const t =
+      (!cut && options.find((v) => v.id === selected[f.id])) ||
+      hits.find((v) => [v.id, v.name.toLowerCase()].includes(term)) ||
+      hits[0];
+    return [
+      {
+        f,
+        options,
+        t: cut
+          ? { ...t, defaults: parse({ ...t.defaults, ...cut.settings }) }
+          : t,
+      },
+    ];
+  });
   const pageSize = compact ? 5 : 12;
   const pages = Math.max(1, Math.ceil(filtered.length / pageSize));
   const current = Math.min(page, pages - 1);
@@ -260,6 +284,7 @@ function Gallery({ compact = false }: { compact?: boolean } = {}) {
               type="search"
               value={search}
               onChange={(e) => {
+                choose({});
                 set(e.target.value);
                 turn(0);
               }}
@@ -325,19 +350,36 @@ function Gallery({ compact = false }: { compact?: boolean } = {}) {
       <div className="cards gallery">
         {filtered
           .slice(current * pageSize, (current + 1) * pageSize)
-          .map((t) =>
-            cut
-              ? { ...t, defaults: parse({ ...t.defaults, ...cut.settings }) }
-              : t,
-          )
-          .map((t) => (
+          .map(({ f, options, t }) => (
             <article key={t.id}>
               <Still c={t.defaults} />
               <div className="pad">
                 <small>
                   {t.category} · v{t.defaults.version}
                 </small>
-                <h2>{t.name}</h2>
+                <h2>{f.name}</h2>
+                {f.variants.length > 1 &&
+                  (cut || compact || options.length === 1 ? (
+                    <strong>{t.name}</strong>
+                  ) : (
+                    <label>
+                      {f.label} · {options.length}
+                      <select
+                        className="w-full"
+                        aria-label={f.label}
+                        value={t.id}
+                        onChange={(e) =>
+                          choose({ ...selected, [f.id]: e.target.value })
+                        }
+                      >
+                        {options.map((v) => (
+                          <option key={v.id} value={v.id}>
+                            {v.name}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                  ))}
                 {!compact && (
                   <>
                     <p>{t.description}</p>
@@ -492,12 +534,40 @@ function Batch() {
         })}
       >
         <div className="batch-templates">
-          {catalog.map((t) => (
-            <label key={t.id} hidden={!matches(t, query)}>
-              <input type="checkbox" value={t.id} {...register("templates")} />
-              {t.name}
-            </label>
-          ))}
+          {families.map((f) => {
+            const full =
+              f.name.toLowerCase().includes(query.trim().toLowerCase()) ||
+              f.id === query.trim();
+            const children = f.variants.map((t) => (
+              <label key={t.id} hidden={!full && !matches(t, query)}>
+                <input
+                  type="checkbox"
+                  value={t.id}
+                  {...register("templates")}
+                />
+                {t.name}
+              </label>
+            ));
+            return f.variants.length === 1 ? (
+              children
+            ) : (
+              <details
+                key={f.id}
+                hidden={!full && !f.variants.some((t) => matches(t, query))}
+                open={!!query}
+              >
+                <summary>
+                  {f.name} (
+                  {
+                    f.variants.filter((t) => watch("templates").includes(t.id))
+                      .length
+                  }
+                  /{f.variants.length})
+                </summary>
+                <div className="grid gap-2">{children}</div>
+              </details>
+            );
+          })}
         </div>
         <div className="row flex-wrap">
           <label>

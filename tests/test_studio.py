@@ -573,7 +573,9 @@ def test_paddle_choices_override_reviewed_arms(monkeypatch, capsys):
 
 def test_cut_paths_preserve_archive_identity_and_cover_all_inventory_slots():
     paths = json.loads((ROOT / "docs/archive/cut-paths.json").read_text())
-    counts = json.loads((ROOT / "packages/archive-index.json").read_text())["cut_counts"]
+    counts = json.loads((ROOT / "packages/archive-index.json").read_text())[
+        "cut_counts"
+    ]
     assert set(paths) == {
         f"{folder}-{n}" for folder, count in counts.items() for n in range(1, count + 1)
     }
@@ -608,3 +610,31 @@ def test_archive_aliases_share_mechanics_across_folders():
     rows = cli.reviewed()
     assert cli.folder_references("B108,B109,B098,B099", rows) == ["B108-1", "B109-1"]
     assert cli.folder_references("B098,B099,B108,B109", rows) == ["B098-1", "B099-1"]
+
+
+def test_design_families():
+    groups = api.get("templates/families").json()
+    known = {t["id"]: t for t in registry()}
+    used: set[str] = set()
+    for group in groups:
+        variants = group["variants"]
+        assert group["id"] not in known and len(variants) > 1
+        assert len({known[k]["defaults"]["goal"] for k in variants}) == 1
+        assert {known[k]["category"] for k in variants} == {group["category"]}
+        assert not used.intersection(variants)
+        used.update(variants)
+        payload = {"templates": [group["id"]], "count": len(variants), "seed": 17}
+        result = api.post("simulations/generate", json=payload)
+        assert result.status_code == 200, result.text
+        assert sorted(t["template"] for t in result.json()) == sorted(variants)
+        assert result.json() == api.post("simulations/generate", json=payload).json()
+    payload = {"templates": ["machine_gears"], "variant": "planetary", "count": 2}
+    assert [
+        t["template"] for t in api.post("simulations/generate", json=payload).json()
+    ] == ["planetary"] * 2
+    assert (
+        api.post(
+            "simulations/generate", json={**payload, "variant": "heart"}
+        ).status_code
+        == 422
+    )

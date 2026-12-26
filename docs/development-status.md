@@ -302,3 +302,9 @@ The corrected A112-2 export showed PERFECT on three greens and CATCH 3 GREENS on
 ## Archive through 113
 
 226 of 720 numbered folders accounted for. Of 2,906 files, 746 have visual samples, one is empty and 2,159 await review. There are 328 presets using 191 of 257 installed templates. The four ten-second 270 × 480 exports at 24 fps passed QA. Reviewed frames at one-second intervals. Lowest encoded audio correlation against regenerated cues was 0.99868. The mosaic resolved 86–84 and the drifting beat was lane three. The editor test changed the answer from 12 to 16 pairs. Four simulation tests and 27 backend tests passed. Production build passed with a chunk size warning.
+
+### Machines and Demolition consolidation
+
+Machines now shows 27 cards for 127 designs, Demolition 6 for 13. The gallery has 150 cards across 257 concrete designs. Batch checkboxes are grouped, favorites remain per design, and archive searches retain individual matches. The underlying rendering systems remain separate where physics differ.
+
+Verified all 123 grouped choices through deterministic API generation and editor configuration switching, CLI generation of planetary-42.json, and focused Chromium checks for gallery selection, undo, paddle controls, archive folders, Planetary Mill and batch preflight. These checks do not constitute a new video render of every design.
