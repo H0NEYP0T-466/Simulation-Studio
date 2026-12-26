@@ -104,3 +104,7 @@ Model each mirror with the same two foci and its own major radius. Use the refle
 ### 086
 
 Use the ellipse to place flat mirrors. Each mirror has one normal shared by every ray that hits its surface. This lets the simulation demonstrate why sharing one mirror loses focus even though a ray directed at its center reaches the target. Share template-specific field names between the editor and compact API response in packages/control-labels.json.
+
+### 087 and paddle variation
+
+Group references by scoring, contact and release behavior. A change in arm count, curvature, paddle outline or field is a preset. Apply this rule to future archive reviews. The same capsule segments define the blade silhouette and moving collisions. Keep Original for compatible saved scenes. A choice of Seeded cycles six outlines. Retain the existing IDs for free dispersal, color inheritance with floor settling, and force fields with non-splitting obstacles. Their contact and release rules differ. Existing entries elsewhere in the catalog still need review for redundant shapes.

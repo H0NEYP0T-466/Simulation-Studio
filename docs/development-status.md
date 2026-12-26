@@ -226,3 +226,13 @@ At seeds 40–51, Crosscourt collected all 94 orbs at 8.65 seconds, the Halo rot
 The strict production build, ESLint, Ruff and mypy passed. Vitest passed 36 ending and optics cases plus nine selected trajectory and replay checks. The 23 Python tests passed. The live CLI compact schema for flat_focus returned three controls and the correct limit of 400. The local review page listed 236 QA-passing exports across the saved builds.
 
 All 21 Playwright workflows passed, including playback and download. The current Chromium build matched all 236 saved score, burst time, ending and warning signatures.
+
+## Paddle profiles and review through A087 and B087
+
+The 174 numbered folders contain 382 visually sampled files including two partial recoveries, plus one empty file. Of 2,094 indexed paths, 1,711 still need review. The 239 reviewed production recipes use 164 of 250 installed templates. A size-twenty offline plan yielded twelve batches. The offline review page contains 239 exports across the saved builds.
+
+All three 087 recipes reached the goal at seeds 40–51. The 138 tiles cleared by 7.82 seconds, the rotor burst by 7.10 seconds and all 207 quartets landed at 9.46 seconds in ten-second runs. The three 270×480 MP4s at 24 fps passed QA. Audio correlations were 0.99846–0.99972. I checked frames at one-second intervals from these and all six paddle exports.
+
+The first Ripple profile held a Spiral Bloom run too long. Reducing the wave amplitude let all 18 tested profile and machine combinations finish without warnings. The CLI ran six three-arm propeller variations with consecutive seeds 42–47, one of each shape. The six ten-second 270×480 MP4s at 24 fps passed QA and burst at 7.025–7.725 seconds. Other seeded settings also varied. These examples are local under storage/paddle-samples/index.html. Extreme combinations remain untested.
+
+Strict build, lint, Ruff, mypy, 24 Python tests and 42 focused Vitest cases passed. The new browser test initially failed to locate a nested label. Locating the combobox by its accessible role and name fixed the test. All four selected browser workflows passed. I inspected the editor showing three Whirl arms after loading the straight four-arm cut. The full browser and Vitest suites have not been rerun on this build.

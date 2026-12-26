@@ -1,3 +1,4 @@
+import { paddle } from "./paddles";
 import type { Machine } from "./machines";
 import type { Segment } from "./drives";
 import {
@@ -78,6 +79,7 @@ function orbitalField(mode: string) {
     "Compass",
     "Halo",
     "Shockwave",
+    "Oval",
     "Orbiting poles",
     "Twin currents",
     "Turning saddle",
@@ -222,6 +224,10 @@ export function carousel(m: Machine, bar: Segment) {
     }
     for (let j = 0; j < n; j++) {
       const t = a + (T * j) / n;
+      if (c.paddle !== "Original") {
+        paddle(c, bar, t, hub, 239, 5, 0);
+        continue;
+      }
       arc(t, t, hub, 121, 0);
       arc(t, t + c.bend * 0.56, 121, 239, 1);
     }
@@ -390,6 +396,10 @@ export function carousel(m: Machine, bar: Segment) {
   } else if (k === "blade_bloom") {
     for (let j = 0; j < n; j++) {
       const t = a + (T * j) / n;
+      if (c.paddle !== "Original") {
+        paddle(c, bar, t, 0, 245, 5, j);
+        continue;
+      }
       for (let i = 0; i < 12; i++) {
         const b = i / 12,
           d = (i + 1) / 12;
@@ -540,7 +550,15 @@ export function drawCarousel(m: Machine, g: Pen, p: string[]) {
       ring(g, 0, 0, hypot(nodes[0].x, nodes[0].y), "#ca9fff55", 2);
       const hub = hubRadius(m);
       disk(g, 0, 0, hub, "#071825");
-      if (c.field_mode === "Orbiting poles") {
+      if (c.field_mode === "Oval") {
+        for (const r of [36, 76, 116, 156]) {
+          g.beginPath();
+          g.ellipse(0, 0, r * 0.68, r, 0.4 * a, 0, T);
+          g.strokeStyle = r === 36 ? "#ffdc76" : "#52cfff66";
+          g.lineWidth = r === 36 ? 4 : 2;
+          g.stroke();
+        }
+      } else if (c.field_mode === "Orbiting poles") {
         const poles = orbitingPoles(m);
         for (const [i, b] of poles.entries()) {
           const other = poles[(i + 1) % 4];

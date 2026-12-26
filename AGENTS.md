@@ -92,3 +92,14 @@ Run `./simstudio templates coverage --json` offline for inventory, sampled clips
 ## Small context lookup
 
 With the service running, use `./simstudio templates schema flat_focus --brief --json` for just the editable simulation parameters, labels, authored defaults, static bounds and objective. Omit `--brief` for full scene validation rules. To reproduce the reviewed experiment directly, run `./simstudio produce --reference B086-1 --json` with a worker running. Use `--preflight-only` to check it without encoding. For the peg vote, look up `cup_vote` and use reference `A085-1` to activate sideways peg motion. Set custom editor labels in packages/control-labels.json.
+
+## One burst mechanism, many paddle shapes
+
+Reuse `propeller` for ordinary spinning paddles. Use `field_rotor` for force fields and `blade_bloom` for color families that settle. Read `./simstudio templates schema propeller --brief --json` for available controls. With API and worker running, these commands take the simulation all the way through QA and download.
+
+```sh
+./simstudio produce --template propeller --paddle seeded --arms 3 --seed 42 --count 6 --width 270 --height 480 --fps 24 --json
+./simstudio produce --reference A004-1 --paddle whirl --arms 4 --json
+```
+
+Use `--preflight-only` to check outcomes first. Seeded cycles Straight, Elbow, Whirl, Hook, Ripple and Fork. Original preserves the old geometry. Both overrides apply to every requested input and require a supported paddle machine. Variations in blade shape, arm count or bend belong under the same mechanic. Add a reviewed preset to packages/review.json for a new reference. Extend packages/collection/paddles.ts and the schema for genuinely new blade outlines. Preserve old profiles and test collisions and release.

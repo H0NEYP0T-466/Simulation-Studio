@@ -56,6 +56,10 @@ type Tile = { x: number; y: number; tint: number; due: number; gone: boolean };
 export class Fuse extends System {
   tiles: Tile[] = [];
   remaining = 0;
+  get moon() {
+    return this.c.fuse_shape === "Moon";
+  }
+  spark?: { start: number; x: number; y: number; target: Tile };
   get bloom() {
     return this.c.fuse_shape === "Bloom";
   }
@@ -63,7 +67,7 @@ export class Fuse extends System {
     return this.c.fuse_shape === "Crown";
   }
   get pitch() {
-    return 505 / this.c.tiles;
+    return 505 / (this.moon ? 19 : this.c.tiles);
   }
   constructor(w: World) {
     super(w);
@@ -71,12 +75,49 @@ export class Fuse extends System {
   }
   reset() {
     this.tiles = [];
-    const n = this.c.tiles;
+    this.spark = undefined;
+    const n = this.moon ? 19 : this.c.tiles;
+    // Pixel spans from top to bottom. The separate star needs a second ignition.
+    const crescent = [
+      [6, 2],
+      [4, 3],
+      [3, 3],
+      [2, 4],
+      [2, 4],
+      [1, 5],
+      [1, 5],
+      [0, 5],
+      [0, 5],
+      [0, 5],
+      [0, 6],
+      [0, 6],
+      [1, 7],
+      [1, 8],
+      [2, 9],
+      [2, 11],
+      [3, 13],
+      [4, 11],
+      [6, 8],
+    ];
+    const star = [1, 3, 5, 5, 3, 1];
     for (let i = 0; i < n; i++)
       for (let j = 0; j < n; j++) {
         const x = ((i + 0.5) / n) * 2 - 1,
           y = ((j + 0.5) / n) * 2 - 1,
           a = abs(x);
+        if (this.moon) {
+          const [left, size] = crescent[j];
+          const gold = abs(i - 14) < (star[j - 3] ?? 0) / 2;
+          if (gold || (i >= left && i < left + size))
+            this.tiles.push({
+              x: x * 252.5,
+              y: y * 252.5,
+              tint: gold ? 3 : Math.floor(j / 7),
+              due: Infinity,
+              gone: false,
+            });
+          continue;
+        }
         if (this.bloom) {
           const column = Math.round(a * 9.5),
             row = Math.round(abs(y) * 9.5);
@@ -142,11 +183,13 @@ export class Fuse extends System {
     Object.assign(b, {
       hidden: false,
       tint: this.bloom ? 4 : 2,
-      x: this.bloom
-        ? (this.variant > 0 ? 1 : -1) * 112
-        : this.crown
-          ? 0
-          : (this.variant > 0 ? 1 : -1) * 141,
+      x: this.moon
+        ? 0
+        : this.bloom
+          ? (this.variant > 0 ? 1 : -1) * 112
+          : this.crown
+            ? 0
+            : (this.variant > 0 ? 1 : -1) * 141,
       y: 391,
       vx: 0,
       vy: -490,
@@ -167,6 +210,16 @@ export class Fuse extends System {
           b.vy = 120;
           break;
         }
+    }
+    if (this.spark) {
+      const { start, target } = this.spark;
+      const q = min(1, ((this.t - start) * pace) / 2.25);
+      this.spark.x = target.x * q + sin(Math.PI * q) * this.variant * 87;
+      this.spark.y = -235 + (target.y + 235) * q - 52 * sin(Math.PI * q);
+      if (q === 1) {
+        target.due = this.t;
+        this.spark = undefined;
+      }
     }
     for (const cell of this.tiles) {
       if (cell.gone || cell.due > this.t) continue;
@@ -190,7 +243,11 @@ export class Fuse extends System {
         // Keep the fuse on its own branch until it reaches the stem.
         if (
           next.gone ||
-          (!this.crown && !this.bloom && next.x * cell.x < 0 && next.y > -100)
+          (!this.moon &&
+            !this.crown &&
+            !this.bloom &&
+            next.x * cell.x < 0 &&
+            next.y > -100)
         )
           continue;
         const d = hypot(next.x - cell.x, next.y - cell.y) / this.pitch;
@@ -200,10 +257,21 @@ export class Fuse extends System {
             this.t +
               (d *
                 (0.72 + 0.58 * this.w.rng()) *
-                (this.bloom ? 8.9 : this.crown ? 8.65 : 4.25)) /
-                (this.c.tiles * pace),
+                (this.moon
+                  ? 4.65
+                  : this.bloom
+                    ? 8.9
+                    : this.crown
+                      ? 8.65
+                      : 4.25)) /
+                ((this.moon ? 19 : this.c.tiles) * pace),
           );
       }
+    }
+    if (this.moon && this.remaining === 18 && !this.spark) {
+      const target = this.tiles.find((c) => !c.gone && c.tint === 3);
+      if (target && target.due === Infinity)
+        this.spark = { start: this.t, x: 0, y: -235, target };
     }
     this.label = this.remaining + " TILES LEFT";
     if (!this.remaining && !this.w.result) {
@@ -229,17 +297,24 @@ export class Fuse extends System {
         }
   }
   paint(g: Pen) {
+    if (this.spark) {
+      const { x, y } = this.spark;
+      disk(g, x, y, 8, "white");
+      ring(g, x, y, 14, "#ffda7c", 2);
+    }
     const r = this.pitch * 0.43;
     for (const cell of this.tiles) {
       if (cell.gone) continue;
       const lit = cell.due < Infinity;
       g.fillStyle = lit
         ? "white"
-        : this.bloom
-          ? bloomColors[cell.tint]
-          : this.crown
-            ? ["#ffce49", "#ff872e", "#ff2956"][cell.tint]
-            : ["#f42856", "#b3ec42", "#fff3bf"][cell.tint];
+        : this.moon
+          ? ["#56faff", "#3492ff", "#7445ff", "#ffbc33"][cell.tint]
+          : this.bloom
+            ? bloomColors[cell.tint]
+            : this.crown
+              ? ["#ffce49", "#ff872e", "#ff2956"][cell.tint]
+              : ["#f42856", "#b3ec42", "#fff3bf"][cell.tint];
       g.beginPath();
       g.roundRect(cell.x - r, cell.y - r, r * 2, r * 2, 3);
       g.fill();

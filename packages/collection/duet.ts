@@ -149,3 +149,103 @@ export class ConfocalDuet extends System {
     g.restore();
   }
 }
+
+// A rotating cross emits a single scoring unit of four synchronized rays.
+export class Quartets extends System {
+  hideBodies = true;
+  stage = -1;
+  tilt = -0.23 + 0.18 * this.variant;
+  groups: { start: number; done: boolean; rays: Ray[] }[] = [];
+  constructor(w: World) {
+    super(w);
+    this.step();
+  }
+  load(stage: number) {
+    this.stage = stage;
+    const count = [1, 6, 20, this.c.count][stage];
+    this.groups = Array.from({ length: count }, (_, i) => {
+      const f = count === 1 ? 0 : i / (count - 1);
+      const angle =
+        this.tilt +
+        this.variant * 0.21 +
+        this.c.spread * (stage === 3 ? 1.64 : 0.61) * f;
+      return {
+        start: f * (stage === 0 ? 0 : 0.36),
+        done: false,
+        rays: Array.from({ length: 4 }, (_, j) =>
+          launch(
+            outer,
+            angle + (j * T) / 4,
+            hue((44 - 88 * j + 360 + f * 68) % 360),
+            (2 * outer) / (stage === 0 ? 0.84 : 0.49),
+          ),
+        ),
+      };
+    });
+  }
+  step() {
+    const p = this.progress;
+    const stage = p < bounds[1] ? 0 : p < bounds[2] ? 1 : p < bounds[3] ? 2 : 3;
+    if (stage !== this.stage) this.load(stage);
+    const q = (p - bounds[stage]) / (bounds[stage + 1] - bounds[stage]);
+    for (const [i, group] of this.groups.entries()) {
+      const body = this.balls[i % this.balls.length];
+      if (group.done || q < group.start) continue;
+      for (const ray of group.rays) {
+        const was = ray.reflected;
+        travel(ray, q - group.start);
+        body.x = ray.x;
+        body.y = ray.y;
+        if (!was && ray.reflected) this.cue(body, i % 12);
+      }
+      if (
+        group.rays.every(
+          (r) => r.landed && abs(r.arrival - group.rays[0].arrival) < 1e-6,
+        )
+      ) {
+        this.cue(body, 12, true);
+        group.done = true;
+      }
+    }
+    this.label = "QUARTETS " + this.w.score;
+    if (this.w.score === 27 + this.c.count)
+      this.w.finish(this.w.score + " QUARTETS");
+  }
+  paint(g: Pen) {
+    g.save();
+    g.rotate(this.tilt);
+    g.beginPath();
+    g.ellipse(0, 0, width(outer), outer, 0, 0, T);
+    g.strokeStyle = "#50e6ef";
+    g.lineWidth = 3;
+    g.stroke();
+    const dense = this.groups.length > 30;
+    let latest = this.groups[0];
+    for (const group of this.groups) {
+      if (
+        group.rays[0].x === 0 &&
+        !group.rays[0].reflected &&
+        group.rays[0].y === -focus
+      )
+        continue;
+      latest = group;
+      for (const ray of group.rays) {
+        const { x, y, u, v, color } = ray;
+        g.globalAlpha = dense ? 0.19 : 0.77;
+        const lw = dense ? 1.2 : 2;
+        if (ray.reflected) {
+          line(g, 0, -focus, u, v, color, lw);
+          line(g, u, v, x, y, color, lw);
+        } else line(g, 0, -focus, x, y, color, lw);
+        g.globalAlpha = 1;
+        if (!ray.landed) disk(g, x, y, dense ? 1.6 : 3, color);
+      }
+    }
+    for (const r of latest.rays)
+      line(g, 0, -focus, 16 * r.dx, 16 * r.dy - focus, r.color, 4);
+    ring(g, 0, -focus, 16, "white", 2);
+    ring(g, 0, focus, 10, "#ffca52", 3);
+    if (this.groups.some((g) => g.done)) disk(g, 0, focus, 6, "#fff3b5");
+    g.restore();
+  }
+}

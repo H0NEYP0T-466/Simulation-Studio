@@ -1,6 +1,7 @@
 import { FlatFocus } from "./collection/facets";
 import { Harvest } from "./collection/harvest";
-import { ConfocalDuet } from "./collection/duet";
+import { Fuse } from "./collection/transport";
+import { ConfocalDuet, Quartets } from "./collection/duet";
 import { CupVote } from "./collection/tower";
 import { wavePoint } from "./collection/waves";
 import { expect, test } from "vitest";
@@ -398,4 +399,40 @@ test("a crosscourt pickup alternates opposite halves, finishing at the outer rin
   expect(w.score).toBe(94);
   expect(w.result?.success).toBe(true);
   expect(preflight(scene("A086-3")).warnings).toEqual([]);
+}, 15000);
+
+test("four beams give one point and an incomplete final quartet cannot win", () => {
+  const w = new World(scene("B087-1"));
+  for (const [t, score] of [
+    [1.9, 1],
+    [4, 7],
+    [6.3, 27],
+    [9.8, 207],
+  ]) {
+    w.advance(t);
+    expect(w.score).toBe(score);
+  }
+  expect(w.result?.success).toBe(true);
+  const incomplete = new World(scene("B087-2"));
+  incomplete.advance(6.5);
+  const s = incomplete.system as Quartets;
+  s.groups[0].rays[2].rx += 0.1;
+  incomplete.advance(10);
+  expect(incomplete.score).toBe(206);
+  expect(incomplete.result?.success).toBe(false);
+});
+test("the last 18 gold tiles wait for a second ignition", () => {
+  const w = new World(scene("A087-1"));
+  const fuse = w.system as Fuse;
+  expect(fuse.remaining).toBe(138);
+  w.advance(6.2);
+  expect(fuse.remaining).toBe(18);
+  expect(fuse.spark).toBeDefined();
+  expect(w.result).toBeUndefined();
+  w.advance(10);
+  expect(w.score).toBe(138);
+  expect(w.result?.success).toBe(true);
+  const rotor = preflight(scene("A087-3"));
+  expect(rotor.chamber?.burstAt).toBeGreaterThan(4);
+  expect(rotor.warnings).toEqual([]);
 }, 15000);

@@ -567,6 +567,13 @@ export function Editor() {
       [
         ...(t.parameters as Key[]).filter(
           (k) =>
+            (k !== "tiles" ||
+              c.template !== "cherry_fuse" ||
+              c.fuse_shape !== "Moon") &&
+            (k !== "bend" ||
+              c.paddle !== "Straight" ||
+              !t.parameters.includes("paddle") ||
+              c.template === "blade_bloom") &&
             (k !== "transit_goal" || c.focus_mode === "Transit") &&
             (k !== "strike_goal" || c.prism_exit === "Roof"),
         ),

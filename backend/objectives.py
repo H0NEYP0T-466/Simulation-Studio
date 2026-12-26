@@ -77,6 +77,7 @@ objectives = {
     "absorb": "Can one marble swallow all the others?",
     "mirror_home": "Will every reflection find its way home?",
     "meeting_waves": "Where will the waves cross?",
+    "quartets": "Can all four directions hit gold?",
     "flat_focus": "Can flat mirrors focus light?",
     "confocal_duet": "Will both colors land together?",
     "rainbow_store": "Will every color fit up the middle?",

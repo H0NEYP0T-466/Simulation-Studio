@@ -55,3 +55,11 @@ Choose **Planetary Mill** from Templates. Under **Physics**, select **Fill & bur
 The first marble splits when it hits a gear. Both descendants recharge before they can split again. **Marble capacity** caps the number in play. The collision radius grows from **Starting radius** as the population rises. The wall checks crowding throughout the arena before breaking. Very short clips or small pools can end with the wall intact. Increase the duration, restore the default capacity or try another seed. **Continuous** keeps the original loop.
 
 This goal is also available in S-Curve Splitter, Indexed Star, Scissor Storm, Twin Pistons, Stamping Bed, Cross Vice, Iris Lock and Wrecking Pendulum. These start with up to five marbles.
+
+## Paddle shapes
+
+Choose **S-Curve Splitter** for plain collision multiplication and a burst. Set Arms / repeats to 2 for opposite spokes, 3 for a triple or 4 for a cross. Choose Paddle shape independently. Straight and two arms form one straight line across the hub. Elbow bends once, Whirl curves throughout, Hook bends near the tip, Ripple reverses curvature, and Fork ends in two prongs. Curvature adjusts nonstraight profiles. Original retains the authored geometry, including straight vanes at zero curvature in S-Curve Splitter. In Spiral Bloom a zero curvature setting also preserves family colors on contact.
+
+The shared picker is available in S-Curve Splitter (`propeller`), Spiral Bloom (`blade_bloom`) and Field Rotor (`field_rotor`). Seeded uses the remainder upon dividing the seed by six to choose Straight, Elbow, Whirl, Hook, Ripple or Fork in that order. Six consecutive seeds cover all six. Other simulation parameters can vary too. For a controlled comparison keep the same seed and explicitly change the shape. Use Check ending since extreme settings can delay a burst.
+
+For example, A003-1 and A004-1 already share one template and differ in arm count and bend. A087-3 combines four elbow arms with an oval field. Keep these reference IDs to load their original presets. An explicit CLI choice takes precedence over the preset.

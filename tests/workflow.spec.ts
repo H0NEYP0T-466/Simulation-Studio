@@ -587,3 +587,31 @@ test("flat mirror challenge loads its fan and checks the edited mirror count", a
     timeout: 20000,
   });
 });
+
+test("change paddle shape and arm count inside one reviewed burst template", async ({
+  page,
+}) => {
+  const base = process.env.STUDIO_URL || "http://127.0.0.1:8118";
+  await page.goto(base + "/#/templates");
+  await page.getByLabel("Search templates").fill("A004-1");
+  await page.getByText("Customize", { exact: true }).click();
+  const profile = page.getByRole("combobox", {
+    name: "Paddle shape",
+    exact: true,
+  });
+  await expect(profile).toHaveValue("Original");
+  await profile.selectOption("Whirl");
+  const count = page.getByRole("spinbutton", {
+    name: "Arms / repeats",
+    exact: true,
+  });
+  await count.fill("3");
+  await page.keyboard.press("Tab");
+  await page.getByRole("button", { name: "Check ending" }).click();
+  const file = page.waitForEvent("download");
+  await page.getByTitle("Export JSON").click();
+  expect(
+    JSON.parse(readFileSync(await (await file).path(), "utf8")),
+  ).toMatchObject({ template: "propeller", paddle: "Whirl", arms: 3 });
+  await page.screenshot({ path: "storage/87-paddle.png" });
+});

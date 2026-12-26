@@ -208,7 +208,7 @@ def test_machine_goals():
 def test_finite_defaults_and_legacy_validation():
     recipes = api.get("templates").json()
     finite = [t for t in recipes if t["defaults"]["goal"] == "Finish"]
-    assert len(finite) == 140
+    assert len(finite) == 141
     assert all("goal" in t["parameters"] and t["objective"] for t in finite)
     for scene in (
         {"template": "planetary", "goal": "Finish"},
@@ -543,3 +543,26 @@ def test_control_summary_uses_template_limits_and_editor_labels():
     assert rotor["count"]["label"] == "Marble capacity"
     assert "Finish" not in rotor["goal"]["enum"]
     assert api.get("templates/missing/schema?brief=true").status_code == 404
+
+
+def test_paddle_choices_override_reviewed_arms(monkeypatch, capsys):
+    import cli
+
+    def service(path, data=None):
+        if path == "health":
+            return {"runtime": "test"}
+        if path == "simulations/preflight-batch":
+            return [{"chamber": {"burstAt": 7}, "warnings": []}]
+        response = api.post(path, json=data) if data else api.get(path)
+        response.raise_for_status()
+        return response.json()
+
+    monkeypatch.setattr(cli, "call", service)
+    cli.produce(reference="A004-1", paddle="whirl", arms=3, preflight_only=True)
+    scene = json.loads(capsys.readouterr().out)["scenes"][0]
+    assert scene["template"] == "propeller"
+    assert scene["paddle"] == "Whirl"
+    assert scene["arms"] == 3
+    assert api.post("simulations/validate", json=scene).status_code == 200
+    with pytest.raises(ValueError, match="paddle template"):
+        cli.produce(template="flat_focus", paddle="Fork", preflight_only=True)

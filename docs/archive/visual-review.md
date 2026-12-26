@@ -267,3 +267,11 @@ I inspected all five cuts at three frames per second plus larger samples for the
 B086-1 and B086-2 show a tilted oval with short white straight segments on the right. On the full-size cut I read 1 of 3 hits at 8.2 seconds, 5 of 25 at 13.3, 5 of 5 at 17.2 and 322 of 322 at 23.8. The earlier Solar Furnace hint for B086 was inaccurate. The new Flat Mirror Focus uses flat tangents at the centers of the mirror segments. Off-center rays strike the same plane as the central ray and miss the lower focus.
 
 Use `./simstudio produce --folder A086,B086 --width 270 --height 480 --fps 24 --json` for all three recipes. For the mirror experiment alone, select `--reference B086-1`. The preset fixes the final count while the seed varies the arc, tilt, panel positions and timing.
+
+### 087
+
+I inspected all five cuts at three frames per second with additional enlarged frames. Both A087 tile cuts show the crescent breaking from below and leaving an isolated cluster of eighteen gold tiles. The 138-tile Moon preset reuses Tile Fuse. A visible spark bridges the gap after the last crescent tile falls. This handoff is an interpretation of the delay. A087-3 shows four elbow arms, a tilted oval at the axle and nested oval contours. Studio interprets them as rotating unequal forces on the two axes. The splitter and burst rules are unchanged.
+
+Both B cuts show four colors leaving one point at right angles, turning gradually with later launches. The full-size counter shows one quartet at 5.5 seconds, seven at 10.4, 27 at 15.6 and 207 at 21.6. Golden Quartets uses the shared ellipse reflection routine. The final launch contains 180 groups by default. Studio compresses the four launches into a configurable duration.
+
+Run `./simstudio produce --folder A087,B087 --width 270 --height 480 --fps 24 --json` to produce three examples.

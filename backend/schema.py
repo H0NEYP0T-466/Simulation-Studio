@@ -65,6 +65,7 @@ BODY_LIMITS = {
     "rainbow_store": 240,
     "confocal_duet": 240,
     "flat_focus": 400,
+    "quartets": 240,
     "brick_orbit": 145,
     "diamond": 114,
     "tile_rivals": 197,
@@ -127,6 +128,9 @@ class Scene(Strict):
     ring_value: Literal["Bonus", "Single"] = Field("Bonus", description="Ring scoring")
     claim_shape: Literal["Ring", "Wall"] = Field("Ring", description="Claim layout")
     brick_shape: Literal["Wall", "Potion"] = Field("Wall", description="Brick layout")
+    paddle: Literal[
+        "Original", "Straight", "Elbow", "Whirl", "Hook", "Ripple", "Fork", "Seeded"
+    ] = Field("Original", description="Paddle shape")
     field_mode: Literal[
         "Dipole",
         "Toroid",
@@ -139,6 +143,7 @@ class Scene(Strict):
         "Pulse",
         "Compass",
         "Halo",
+        "Oval",
         "Orbiting poles",
         "Twin currents",
         "Turning saddle",
@@ -204,7 +209,7 @@ class Scene(Strict):
     reveal: Literal["Mixed", "Shutters", "Blinds", "Tiles", "Iris"] = "Mixed"
     schema_version: Literal["1.0"] = "1.0"
     template: str = Field("escape_circle", json_schema_extra={"enum": list(templates)})
-    fuse_shape: Literal["Cherry", "Crown", "Bloom"] = Field(
+    fuse_shape: Literal["Cherry", "Crown", "Bloom", "Moon"] = Field(
         "Cherry", description="Fuse shape"
     )
     housing: Literal["Round", "Rounded square"] = "Round"

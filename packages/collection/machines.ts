@@ -1,3 +1,4 @@
+import { paddle } from "./paddles";
 import {
   isCapsule,
   direction,
@@ -309,6 +310,10 @@ export class Machine extends System {
           : speed;
         let x = 0,
           y = 0;
+        if (k === "propeller" && this.c.paddle !== "Original") {
+          paddle(this.c, bar, head, 0, 238, 9, i);
+          continue;
+        }
         const parts = k === "propeller" ? 9 : 1;
         for (let j = 1; j <= parts; j++) {
           const r = (j * 238) / parts,
@@ -730,6 +735,14 @@ export class Machine extends System {
           const q = compassAngle(this);
           b.vx += c.gravity * dt * cos(q);
           b.vy += c.gravity * dt * sin(q);
+        } else if (c.field_mode === "Oval") {
+          const u = cos(0.4 * this.a),
+            v = sin(0.4 * this.a);
+          const x = b.x * u + b.y * v,
+            y = b.y * u - b.x * v;
+          const f = c.pull * dt * 0.12;
+          b.vx -= f * (2.16 * x * u - y * v);
+          b.vy -= f * (2.16 * x * v + y * u);
         } else if (poles.length) {
           for (const pole of poles) {
             const dx = pole.x - b.x,

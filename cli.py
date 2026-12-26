@@ -349,6 +349,10 @@ def batches(
 
 @app.command()
 def produce(
+    paddle: Annotated[
+        str, typer.Option(help="Paddle profile, or Seeded to cycle profiles.")
+    ] = "",
+    arms: Annotated[int | None, typer.Option(min=2, max=12)] = None,
     template: str = "",
     reference: str = "",
     folder: Annotated[
@@ -414,6 +418,20 @@ def produce(
             if recipe["template"] != c["template"]:
                 raise ValueError("Unexpected template order")
             c.update(recipe.get("settings", {}))
+    if paddle or arms is not None:
+        # Explicit operator choices take precedence over reviewed preset settings.
+        supported = {
+            name
+            for name in set(names)
+            if "paddle" in call(f"templates/{name}")["parameters"]
+        }
+        if any(name not in supported for name in names):
+            raise ValueError("Paddle overrides require a paddle template")
+        for scene in rows:
+            if paddle:
+                scene["paddle"] = paddle.capitalize()
+            if arms is not None:
+                scene["arms"] = arms
     bundle = call("health").get("runtime")
     if not bundle:
         raise ValueError(
