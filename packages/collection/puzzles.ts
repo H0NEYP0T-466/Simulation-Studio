@@ -148,10 +148,21 @@ export class Puzzle extends System {
     const d = min(1, Math.abs(this.transitX) / 308);
     return Math.round((200 * (Math.acos(d) - d * Math.sqrt(1 - d * d))) / PI);
   }
+  get wideTiles() {
+    return (
+      this.kind === "tile_count" &&
+      this.c.count_mode === "Compare" &&
+      this.c.tile_layout === "Wide left" &&
+      !this.c.equal_groups
+    );
+  }
   get groups() {
     if (this.c.equal_groups) return [28, 28];
     const base = min(19, this.c.tiles + 1);
-    return this.pick % 2 ? [base + 1, base] : [base, base + 1];
+    const leftWins = this.wideTiles
+      ? (this.c.seed + floor(this.cycle)) % 2 === 0
+      : this.pick % 2 === 1;
+    return leftWins ? [base + 1, base] : [base, base + 1];
   }
   get startLetter() {
     if (this.c.stroke_layout === "Ladder" && this.c.variation !== "Dynamic")
@@ -226,7 +237,7 @@ export class Puzzle extends System {
       if (this.finalRound && this.phase >= 0.8) w.finish("SAME SIZE");
       return;
     }
-    if (!this.finalRound || this.phase < 0.92) return;
+    if (!this.finalRound || this.phase < (this.wideTiles ? 0.8 : 0.92)) return;
     const index = this.pick % (m * m);
     switch (k) {
       case "one_line":
@@ -299,8 +310,11 @@ export class Puzzle extends System {
     }
   }
   get phase() {
-    // Keep the stacked illusion's eight-second countdown on the source clock.
-    if (this.kind === "size_trick" && this.c.size_layout === "Stacked")
+    // Keep the comparison reveals on the uncompressed round clock.
+    if (
+      this.wideTiles ||
+      (this.kind === "size_trick" && this.c.size_layout === "Stacked")
+    )
       return (min(this.progress, 0.999999) * this.c.rounds) % 1;
     return this.cycle % 1;
   }
@@ -516,45 +530,50 @@ export class Puzzle extends System {
       (c.count_mode === "Compare" || c.equal_groups)
     ) {
       const numbers = this.groups;
+      const wide = this.wideTiles;
+      const regroup = wide ? ease((f - 0.34) / 0.26) : q;
+      const colors = wide
+        ? ["#69ff4b", "#6660ff"]
+        : c.equal_groups
+          ? ["#ffdc54", "#48f4f2"]
+          : ["#ff5b86", "#9afa50"];
+      const showCounts = wide ? f >= 0.8 : q === 1;
       for (const [side, n] of numbers.entries()) {
-        const x = side ? 151 : -151,
-          col = c.equal_groups
-            ? side
-              ? "#48f4f2"
-              : "#ffdc54"
-            : side
-              ? "#9afa50"
-              : "#ff5b86";
-        const cols = c.equal_groups
-          ? side
-            ? 7
-            : 4
-          : side
-            ? Math.ceil(Math.sqrt(n))
-            : 5;
-        const pitch = c.equal_groups
-          ? side
-            ? 33
-            : 41
-          : side
-            ? 226 / cols
-            : 42;
+        const x = side ? 151 : -151;
+        const col = colors[side];
+        const square = Math.ceil(Math.sqrt(n));
+        const cols = wide
+          ? [square, 5][side]
+          : c.equal_groups
+            ? [4, 7][side]
+            : [5, square][side];
+        const pitch = wide
+          ? 240 / cols
+          : c.equal_groups
+            ? [41, 33][side]
+            : [42, 226 / cols][side];
+        const centerRow = wide
+          ? (Math.ceil(n / 5) - 1) / 2
+          : c.equal_groups
+            ? 2.5
+            : 1;
+        const size =
+          (pitch - (wide ? 3 : 5)) * (1 - regroup) + (wide ? 40 : 37) * regroup;
+        g.fillStyle = col;
         for (let j = 0; j < n; j++) {
           const u = x + ((j % cols) - (cols - 1) / 2) * pitch;
           const v = (floor(j / cols) - (Math.ceil(n / cols) - 1) / 2) * pitch;
-          const endX = x + ((j % 5) - 2) * 43,
-            endY = (floor(j / 5) - (c.equal_groups ? 2.5 : 1)) * 43;
-          const size = (pitch - 5) * (1 - q) + 37 * q;
-          g.fillStyle = col;
+          const endX = x + ((j % 5) - 2) * 43;
+          const endY = (floor(j / 5) - centerRow) * 43;
           g.fillRect(
-            u + (endX - u) * q - size / 2,
-            v + (endY - v) * q - size / 2,
+            u + (endX - u) * regroup - size / 2,
+            v + (endY - v) * regroup - size / 2,
             size,
             size,
           );
         }
         text(g, x, -190, "AB"[side], col, 34);
-        text(g, x, 210, q === 1 ? String(n) : "?", col, 39);
+        text(g, x, 210, showCounts ? String(n) : "?", col, 39);
       }
       text(g, 0, -268, "WHICH HAS MORE?");
     } else if (k === "size_trick" && c.size_layout === "Stacked") {

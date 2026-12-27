@@ -805,6 +805,7 @@ add(
     "B097 · B107 · B117",
     "Count lit cells, blinking eye pairs, or compare two groups of tiles before they regroup.",
     count_mode="Lights",
+    tile_layout="Classic",
     equal_groups=False,
     tiles=8,
     rounds=2,
@@ -1393,8 +1394,9 @@ drive(
 drive(
     "feed_mill",
     "Gravity Feeder",
-    "A026 · A027",
-    "A hopper drops marbles through a double lip onto a compact rotor. Each strike sends a pair back into the stream.",
+    "A026 · A027 · A117-1",
+    "A hopper feeds a rotor or a twin plinko mill. Impacts multiply marbles until the drum bursts.",
+    feeder_layout="Single",
     arms=4,
     bend=0.66,
     stroke=92,
@@ -2641,6 +2643,7 @@ add(
     "A103-2 · A103-3 · A103-6",
     "Strike moving plus signs to add one marble per hit. Fill the arena to break the shell.",
     mirror_targets=False,
+    center_target=False,
     count=220,
     radius=14,
     arms=3,
@@ -2714,5 +2717,15 @@ add(
     count=1,
     rounds=1,
     gravity=540,
+    speed=1.0,
+)
+add(
+    "sand_name",
+    "The Tide Took My Name",
+    "Scenes",
+    "A117-4 · A117-5 · A117-7",
+    "Foam sweeps over a word in the sand. The tide retreats to reveal just the starfish.",
+    inscription="",
+    count=6,
     speed=1.0,
 )

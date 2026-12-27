@@ -1,4 +1,6 @@
 {
+  "sand_name": { "count": "Starfish", "speed": "Tide speed" },
+  "feed_mill": { "stroke": "Rotor reach", "arms": "Spokes per rotor" },
   "bottle_flip": { "rounds": "Flips", "speed": "Launch speed" },
   "citrus": { "tiles": "Fruit wedges", "rounds": "Peel turns", "speed": "Peeling speed" },
   "boot_garden": { "tiles": "Petals", "speed": "Growth speed" },

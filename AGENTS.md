@@ -150,3 +150,7 @@ With the API and worker running, generate the twelve distinct recipes across the
 ```
 
 Use `--reference A116-4` in place of the folder option for just the bottle flip. The stacked size illusion is B116-1. To get the eight-cell puzzle with slot B use `--reference B114-1 --seed 114`. A folder batch increments seeds, so answers can change with order. Use `--preflight-only` to inspect outcomes before encoding.
+
+### Archive 117
+
+Run `./simstudio produce --folder A117,B117 --seed 117 --width 270 --height 480 --fps 24 --json` with the API and worker running for the four designs. For the reference tile outcome run `./simstudio produce --reference B117-1 --seed 117 --json` separately. The batch advances that cut to seed 120, reversing the winner. Use A117-4 in the editor to set Sand lettering. Leaving it empty selects a word from the seed.

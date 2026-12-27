@@ -19,6 +19,7 @@ export class PlusArena extends System {
   active: number;
   readonly radius: number;
   readonly targets: { x: number; y: number; ready: number }[];
+  private angularSpeed = this.c.speed;
   private heads = new Int32Array(32 * 32);
   private next: Int32Array;
 
@@ -26,11 +27,14 @@ export class PlusArena extends System {
     super(w);
     this.active = min(3, this.balls.length);
     this.radius = min(this.c.radius, 14.5, 218 / Math.sqrt(this.c.count));
-    this.targets = Array.from({ length: this.c.arms }, () => ({
-      x: 0,
-      y: 0,
-      ready: 0,
-    }));
+    this.targets = Array.from(
+      { length: this.c.arms + (this.c.center_target ? 1 : 0) },
+      () => ({
+        x: 0,
+        y: 0,
+        ready: 0,
+      }),
+    );
     this.next = new Int32Array(this.balls.length);
     this.orbit();
     for (const b of this.balls) {
@@ -45,18 +49,33 @@ export class PlusArena extends System {
   }
 
   private get mirrored() {
-    return this.c.mirror_targets && this.targets.length === 2;
+    return (
+      !this.c.center_target &&
+      this.c.mirror_targets &&
+      this.targets.length === 2
+    );
   }
   private orbit() {
-    for (let i = 0; i < this.targets.length; i++) {
+    let angle = this.a - 0.75;
+    if (this.c.center_target) {
+      // The extra target stays at the origin. The others reverse together.
+      const phase = this.a + 0.82 * sin(this.a / 2);
+      angle = 0.71 + 2.4 * sin(phase);
+      this.angularSpeed =
+        2.4 * cos(phase) * this.c.speed * (1 + 0.41 * cos(this.a / 2));
+    }
+    const radius = this.c.center_target ? 158 : 146;
+    for (let i = 0; i < this.c.arms; i++) {
       if (this.mirrored) {
         this.targets[i].x = (i ? 1 : -1) * (145 + 64 * cos(this.a));
         this.targets[i].y = 78 * sin(this.a);
         continue;
       }
-      const t = this.a + (i * T) / this.targets.length - 0.75;
-      this.targets[i].x = 146 * cos(t);
-      this.targets[i].y = 146 * sin(t);
+      const t = this.c.center_target
+        ? angle + (i * T) / this.c.arms
+        : this.a + (i * T) / this.c.arms - 0.75;
+      this.targets[i].x = radius * cos(t);
+      this.targets[i].y = radius * sin(t);
     }
   }
 
@@ -73,7 +92,7 @@ export class PlusArena extends System {
     b.x = p.x + reach * nx;
     b.y = p.y + reach * ny;
     const speed =
-      this.c.speed *
+      this.angularSpeed *
       (this.mirrored
         ? nx * (j ? -64 : 64) * sin(this.a) + ny * 78 * cos(this.a)
         : ny * p.x - nx * p.y);
@@ -87,7 +106,10 @@ export class PlusArena extends System {
     p.ready =
       this.t +
       (this.c.duration / 10) *
-        max(this.mirrored ? 0.043 : 0.07, 0.2 / Math.sqrt(this.active));
+        max(
+          this.c.center_target ? 0.102 : this.mirrored ? 0.043 : 0.07,
+          0.2 / Math.sqrt(this.active),
+        );
     const angle = Math.atan2(y, x) + (this.w.rng() < 0.5 ? -1 : 1) * 0.93;
     child.x = p.x + (reach + 1) * cos(angle);
     child.y = p.y + (reach + 1) * sin(angle);
@@ -147,8 +169,10 @@ export class PlusArena extends System {
       const pull =
         20 + 160 * max(0, this.progress - this.active / this.balls.length);
       const target = this.targets[i % this.targets.length];
-      b.vx += dt * pull * (target.x - b.x - 0.06 * this.c.speed * target.y);
-      b.vy += dt * pull * (target.y - b.y + 0.06 * this.c.speed * target.x);
+      b.vx +=
+        dt * pull * (target.x - b.x - 0.06 * this.angularSpeed * target.y);
+      b.vy +=
+        dt * pull * (target.y - b.y + 0.06 * this.angularSpeed * target.x);
       this.move(b, 235);
       this.contain(b, 305);
       for (let j = 0; j < this.targets.length; j++) this.hit(i, j);
@@ -197,7 +221,11 @@ export class PlusArena extends System {
         b.x,
         b.y,
         r,
-        hue((this.mirrored ? 218 : 170) + (360 * i) / this.c.count, 54),
+        hue(
+          (this.c.center_target ? 265 : this.mirrored ? 218 : 170) +
+            (360 * i) / this.c.count,
+          54,
+        ),
       );
       disk(g, b.x - r * 0.31, b.y - r * 0.35, r * 0.29, "#ffffffa6");
       if ((b.ready ?? 0) > this.t) ring(g, b.x, b.y, r + 3, "#fff6dc", 2);

@@ -181,6 +181,7 @@ class Scene(Strict):
     equal_groups: bool = Field(False, description="Compare equal groups")
     transit: bool = Field(False, description="Continue past totality")
     last_ring: bool = Field(False, description="Final crossing wins")
+    center_target: bool = Field(False, description="Fixed center with rocking orbit")
     mirror_targets: bool = Field(False, description="Mirror targets horizontally")
     storm: bool = Field(False, description="Collect water into a thundercloud")
     radial_clock: bool = Field(False, description="Link beads on radial spokes")
@@ -358,6 +359,15 @@ class Scene(Strict):
     glow: bool = True
     sparks: bool = True
     hud: bool = True
+    inscription: str = Field(
+        "", max_length=18, description="Sand lettering (blank for seeded word)"
+    )
+    tile_layout: Literal["Classic", "Wide left"] = Field(
+        "Classic", description="Tile arrangement"
+    )
+    feeder_layout: Literal["Single", "Twin plinko"] = Field(
+        "Single", description="Feeder layout"
+    )
     caption: str = Field("", max_length=40)
     zoom: float = Field(1, ge=0.6, le=1.1)
     audio: bool = True

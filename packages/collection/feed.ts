@@ -22,6 +22,47 @@ export function feed(m: Machine, bar: Segment) {
     case "feed_mill":
     case "hopper_gears": {
       if (broken) break;
+      if (k === "feed_mill" && c.feeder_layout === "Twin plinko") {
+        for (let row = 0; row < 4; row++) {
+          const count = [7, 5, 3, 2][row];
+          for (let j = 0; j < count; j++) {
+            const x = (j - (count - 1) / 2) * 48,
+              y = -219 + 47 * row;
+            bar(x, y, x, y, 7, 0);
+          }
+        }
+        bar(0, 156, 0, 156, 22, 3);
+        for (const side of sides) {
+          bar(191 * side, -163, 28 * side, -10, 5, 1);
+          bar(28 * side, -10, 28 * side, 74, 5, 1);
+          const cx = 151 * side,
+            cy = 111,
+            spin = -side * s;
+          bar(cx, cy, cx, cy, 17, 3);
+          for (let j = 0; j < n; j++) {
+            const angle = -side * a + (T * j) / n;
+            const reach = min(101, h);
+            // Surface velocity about each shaft, expressed relative to the world origin.
+            const vx = cy * spin,
+              vy = -cx * spin;
+            const elbowX = cx + reach * 0.55 * cos(angle),
+              elbowY = cy + reach * 0.55 * sin(angle);
+            bar(cx, cy, elbowX, elbowY, 5, 2, vx, vy, spin);
+            bar(
+              elbowX,
+              elbowY,
+              cx + reach * cos(angle - side * c.bend),
+              cy + reach * sin(angle - side * c.bend),
+              5,
+              2,
+              vx,
+              vy,
+              spin,
+            );
+          }
+        }
+        break;
+      }
       const gears = k === "hopper_gears";
       for (const side of sides) {
         bar(96 * side, -271, 50 * side, -116, 7, 1);
@@ -199,7 +240,7 @@ export function feed(m: Machine, bar: Segment) {
 }
 export function drawFeed(m: Machine, g: Pen, p: string[]) {
   const { kind: k, bars, bin } = m;
-  if (k === "feed_mill" && bars.length)
+  if (k === "feed_mill" && m.c.feeder_layout === "Single" && bars.length)
     ring(g, 0, 23, m.c.stroke + 9, p[1] + "60", 2);
   if (k === "orbit_well") ring(g, 0, 0, 41, p[0], 2);
   if (!bin || m.rounded) return;

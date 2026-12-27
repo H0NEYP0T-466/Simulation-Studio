@@ -36,26 +36,28 @@ export class Chamber {
     const { kind, c, balls, w } = m;
     this.initial = m.active = min(
       c.count,
-      kind === "field_rotor"
-        ? c.starters
-        : [
-              "planetary",
-              "square_orbit",
-              "split_vanes",
-              "eight_swarm",
-              "tripod",
-              "spiral_mill",
-              "eccentric",
-              "bumper_capsule",
-              "flip_capsule",
-            ].includes(kind) ||
-            (kind === "orbit_cross" && c.crank_style === "Swept")
-          ? 1
-          : kind === "tier_rotor"
-            ? 2
-            : kind === "blade_bloom"
-              ? 4
-              : 5,
+      kind === "feed_mill" && c.feeder_layout === "Twin plinko"
+        ? 2
+        : kind === "field_rotor"
+          ? c.starters
+          : [
+                "planetary",
+                "square_orbit",
+                "split_vanes",
+                "eight_swarm",
+                "tripod",
+                "spiral_mill",
+                "eccentric",
+                "bumper_capsule",
+                "flip_capsule",
+              ].includes(kind) ||
+              (kind === "orbit_cross" && c.crank_style === "Swept")
+            ? 1
+            : kind === "tier_rotor"
+              ? 2
+              : kind === "blade_bloom"
+                ? 4
+                : 5,
     );
     this.radius = c.radius;
     for (const b of balls) {
@@ -91,7 +93,10 @@ export class Chamber {
         b.y = -102;
       if (["feed_mill", "hopper_gears", "chute_stamp"].includes(kind)) {
         b.x *= 0.43;
-        b.y = -178;
+        b.y =
+          kind === "feed_mill" && c.feeder_layout === "Twin plinko"
+            ? -251
+            : -178;
       }
       if (kind === "curl_iris") {
         b.x *= 0.42;

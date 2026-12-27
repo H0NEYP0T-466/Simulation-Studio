@@ -835,3 +835,34 @@ test("family selection preserves designs through customization and undo", async 
     await page.screenshot({ path: "storage/" + family + ".png" });
   }
 });
+
+test("A117 sand lettering and B117 layout survive editor export", async ({
+  page,
+}) => {
+  test.setTimeout(90000);
+  const base = process.env.STUDIO_URL || "http://127.0.0.1:8118";
+  for (const cut of ["A117-7", "B117-3"]) {
+    await page.goto(base + "/#/templates");
+    await page.getByLabel("Search templates").fill(cut);
+    await page.getByText("Customize", { exact: true }).click();
+    if (cut === "A117-7")
+      await page.getByLabel(/Sand lettering/).fill("SHELLS");
+    else
+      await expect(page.getByLabel("Tile arrangement")).toHaveValue(
+        "Wide left",
+      );
+    const file = page.waitForEvent("download");
+    await page.getByTitle("Export JSON").click();
+    expect(
+      JSON.parse(readFileSync(await (await file).path(), "utf8")),
+    ).toMatchObject(
+      cut === "A117-7"
+        ? { template: "sand_name", inscription: "SHELLS" }
+        : {
+            template: "tile_count",
+            tile_layout: "Wide left",
+            count_mode: "Compare",
+          },
+    );
+  }
+});

@@ -1,3 +1,4 @@
+import { SandName } from "./sandName";
 import { BottleFlip } from "./bottleFlip";
 import { Notches } from "./notches";
 import { Citrus } from "./citrus";
@@ -59,6 +60,8 @@ export function createSystem(w: World): Simulation | undefined {
       return new Repair(w);
     case "train":
       return new Train(w);
+    case "sand_name":
+      return new SandName(w);
     case "bottle_flip":
       return new BottleFlip(w);
     case "citrus":
