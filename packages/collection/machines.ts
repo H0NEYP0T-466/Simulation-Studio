@@ -1188,6 +1188,29 @@ export class Machine extends System {
                   : k === "chroma_shift"
                     ? prism[index]
                     : p[index % p.length];
+      if (k === "feed_mill" && this.c.feeder_layout === "Rocking ramps") {
+        if (index === 0) disk(g, x, y, r, "#ffc73a");
+        else if (index === 3) {
+          disk(g, x, y, r, "#172923");
+          ring(g, x, y, r, "#afea4b", 3);
+        } else {
+          line(
+            g,
+            x,
+            y,
+            u,
+            v,
+            index === 4 ? "#458af3" : index === 1 ? "#b2ed48" : "#fc852a",
+            2 * r,
+          );
+          if (index === 1) {
+            disk(g, (x + u) / 2, (y + v) / 2, 8, "white");
+            disk(g, (x + u) / 2, (y + v) / 2, 6, "#fe6840");
+          }
+          if (index === 2) disk(g, u, v, 4, "white");
+        }
+        continue;
+      }
       if (k === "feed_mill" && this.c.feeder_layout === "Twin plinko") {
         if (index === 0) disk(g, x, y, r, "#3acfff");
         else if (index === 3) {

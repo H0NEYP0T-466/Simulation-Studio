@@ -154,3 +154,7 @@ Use `--reference A116-4` in place of the folder option for just the bottle flip.
 ### Archive 117
 
 Run `./simstudio produce --folder A117,B117 --seed 117 --width 270 --height 480 --fps 24 --json` with the API and worker running for the four designs. For the reference tile outcome run `./simstudio produce --reference B117-1 --seed 117 --json` separately. The batch advances that cut to seed 120, reversing the winner. Use A117-4 in the editor to set Sand lettering. Leaving it empty selects a word from the seed.
+
+### Archive 118
+
+Run `./simstudio produce --folder A118,B118 --seed 11513456 --width 270 --height 480 --fps 24 --json` for Rocking ramps, Falling fan, Stellar and a quiz with Italy as answer A. Run `./simstudio produce --reference B118-1 --seed 11513459 --json` for the quiz alone. B098, B108 and B118 share a recipe so combining those folders deduplicates it.

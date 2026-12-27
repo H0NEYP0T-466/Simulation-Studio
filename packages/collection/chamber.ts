@@ -36,7 +36,7 @@ export class Chamber {
     const { kind, c, balls, w } = m;
     this.initial = m.active = min(
       c.count,
-      kind === "feed_mill" && c.feeder_layout === "Twin plinko"
+      kind === "feed_mill" && c.feeder_layout !== "Single"
         ? 2
         : kind === "field_rotor"
           ? c.starters
@@ -94,9 +94,7 @@ export class Chamber {
       if (["feed_mill", "hopper_gears", "chute_stamp"].includes(kind)) {
         b.x *= 0.43;
         b.y =
-          kind === "feed_mill" && c.feeder_layout === "Twin plinko"
-            ? -251
-            : -178;
+          kind === "feed_mill" && c.feeder_layout !== "Single" ? -251 : -178;
       }
       if (kind === "curl_iris") {
         b.x *= 0.42;

@@ -877,6 +877,9 @@ export class Puzzle extends System {
           27,
         );
       }
+    } else if (k === "snow" && c.crystal_style === "Stellar") {
+      this.stellar(g);
+      return;
     } else if (k === "snow") {
       g.save();
       g.rotate((0.17 + 0.32 * this.variant) * this.t);
@@ -898,6 +901,74 @@ export class Puzzle extends System {
     }
     line(g, -255, 275, 255, 275, "#ffffff22", 3);
     disk(g, this.balls[0].x, 275, 5, p[0]);
+  }
+  private stellar(g: Pen) {
+    const { arms, rings } = this.c;
+    const ice = "#54bcff",
+      ivory = "#fff4d9";
+    const sky = g.createLinearGradient(0, -640, 0, 640);
+    sky.addColorStop(0, "#11122e");
+    sky.addColorStop(1, "#20375a");
+    g.fillStyle = sky;
+    g.fillRect(-2000, -2000, 4000, 4000);
+    function star(x: number, y: number, r: number, color: string) {
+      g.beginPath();
+      for (let i = 0; i < 8; i++) {
+        const d = i % 2 ? r * 0.34 : r;
+        g.lineTo(x + d * cos((T * i) / 8), y + d * sin((T * i) / 8));
+      }
+      g.closePath();
+      g.fillStyle = color;
+      g.fill();
+    }
+    for (let i = 0; i < 48; i++) {
+      const x = 900 * (this.noise[2 * i] - 0.5),
+        y = 1260 * (this.noise[2 * i + 1] - 0.5);
+      star(x, y, 3 + 2 * sin(i + 2 * this.t), ivory);
+    }
+    g.save();
+    g.rotate((0.075 + 0.035 * this.variant) * this.t);
+    const reach = 32 + 270 * ease((this.phase - 0.045) / 0.8);
+    for (let arm = 0; arm < arms; arm++) {
+      g.rotate(T / arms);
+      line(g, 0, 0, 0, -reach, ice, 11);
+      for (let j = 0; j < rings; j++) {
+        const y = 38 + (214 * j) / max(1, rings - 1);
+        if (reach <= y) break;
+        // Each tier only forks after the spine reaches it. The last
+        // few tiers taper so the star tips stay inside the outline.
+        const span =
+          min(102, 40 + y * 0.53, 303 - y) * (1 + 0.07 * this.variant);
+        const grown = ease((reach - y) / min(84, 300 - y));
+        for (const side of [-1, 1]) {
+          const dx = side * span,
+            dy = -span * 0.53;
+          line(g, 0, -y, dx * grown, -y + dy * grown, ivory, 6);
+          for (const fraction of [0.36, 0.66]) {
+            const bud = unit((grown - fraction) * 3);
+            if (!bud) continue;
+            const x = dx * fraction,
+              h = -y + dy * fraction;
+            line(g, x, h, x, h - 22 * bud, ice, 4);
+            line(g, x, h, x + side * 17 * bud, h + 9 * bud, ice, 4);
+          }
+          if (grown > 0.72)
+            star(
+              dx * grown,
+              -y + dy * grown,
+              14 * ease((grown - 0.72) / 0.28),
+              ice,
+            );
+        }
+      }
+    }
+    g.beginPath();
+    for (let i = 0; i < 6; i++)
+      g.lineTo(40 * sin((T * i) / 6), 40 * cos((T * i) / 6));
+    g.closePath();
+    g.fillStyle = ivory;
+    g.fill();
+    g.restore();
   }
   picture(g: Pen, p: string[]) {
     const f = this.phase,

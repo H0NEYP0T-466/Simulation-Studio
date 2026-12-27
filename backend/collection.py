@@ -894,6 +894,7 @@ add(
     "Geometry",
     "A118 studio · A186 studio",
     "Symmetric branches grow one fork at a time as a crystal turns in the air.",
+    crystal_style="Classic",
     arms=6,
     rings=6,
     rounds=2,
@@ -1394,7 +1395,7 @@ drive(
 drive(
     "feed_mill",
     "Gravity Feeder",
-    "A026 · A027 · A117-1",
+    "A026 · A027 · A117-1 · A118-1",
     "A hopper feeds a rotor or a twin plinko mill. Impacts multiply marbles until the drum bursts.",
     feeder_layout="Single",
     arms=4,

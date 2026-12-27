@@ -27,7 +27,7 @@ templates: dict[str, tuple[str, str, str, dict[str, Any]]] = {
         "Phase Choir",
         "Harmonics",
         "Length-graded pendulums strike a chord as each crosses center.",
-        {"count": 22, "speed": 1.2, "spread": 0.7},
+        {"count": 22, "speed": 1.2, "spread": 0.7, "radius": 9, "falling_fan": False},
     ),
     "vortex": (
         "Tidal Core",
@@ -365,7 +365,11 @@ class Scene(Strict):
     tile_layout: Literal["Classic", "Wide left"] = Field(
         "Classic", description="Tile arrangement"
     )
-    feeder_layout: Literal["Single", "Twin plinko"] = Field(
+    falling_fan: bool = Field(False, description="Falling fan")
+    crystal_style: Literal["Classic", "Stellar"] = Field(
+        "Classic", description="Crystal style"
+    )
+    feeder_layout: Literal["Single", "Twin plinko", "Rocking ramps"] = Field(
         "Single", description="Feeder layout"
     )
     caption: str = Field("", max_length=40)

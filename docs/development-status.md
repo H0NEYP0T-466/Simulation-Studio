@@ -327,3 +327,7 @@ The corrected B116 export in storage/check116final passed QA and shows one headi
 ### A117 and B117
 
 344 recipes reference 786 cuts across 234 numbered folders. The gallery has 154 cards for 261 designs. Added one scene and three configurable variants. Ten focused TypeScript tests, ten Python checks, the production build, lint and the Chromium editor export test passed. Four 270 × 480, 24 fps renders in storage/check117 passed technical QA. Inspected chronological samples of the exports. Two additional exports also passed QA. The updated rocking target timing is in storage/check117final. The standalone seed 117 in storage/check117tile shows B winning 10 to 9, while batch seed 120 shows A winning 10 to 9. Source review used sampled frames, without continuous playback or audio comparison.
+
+### A118 and B118
+
+347 distinct recipes reference 796 file IDs across 236 numbered folders. Three new settings reuse existing designs, and B118 shares the B098 flag recipe. The production build, lint, ten focused Vitest tests and ten Python checks passed. All four ten-second 270 × 480, 24 fps MP4s in storage/check118 passed QA without warnings. Sampled the rendered ramp burst, fan realignment, six-arm crystal and flag reveal. Seed 11513459 showed Italy as A above Germany and France. The fan uses Studio’s default finish sparks. The source review used chronological samples and did not compare audio or continuous playback.

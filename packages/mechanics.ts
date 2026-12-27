@@ -78,9 +78,33 @@ const plinko: Mechanic = {
   },
 };
 export const lengthFor = (w: World, id: number) =>
-  530 * (1 - (w.c.spread * 0.74 * id) / w.c.count);
+  w.c.falling_fan
+    ? 570 * (1 - (0.79 * id) / Math.max(1, w.c.count - 1))
+    : 530 * (1 - (w.c.spread * 0.74 * id) / w.c.count);
+
+// A half-cycle difference between neighbours brings every weight back
+// through vertical together, alternating the direction of approach.
+function swingFan(w: World, b: Body) {
+  const { duration, speed, seed, spread } = w.c;
+  const end = w.finite ? duration - Math.min(0.45, duration * 0.08) : duration;
+  const base = Math.round(end * speed * 1.2);
+  const omega = (Math.PI * (base + b.id)) / end;
+  const amplitude = spread * (0.48 + 0.025 * Math.sin(seed));
+  const angle = w.time >= end ? 0 : amplitude * Math.sin(omega * w.time);
+  const crossed = b.lane * angle < 0;
+  const length = lengthFor(w, b.id);
+  b.lane = angle;
+  b.x = length * Math.sin(angle);
+  b.y = length * Math.cos(angle) - 255;
+  b.vx = w.time >= end ? 0 : amplitude * omega * Math.cos(omega * w.time);
+  if (crossed) w.emit("impact", b);
+  if (w.time >= end && b.id === w.c.count - 1)
+    w.finish(w.c.count + " WEIGHTS ALIGNED");
+}
+
 const pendulum: Mechanic = {
   init: (w, id) => {
+    if (w.c.falling_fan) return { y: lengthFor(w, id) - 255 };
     const a = 0.49 + w.rng() * 0.08,
       l = lengthFor(w, id);
     return {
@@ -92,6 +116,7 @@ const pendulum: Mechanic = {
     };
   },
   advance(w, b) {
+    if (w.c.falling_fan) return swingFan(w, b);
     const l = lengthFor(w, b.id),
       old = b.x;
     b.vx -= (((1900 * w.c.speed ** 2) / l) * Math.sin(b.lane)) / Hz;

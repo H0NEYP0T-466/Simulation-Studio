@@ -35,6 +35,12 @@ export function draw(canvas: HTMLCanvasElement, w: World) {
   const zoom =
     c.zoom * (c.template === "hydro_loop" ? (H > W * 1.5 ? 0.87 : 0.76) : 1);
   g.scale(zoom, zoom);
+  const fan = c.template === "pendulum" && c.falling_fan;
+  if (fan) {
+    const scale = H / W > 1.5 ? 1.16 : 1;
+    g.scale(scale, scale);
+    g.translate(0, -30);
+  }
   g.lineCap = "round";
   function circle(x: number, y: number, r: number, color: string) {
     g.fillStyle = color;
@@ -101,14 +107,14 @@ export function draw(canvas: HTMLCanvasElement, w: World) {
     label = w.winner === undefined ? "RACING" : "FIRST   #" + (w.winner + 1);
   } else if (c.template === "pendulum") {
     for (const b of w.bodies) {
-      g.strokeStyle = P[b.id % P.length] + "60";
+      g.strokeStyle = fan ? "#6576a666" : P[b.id % P.length] + "60";
       g.lineWidth = 1.6;
       g.beginPath();
       g.moveTo(0, -255);
       g.lineTo(b.x, b.y);
       g.stroke();
     }
-    circle(0, -255, 10, "white");
+    circle(0, -255, fan ? 14 : 10, "white");
     label = c.count + "   VOICES";
   } else if (c.template === "vortex") {
     for (let j = 0; j < 6; j++) arc(34 + 48 * j, 0, tau, "#ffffff13", 1);
@@ -139,6 +145,26 @@ export function draw(canvas: HTMLCanvasElement, w: World) {
   if (!w.system?.hideBodies)
     for (const b of w.bodies as Marble[]) {
       if (b.hidden) continue;
+      if (fan) {
+        const hue = 480 - (215 * b.id) / Math.max(1, c.count - 1);
+        const r = Math.min(c.radius, 202 / Math.max(1, c.count - 1));
+        const shine = g.createRadialGradient(
+          b.x - r * 0.35,
+          b.y - r * 0.45,
+          0,
+          b.x,
+          b.y,
+          r,
+        );
+        shine.addColorStop(0, "white");
+        shine.addColorStop(0.32, "hsl(" + hue + " 95% 60%)");
+        shine.addColorStop(1, "hsl(" + hue + " 95% 24%)");
+        g.fillStyle = shine;
+        g.beginPath();
+        g.arc(b.x, b.y, r, 0, tau);
+        g.fill();
+        continue;
+      }
       const color =
           c.template === "bass_drop" && c.step_path === "Moons"
             ? "#ffbf34"
@@ -317,7 +343,26 @@ export function draw(canvas: HTMLCanvasElement, w: World) {
               ? "Watch the ripple return"
               : catalog.find((t) => t.id === c.template)?.objective
       : undefined;
-  if (c.hud && c.template === "alignment" && c.alignment_mode === "Notches") {
+  if (c.hud && fan) {
+    const tall = edge > 425;
+    g.font = tall ? "bold 40px sans-serif" : "bold 20px sans-serif";
+    lettering(
+      c.caption || "THE FALLING FAN",
+      tall ? -edge * 0.7 : -edge + 23,
+      640,
+    );
+    g.font = tall ? "bold 23px sans-serif" : "bold 16px sans-serif";
+    g.fillStyle = "#83ddff";
+    lettering(
+      "ONE PIVOT   " + c.count + " WEIGHTS",
+      tall ? edge * 0.72 : edge - 17,
+      620,
+    );
+  } else if (
+    c.hud &&
+    c.template === "alignment" &&
+    c.alignment_mode === "Notches"
+  ) {
     const tall = edge > 425;
     g.font = tall ? "bold 40px sans-serif" : "bold 20px sans-serif";
     g.fillStyle = label === "PERFECT" ? "#67ffd6" : "white";

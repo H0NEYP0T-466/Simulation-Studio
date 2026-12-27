@@ -13,6 +13,35 @@ import {
   disk,
 } from "./system";
 
+function rockingRamps(m: Machine, bar: Segment) {
+  for (const side of [-1, 1]) {
+    for (const [x, y] of [
+      [55, -224],
+      [132, -99],
+      [58, -86],
+      [165, 42],
+      [67, 47],
+    ])
+      bar(side * x, y, side * x, y, 8, 0);
+    bar(side * 188, 79, side * 102, 118, 5, 4);
+  }
+  for (const y of [-52, 87]) bar(0, y, 0, y, 9, 0);
+  bar(0, -24, 0, 59, 5, 4);
+  // The ramp velocity at contact is omega cross (contact - pivot).
+  for (const [x, y, half, phase, ratio] of [
+    [0, -157, 82, 0, 0.73],
+    [-107, -21, 60, Math.PI, 0.96],
+    [107, -21, 60, 0, 0.96],
+  ]) {
+    const t = ratio * m.a + phase + m.variant * 0.5;
+    const angle = 0.36 * sin(t),
+      omega = 0.36 * ratio * m.c.speed * cos(t);
+    const dx = half * cos(angle),
+      dy = half * sin(angle);
+    bar(x - dx, y - dy, x + dx, y + dy, 5, 1, y * omega, -x * omega, omega);
+  }
+}
+
 export function feed(m: Machine, bar: Segment) {
   const { kind: k, c, a } = m;
   const { speed: s, stroke: h, arms: n } = c;
@@ -22,21 +51,27 @@ export function feed(m: Machine, bar: Segment) {
     case "feed_mill":
     case "hopper_gears": {
       if (broken) break;
-      if (k === "feed_mill" && c.feeder_layout === "Twin plinko") {
-        for (let row = 0; row < 4; row++) {
-          const count = [7, 5, 3, 2][row];
-          for (let j = 0; j < count; j++) {
-            const x = (j - (count - 1) / 2) * 48,
-              y = -219 + 47 * row;
-            bar(x, y, x, y, 7, 0);
+      if (k === "feed_mill" && c.feeder_layout !== "Single") {
+        const rocking = c.feeder_layout === "Rocking ramps";
+        if (rocking) rockingRamps(m, bar);
+        else {
+          for (let row = 0; row < 4; row++) {
+            const count = [7, 5, 3, 2][row];
+            for (let j = 0; j < count; j++) {
+              const x = (j - (count - 1) / 2) * 48,
+                y = -219 + 47 * row;
+              bar(x, y, x, y, 7, 0);
+            }
           }
+          bar(0, 156, 0, 156, 22, 3);
         }
-        bar(0, 156, 0, 156, 22, 3);
         for (const side of sides) {
-          bar(191 * side, -163, 28 * side, -10, 5, 1);
-          bar(28 * side, -10, 28 * side, 74, 5, 1);
-          const cx = 151 * side,
-            cy = 111,
+          if (!rocking) {
+            bar(191 * side, -163, 28 * side, -10, 5, 1);
+            bar(28 * side, -10, 28 * side, 74, 5, 1);
+          }
+          const cx = (rocking ? 127 : 151) * side,
+            cy = rocking ? 164 : 111,
             spin = -side * s;
           bar(cx, cy, cx, cy, 17, 3);
           for (let j = 0; j < n; j++) {
