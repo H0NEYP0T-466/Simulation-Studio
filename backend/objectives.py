@@ -19,7 +19,7 @@ objectives = {
     "sand_name": "What will the tide leave behind?",
     "bottle_flip": "Can it land upright?",
     "citrus": "Can it peel in one strip?",
-    "boot_garden": "What will grow in the boot?",
+    "boot_garden": "Watch the seed grow",
     "glider": "Will the plane climb again?",
     "hatch": "What is inside?",
     "repair": "Fill the missing tooth",

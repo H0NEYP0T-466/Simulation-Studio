@@ -40,6 +40,7 @@ export class Chamber {
   readonly compound: boolean;
   readonly pollination: boolean;
   readonly droplets: boolean;
+  readonly charge: boolean;
   readonly molten: boolean;
   readonly heatCycle: boolean;
   readonly pair: boolean;
@@ -76,6 +77,7 @@ export class Chamber {
     this.evolution =
       kind === "field_rotor" && c.rotor_pins === "Evolution pins";
     this.tiers = kind === "field_rotor" && c.rotor_pins === "Tier pins";
+    this.charge = kind === "field_rotor" && c.rotor_pins === "Charge pins";
     this.molten = kind === "field_rotor" && c.rotor_pins === "Molten pins";
     this.heatCycle =
       kind === "field_rotor" && c.rotor_pins === "Heat cycle pins";
@@ -141,6 +143,7 @@ export class Chamber {
       b.tint = kind === "chroma_shift" ? b.id % 4 : 0;
       if (kind === "blade_bloom" && c.bend === 0) b.tint = b.id % 3;
       if (this.tiers) b.tint = b.id === 0 ? 1 : 0;
+      if (this.charge) b.tint = b.id === 0 ? 0.68 : 0;
       if (this.molten) b.tint = 0.45;
       if (this.heatCycle) b.tint = 0.08 + 0.24 * w.rng();
       if (this.droplets) b.tint = b.id % 5;
@@ -302,6 +305,8 @@ export class Chamber {
       other.size = this.growthUnit || c.radius;
     } else if (this.heatCycle)
       other.tint = b.tint = min(1, (b.tint ?? 0) + 0.17);
+    else if (this.charge)
+      other.tint = b.tint = min(1, (b.tint ?? 0) * 0.84 + 0.02);
     else if (this.molten) other.tint = b.tint = 1;
     else if (this.droplets) other.tint = other.id % 5;
     else if (this.dipole) other.tint = 1 - (b.tint ?? 0);
@@ -624,6 +629,15 @@ export class Chamber {
         o.x += nx * overlap;
         o.y += ny * overlap;
         const impulse = max(0, (b.vx - o.vx) * nx + (b.vy - o.vy) * ny) * 0.96;
+        if (this.charge && !settling && impulse > 50) {
+          // Impacts add charge. Transfer some of the difference between neighbors.
+          const a = b.tint ?? 0,
+            z = o.tint ?? 0;
+          const gain = min(0.014, impulse / 25000) * (m.active / m.c.count),
+            transfer = (z - a) * 0.16;
+          b.tint = min(1, a + transfer + gain);
+          o.tint = min(1, z - transfer + gain);
+        }
         if (
           this.pollination &&
           !settling &&

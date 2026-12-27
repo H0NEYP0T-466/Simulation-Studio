@@ -203,6 +203,7 @@ class Scene(Strict):
         "Tree core",
         "Droplet pins",
         "Lattice pins",
+        "Charge pins",
         "Molten pins",
         "Giant core",
         "Implosion core",
@@ -225,6 +226,8 @@ class Scene(Strict):
         False, description="Opposing inner and outer target orbits"
     )
     wave_targets: bool = Field(False, description="Oscillate targets in vertical lanes")
+    petals: int = Field(0, ge=0, le=10, description="Radial petals (0 for original clock)")
+    drifting_seed: bool = Field(False, description="Carry a seed on the wind before sprouting")
     nested_targets: bool = Field(False, description="Counter-rotate targets on nested tracks")
     reversible_pairs: bool = Field(False, description="Split promoted pairs back into two lower tiers")
     line_targets: bool = Field(

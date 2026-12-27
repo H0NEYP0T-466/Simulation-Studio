@@ -470,6 +470,10 @@ export class Machine extends System {
           b.tint = min(1, (b.tint ?? 0) + 0.1);
           this.lastFlash.set(this.bars.indexOf(bar), this.t);
         }
+        if (this.chamber?.charge && r === 11) {
+          b.tint = min(1, (b.tint ?? 0) + 0.026);
+          this.lastFlash.set(this.bars.indexOf(bar), this.t);
+        }
         if (this.chamber?.molten && r === 11) {
           b.tint = 1;
           this.lastFlash.set(this.bars.indexOf(bar), this.t);
@@ -1469,7 +1473,8 @@ export class Machine extends System {
         !o.vx &&
         !o.vy &&
         (x || y) &&
-        (((this.chamber?.molten ||
+        (((this.chamber?.charge ||
+          this.chamber?.molten ||
           this.chamber?.droplets ||
           this.c.rotor_pins === "Lattice pins") &&
           r === 11) ||
@@ -1490,44 +1495,50 @@ export class Machine extends System {
           x,
           y,
           r,
-          this.chamber?.molten
+          this.chamber?.charge
             ? lit
-              ? "#ffbc54"
-              : "#371906"
-            : this.chamber?.droplets || this.c.rotor_pins === "Lattice pins"
-              ? "#072036"
-              : r === 14
-                ? "#063426"
-                : lit
-                  ? "white"
-                  : this.chamber?.cluster
-                    ? "#ffba26"
-                    : this.chamber?.light
-                      ? lightColor(1 << lightBand(x, y))
-                      : this.chamber?.shell
-                        ? shellColors[shellAt(x, y)]
-                        : this.chamber?.pair
-                          ? "#fff6a1"
-                          : r === 13
-                            ? y < 0
-                              ? "#38cfff"
-                              : "#ff8834"
-                            : r === 9 || r === 12
-                              ? "#ff69ac"
-                              : inkColors[inkAt(x, y)],
+              ? "white"
+              : "#160c29"
+            : this.chamber?.molten
+              ? lit
+                ? "#ffbc54"
+                : "#371906"
+              : this.chamber?.droplets || this.c.rotor_pins === "Lattice pins"
+                ? "#072036"
+                : r === 14
+                  ? "#063426"
+                  : lit
+                    ? "white"
+                    : this.chamber?.cluster
+                      ? "#ffba26"
+                      : this.chamber?.light
+                        ? lightColor(1 << lightBand(x, y))
+                        : this.chamber?.shell
+                          ? shellColors[shellAt(x, y)]
+                          : this.chamber?.pair
+                            ? "#fff6a1"
+                            : r === 13
+                              ? y < 0
+                                ? "#38cfff"
+                                : "#ff8834"
+                              : r === 9 || r === 12
+                                ? "#ff69ac"
+                                : inkColors[inkAt(x, y)],
         );
         ring(
           g,
           x,
           y,
           r,
-          this.chamber?.molten
-            ? "#ff8a29"
-            : this.chamber?.droplets || this.c.rotor_pins === "Lattice pins"
-              ? "#40c7ff"
-              : r === 14
-                ? "#50ef92"
-                : "#fff8ee",
+          this.chamber?.charge
+            ? "#ff86dd"
+            : this.chamber?.molten
+              ? "#ff8a29"
+              : this.chamber?.droplets || this.c.rotor_pins === "Lattice pins"
+                ? "#40c7ff"
+                : r === 14
+                  ? "#50ef92"
+                  : "#fff8ee",
           2.5,
         );
         if (r === 14)

@@ -2638,6 +2638,7 @@ add(
     "Pairs of beads oscillate on horizontal tracks at adjacent frequencies. Watch for the instant all pairs cross the center.",
     fold=False,
     radial_clock=False,
+    petals=0,
     ribbon_loop=False,
     rounds=4,
     count=34,
@@ -2714,10 +2715,12 @@ add(
 )
 add(
     "boot_garden",
-    "A Garden in a Boot",
+    "Seed Garden",
     "Scenes",
     "A114-4 · A114-5 · A114-7",
-    "Follow a seedling as it unfurls leaves and opens a flower above a rain boot.",
+    "Grow a flower in a rain boot or follow a drifting seed until it sprouts.",
+    drifting_seed=False,
+    spread=0.8,
     count=1,
     tiles=12,
     speed=1.0,

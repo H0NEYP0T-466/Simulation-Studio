@@ -84,6 +84,7 @@ import { Course, Demolition, Swarm } from "./courses";
 import { Pattern } from "./patterns";
 import { Challenge } from "./challenges";
 import type { Simulation } from "./system";
+import { DriftingSeed } from "./driftingSeed";
 import { MeltingClock } from "./meltingClock";
 export function createSystem(w: World): Simulation | undefined {
   switch (w.c.template) {
@@ -140,7 +141,7 @@ export function createSystem(w: World): Simulation | undefined {
     case "citrus":
       return new Citrus(w);
     case "boot_garden":
-      return new BootGarden(w);
+      return w.c.drifting_seed ? new DriftingSeed(w) : new BootGarden(w);
     case "one_line":
       return w.c.stroke_layout === "Skyline" ? new Skyline(w) : new Puzzle(w);
     case "orrery":

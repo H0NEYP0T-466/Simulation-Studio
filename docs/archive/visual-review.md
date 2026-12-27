@@ -455,3 +455,7 @@ All ten cuts were sampled at sixteen points each during review. A144-1 uses mass
 ## Folder 145
 
 Ten cuts sampled chronologically. See [A145](A145.md), [the remake](A145-remake.md), [the clock](A145-studio.md) and [B145](B145.md). Reproduce the pilot batch with `./simstudio produce --reference A145-1,A145-2,A145-4,B145-1 --seed 40 --width 270 --height 480 --fps 24 --json`.
+
+## Folder 146
+
+Ten cuts sampled chronologically. See [A146](A146.md), [the bloom](A146-remake.md), [the seed](A146-studio.md) and [B146](B146.md). Replay with `./simstudio produce --reference A146-1,A146-2,A146-4,B146-1 --seed 40 --width 270 --height 480 --fps 24 --json`.

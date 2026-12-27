@@ -601,6 +601,10 @@ export function Editor() {
               ].includes(k)) &&
             ((k !== "pink_speed" && k !== "path_ratio") ||
               c.chain_mode === "Shortcut") &&
+            (k !== "petals" || (c.radial_clock && !c.ribbon_loop)) &&
+            (k !== "spread" ||
+              c.template !== "boot_garden" ||
+              c.drifting_seed) &&
             (k !== "rounds" || c.template !== "strands" || c.ribbon_loop) &&
             (k !== "arms" ||
               c.template !== "orbit_race" ||

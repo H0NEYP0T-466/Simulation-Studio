@@ -387,3 +387,7 @@ Production build passed, along with 138 focused Vitest checks and 11 backend tes
 ### Archive 145
 
 447 recipes map 1,066 distinct cut IDs in 290 numbered folders. Added Melting Clock, two new options for existing mechanics and one Barcode Beats preset. Build, 17 focused simulation tests and 11 backend tests passed. Four CLI MP4s at 270×480 and 24 fps passed QA. Seven sampled frames per output show a continuous clock face, tier changes before rupture, two active targets and a twelve-note scan. Colors and ball density differ from the source.
+
+### Archive 146
+
+450 recipes map 1,076 distinct cuts in 292 numbered folders. Three parameterized variants and one reused preset. Production build, 11 focused simulation tests and 11 backend tests passed. Four CLI renders and one rotor revision passed QA at 270×480, 24 fps. The initial rotor whitened too early. Scaling impact charge by active population restored the violet to pink to cyan progression before the white burst. Always build the runtime after the client because the client build clears dist.

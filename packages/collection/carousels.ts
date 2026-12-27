@@ -972,6 +972,7 @@ function coloredPins(layout: string) {
     "Pair pins",
     "Light pins",
     "Droplet pins",
+    "Charge pins",
     "Molten pins",
     "Giant core",
     "Implosion core",
