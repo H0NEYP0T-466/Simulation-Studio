@@ -148,6 +148,8 @@ class Scene(Strict):
     duel_layout: Literal["Diagonal", "Parallel", "Stacked"] = Field(
         "Diagonal", description="Racer layout"
     )
+    ring_gaps: int = Field(1, ge=1, le=4, description="Openings per ring")
+    pair_style: Literal["Classic", "Bonded", "Bubbles"] = Field("Classic", description="Pair interaction and appearance")
     ring_value: Literal["Bonus", "Single", "Triple"] = Field(
         "Bonus", description="Ring scoring"
     )
@@ -155,7 +157,7 @@ class Scene(Strict):
         "Ring", description="Claim layout"
     )
     brick_shape: Literal[
-        "Wall", "Potion", "Rocket", "Butterfly", "Pyramid", "Clover", "Hexagon"
+        "Wall", "Potion", "Rocket", "Butterfly", "Pyramid", "Clover", "Hexagon", "Hourglass"
     ] = Field("Wall", description="Brick layout")
     race_track: Literal["Lobes", "Diamond"] = Field("Lobes", description="Track shape")
     rotor_pins: Literal[
@@ -269,6 +271,7 @@ class Scene(Strict):
         "Capsule landing",
         "Spokes",
         "Ports",
+        "Parking",
         "Pocket",
         "Racers",
         "Figure eight",
@@ -380,7 +383,7 @@ class Scene(Strict):
     step_path: Literal["Alternating", "Staircase", "Moons"] = Field(
         "Alternating", description="Note path"
     )
-    paint_mode: Literal["Duel", "Trio", "Quartet"] = Field(
+    paint_mode: Literal["Duel", "Trio", "Quartet", "Rollers"] = Field(
         "Duel", description="Paint teams"
     )
     crank_style: Literal["Straight", "Swept"] = Field(

@@ -463,3 +463,7 @@ Ten cuts sampled chronologically. See [A146](A146.md), [the bloom](A146-remake.m
 ## Folder 147
 
 Ten cuts sampled chronologically. See [the shell rotor, ports and storm](A147.md) and [the tile comparison](B147.md). Replay with `./simstudio produce --reference A147-1,A147-2,A147-4,B147-1 --seed 40 --width 270 --height 480 --fps 24 --json`.
+
+## Folders 148–149
+
+See A148, A149 and their studio and remake notes, plus B148 and B149. Twenty cuts sampled visually. Reproduce the eight pilots with `./simstudio produce --reference A148-1,A148-2,A148-4,B148-1,A149-1,A149-2,A149-4,B149-1 --seed 124 --width 270 --height 480 --fps 24 --json`.

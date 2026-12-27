@@ -44,6 +44,8 @@ export class Chamber {
   readonly molten: boolean;
   readonly heatCycle: boolean;
   readonly pair: boolean;
+  readonly bonded: boolean;
+  readonly links: number[] = [];
   private pairedAt = new Map<number, number>();
   private scale(stage: number) {
     return this.osmosis
@@ -92,6 +94,8 @@ export class Chamber {
     this.pair =
       kind === "field_rotor" &&
       ["Pair pins", "Mercury pins"].includes(c.rotor_pins);
+    this.bonded =
+      this.pair && c.rotor_pins === "Pair pins" && c.pair_style === "Bonded";
     this.thermal = kind === "field_rotor" && c.rotor_pins === "Thermal pins";
     this.density = kind === "field_rotor" && c.rotor_pins === "Density pins";
     this.osmosis = kind === "field_rotor" && c.rotor_pins === "Osmosis pins";
@@ -155,15 +159,17 @@ export class Chamber {
       if (this.shell)
         b.tint = c.layered_shells ? 1 + (b.id % 2) : [1, 2, 0, 0, 0][b.id % 5];
       if (this.pair)
-        b.tint = c.reversible_pairs
-          ? b.id % 3 === 0
-            ? 1
-            : 0
-          : c.rotor_pins === "Mercury pins"
-            ? 0
-            : b.id % 3 === 0
-              ? 2
-              : 0;
+        b.tint = this.bonded
+          ? Number(b.id % 3 === 0)
+          : c.reversible_pairs
+            ? b.id % 3 === 0
+              ? 1
+              : 0
+            : c.rotor_pins === "Mercury pins"
+              ? 0
+              : b.id % 3 === 0
+                ? 2
+                : 0;
       if (this.thermal) b.tint = [0, 0, 1, 2][b.id % 4];
       if (this.density) b.tint = b.id % 4;
       if (this.osmosis) b.tint = 0;
@@ -423,8 +429,15 @@ export class Chamber {
   // damping acts along the bond only, preserving center-of-mass momentum.
   cohere() {
     const { m, radius } = this;
+    this.links.length = 0;
     if (
-      !(this.cluster || this.droplets || this.molten || this.dipole) ||
+      !(
+        this.bonded ||
+        this.cluster ||
+        this.droplets ||
+        this.molten ||
+        this.dipole
+      ) ||
       this.released ||
       this.burstAt !== null
     )
@@ -444,6 +457,18 @@ export class Chamber {
           nx = x / d,
           ny = y / d;
         const separating = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
+        if (this.bonded) {
+          const rest = (a.size ?? radius) + (b.size ?? radius);
+          if (d > rest * 1.6 || Math.abs(separating) > 280) continue;
+          this.links.push(i, j);
+          const force =
+            dt * min(5500, max(0, (d - rest) * 330 + separating * 19));
+          a.vx += force * nx;
+          a.vy += force * ny;
+          b.vx -= force * nx;
+          b.vy -= force * ny;
+          continue;
+        }
         if (this.dipole) {
           // A bounded, symmetric toy force: opposite polarities attract,
           // like polarities repel. The contact solver handles physical overlap.
@@ -484,7 +509,13 @@ export class Chamber {
     }
   }
   prepare() {
-    if (this.cluster || this.droplets || this.molten || this.dipole)
+    if (
+      this.bonded ||
+      this.cluster ||
+      this.droplets ||
+      this.molten ||
+      this.dipole
+    )
       this.cohere();
     const { m } = this;
     // Grow discs as the population rises so a bounded pool can fill the drum.
@@ -1023,6 +1054,21 @@ export class Chamber {
   }
   paint(g: Pen, p: string[]) {
     const { m } = this;
+    if (this.bonded && this.burstAt === null) {
+      for (let k = 0; k < this.links.length; k += 2) {
+        const a = m.balls[this.links[k]],
+          b = m.balls[this.links[k + 1]];
+        line(
+          g,
+          a.x,
+          a.y,
+          b.x,
+          b.y,
+          "#a8d937a0",
+          Math.max(2, this.radius * 0.36),
+        );
+      }
+    }
     if (m.bin) {
       if (this.burstAt !== null && this.phase < 0.09) {
         g.fillStyle = "#ffdd8840";

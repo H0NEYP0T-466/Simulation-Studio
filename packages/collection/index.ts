@@ -13,6 +13,8 @@ import { TwistedLadder } from "./twistedLadder";
 import { KiteRescue } from "./kiteRescue";
 import { HungryAccretion } from "./hungryAccretion";
 import { MidnightSpark } from "./midnightSpark";
+import { RollerStripes } from "./rollerStripes";
+import { ParallelParking } from "./parallelParking";
 import { Ports } from "./ports";
 import { Pocket } from "./pocket";
 import { MagnetLift } from "./magnetLift";
@@ -238,7 +240,9 @@ export function createSystem(w: World): Simulation | undefined {
     case "bass_drop":
       return new BassDrop(w);
     case "paint_flood":
-      return new PaintFlood(w);
+      return w.c.paint_mode === "Rollers"
+        ? new RollerStripes(w)
+        : new PaintFlood(w);
     case "hydro_loop":
       return new HydroLoop(w);
     case "star_maze":
@@ -462,6 +466,7 @@ export function createSystem(w: World): Simulation | undefined {
     case "vault":
       return new Challenge(w);
     case "alignment":
+      if (w.c.alignment_mode === "Parking") return new ParallelParking(w);
       if (w.c.alignment_mode === "Ports") return new Ports(w);
       if (w.c.alignment_mode === "Capsule landing")
         return new CapsuleLanding(w);

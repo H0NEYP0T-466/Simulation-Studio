@@ -465,6 +465,33 @@ export function draw(canvas: HTMLCanvasElement, w: World) {
         r = b.size ?? c.radius;
       if (
         c.template === "field_rotor" &&
+        c.rotor_pins === "Pair pins" &&
+        c.pair_style !== "Classic"
+      ) {
+        const tier = b.tint ?? 0;
+        const shade =
+          c.pair_style === "Bonded"
+            ? ["#98cf22", "#11cbb7", "#a44cff", "#ff378a", "#ff68ab"][tier]
+            : ["#4ed4ee", "#fa6ba6", "#ffb651", "#8bfbaf", "#e18aff"][tier];
+        const fill = g.createRadialGradient(b.x, b.y, 0, b.x, b.y, r);
+        if (c.pair_style === "Bubbles") {
+          fill.addColorStop(0, shade + "08");
+          fill.addColorStop(0.74, shade + "22");
+          fill.addColorStop(0.94, shade + "c8");
+          fill.addColorStop(1, "#fff9");
+        } else {
+          fill.addColorStop(0, shade);
+          fill.addColorStop(1, shade + "bb");
+        }
+        g.fillStyle = fill;
+        g.beginPath();
+        g.arc(b.x, b.y, r, 0, tau);
+        g.fill();
+        circle(b.x - r * 0.38, b.y - r * 0.43, r * 0.14, "#ffffffaa");
+        continue;
+      }
+      if (
+        c.template === "field_rotor" &&
         c.layered_shells &&
         c.rotor_pins === "Shell pins"
       ) {

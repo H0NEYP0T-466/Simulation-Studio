@@ -395,3 +395,7 @@ Production build passed, along with 138 focused Vitest checks and 11 backend tes
 ### Archive 147
 
 454 recipes map 1,086 distinct cuts in 294 numbered folders. Four parameterized variants and no new template IDs. Production build, nine simulation tests and eleven backend tests passed. Four CLI MP4s and a storm revision passed QA at 270×480 and 24 fps. The first storm used a clipped viewport and waves obscured the hull. The revised framing and phase separation keep the boat and sun visible in sampled frames.
+
+### Archive 148–149
+
+460 recipes map 1,106 cuts across 298 numbered folders. All eight pilots passed QA and frame inspection at 270×480, 24 fps. Build, 16 simulation tests and 11 backend tests passed. The flag pilot showed Ukraine. The last-ring winner can differ by seed.

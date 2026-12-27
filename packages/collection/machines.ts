@@ -626,8 +626,8 @@ export class Machine extends System {
       return {
         angle: this.shellOffsets[i] + this.t * this.raceSpeed(i),
         radius: 85 + (226 * i) / max(1, this.c.rings - 1),
-        gap: (this.c.gap * PI) / 360,
-        amount: 1,
+        gap: min((this.c.gap * PI) / 360, (0.78 * PI) / this.c.ring_gaps),
+        amount: this.c.ring_gaps,
       };
     }
     if (this.opposed) {
@@ -640,7 +640,7 @@ export class Machine extends System {
     }
     const k = this.kind,
       a = this.a,
-      amount = k === "sieve" ? this.c.arms : 1;
+      amount = k === "sieve" ? this.c.arms : this.rally ? this.c.ring_gaps : 1;
     return {
       angle:
         k === "shutter"
@@ -652,7 +652,9 @@ export class Machine extends System {
       radius: this.nested ? 75 + (215 * i) / max(1, this.c.rings - 1) : 292,
       gap:
         min(
-          this.grouped ? (this.c.gap * PI) / 360 : this.w.hole,
+          this.grouped || (this.rally && amount > 1)
+            ? (this.c.gap * PI) / 360
+            : this.w.hole,
           (PI / amount) * 0.78,
         ) * (k === "shutter" ? 0.5 + 0.5 * cos(T * a) : 1),
       amount,
@@ -1244,7 +1246,17 @@ export class Machine extends System {
           const color = this.bonus(i)
             ? "#ffc12e"
             : hue(305 + (218 * i) / max(1, this.c.rings - 1), 58);
-          ring(g, 0, 0, radius, color, 6, angle + gap, angle + T - gap);
+          for (let j = 0; j < amount; j++)
+            ring(
+              g,
+              0,
+              0,
+              radius,
+              color,
+              6,
+              angle + (T * j) / amount + gap,
+              angle + (T * (j + 1)) / amount - gap,
+            );
           continue;
         }
         for (let j = 0; j < amount; j++)
@@ -1255,7 +1267,9 @@ export class Machine extends System {
             radius,
             this.rally
               ? this.c.ring_value === "Single"
-                ? hue(345 - (290 * i) / this.c.rings)
+                ? amount > 1
+                  ? hue(68 + (215 * i) / this.c.rings)
+                  : hue(345 - (290 * i) / this.c.rings)
                 : this.bonus(i)
                   ? "#ffd348"
                   : "#92ccff"

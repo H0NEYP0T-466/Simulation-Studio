@@ -339,6 +339,9 @@ export class Demolition extends System {
   get clover() {
     return this.kind === "brick" && this.c.brick_shape === "Clover";
   }
+  get hourglass() {
+    return this.kind === "brick" && this.c.brick_shape === "Hourglass";
+  }
   get hexagon() {
     return this.kind === "brick" && this.c.brick_shape === "Hexagon";
   }
@@ -362,6 +365,7 @@ export class Demolition extends System {
       this.butterfly ||
       this.pyramid ||
       this.clover ||
+      this.hourglass ||
       this.claimWall ||
       (this.kind === "brick" && this.c.wall_mode === "Convert")
     );
@@ -369,7 +373,7 @@ export class Demolition extends System {
   get gridRows() {
     if (this.claimWall && this.c.claim_shape === "Checker") return this.c.tiles;
     if (this.hexagon) return this.c.tiles - 2;
-    if (this.butterfly || this.pyramid) return this.c.tiles;
+    if (this.butterfly || this.pyramid || this.hourglass) return this.c.tiles;
     if (this.rocket) return this.c.tiles + 3;
     return (
       this.c.tiles +
@@ -387,7 +391,7 @@ export class Demolition extends System {
   get tileHeight() {
     if (this.clover) return 174 / this.c.tiles;
     return (
-      (this.butterfly || this.pyramid || this.hexagon
+      (this.butterfly || this.pyramid || this.hourglass || this.hexagon
         ? 211
         : this.rocket
           ? 193
@@ -448,6 +452,19 @@ export class Demolition extends System {
             tone: 48 + 185 * u + 14 * sin((PI * (row + abs(x) * 15)) / 2),
           });
         }
+      }
+      this.label = this.blocks.length + " LEFT";
+    } else if (this.hourglass) {
+      // Each row narrows by one cell on both sides up to the waist.
+      for (let row = 0; row < n; row++) {
+        const width = n - 2 * min(row, n - 1 - row);
+        for (let col = 0; col < width; col++)
+          this.blocks.push({
+            x: 570 * ((col + 0.5 - width / 2) / n),
+            y: 450 * ((row + 0.5) / n - 0.5),
+            hp: 1,
+            tone: 65 + (230 * row) / (n - 1),
+          });
       }
       this.label = this.blocks.length + " LEFT";
     } else if (this.pyramid) {
@@ -708,7 +725,7 @@ export class Demolition extends System {
       b.y = this.solar ? 273 : this.radial ? 0 : 236;
       b.vx = 145 + this.w.rng() * 120;
       b.vy = -330;
-      if (this.pyramid) b.y = 255;
+      if (this.pyramid || this.hourglass) b.y = 255;
       if (k === "tile_rivals") {
         b.tint = b.id % 2;
         b.x = b.id % 2 ? 275 : -275;
@@ -882,7 +899,7 @@ export class Demolition extends System {
     this.label = this.rocket
       ? this.blocks.length + " BRICKS LEFT"
       : this.blocks.length + " / " + this.initial + " LEFT";
-    if (this.pyramid || this.clover || this.hexagon)
+    if (this.pyramid || this.clover || this.hourglass || this.hexagon)
       this.label = this.blocks.length + " LEFT";
     const [left, right] = this.teams;
     if (this.kind === "tile_rivals")
@@ -912,6 +929,7 @@ export class Demolition extends System {
           this.butterfly ||
           this.pyramid ||
           this.clover ||
+          this.hourglass ||
           this.hexagon
         )
           this.w.finish("ALL CLEAR");
