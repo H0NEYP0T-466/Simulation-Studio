@@ -2818,3 +2818,13 @@ add(
     speed=1.0,
     rounds=2,
 )
+add(
+    "magnet_lift",
+    "Can the Magnet Lift It?",
+    "Scenes",
+    "A132-4 · A132-5 · A132-7",
+    "A rising horseshoe magnet pulls two chains clear of the platform.",
+    count=16,
+    gravity=540,
+    speed=1.0,
+)

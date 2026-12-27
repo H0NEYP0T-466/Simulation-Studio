@@ -53,6 +53,7 @@ class Strict(BaseModel):
 
 # Larger pools require bounded contact work. Heart formation uses a spatial grid.
 BODY_LIMITS = {
+    "magnet_lift": 24,
     "untie_knot": 180,
     "plus_arena": 302,
     "corner_twins": 420,
@@ -88,6 +89,7 @@ BODY_LIMITS = {
 
 
 def pool_rules():
+    # The magnet requires two articulated strands.
     rules = [
         {
             "if": {"properties": {"template": {"const": key}}},
@@ -95,6 +97,12 @@ def pool_rules():
         }
         for key, maximum in BODY_LIMITS.items()
     ]
+    rules.append(
+        {
+            "if": {"properties": {"template": {"const": "magnet_lift"}}},
+            "then": {"properties": {"count": {"minimum": 8}}},
+        }
+    )
     rules.append(
         {
             "if": {"properties": {"template": {"enum": list(BODY_LIMITS)}}},
@@ -188,6 +196,7 @@ class Scene(Strict):
         "Tier pins",
         "Cluster pins",
         "Droplet pins",
+        "Lattice pins",
         "Evolution pins",
         "Ink pins",
     ] = Field("None", description="Pin layout")
@@ -220,6 +229,7 @@ class Scene(Strict):
         "Rail wave",
         "Two currents",
         "Diamond wave",
+        "Spokes",
         "Racers",
         "Figure eight",
         "Corner",
@@ -251,9 +261,9 @@ class Scene(Strict):
         "Lights", description="Counting task"
     )
     flag_choices: bool = Field(False, description="Show three choices")
-    stroke_layout: Literal["Deck", "Branch", "Elbow", "Skyline", "Ladder", "Hook"] = (
-        Field("Deck", description="Path puzzle")
-    )
+    stroke_layout: Literal[
+        "Deck", "Branch", "Elbow", "Skyline", "Ladder", "Hook", "Bridge"
+    ] = Field("Deck", description="Path puzzle")
     fit_motion: Literal["Slide", "Turn", "Seven", "Eight", "Nine", "Keys"] = Field(
         "Slide", description="Piece motion"
     )
@@ -445,6 +455,8 @@ class Scene(Strict):
             and self.count < 4
         ):
             raise ValueError("Quartet needs at least four brushes")
+        if self.template == "magnet_lift" and self.count < 8:
+            raise ValueError("Magnet lift needs at least eight links")
         limit = BODY_LIMITS.get(self.template, 100)
         if self.count > limit:
             raise ValueError(f"This template supports at most {limit} bodies")
@@ -530,6 +542,8 @@ def control_summary(template: dict[str, Any]) -> dict[str, Any]:
         details["label"] = labels.get(key, spec.get("description", key.capitalize()))
         if key == "count":
             details["maximum"] = template["body_limit"]
+            if template["id"] == "magnet_lift":
+                details["minimum"] = 8
         if key == "goal":
             details["enum"] = list(dict.fromkeys([goal, "Continuous"]))
         controls[key] = details

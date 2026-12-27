@@ -85,6 +85,7 @@ export function rotorFixtures(m: Machine, bar: Segment) {
   const { a, c } = m;
   const pin = (x: number, y: number) => bar(x, y, x, y, 4, 2);
   switch (c.rotor_pins) {
+    case "Lattice pins":
     case "Droplet pins":
       for (let i = 0; i < 6; i++) {
         const angle = (i * PI) / 3 - PI / 2,

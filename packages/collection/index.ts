@@ -1,3 +1,5 @@
+import { MagnetLift } from "./magnetLift";
+import { Spokes } from "./spokes";
 import { Penguins } from "./penguins";
 import { UntieKnot } from "./untieKnot";
 import { VinylWeather } from "./vinylWeather";
@@ -68,6 +70,8 @@ import { Challenge } from "./challenges";
 import type { Simulation } from "./system";
 export function createSystem(w: World): Simulation | undefined {
   switch (w.c.template) {
+    case "magnet_lift":
+      return new MagnetLift(w);
     case "odd":
       return w.c.odd_mode === "Penguins" ? new Penguins(w) : new Challenge(w);
     case "untie_knot":
@@ -417,6 +421,7 @@ export function createSystem(w: World): Simulation | undefined {
     case "vault":
       return new Challenge(w);
     case "alignment":
+      if (w.c.alignment_mode === "Spokes") return new Spokes(w);
       if (w.c.alignment_mode === "Racers") return new Racers(w);
       if (w.c.alignment_mode === "Corner") return new Corner(w);
       if (w.c.alignment_mode === "Figure eight") return new FigureEight(w);

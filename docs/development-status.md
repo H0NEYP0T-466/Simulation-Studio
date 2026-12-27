@@ -373,3 +373,7 @@ The additional seed 249 export showed 3–0, 5–5, 5–9 and 8–10 in the samp
 ## Archive through 131
 
 396 recipes for 926 distinct cuts across 262 folders. Production build, 38 focused TypeScript tests and 10 backend tests passed. All four new exports and the repeated knot export passed QA at 270×480 and 24 fps. Sampled frames show the thicker final strand, the penguin reveal in row three, column five, and 63 tiles down. Visual reviews used chronological samples without source audio comparison.
+
+## Archive through 132
+
+400 recipes for 936 distinct cuts across 264 numbered folders. Production build, 27 focused TypeScript tests and 10 backend tests passed. Four 270×480, 24 fps, nine-second pilot videos passed QA. Sampled frames confirmed lattice growth, rolling-circle illusion, both chain tails clearing the platform and C completing 14 edges. The spoke source runs 9.2 seconds. The pilot rounds to whole seconds. No source audio comparison was performed.

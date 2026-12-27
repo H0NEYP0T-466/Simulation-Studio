@@ -1382,7 +1382,8 @@ export class Machine extends System {
         !o.vx &&
         !o.vy &&
         (x || y) &&
-        ((this.chamber?.droplets && r === 11) ||
+        (((this.chamber?.droplets || this.c.rotor_pins === "Lattice pins") &&
+          r === 11) ||
           ((this.chamber?.tiers || this.chamber?.cluster) && r === 12) ||
           (this.chamber?.light && r === 10) ||
           (this.chamber?.shell && r === 13) ||
@@ -1400,7 +1401,7 @@ export class Machine extends System {
           x,
           y,
           r,
-          this.chamber?.droplets
+          this.chamber?.droplets || this.c.rotor_pins === "Lattice pins"
             ? "#072036"
             : r === 14
               ? "#063426"
@@ -1427,7 +1428,11 @@ export class Machine extends System {
           x,
           y,
           r,
-          this.chamber?.droplets ? "#40c7ff" : r === 14 ? "#50ef92" : "#fff8ee",
+          this.chamber?.droplets || this.c.rotor_pins === "Lattice pins"
+            ? "#40c7ff"
+            : r === 14
+              ? "#50ef92"
+              : "#fff8ee",
           2.5,
         );
         if (r === 14)

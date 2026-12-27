@@ -66,11 +66,13 @@ export function Control({
         ? {
             ...fields[k],
             minimum:
-              c.template === "paint_flood" && c.paint_mode === "Quartet"
-                ? 4
-                : c.template === "paint_flood" && c.paint_mode === "Trio"
-                  ? 3
-                  : fields[k].minimum,
+              c.template === "magnet_lift"
+                ? 8
+                : c.template === "paint_flood" && c.paint_mode === "Quartet"
+                  ? 4
+                  : c.template === "paint_flood" && c.paint_mode === "Trio"
+                    ? 3
+                    : fields[k].minimum,
             maximum: catalog.find((t) => t.id === c.template)!.body_limit,
           }
         : fields[k];

@@ -8,6 +8,7 @@ objectives = {
     "lava_climb": "Reach the top before the lava rises",
     "untie_knot": "Follow the two gold ends",
     "vinyl_weather": "Watch the rain hit the record",
+    "magnet_lift": "Lift both chains clear of the platform",
     "midnight_snack": "How many bites until the cookie disappears?",
     "sand_name": "What will the tide leave behind?",
     "bottle_flip": "Can it land upright?",

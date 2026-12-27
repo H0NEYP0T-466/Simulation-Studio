@@ -1,3 +1,4 @@
+import { drawLattice, latticeRadius } from "./lattice";
 import { rotorFixtures } from "./rotorFixtures";
 import { paddle } from "./paddles";
 import type { Machine } from "./machines";
@@ -46,7 +47,10 @@ export function capsuleOffset(y: number) {
   return y - max(-82, min(82, y));
 }
 
-function hubRadius({ c }: Machine) {
+function hubRadius(m: Machine) {
+  const { c } = m;
+  if (c.field_mode === "Halo" && c.rotor_pins === "Lattice pins")
+    return latticeRadius(m);
   switch (c.field_mode) {
     case "Binary":
       return 35;
@@ -593,6 +597,8 @@ export function drawCarousel(m: Machine, g: Pen, p: string[]) {
     coloredPins(c.rotor_pins)
   ) {
     if (!m.chamber?.released) disk(g, 0, 0, hubRadius(m), "#071825");
+    if (!m.chamber?.released && c.rotor_pins === "Lattice pins")
+      drawLattice(m, g);
     if (c.rotor_pins === "Thermal pins" && !m.chamber?.released) {
       for (const side of [0, 1]) {
         g.beginPath();
@@ -907,6 +913,7 @@ function coloredPins(layout: string) {
     "Pair pins",
     "Light pins",
     "Droplet pins",
+    "Lattice pins",
     "Tier pins",
     "Cluster pins",
     "Ink pins",

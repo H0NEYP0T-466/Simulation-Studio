@@ -391,3 +391,7 @@ The [A111](A111.md), [B111](B111.md), [A112](A112.md) and [B112](B112.md) notes 
 ## Folders 131
 
 [A131](A131.md) and [B131](B131.md) add ten cuts across four existing templates. The cut inventory through 131 has one unmatched file, the previously documented B081-3.
+
+## Folders 132
+
+[A132](A132.md) and [B132](B132.md) add ten cuts across four recipes. Three extend Field Rotor, Alignment and One Line. The new scene simulates chains rising from a platform.
