@@ -369,3 +369,7 @@ The additional seed 249 export showed 3–0, 5–5, 5–9 and 8–10 in the samp
 ## Archive through 130
 
 392 recipes map 916 unique IDs across 260 numbered folders. Production build, 30 focused simulation tests and 10 backend tests passed. All eight 270×480 exports at 24 fps passed QA. Frame inspection confirmed joint and solo car crossings and two lightning flashes. The trefoil uses depth-sorted interpolation. Its flattened strand looked too thin in the pilot, so the minimum final radius was raised for another export. Source reviews used chronological samples without audio comparison.
+
+## Archive through 131
+
+396 recipes for 926 distinct cuts across 262 folders. Production build, 38 focused TypeScript tests and 10 backend tests passed. All four new exports and the repeated knot export passed QA at 270×480 and 24 fps. Sampled frames show the thicker final strand, the penguin reveal in row three, column five, and 63 tiles down. Visual reviews used chronological samples without source audio comparison.

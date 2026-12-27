@@ -590,7 +590,7 @@ export function Editor() {
               c.race_track !== "Diamond") &&
             (k !== "rows" ||
               c.template !== "odd" ||
-              ["Arrows", "Swing"].includes(c.odd_mode)) &&
+              ["Arrows", "Swing", "Penguins"].includes(c.odd_mode)) &&
             (k !== "tiles" ||
               c.template !== "odd" ||
               c.odd_mode === "Original") &&

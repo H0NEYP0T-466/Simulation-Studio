@@ -1,3 +1,4 @@
+import { Penguins } from "./penguins";
 import { UntieKnot } from "./untieKnot";
 import { VinylWeather } from "./vinylWeather";
 import { Racers } from "./racers";
@@ -67,6 +68,8 @@ import { Challenge } from "./challenges";
 import type { Simulation } from "./system";
 export function createSystem(w: World): Simulation | undefined {
   switch (w.c.template) {
+    case "odd":
+      return w.c.odd_mode === "Penguins" ? new Penguins(w) : new Challenge(w);
     case "untie_knot":
       return new UntieKnot(w);
     case "vinyl_weather":
@@ -407,7 +410,6 @@ export function createSystem(w: World): Simulation | undefined {
     case "thread":
     case "shell_game":
     case "gold_star":
-    case "odd":
     case "rhythm":
     case "barcode":
     case "blink":

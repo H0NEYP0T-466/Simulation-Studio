@@ -187,6 +187,7 @@ class Scene(Strict):
         "Light pins",
         "Tier pins",
         "Cluster pins",
+        "Droplet pins",
         "Evolution pins",
         "Ink pins",
     ] = Field("None", description="Pin layout")
@@ -197,6 +198,9 @@ class Scene(Strict):
     equal_groups: bool = Field(False, description="Compare equal groups")
     transit: bool = Field(False, description="Continue past totality")
     last_ring: bool = Field(False, description="Final crossing wins")
+    twin_orbits: bool = Field(
+        False, description="Opposing inner and outer target orbits"
+    )
     wave_targets: bool = Field(False, description="Oscillate targets in vertical lanes")
     prism_mode: Literal["Split", "Reverse"] = Field(
         "Split", description="Direction of light through the prism"
@@ -223,8 +227,8 @@ class Scene(Strict):
         "Counter",
     ] = Field("Tracks", description="Alignment layout")
     shell_style: Literal["Cups", "Cards"] = Field("Cups", description="Shuffle objects")
-    odd_mode: Literal["Original", "Subtle", "Dotted", "Arrows", "Swing"] = Field(
-        "Original", description="Ring difference"
+    odd_mode: Literal["Original", "Subtle", "Dotted", "Arrows", "Swing", "Penguins"] = (
+        Field("Original", description="Ring difference")
     )
     size_layout: Literal["Horizontal", "Stacked"] = Field(
         "Horizontal", description="Disc layout"
@@ -258,7 +262,13 @@ class Scene(Strict):
         "Continuous", description="Dish mode"
     )
     chain_mode: Literal[
-        "Classic", "Joined", "Gapped", "Vertical", "Drop", "Reverse drop"
+        "Classic",
+        "Joined",
+        "Gapped",
+        "Vertical",
+        "Drop",
+        "Reverse drop",
+        "Vertical gate",
     ] = Field("Classic", description="Chain mode")
     mirror_mode: Literal["Flat", "Bent"] = Field("Flat", description="Mirror mode")
     mirror_layout: Literal["Single", "Trefoil", "Quatrefoil"] = Field(

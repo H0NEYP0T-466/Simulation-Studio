@@ -172,3 +172,5 @@ Run `./simstudio produce --folder A126,B126,A127,B127 --seed 119 --width 270 --h
 For the 128 recipes, run `./simstudio produce --folder A128 --seed 248 --width 270 --height 480 --fps 24 --output storage/pilot128 --json`. To request the 8–10 pink win alone use `--reference A128-2 --seed 249` at default duration. For Germany as C after Nigeria and Belgium use `./simstudio produce --reference B128-1 --seed 63019582 --json`. Run the quiz separately because batch positions increment the seed.
 
 Use `./simstudio produce --folder A129,B129,A130,B130 --seed 10 --width 270 --height 480 --fps 24 --output storage/pilot130 --json` for eight recipes. For the right lift winning independently use `--reference B129-1 --seed 42`. To highlight row five, column one in the swinging grid use `--reference B130-1 --seed 17`.
+
+Use `./simstudio produce --reference A131-1,A131-2,A131-4,B131-1 --seed 40 --width 270 --height 480 --fps 24 --output storage/pilot131 --json` for droplets, twin orbits, penguins and the vertical domino gate. For the third-row, fifth-column penguin alone use `--reference A131-4 --seed 42`.

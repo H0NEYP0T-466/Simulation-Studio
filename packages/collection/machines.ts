@@ -1382,7 +1382,8 @@ export class Machine extends System {
         !o.vx &&
         !o.vy &&
         (x || y) &&
-        (((this.chamber?.tiers || this.chamber?.cluster) && r === 12) ||
+        ((this.chamber?.droplets && r === 11) ||
+          ((this.chamber?.tiers || this.chamber?.cluster) && r === 12) ||
           (this.chamber?.light && r === 10) ||
           (this.chamber?.shell && r === 13) ||
           (this.chamber?.pair && r === 11) ||
@@ -1399,27 +1400,36 @@ export class Machine extends System {
           x,
           y,
           r,
-          r === 14
-            ? "#063426"
-            : lit
-              ? "white"
-              : this.chamber?.cluster
-                ? "#ffba26"
-                : this.chamber?.light
-                  ? lightColor(1 << lightBand(x, y))
-                  : this.chamber?.shell
-                    ? shellColors[shellAt(x, y)]
-                    : this.chamber?.pair
-                      ? "#fff6a1"
-                      : r === 13
-                        ? y < 0
-                          ? "#38cfff"
-                          : "#ff8834"
-                        : r === 9 || r === 12
-                          ? "#ff69ac"
-                          : inkColors[inkAt(x, y)],
+          this.chamber?.droplets
+            ? "#072036"
+            : r === 14
+              ? "#063426"
+              : lit
+                ? "white"
+                : this.chamber?.cluster
+                  ? "#ffba26"
+                  : this.chamber?.light
+                    ? lightColor(1 << lightBand(x, y))
+                    : this.chamber?.shell
+                      ? shellColors[shellAt(x, y)]
+                      : this.chamber?.pair
+                        ? "#fff6a1"
+                        : r === 13
+                          ? y < 0
+                            ? "#38cfff"
+                            : "#ff8834"
+                          : r === 9 || r === 12
+                            ? "#ff69ac"
+                            : inkColors[inkAt(x, y)],
         );
-        ring(g, x, y, r, r === 14 ? "#50ef92" : "#fff8ee", 2.5);
+        ring(
+          g,
+          x,
+          y,
+          r,
+          this.chamber?.droplets ? "#40c7ff" : r === 14 ? "#50ef92" : "#fff8ee",
+          2.5,
+        );
         if (r === 14)
           for (let i = 0; i < 10; i++) {
             const dx = cos((i * T) / 10),

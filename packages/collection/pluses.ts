@@ -20,7 +20,7 @@ export class PlusArena extends System {
   readonly radius: number;
   readonly targets: { x: number; y: number; ready: number }[];
   private get waves() {
-    return this.c.wave_targets && !this.c.center_target;
+    return this.c.wave_targets && !this.c.center_target && !this.c.twin_orbits;
   }
   private waveSpeeds: number[] = [];
   private angularSpeed = this.c.speed;
@@ -29,10 +29,13 @@ export class PlusArena extends System {
 
   constructor(w: World) {
     super(w);
-    this.active = min(3, this.balls.length);
+    this.active = min(this.c.starters, this.balls.length);
     this.radius = min(this.c.radius, 14.5, 218 / Math.sqrt(this.c.count));
     this.targets = Array.from(
-      { length: this.c.arms + (this.c.center_target ? 1 : 0) },
+      {
+        length:
+          this.c.arms + (this.c.twin_orbits ? 2 : this.c.center_target ? 1 : 0),
+      },
       () => ({
         x: 0,
         y: 0,
@@ -44,8 +47,11 @@ export class PlusArena extends System {
     for (const b of this.balls) {
       b.hidden = b.id >= this.active;
       const t = (T * b.id) / this.active - 0.75;
-      b.x = 89 * cos(t);
-      b.y = 89 * sin(t);
+      const radius = this.c.twin_orbits
+        ? 151 + 16 * sin(b.id + this.c.seed)
+        : 89;
+      b.x = radius * cos(t);
+      b.y = radius * sin(t);
       b.vx = 238 * cos(t) - 175 * sin(t);
       b.vy = 238 * sin(t) + 175 * cos(t);
     }
@@ -60,7 +66,33 @@ export class PlusArena extends System {
       this.targets.length === 2
     );
   }
+  private turnRate(i: number) {
+    return this.c.twin_orbits && i >= this.c.arms
+      ? -1.2 * this.angularSpeed
+      : this.angularSpeed;
+  }
   private orbit() {
+    if (this.c.twin_orbits) {
+      // Both orbits rock together. The inner pair counter-rotates 20% faster.
+      const phase =
+        0.73 * this.a + (0.25 * (1 - cos(Math.min(Math.PI, 1.7 * this.a)))) / 2;
+      const swing = 2 * sin(phase);
+      this.angularSpeed =
+        2 *
+        cos(phase) *
+        this.c.speed *
+        (0.73 + 0.2125 * sin(Math.min(Math.PI, 1.7 * this.a)));
+      for (let i = 0; i < this.targets.length; i++) {
+        const inner = i >= this.c.arms;
+        const angle = inner
+          ? 0.85 - 1.2 * swing + (i - this.c.arms) * Math.PI
+          : -0.72 + swing + (i * T) / this.c.arms;
+        const radius = inner ? 85 : 212;
+        this.targets[i].x = radius * cos(angle);
+        this.targets[i].y = radius * sin(angle);
+      }
+      return;
+    }
     let angle = this.a - 0.75;
     if (this.c.center_target) {
       // The extra target stays at the origin. The others reverse together.
@@ -106,7 +138,7 @@ export class PlusArena extends System {
     b.y = p.y + reach * ny;
     const speed = this.waves
       ? ny * this.waveSpeeds[j]
-      : this.angularSpeed *
+      : this.turnRate(j) *
         (this.mirrored
           ? nx * (j ? -64 : 64) * sin(this.a) + ny * 78 * cos(this.a)
           : ny * p.x - nx * p.y);
@@ -121,11 +153,13 @@ export class PlusArena extends System {
       this.t +
       (this.c.duration / 10) *
         max(
-          this.c.center_target
-            ? 0.102
-            : this.mirrored || this.waves
-              ? 0.043
-              : 0.07,
+          this.c.twin_orbits
+            ? 0.105
+            : this.c.center_target
+              ? 0.102
+              : this.mirrored || this.waves
+                ? 0.043
+                : 0.07,
           0.2 / Math.sqrt(this.active),
         );
     const angle = Math.atan2(y, x) + (this.w.rng() < 0.5 ? -1 : 1) * 0.93;
@@ -193,9 +227,9 @@ export class PlusArena extends System {
         b.vy += dt * pull * (target.y - b.y + 0.06 * this.waveSpeeds[j]);
       } else {
         b.vx +=
-          dt * pull * (target.x - b.x - 0.06 * this.angularSpeed * target.y);
+          dt * pull * (target.x - b.x - 0.06 * this.turnRate(j) * target.y);
         b.vy +=
-          dt * pull * (target.y - b.y + 0.06 * this.angularSpeed * target.x);
+          dt * pull * (target.y - b.y + 0.06 * this.turnRate(j) * target.x);
       }
       this.move(b, 235);
       this.contain(b, 305);
@@ -246,13 +280,15 @@ export class PlusArena extends System {
         b.y,
         r,
         hue(
-          (this.waves
-            ? 305
-            : this.c.center_target
-              ? 265
-              : this.mirrored
-                ? 218
-                : 170) +
+          (this.c.twin_orbits
+            ? 338
+            : this.waves
+              ? 305
+              : this.c.center_target
+                ? 265
+                : this.mirrored
+                  ? 218
+                  : 170) +
             (360 * i) / this.c.count,
           54,
         ),

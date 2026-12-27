@@ -2651,6 +2651,8 @@ add(
     "Strike moving plus signs to add one marble per hit. Fill the arena to break the shell.",
     mirror_targets=False,
     wave_targets=False,
+    twin_orbits=False,
+    starters=3,
     center_target=False,
     count=220,
     radius=14,

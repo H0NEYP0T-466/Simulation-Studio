@@ -31,24 +31,35 @@ export class PivotChain extends System {
 
   constructor(w: World) {
     super(w);
-    this.vertical = this.c.chain_mode === "Vertical";
+    const gate = this.c.chain_mode === "Vertical gate";
+    this.vertical = gate || this.c.chain_mode === "Vertical";
     const reverse = this.c.chain_mode === "Reverse drop",
       drop = reverse || this.c.chain_mode === "Drop",
       sliding = this.vertical || drop,
-      turnSteps = sliding ? 2 : 3;
+      turnSteps = sliding && !gate ? 2 : 3;
     const n = this.balls.length,
       rows = min(this.c.rows, max(1, floor(n / 2))),
       rise = 510 / max(1, rows - 1);
-    const lockRow = reverse ? floor(rows / 2) : sliding ? max(0, rows - 2) : 1;
+    const lockRow = gate
+      ? min(1, rows - 1)
+      : reverse
+        ? floor(rows / 2)
+        : sliding
+          ? max(0, rows - 2)
+          : 1;
+    const lockFraction = gate
+      ? 0.7
+      : reverse
+        ? 0.6
+        : sliding
+          ? 0.5
+          : 0.6 + this.variant * 0.16;
     for (let row = 0; row < rows; row++) {
       const start = floor((row * n) / rows),
         cols = floor(((row + 1) * n) / rows) - start,
         sign = (row % 2 ? -1 : 1) * (reverse ? -1 : 1),
         span = 510 / max(1, cols - 1),
-        lockColumn = Math.round(
-          (cols - 1) *
-            (reverse ? 0.6 : sliding ? 0.5 : 0.6 + this.variant * 0.16),
-        );
+        lockColumn = Math.round((cols - 1) * lockFraction);
       for (let j = 0; j < cols; j++) {
         const body = this.balls[start + j],
           turn = j === cols - 1 && row < rows - 1;
@@ -81,18 +92,20 @@ export class PivotChain extends System {
       b.y += this.socket.offset;
     }
     if (this.vertical) {
-      // Rotate the path so it begins at bottom left and snakes upwards.
+      // The gate run starts at the upper left. Vertical starts at the lower left.
+      const direction = gate ? 1 : -1;
+      const offset = rise / turnSteps;
       for (const [index, tile] of this.pivots.entries()) {
         const b = tile.body;
-        [b.x, b.y] = [b.y, -b.x];
-        [tile.dx, tile.dy] = [tile.dy, -tile.dx];
+        [b.x, b.y] = [b.y, direction * b.x];
+        [tile.dx, tile.dy] = [tile.dy, direction * tile.dx];
         if (index === this.pivots.length - 1) {
-          tile.dx = min(51, rise / 2);
+          tile.dx = min(51, offset);
           tile.dy = 0;
         }
         if (tile.lock) {
-          this.socket = { index, axis: "x", goal: b.x, offset: rise / 2 };
-          b.x += rise / 2;
+          this.socket = { index, axis: "x", goal: b.x, offset };
+          b.x += offset;
         }
       }
     }
@@ -158,22 +171,17 @@ export class PivotChain extends System {
   }
 
   paint(g: Pen) {
-    const reverse = this.c.chain_mode === "Reverse drop",
-      drop = this.c.chain_mode === "Drop",
-      accent = reverse
-        ? "#ffdc43"
-        : drop
-          ? "#ff4269"
-          : this.vertical
-            ? "#bf59ff"
-            : "#569cff",
-      standing = reverse
-        ? "#c861ff"
-        : drop
-          ? "#5094ff"
-          : this.vertical
-            ? "#41ffab"
-            : "#b5ff4c";
+    const mode = this.c.chain_mode;
+    const [accent, standing, fallen] =
+      mode === "Vertical gate"
+        ? ["#65ff58", "#ff5c94", "#ffebf4"]
+        : mode === "Reverse drop"
+          ? ["#ffdc43", "#c861ff", "#f5e6ff"]
+          : mode === "Drop"
+            ? ["#ff4269", "#5094ff", "#e6fcd4"]
+            : this.vertical
+              ? ["#bf59ff", "#41ffab", "#e6fcd4"]
+              : ["#569cff", "#b5ff4c", "#e6fcd4"];
     for (const {
       body: { x, y, lane },
       dx,
@@ -182,13 +190,7 @@ export class PivotChain extends System {
     } of this.pivots) {
       const reach = 0.13 + 0.87 * sin((lane * PI) / 2),
         width = min(19, Math.hypot(dx, dy) * 0.47),
-        color = lock
-          ? accent
-          : lane === 1
-            ? reverse
-              ? "#f5e6ff"
-              : "#e6fcd4"
-            : standing;
+        color = lock ? accent : lane === 1 ? fallen : standing;
       line(g, x, y, x + dx * reach, y + dy * reach, color, width);
       disk(g, x, y, width * 0.62, color);
       if (lock)

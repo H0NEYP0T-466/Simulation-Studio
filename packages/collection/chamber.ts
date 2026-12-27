@@ -35,6 +35,7 @@ export class Chamber {
   readonly light: boolean;
   readonly tiers: boolean;
   readonly cluster: boolean;
+  readonly droplets: boolean;
   readonly pair: boolean;
   private pairedAt = new Map<number, number>();
   private scale(stage: number) {
@@ -67,6 +68,7 @@ export class Chamber {
     this.evolution =
       kind === "field_rotor" && c.rotor_pins === "Evolution pins";
     this.tiers = kind === "field_rotor" && c.rotor_pins === "Tier pins";
+    this.droplets = kind === "field_rotor" && c.rotor_pins === "Droplet pins";
     this.cluster = kind === "field_rotor" && c.rotor_pins === "Cluster pins";
     this.light = kind === "field_rotor" && c.rotor_pins === "Light pins";
     this.shell = kind === "field_rotor" && c.rotor_pins === "Shell pins";
@@ -120,6 +122,7 @@ export class Chamber {
       b.tint = kind === "chroma_shift" ? b.id % 4 : 0;
       if (kind === "blade_bloom" && c.bend === 0) b.tint = b.id % 3;
       if (this.tiers) b.tint = b.id === 0 ? 1 : 0;
+      if (this.droplets) b.tint = b.id % 5;
       if (this.cluster) b.tint = b.id % 4;
       if (this.light) b.tint = 1 << (b.id % 7);
       if (this.shell) b.tint = [1, 2, 0, 0, 0][b.id % 5];
@@ -255,7 +258,8 @@ export class Chamber {
           ? b.tint
           : 0;
       other.size = this.growthUnit || c.radius;
-    } else if (
+    } else if (this.droplets) other.tint = other.id % 5;
+    else if (
       m.kind === "chroma_shift" ||
       this.ink ||
       this.thermal ||
@@ -359,13 +363,18 @@ export class Chamber {
   // damping acts along the bond only, preserving center-of-mass momentum.
   cohere() {
     const { m, radius } = this;
-    if (!this.cluster || this.released || this.burstAt !== null) return;
-    const reach = radius * 3.6;
+    if (
+      !(this.cluster || this.droplets) ||
+      this.released ||
+      this.burstAt !== null
+    )
+      return;
+    const reach = radius * (this.droplets ? 2.6 : 3.6);
     for (let i = 0; i < m.active; i++) {
       const a = m.balls[i];
       for (let j = i + 1; j < m.active; j++) {
         const b = m.balls[j];
-        if (a.tint !== b.tint) continue;
+        if (this.cluster && a.tint !== b.tint) continue;
         const x = b.x - a.x,
           y = b.y - a.y,
           d2 = x * x + y * y;
@@ -385,7 +394,7 @@ export class Chamber {
     }
   }
   prepare() {
-    if (this.cluster) this.cohere();
+    if (this.cluster || this.droplets) this.cohere();
     const { m } = this;
     // Grow discs as the population rises so a bounded pool can fill the drum.
     let area = m.wall ** 2;
