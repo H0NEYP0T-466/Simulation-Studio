@@ -33,6 +33,10 @@ export function rotorFixtures(m: Machine, bar: Segment) {
   const { a, c } = m;
   const pin = (x: number, y: number) => bar(x, y, x, y, 4, 2);
   switch (c.rotor_pins) {
+    case "Thermal pins":
+      for (const x of [-132, 132])
+        for (const y of [-132, 132]) bar(x, y, x, y, 13, 2);
+      break;
     case "Density pins":
       for (let i = 0; i < 6; i++) {
         const angle = (i * PI) / 3 - PI / 2,

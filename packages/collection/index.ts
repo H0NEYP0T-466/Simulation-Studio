@@ -1,3 +1,5 @@
+import { BreathingFloor } from "./breathingFloor";
+import { PinwheelPulse } from "./pinwheelPulse";
 import { FigureEight } from "./figureEight";
 import { ReversePrism } from "./reversePrism";
 import { FrogCatch } from "./frogCatch";
@@ -58,6 +60,10 @@ import { Challenge } from "./challenges";
 import type { Simulation } from "./system";
 export function createSystem(w: World): Simulation | undefined {
   switch (w.c.template) {
+    case "parallel":
+      return w.c.breathing_floor ? new BreathingFloor(w) : new Puzzle(w);
+    case "spiral":
+      return w.c.pinwheel ? new PinwheelPulse(w) : new Pattern(w);
     case "tower_lights":
       return new TowerLights(w);
     case "gift_swing":
@@ -138,7 +144,6 @@ export function createSystem(w: World): Simulation | undefined {
     case "fit":
       return w.c.fit_motion === "Keys" ? new Keys(w) : new Puzzle(w);
     case "contrast":
-    case "parallel":
     case "size_trick":
     case "flag":
     case "memory":
@@ -378,7 +383,6 @@ export function createSystem(w: World): Simulation | undefined {
     case "helix":
     case "bead_wave":
     case "heart_echo":
-    case "spiral":
     case "cascade":
     case "music_box":
       return new Pattern(w);

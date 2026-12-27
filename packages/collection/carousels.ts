@@ -593,6 +593,15 @@ export function drawCarousel(m: Machine, g: Pen, p: string[]) {
     coloredPins(c.rotor_pins)
   ) {
     if (!m.chamber?.released) disk(g, 0, 0, hubRadius(m), "#071825");
+    if (c.rotor_pins === "Thermal pins" && !m.chamber?.released) {
+      for (const side of [0, 1]) {
+        g.beginPath();
+        g.arc(0, 0, 280, side * PI, (side + 1) * PI);
+        g.strokeStyle = side ? "#38cfff" : "#ff8834";
+        g.lineWidth = 4;
+        g.stroke();
+      }
+    }
   } else if (
     k === "field_rotor" &&
     c.field_mode !== "Dipole" &&
@@ -892,7 +901,11 @@ export const capsuleGap = (x: number, y: number) =>
   258 - hypot(x, capsuleOffset(y));
 
 function coloredPins(layout: string) {
-  return ["Ink pins", "Growth pins", "Density pins", "Evolution pins"].includes(
-    layout,
-  );
+  return [
+    "Thermal pins",
+    "Ink pins",
+    "Growth pins",
+    "Density pins",
+    "Evolution pins",
+  ].includes(layout);
 }

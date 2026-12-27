@@ -30,6 +30,7 @@ export class Chamber {
   readonly growth: boolean;
   readonly evolution: boolean;
   readonly density: boolean;
+  readonly thermal: boolean;
   private scale(stage: number) {
     return this.evolution
       ? 1 + stage * 0.34
@@ -49,6 +50,7 @@ export class Chamber {
     const { kind, c, balls, w } = m;
     this.evolution =
       kind === "field_rotor" && c.rotor_pins === "Evolution pins";
+    this.thermal = kind === "field_rotor" && c.rotor_pins === "Thermal pins";
     this.density = kind === "field_rotor" && c.rotor_pins === "Density pins";
     this.growth =
       this.evolution ||
@@ -92,6 +94,7 @@ export class Chamber {
       b.level = 0;
       b.tint = kind === "chroma_shift" ? b.id % 4 : 0;
       if (kind === "blade_bloom" && c.bend === 0) b.tint = b.id % 3;
+      if (this.thermal) b.tint = [0, 0, 1, 2][b.id % 4];
       if (this.density) b.tint = b.id % 4;
       if (this.evolution) b.tint = [2, 1, 0, 0][b.id % 4];
       if (this.ink) b.tint = 1 << (b.id % 3);
@@ -218,7 +221,8 @@ export class Chamber {
       if (this.evolution) b.tint = min(7, (b.tint ?? 0) + 1);
       other.tint = this.density ? b.tint : 0;
       other.size = this.growthUnit || c.radius;
-    } else if (m.kind === "chroma_shift" || this.ink) other.tint = b.tint;
+    } else if (m.kind === "chroma_shift" || this.ink || this.thermal)
+      other.tint = b.tint;
     else other.tint = b.tint = b.level;
     // Estimate time remaining per doubling. Let early generations recharge
     // more slowly and give late arrivals another chance to catch the blades.

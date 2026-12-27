@@ -592,6 +592,7 @@ add(
     "Geometry",
     "A340 · A353 · A331 remake-v2",
     "Trace an Archimedean spiral as a wave races from the hub to its rim.",
+    pinwheel=False,
     count=75,
     arms=5,
     speed=1.3,
@@ -788,6 +789,7 @@ add(
     "B096 series · A125 studio",
     "Offset checkerboard courses make parallel mortar lines appear to tilt. The grid realigns each cycle.",
     radial_gauge=False,
+    breathing_floor=False,
     rows=8,
     rounds=2,
 )

@@ -443,6 +443,10 @@ export class Machine extends System {
         !vy &&
         (x || y)
       ) {
+        if (this.chamber?.thermal && r === 13) {
+          b.tint = max(0, min(2, (b.tint ?? 1) + (y < 0 ? -1 : 1)));
+          this.lastFlash.set(this.bars.indexOf(bar), this.t);
+        }
         if (this.c.rotor_pins === "Growth pins" && r === 12) {
           const stage = b.tint ?? 0;
           b.tint = min(3, stage + 1);
@@ -880,6 +884,8 @@ export class Machine extends System {
         } else if (c.field_mode === "Pulse" || c.field_mode === "Halo") {
           const r = max(1, hypot(b.x, b.y));
           const pulse = c.field_mode === "Pulse";
+          if (chamber?.thermal && !pulse)
+            b.vy += dt * c.pull * 0.16 * ((b.tint ?? 1) * 165 - 165 - b.y);
           if (chamber?.density && !pulse) {
             const bias =
               (dt * c.pull * (238 - 42 * (b.tint ?? 0) - r) * 0.19) / r;
@@ -889,7 +895,7 @@ export class Machine extends System {
           const f =
             (dt *
               c.pull *
-              (pulse ? -18 : chamber?.density ? 0 : 42) *
+              (pulse ? -18 : chamber?.density || chamber?.thermal ? 0 : 42) *
               (0.7 + 0.3 * sin(2 * this.a)) *
               max(0, 1 - r / (pulse ? 165 : 200))) /
             r;
@@ -1281,7 +1287,8 @@ export class Machine extends System {
         !o.vx &&
         !o.vy &&
         (x || y) &&
-        ((this.chamber?.density && r === 9) ||
+        ((this.chamber?.thermal && r === 13) ||
+          (this.chamber?.density && r === 9) ||
           (this.chamber?.evolution && r === 14) ||
           (this.c.rotor_pins === "Growth pins" && r === 12) ||
           (this.c.rotor_pins === "Ink pins" && r === 16))
@@ -1297,9 +1304,13 @@ export class Machine extends System {
             ? "#063426"
             : lit
               ? "white"
-              : r === 9 || r === 12
-                ? "#ff69ac"
-                : inkColors[inkAt(x, y)],
+              : r === 13
+                ? y < 0
+                  ? "#38cfff"
+                  : "#ff8834"
+                : r === 9 || r === 12
+                  ? "#ff69ac"
+                  : inkColors[inkAt(x, y)],
         );
         ring(g, x, y, r, r === 14 ? "#50ef92" : "#fff8ee", 2.5);
         if (r === 14)

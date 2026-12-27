@@ -178,9 +178,12 @@ class Scene(Strict):
         "Stepped",
         "Growth pins",
         "Density pins",
+        "Thermal pins",
         "Evolution pins",
         "Ink pins",
     ] = Field("None", description="Pin layout")
+    breathing_floor: bool = Field(False, description="Undulating checkerboard surface")
+    pinwheel: bool = Field(False, description="Pulse the twist of each spiral arm")
     radial_gauge: bool = Field(False, description="Radial lines and measuring gauge")
     equal_groups: bool = Field(False, description="Compare equal groups")
     transit: bool = Field(False, description="Continue past totality")

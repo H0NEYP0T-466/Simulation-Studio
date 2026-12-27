@@ -345,3 +345,11 @@ The production build, 38 focused Vitest tests and 10 backend tests passed. All 1
 ## Archive through 124
 
 369 recipes for 856 file IDs across 248 numbered folders. Added one scene and six variations, reusing Rhythm for B123. Built the production bundles, ran 26 focused TypeScript tests and 10 backend tests, and checked eight 270×480 exports at 24 fps. All passed. Sampled frames confirm the two bursts, gold center crossing, white beam, lane reveal, spill, fly catch outcome and slot C. Review is based on chronological frame samples. Full source playback and audio comparisons remain open.
+
+## Archive through 125
+
+373 recipes map 866 distinct cut IDs across 250 numbered folders. B081-3 remains a 48-byte file with no frames. The 125 pass used 16 chronological samples per cut. It added Thermal pins, a pinwheel mode for Spiral Chase, a breathing mesh for Café Wall and a 13-bar Barcode Beats preset. The rotor interprets color separation with a vertical force. The checkerboard omits stretched side padding. No source audio comparison was performed.
+
+18 focused TypeScript tests and 10 backend tests passed, as did the production build, ESLint and Ruff on the changed code. All four 270×480, 24 fps pilot exports passed technical QA. Inspection caught a moving edge behind the floor caption, which was moved to the title position.
+
+Rebuilt and rendered A125-2 and A125-4 again. Sampled frames confirmed the updated titles above the animated surfaces.
