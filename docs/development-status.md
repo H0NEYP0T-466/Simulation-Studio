@@ -399,3 +399,7 @@ Production build passed, along with 138 focused Vitest checks and 11 backend tes
 ### Archive 148–149
 
 460 recipes map 1,106 cuts across 298 numbered folders. All eight pilots passed QA and frame inspection at 270×480, 24 fps. Build, 16 simulation tests and 11 backend tests passed. The flag pilot showed Ukraine. The last-ring winner can differ by seed.
+
+### Archive 150
+
+464 recipes map 1,116 cut IDs in 300 folders. Production build and 11 focused simulation tests passed. Four 270×480, 24 fps MP4 pilots passed QA. Inspected sampled frames including the puzzle answer, hub expansion, final chord alignment and departing feather.

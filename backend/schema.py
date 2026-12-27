@@ -229,6 +229,9 @@ class Scene(Strict):
     )
     wave_targets: bool = Field(False, description="Oscillate targets in vertical lanes")
     petals: int = Field(0, ge=0, le=10, description="Radial petals (0 for original clock)")
+    feather_sneeze: bool = Field(False, description="Tickle the nose until the monster sneezes")
+    center_dots: bool = Field(False, description="Show dots inside the five-by-five rings")
+    growing_hub: bool = Field(False, description="Grow the central hub with the population")
     storm_crossing: bool = Field(False, description="Ride out rain until sunrise")
     layered_shells: bool = Field(False, description="Impact strips a protective ring")
     drifting_seed: bool = Field(False, description="Carry a seed on the wind before sprouting")
@@ -268,6 +271,7 @@ class Scene(Strict):
         "Square frame",
         "Comets",
         "Follow gold",
+        "Circle wave",
         "Capsule landing",
         "Spokes",
         "Ports",

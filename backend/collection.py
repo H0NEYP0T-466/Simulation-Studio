@@ -687,6 +687,7 @@ add(
     "B100 · B110 · A131 studio · A308 remake-v2",
     "Find the symbol pointing the wrong way before time runs out.",
     odd_mode="Original",
+    center_dots=False,
     rows=7,
     tiles=9,
     speed=1.1,
@@ -721,6 +722,7 @@ add(
     "Sound",
     "B341–350",
     "Incoming cues trigger left, right or paired winks on a hand-drawn face.",
+    feather_sneeze=False,
     rounds=10,
     radius=12,
 )
@@ -2498,6 +2500,7 @@ drive(
     reversible_pairs=False,
     pair_style="Classic",
     layered_shells=False,
+    growing_hub=False,
     bead_clusters=False,
     starters=1,
     retain_rotor=False,

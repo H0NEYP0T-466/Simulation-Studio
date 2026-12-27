@@ -467,3 +467,7 @@ Ten cuts sampled chronologically. See [the shell rotor, ports and storm](A147.md
 ## Folders 148–149
 
 See A148, A149 and their studio and remake notes, plus B148 and B149. Twenty cuts sampled visually. Reproduce the eight pilots with `./simstudio produce --reference A148-1,A148-2,A148-4,B148-1,A149-1,A149-2,A149-4,B149-1 --seed 124 --width 270 --height 480 --fps 24 --json`.
+
+## Folder 150
+
+Ten visually sampled cuts. See [A150](A150.md), [Circle Wave](A150-remake.md), [the sneeze](A150-studio.md) and [B150](B150.md). CLI batch starting at seed 26 confirmed the fourth output uses seed 29 and reveals row two, column two.

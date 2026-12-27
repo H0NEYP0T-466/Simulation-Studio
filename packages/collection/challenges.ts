@@ -454,7 +454,7 @@ export class Challenge extends System {
         subtle = dotted || turned || c.odd_mode === "Subtle",
         s = 556 / m;
       for (let j = 0; j < m * m; j++) {
-        if (dotted)
+        if (dotted || (c.odd_mode === "Subtle" && c.center_dots))
           disk(
             g,
             ((j % m) + 0.5 - m / 2) * s,

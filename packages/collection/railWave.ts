@@ -6,6 +6,7 @@ import {
   sin,
   cos,
   disk,
+  ring,
   hue,
   line,
   min,
@@ -15,19 +16,28 @@ import {
 export class RailWave extends System {
   hideBodies = true;
   label = "WAIT FOR THE ALIGNMENT";
+  circle = this.c.alignment_mode === "Circle wave";
   diamond = this.c.alignment_mode === "Diamond wave";
   currents = this.c.alignment_mode === "Two currents";
   gold = this.c.alignment_mode === "Follow gold";
   half = Math.ceil(this.balls.length / 2);
   lastCue = -1;
   hits = this.balls.map(() => -1);
+  spacing = (this.circle ? 590 : 600) / max(1, this.balls.length - 1);
+  radius = min(this.c.radius, 0.42 * this.spacing, this.circle ? 15 : Infinity);
+  rowY(i: number) {
+    return (i - (this.balls.length - 1) / 2) * this.spacing;
+  }
+  chord(i: number, r: number) {
+    return Math.sqrt(max(0, r * r - this.rowY(i) ** 2));
+  }
   extents = this.balls.map((b) => {
+    if (this.circle) return this.chord(b.id, 310);
     if (!this.diamond) return this.currents ? 264 : 228;
     const u = b.id / max(1, this.balls.length - 1);
     return 290 - 224 * Math.abs(2 * u - 1);
   });
-  spacing = 600 / max(1, this.balls.length - 1);
-  radius = min(this.c.radius, 0.42 * this.spacing);
+
   lockTime = this.c.duration * (this.finite ? 0.88 : 1);
   // Consecutive integer half-period counts first coincide at the end.
   rates = this.balls.map(
@@ -41,26 +51,30 @@ export class RailWave extends System {
       this.lockTime,
   );
   amplitudes = this.balls.map((b) =>
-    this.diamond
-      ? this.extents[b.id] - 20 + 2 * sin(this.c.seed)
-      : this.currents
-        ? (b.id < this.half ? 1 : -1) * (241 + 6 * sin(this.c.seed))
-        : this.c.seed % 2
-          ? 205
-          : -205,
+    this.circle
+      ? this.chord(b.id, 310 - this.radius)
+      : this.diamond
+        ? this.extents[b.id] - 20 + 2 * sin(this.c.seed)
+        : this.currents
+          ? (b.id < this.half ? 1 : -1) * (241 + 6 * sin(this.c.seed))
+          : this.c.seed % 2
+            ? 205
+            : -205,
   );
 
   constructor(w: World) {
     super(w);
     for (const b of this.balls) {
-      b.y = (b.id - (this.balls.length - 1) / 2) * this.spacing;
+      b.y = this.rowY(b.id);
       b.vy = 0;
       const u = b.id / max(1, this.balls.length - 1);
-      b.tint = this.diamond
-        ? 348 + 240 * u
-        : this.currents
-          ? 305 + 240 * u
-          : 260 + (235 * b.id) / max(1, this.balls.length - 1);
+      b.tint = this.circle
+        ? 106 + 243 * u
+        : this.diamond
+          ? 348 + 240 * u
+          : this.currents
+            ? 305 + 240 * u
+            : 260 + (235 * b.id) / max(1, this.balls.length - 1);
     }
     this.step();
   }
@@ -95,6 +109,7 @@ export class RailWave extends System {
   }
 
   paint(g: Pen) {
+    if (this.circle) ring(g, 0, 0, 310, "#416987", 4);
     const h = min(37, this.spacing * 0.9);
     const r = this.radius;
     for (const b of this.balls) {
@@ -111,7 +126,7 @@ export class RailWave extends System {
       line(g, -extent, b.y, extent, b.y, "#333858", 3);
       for (const side of [-extent, extent]) disk(g, side, b.y, 3.5, color);
       if (this.gold && highlight) disk(g, 0, b.y, 3.5, "#ffcc44");
-      if (!this.currents && !this.diamond && !this.gold) {
+      if (!this.circle && !this.currents && !this.diamond && !this.gold) {
         g.fillStyle = this.t - this.hits[b.id] < 0.1 ? color : "#2b405e";
         g.beginPath();
         g.roundRect(-15, b.y - h / 2, 30, h, min(4, h / 3));

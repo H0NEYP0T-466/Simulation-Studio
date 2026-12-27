@@ -113,6 +113,11 @@ export function rotorFixtures(m: Machine, bar: Segment) {
       }
       break;
     case "Tier pins":
+      if (c.growing_hub && c.field_mode === "Halo") {
+        for (const x of [-124, 124])
+          for (const y of [-124, 124]) bar(x, y, x, y, 12, 2);
+        break;
+      }
       for (let i = 0; i < 5; i++) {
         const angle = (i * 2 * PI) / 5 - PI / 2,
           x = 155 * cos(angle),

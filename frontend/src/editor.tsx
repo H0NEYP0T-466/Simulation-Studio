@@ -591,6 +591,9 @@ export function Editor() {
               c.template !== "alignment" ||
               c.alignment_mode !== "Ports") &&
             (k !== "count" || c.template !== "tide" || c.storm_crossing) &&
+            (k !== "growing_hub" ||
+              (c.rotor_pins === "Tier pins" && c.field_mode === "Halo")) &&
+            (k !== "center_dots" || c.odd_mode === "Subtle") &&
             (k !== "pair_style" || c.rotor_pins === "Pair pins") &&
             (k !== "layered_shells" || c.rotor_pins === "Shell pins") &&
             (k !== "reversible_pairs" ||

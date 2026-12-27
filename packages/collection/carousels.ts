@@ -50,6 +50,14 @@ export function capsuleOffset(y: number) {
 function hubRadius(m: Machine) {
   const { c } = m;
   if (
+    c.growing_hub &&
+    c.rotor_pins === "Tier pins" &&
+    c.field_mode === "Halo"
+  ) {
+    const fill = max(0, (m.active - c.starters) / max(1, c.count - c.starters));
+    return 24 + 54 * fill;
+  }
+  if (
     c.field_mode === "Halo" &&
     ["Giant core", "Implosion core"].includes(c.rotor_pins)
   ) {
@@ -628,7 +636,11 @@ export function drawCarousel(m: Machine, g: Pen, p: string[]) {
     c.field_mode === "Halo" &&
     coloredPins(c.rotor_pins)
   ) {
-    if (!m.chamber?.released) disk(g, 0, 0, hubRadius(m), "#071825");
+    if (!m.chamber?.released) {
+      disk(g, 0, 0, hubRadius(m), "#071825");
+      if (c.growing_hub && c.rotor_pins === "Tier pins")
+        ring(g, 0, 0, hubRadius(m), "#ffae43", 4);
+    }
     if (
       !m.chamber?.released &&
       ["Giant core", "Implosion core"].includes(c.rotor_pins)
