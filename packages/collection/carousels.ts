@@ -906,6 +906,8 @@ function coloredPins(layout: string) {
     "Shell pins",
     "Pair pins",
     "Light pins",
+    "Tier pins",
+    "Cluster pins",
     "Ink pins",
     "Growth pins",
     "Density pins",

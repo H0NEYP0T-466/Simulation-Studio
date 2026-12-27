@@ -6,6 +6,8 @@ objectives = {
     "frog_catch": "Can the frog catch the fly?",
     "ice_stack": "Stack every scoop on the cone",
     "lava_climb": "Reach the top before the lava rises",
+    "untie_knot": "Follow the two gold ends",
+    "vinyl_weather": "Watch the rain hit the record",
     "midnight_snack": "How many bites until the cookie disappears?",
     "sand_name": "What will the tide leave behind?",
     "bottle_flip": "Can it land upright?",

@@ -67,18 +67,18 @@ export class Challenge extends System {
     }
     if (this.kind === "odd") {
       // Keep the arrow location independent of the hidden body pool.
-      const draw =
-        this.c.odd_mode === "Arrows"
-          ? (Math.imul(this.c.seed, 2654435761) >>> 0) / 4294967296
-          : this.w.rng();
+      const draw = this.arrowGrid
+        ? (Math.imul(this.c.seed, 2654435761) >>> 0) / 4294967296
+        : this.w.rng();
       this.marked = floor(draw * this.grid ** 2);
     }
     this.step();
   }
+  get arrowGrid() {
+    return this.c.odd_mode === "Arrows" || this.c.odd_mode === "Swing";
+  }
   get oddRevealed() {
-    return this.c.odd_mode === "Arrows"
-      ? this.progress >= 0.8
-      : this.progress > 0.82;
+    return this.arrowGrid ? this.progress >= 0.8 : this.progress > 0.82;
   }
   get oddAnswer() {
     return (
@@ -89,7 +89,7 @@ export class Challenge extends System {
     );
   }
   get grid() {
-    if (this.c.odd_mode === "Arrows") return this.c.rows;
+    if (this.arrowGrid) return this.c.rows;
     return this.c.odd_mode === "Dotted"
       ? 6
       : this.c.odd_mode === "Subtle"
@@ -411,7 +411,11 @@ export class Challenge extends System {
       q = this.progress,
       n = c.count,
       a = this.a;
-    if (k === "odd" && c.odd_mode === "Arrows") {
+    if (k === "odd" && this.arrowGrid) {
+      const swing = c.odd_mode === "Swing";
+      const angle = swing ? -PI / 4 + 0.33 * sin(a * 1.75) : 0;
+      const normal = swing ? "#48ff52" : "#fff34f";
+      const accent = swing ? "#9472ff" : "#53eaff";
       const m = this.grid,
         s = 556 / m;
       for (let j = 0; j < m * m; j++) {
@@ -421,8 +425,10 @@ export class Challenge extends System {
         if (highlight) ring(g, x, y, s * 0.46, "white", 3);
         g.save();
         g.translate(x, y);
-        if (j === this.marked) g.rotate(-PI / 4);
-        g.fillStyle = highlight ? "#53eaff" : "#fff34f";
+        const rotation =
+          angle + (j === this.marked ? (swing ? PI / 4 : -PI / 4) : 0);
+        if (rotation) g.rotate(rotation);
+        g.fillStyle = highlight ? accent : normal;
         g.beginPath();
         g.moveTo(s * 0.32, 0);
         g.lineTo(-s * 0.25, s * 0.21);
@@ -436,11 +442,11 @@ export class Challenge extends System {
         0,
         304,
         this.oddRevealed ? this.oddAnswer : "ONE IS TURNED",
-        "#53eaff",
+        accent,
         22,
       );
       line(g, -278, 330, 278, 330, "#343b46", 4);
-      line(g, -278, 330, -278 + 556 * min(1, q / 0.8), 330, "#fff34f", 4);
+      line(g, -278, 330, -278 + 556 * min(1, q / 0.8), 330, normal, 4);
     } else if (k === "odd") {
       const m = this.grid,
         dotted = c.odd_mode === "Dotted",

@@ -2796,3 +2796,23 @@ add(
     gravity=540,
     speed=1.0,
 )
+add(
+    "untie_knot",
+    "The Knot Comes Undone",
+    "Geometry",
+    "A129-4 · A129-5 · A129-7",
+    "A rainbow chain unwinds from a trefoil into a straight line.",
+    count=144,
+    radius=12,
+    speed=1.0,
+)
+add(
+    "vinyl_weather",
+    "Vinyl Weather",
+    "Scenes",
+    "A130-4 · A130-5 · A130-7",
+    "A storm cloud spills rain over a spinning record beneath a fixed needle.",
+    count=60,
+    speed=1.0,
+    rounds=2,
+)

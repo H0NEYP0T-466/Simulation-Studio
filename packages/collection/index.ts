@@ -1,3 +1,6 @@
+import { UntieKnot } from "./untieKnot";
+import { VinylWeather } from "./vinylWeather";
+import { Racers } from "./racers";
 import { LavaClimb } from "./lavaClimb";
 import { IceStack } from "./iceStack";
 import { BeaconSweep } from "./beaconSweep";
@@ -64,6 +67,10 @@ import { Challenge } from "./challenges";
 import type { Simulation } from "./system";
 export function createSystem(w: World): Simulation | undefined {
   switch (w.c.template) {
+    case "untie_knot":
+      return new UntieKnot(w);
+    case "vinyl_weather":
+      return new VinylWeather(w);
     case "lava_climb":
       return new LavaClimb(w);
     case "ice_stack":
@@ -107,7 +114,7 @@ export function createSystem(w: World): Simulation | undefined {
     case "plus_arena":
       return new PlusArena(w);
     case "lift":
-      return w.c.dispatch_mode === "Dispatch"
+      return w.c.dispatch_mode !== "Sprint"
         ? new DispatchRace(w)
         : new Challenge(w);
     case "parabola":
@@ -408,11 +415,14 @@ export function createSystem(w: World): Simulation | undefined {
     case "vault":
       return new Challenge(w);
     case "alignment":
+      if (w.c.alignment_mode === "Racers") return new Racers(w);
       if (w.c.alignment_mode === "Corner") return new Corner(w);
       if (w.c.alignment_mode === "Figure eight") return new FigureEight(w);
       if (w.c.alignment_mode === "Counter") return new Counter(w);
       if (w.c.alignment_mode === "Notches") return new Notches(w);
-      return ["Rail wave", "Two currents"].includes(w.c.alignment_mode)
+      return ["Rail wave", "Two currents", "Diamond wave"].includes(
+        w.c.alignment_mode,
+      )
         ? new RailWave(w)
         : new Challenge(w);
   }

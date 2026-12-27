@@ -33,22 +33,26 @@ export class Chamber {
   readonly thermal: boolean;
   readonly shell: boolean;
   readonly light: boolean;
+  readonly tiers: boolean;
+  readonly cluster: boolean;
   readonly pair: boolean;
   private pairedAt = new Map<number, number>();
   private scale(stage: number) {
-    return this.light
-      ? lightScale[stage]
-      : this.pair
-        ? [1, 1.65, 2.35, 3.1, 4][stage]
-        : this.shell
-          ? stage === 0
-            ? 0.74
-            : 1.05
-          : this.evolution
-            ? 1 + stage * 0.34
-            : this.density
-              ? 0.85 + stage * 0.1
-              : growthScale(stage);
+    return this.tiers
+      ? [1, 1.8, 3][stage]
+      : this.light
+        ? lightScale[stage]
+        : this.pair
+          ? [1, 1.65, 2.35, 3.1, 4][stage]
+          : this.shell
+            ? stage === 0
+              ? 0.74
+              : 1.05
+            : this.evolution
+              ? 1 + stage * 0.34
+              : this.density
+                ? 0.85 + stage * 0.1
+                : growthScale(stage);
   }
   readonly ink: boolean;
   private growthUnit = 0;
@@ -62,12 +66,15 @@ export class Chamber {
     const { kind, c, balls, w } = m;
     this.evolution =
       kind === "field_rotor" && c.rotor_pins === "Evolution pins";
+    this.tiers = kind === "field_rotor" && c.rotor_pins === "Tier pins";
+    this.cluster = kind === "field_rotor" && c.rotor_pins === "Cluster pins";
     this.light = kind === "field_rotor" && c.rotor_pins === "Light pins";
     this.shell = kind === "field_rotor" && c.rotor_pins === "Shell pins";
     this.pair = kind === "field_rotor" && c.rotor_pins === "Pair pins";
     this.thermal = kind === "field_rotor" && c.rotor_pins === "Thermal pins";
     this.density = kind === "field_rotor" && c.rotor_pins === "Density pins";
     this.growth =
+      this.tiers ||
       this.light ||
       this.pair ||
       this.shell ||
@@ -112,6 +119,8 @@ export class Chamber {
       b.level = 0;
       b.tint = kind === "chroma_shift" ? b.id % 4 : 0;
       if (kind === "blade_bloom" && c.bend === 0) b.tint = b.id % 3;
+      if (this.tiers) b.tint = b.id === 0 ? 1 : 0;
+      if (this.cluster) b.tint = b.id % 4;
       if (this.light) b.tint = 1 << (b.id % 7);
       if (this.shell) b.tint = [1, 2, 0, 0, 0][b.id % 5];
       if (this.pair) b.tint = b.id % 3 === 0 ? 2 : 0;
@@ -246,7 +255,12 @@ export class Chamber {
           ? b.tint
           : 0;
       other.size = this.growthUnit || c.radius;
-    } else if (m.kind === "chroma_shift" || this.ink || this.thermal)
+    } else if (
+      m.kind === "chroma_shift" ||
+      this.ink ||
+      this.thermal ||
+      this.cluster
+    )
       other.tint = b.tint;
     else other.tint = b.tint = b.level;
     // Estimate time remaining per doubling. Let early generations recharge
@@ -341,7 +355,37 @@ export class Chamber {
           ((c.pitch + [0, 3, 5, 7, 10, 12, 15, 19][min(7, b.level - 1)]) / 12);
     return true;
   }
+  // Short-range attraction between matching marbles. Relative speed
+  // damping acts along the bond only, preserving center-of-mass momentum.
+  cohere() {
+    const { m, radius } = this;
+    if (!this.cluster || this.released || this.burstAt !== null) return;
+    const reach = radius * 3.6;
+    for (let i = 0; i < m.active; i++) {
+      const a = m.balls[i];
+      for (let j = i + 1; j < m.active; j++) {
+        const b = m.balls[j];
+        if (a.tint !== b.tint) continue;
+        const x = b.x - a.x,
+          y = b.y - a.y,
+          d2 = x * x + y * y;
+        if (d2 >= reach * reach || d2 === 0) continue;
+        const d = Math.sqrt(d2),
+          nx = x / d,
+          ny = y / d;
+        const separating = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
+        const impulse =
+          dt *
+          Math.min(4800, Math.max(0, (d - 2 * radius) * 180 + separating * 16));
+        a.vx += nx * impulse;
+        a.vy += ny * impulse;
+        b.vx -= nx * impulse;
+        b.vy -= ny * impulse;
+      }
+    }
+  }
   prepare() {
+    if (this.cluster) this.cohere();
     const { m } = this;
     // Grow discs as the population rises so a bounded pool can fill the drum.
     let area = m.wall ** 2;

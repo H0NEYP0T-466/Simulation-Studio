@@ -53,6 +53,7 @@ class Strict(BaseModel):
 
 # Larger pools require bounded contact work. Heart formation uses a spatial grid.
 BODY_LIMITS = {
+    "untie_knot": 180,
     "plus_arena": 302,
     "corner_twins": 420,
     "ripple_gates": 760,
@@ -184,6 +185,8 @@ class Scene(Strict):
         "Shell pins",
         "Pair pins",
         "Light pins",
+        "Tier pins",
+        "Cluster pins",
         "Evolution pins",
         "Ink pins",
     ] = Field("None", description="Pin layout")
@@ -212,13 +215,15 @@ class Scene(Strict):
         "Signals",
         "Rail wave",
         "Two currents",
+        "Diamond wave",
+        "Racers",
         "Figure eight",
         "Corner",
         "Notches",
         "Counter",
     ] = Field("Tracks", description="Alignment layout")
     shell_style: Literal["Cups", "Cards"] = Field("Cups", description="Shuffle objects")
-    odd_mode: Literal["Original", "Subtle", "Dotted", "Arrows"] = Field(
+    odd_mode: Literal["Original", "Subtle", "Dotted", "Arrows", "Swing"] = Field(
         "Original", description="Ring difference"
     )
     size_layout: Literal["Horizontal", "Stacked"] = Field(
@@ -232,7 +237,7 @@ class Scene(Strict):
     )
     sky_mode: Literal["Moons", "Choir"] = Field("Moons", description="Orbital pattern")
     starters: int = Field(1, ge=1, le=8, description="Starting marbles")
-    dispatch_mode: Literal["Sprint", "Dispatch"] = Field(
+    dispatch_mode: Literal["Sprint", "Dispatch", "Mixed left"] = Field(
         "Sprint", description="Lift mode"
     )
     contrast_mode: Literal["Panels", "Stripes", "Pink stripes"] = Field(

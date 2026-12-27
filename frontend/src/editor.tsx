@@ -588,7 +588,9 @@ export function Editor() {
             (k !== "arms" ||
               c.template !== "orbit_race" ||
               c.race_track !== "Diamond") &&
-            (k !== "rows" || c.template !== "odd" || c.odd_mode === "Arrows") &&
+            (k !== "rows" ||
+              c.template !== "odd" ||
+              ["Arrows", "Swing"].includes(c.odd_mode)) &&
             (k !== "tiles" ||
               c.template !== "odd" ||
               c.odd_mode === "Original") &&

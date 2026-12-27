@@ -383,3 +383,7 @@ The [A111](A111.md), [B111](B111.md), [A112](A112.md) and [B112](B112.md) notes 
 ## Folders 128
 
 [A128](A128.md) and [B128](B128.md) cover ten more cuts. The flag reveal reuses the earlier nine-column quiz. The other recipes add a seven-band light mixer, triple scoring in Gold Ring Rally and a new lava climb scene.
+
+## Folders 129–130
+
+[A129](A129.md), [B129](B129.md), [A130](A130.md) and [B130](B130.md) add eight recipes for twenty cuts. Two new scenes cover the knot and the record. The remaining six use Field Rotor, Alignment, Lift Race and Odd One Out.

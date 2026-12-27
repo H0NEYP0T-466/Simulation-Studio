@@ -25,13 +25,13 @@ export class DispatchRace extends System {
     { length: this.c.count },
     () => 1 + Math.floor(this.w.rng() * (this.c.rows - 1)),
   );
-  cars = [
-    schedule(
-      [...this.requests].sort((a, b) => a - b),
-      this.c.speed,
-    ),
-    schedule(this.requests, this.c.speed),
-  ];
+  mixedLeft = this.c.dispatch_mode === "Mixed left";
+  sorted = schedule(
+    [...this.requests].sort((a, b) => a - b),
+    this.c.speed,
+  );
+  mixed = schedule(this.requests, this.c.speed);
+  cars = this.mixedLeft ? [this.mixed, this.sorted] : [this.sorted, this.mixed];
   longest = Math.max(...this.cars.map((car) => car.total));
   step() {
     // A shared clock preserves the travel and dwell time differences.
@@ -59,22 +59,25 @@ export class DispatchRace extends System {
         : 0;
       body.y = 160 - (410 * car.floor) / (this.c.rows - 1);
     }
-    const [a, b] = this.cars;
-    if (a.served + b.served === 2 * this.c.count) {
+    const { sorted, mixed } = this;
+    if (sorted.served + mixed.served === 2 * this.c.count) {
       this.label =
-        Math.abs(a.total - b.total) < 1e-8
+        Math.abs(sorted.total - mixed.total) < 1e-8
           ? "TIE"
-          : a.total < b.total
+          : sorted.total < mixed.total
             ? "SORTED WINS"
             : "MIXED WINS";
       this.w.finish(this.label);
     } else this.label = "SAME " + this.c.count + " RIDERS";
   }
   paint(g: Pen) {
+    const colors = this.mixedLeft
+      ? ["#9556ff", "#ffac49"]
+      : ["#edff48", "#52ceff"];
     for (const [lane, car] of this.cars.entries()) {
-      const color = lane ? "#52ceff" : "#edff48",
+      const color = colors[lane],
         x = lane ? 155 : -155;
-      text(g, x, -310, lane ? "MIXED" : "SORTED", color, 26);
+      text(g, x, -310, car === this.mixed ? "MIXED" : "SORTED", color, 26);
       for (let i = 0; i < this.c.rows; i++) {
         const y = 160 - (410 * i) / (this.c.rows - 1);
         line(g, x - 87, y, x + 87, y, "#ffffff30", 2);
@@ -104,7 +107,7 @@ export class DispatchRace extends System {
       317,
       -267 + 534 * Math.min(1, this.progress / 0.81),
       317,
-      "#edff48",
+      colors[0],
       5,
     );
   }

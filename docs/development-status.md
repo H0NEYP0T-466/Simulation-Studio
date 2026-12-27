@@ -365,3 +365,7 @@ Rebuilt and rendered A125-2 and A125-4 again. Sampled frames confirmed the updat
 Production build, 22 focused TypeScript tests and 10 backend tests passed. Six pilot exports at 270×480 and 24 fps passed technical QA, including the Germany quiz with exact options, the light mixer, the lava summit, pink's 10–8 win and two rechecks of the earlier quiz captions. Seed 249 keeps the same scoring sequence as seed 21 while moving the last ring claim later in the clip.
 
 The additional seed 249 export showed 3–0, 5–5, 5–9 and 8–10 in the sampled frames. Its QA report had no warnings.
+
+## Archive through 130
+
+392 recipes map 916 unique IDs across 260 numbered folders. Production build, 30 focused simulation tests and 10 backend tests passed. All eight 270×480 exports at 24 fps passed QA. Frame inspection confirmed joint and solo car crossings and two lightning flashes. The trefoil uses depth-sorted interpolation. Its flattened strand looked too thin in the pilot, so the minimum final radius was raised for another export. Source reviews used chronological samples without audio comparison.
