@@ -21,6 +21,7 @@ export class PlusArena extends System {
   readonly targets: { x: number; y: number; ready: number }[];
   private get waves() {
     return (
+      !this.c.nested_targets &&
       !this.c.line_targets &&
       this.c.wave_targets &&
       !this.c.center_target &&
@@ -40,7 +41,7 @@ export class PlusArena extends System {
       {
         length:
           this.c.arms +
-          (this.c.line_targets
+          (this.c.nested_targets || this.c.line_targets
             ? 0
             : this.c.twin_orbits
               ? 2
@@ -72,6 +73,7 @@ export class PlusArena extends System {
 
   private get mirrored() {
     return (
+      !this.c.nested_targets &&
       !this.c.line_targets &&
       !this.waves &&
       !this.c.center_target &&
@@ -80,11 +82,30 @@ export class PlusArena extends System {
     );
   }
   private turnRate(i: number) {
+    if (this.c.nested_targets) return this.c.speed * (i % 2 ? -3.8 : 2.86);
     return !this.c.line_targets && this.c.twin_orbits && i >= this.c.arms
       ? -1.2 * this.angularSpeed
       : this.angularSpeed;
   }
   private orbit() {
+    if (this.c.nested_targets) {
+      // Alternate between two concentric tracks. Each track keeps its own speed.
+      for (let i = 0; i < this.targets.length; i++) {
+        const inner = i % 2 === 1;
+        const n = inner
+          ? Math.floor(this.targets.length / 2)
+          : Math.ceil(this.targets.length / 2);
+        const radius = inner ? 79 : 188;
+        const a =
+          (inner ? 2.1 : -1.05) +
+          this.variant * 0.35 +
+          this.t * this.turnRate(i) +
+          (T * Math.floor(i / 2)) / n;
+        this.targets[i].x = radius * cos(a);
+        this.targets[i].y = radius * sin(a);
+      }
+      return;
+    }
     if (this.c.line_targets) {
       const phase = this.a * 0.94,
         angle = -0.32 + 1.8 * sin(phase);
@@ -177,14 +198,16 @@ export class PlusArena extends System {
       this.t +
       (this.c.duration / 10) *
         max(
-          this.c.twin_orbits
-            ? 0.105
-            : this.c.center_target
-              ? 0.102
-              : this.mirrored || this.waves
-                ? 0.043
-                : 0.07,
-          0.2 / Math.sqrt(this.active),
+          this.c.nested_targets
+            ? (0.03 * this.targets.length) / 2
+            : this.c.twin_orbits
+              ? 0.105
+              : this.c.center_target
+                ? 0.102
+                : this.mirrored || this.waves
+                  ? 0.043
+                  : 0.07,
+          (this.c.nested_targets ? 0.14 : 0.2) / Math.sqrt(this.active),
         );
     const angle = Math.atan2(y, x) + (this.w.rng() < 0.5 ? -1 : 1) * 0.93;
     child.x = p.x + (reach + 1) * cos(angle);
@@ -304,15 +327,17 @@ export class PlusArena extends System {
         b.y,
         r,
         hue(
-          (this.c.twin_orbits
-            ? 338
-            : this.waves
-              ? 305
-              : this.c.center_target
-                ? 265
-                : this.mirrored
-                  ? 218
-                  : 170) +
+          (this.c.nested_targets
+            ? 68
+            : this.c.twin_orbits
+              ? 338
+              : this.waves
+                ? 305
+                : this.c.center_target
+                  ? 265
+                  : this.mirrored
+                    ? 218
+                    : 170) +
             (360 * i) / this.c.count,
           54,
         ),

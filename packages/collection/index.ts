@@ -84,8 +84,11 @@ import { Course, Demolition, Swarm } from "./courses";
 import { Pattern } from "./patterns";
 import { Challenge } from "./challenges";
 import type { Simulation } from "./system";
+import { MeltingClock } from "./meltingClock";
 export function createSystem(w: World): Simulation | undefined {
   switch (w.c.template) {
+    case "melting_clock":
+      return new MeltingClock(w);
     case "shadow_dance":
       return new ShadowDance(w);
     case "arch_builder":

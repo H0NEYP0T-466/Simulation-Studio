@@ -151,7 +151,15 @@ export class Chamber {
       if (this.light) b.tint = 1 << (b.id % 7);
       if (this.shell) b.tint = [1, 2, 0, 0, 0][b.id % 5];
       if (this.pair)
-        b.tint = c.rotor_pins === "Mercury pins" ? 0 : b.id % 3 === 0 ? 2 : 0;
+        b.tint = c.reversible_pairs
+          ? b.id % 3 === 0
+            ? 1
+            : 0
+          : c.rotor_pins === "Mercury pins"
+            ? 0
+            : b.id % 3 === 0
+              ? 2
+              : 0;
       if (this.thermal) b.tint = [0, 0, 1, 2][b.id % 4];
       if (this.density) b.tint = b.id % 4;
       if (this.osmosis) b.tint = 0;
@@ -286,6 +294,11 @@ export class Chamber {
           : this.density || this.shell
             ? b.tint
             : 0;
+      if (this.pair && c.reversible_pairs) {
+        other.tint = b.tint = max(0, (b.tint ?? 0) - 1);
+        this.pairedAt.set(b.id, t);
+        this.pairedAt.set(other.id, t);
+      }
       other.size = this.growthUnit || c.radius;
     } else if (this.heatCycle)
       other.tint = b.tint = min(1, (b.tint ?? 0) + 0.17);

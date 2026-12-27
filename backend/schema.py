@@ -225,6 +225,8 @@ class Scene(Strict):
         False, description="Opposing inner and outer target orbits"
     )
     wave_targets: bool = Field(False, description="Oscillate targets in vertical lanes")
+    nested_targets: bool = Field(False, description="Counter-rotate targets on nested tracks")
+    reversible_pairs: bool = Field(False, description="Split promoted pairs back into two lower tiers")
     line_targets: bool = Field(
         False, description="Rotate the plus targets in a straight row"
     )

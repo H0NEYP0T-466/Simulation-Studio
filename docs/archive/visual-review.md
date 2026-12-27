@@ -451,3 +451,7 @@ The complete regression rerun at the verified folder 139 checkpoint passed all 1
 ## Folder 144
 
 All ten cuts were sampled at sixteen points each during review. A144-1 uses mass-dependent attraction with Pair pins and a two-arm gold paddle. A144-2/3/6 use Capsule landing in Alignment. A144-4/5/7 use Web with spokes first and inward weaving. B144-1/2/3 use Fit with an eleven-cell rotating piece. All four recipes passed CLI video QA at 270×480 and 24 fps. These checks cover representative renders and visual samples only.
+
+## Folder 145
+
+Ten cuts sampled chronologically. See [A145](A145.md), [the remake](A145-remake.md), [the clock](A145-studio.md) and [B145](B145.md). Reproduce the pilot batch with `./simstudio produce --reference A145-1,A145-2,A145-4,B145-1 --seed 40 --width 270 --height 480 --fps 24 --json`.

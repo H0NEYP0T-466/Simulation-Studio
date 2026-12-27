@@ -383,3 +383,7 @@ The additional seed 249 export showed 3–0, 5–5, 5–9 and 8–10 in the samp
 443 recipes cover 1,056 cut IDs across 288 numbered folders. Five new standalone templates remain after consolidating Midnight and Neon with Windows in Light Sequences. Field Rotor can render seven visual beads per collider. These share a trajectory and do not independently collide. Domino Shortcut compares finish times with a seeded pace variation. Presentation defaults are separate from mechanic parameters.
 
 Production build passed, along with 138 focused Vitest checks and 11 backend tests. Seven initial and five follow-up CLI exports passed QA at 270×480 and 24 fps. Sampled frames showed the rotor filling and bursting, the capsule touching down and opposite domino winners for seeds 1 and 2. Full playback of the original cuts and full-resolution equivalence remain unverified.
+
+### Archive 145
+
+447 recipes map 1,066 distinct cut IDs in 290 numbered folders. Added Melting Clock, two new options for existing mechanics and one Barcode Beats preset. Build, 17 focused simulation tests and 11 backend tests passed. Four CLI MP4s at 270×480 and 24 fps passed QA. Seven sampled frames per output show a continuous clock face, tier changes before rupture, two active targets and a twelve-note scan. Colors and ball density differ from the source.

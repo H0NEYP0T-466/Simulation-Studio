@@ -2492,6 +2492,7 @@ drive(
     field_mode="Dipole",
     rotor_pins="None",
     mass_gravity=False,
+    reversible_pairs=False,
     bead_clusters=False,
     starters=1,
     retain_rotor=False,
@@ -2663,6 +2664,7 @@ add(
     mirror_targets=False,
     wave_targets=False,
     line_targets=False,
+    nested_targets=False,
     twin_orbits=False,
     starters=3,
     center_target=False,
@@ -2909,4 +2911,16 @@ add(
     speed=1.0,
     spread=0.45,
     radius=12,
+)
+
+add(
+    "melting_clock",
+    "Melting Clock",
+    "Scenes",
+    "A145-4 · A145-5 · A145-7",
+    "A ticking dial gradually stretches over a shelf edge, carrying the numbers with it.",
+    count=12,
+    speed=1.0,
+    spread=0.8,
+    pull=75,
 )

@@ -587,6 +587,8 @@ export function Editor() {
       [
         ...(t.parameters as Key[]).filter(
           (k) =>
+            (k !== "reversible_pairs" ||
+              ["Pair pins", "Mercury pins"].includes(c.rotor_pins)) &&
             (c.template !== "tower_lights" ||
               [
                 "goal",

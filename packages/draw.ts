@@ -251,7 +251,15 @@ export function draw(canvas: HTMLCanvasElement, w: World) {
                                                 "#a9cfe1",
                                                 "#ffffff",
                                               ]
-                                            : pairColors)[b.tint ?? 0]
+                                            : c.reversible_pairs
+                                              ? [
+                                                  "#22c8ee",
+                                                  "#16ce9d",
+                                                  "#ffad23",
+                                                  "#ff487a",
+                                                  "#fff191",
+                                                ]
+                                              : pairColors)[b.tint ?? 0]
                                         : c.template === "field_rotor" &&
                                             c.rotor_pins === "Thermal pins"
                                           ? ["#36ceff", "#f3496d", "#ffa735"][
