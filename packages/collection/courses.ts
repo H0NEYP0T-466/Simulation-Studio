@@ -1,3 +1,4 @@
+import { cloverBlocks } from "./clover";
 import {
   System,
   type Marble,
@@ -334,6 +335,9 @@ export class Demolition extends System {
   get potion() {
     return this.kind === "brick" && this.c.brick_shape === "Potion";
   }
+  get clover() {
+    return this.kind === "brick" && this.c.brick_shape === "Clover";
+  }
   get pyramid() {
     return this.kind === "brick" && this.c.brick_shape === "Pyramid";
   }
@@ -353,6 +357,7 @@ export class Demolition extends System {
       this.rocket ||
       this.butterfly ||
       this.pyramid ||
+      this.clover ||
       this.claimWall ||
       (this.kind === "brick" && this.c.wall_mode === "Convert")
     );
@@ -366,6 +371,7 @@ export class Demolition extends System {
     );
   }
   get tileWidth() {
+    if (this.clover) return 199 / this.c.tiles;
     if (this.rocket) return 232 / this.c.tiles;
     return (
       (this.claimWall || this.heartGrid || this.potion ? 238 : 271) /
@@ -373,6 +379,7 @@ export class Demolition extends System {
     );
   }
   get tileHeight() {
+    if (this.clover) return 174 / this.c.tiles;
     return (
       (this.butterfly || this.pyramid ? 211 : this.rocket ? 193 : 145) /
       this.gridRows
@@ -413,7 +420,10 @@ export class Demolition extends System {
     const k = this.kind,
       n = this.c.tiles;
     this.blocks = [];
-    if (this.pyramid) {
+    if (this.clover) {
+      this.blocks = cloverBlocks(n);
+      this.label = this.blocks.length + " LEFT";
+    } else if (this.pyramid) {
       // Repeating each odd width twice produces 145 blocks for 17 rows.
       for (let row = 0; row < n; row++) {
         const half = floor(row / 2);
@@ -837,7 +847,7 @@ export class Demolition extends System {
     this.label = this.rocket
       ? this.blocks.length + " BRICKS LEFT"
       : this.blocks.length + " / " + this.initial + " LEFT";
-    if (this.pyramid) this.label = this.blocks.length + " LEFT";
+    if (this.pyramid || this.clover) this.label = this.blocks.length + " LEFT";
     const [left, right] = this.teams;
     if (this.kind === "tile_rivals")
       this.label =
@@ -862,7 +872,8 @@ export class Demolition extends System {
               " • " +
               right,
           );
-        } else if (this.butterfly || this.pyramid) this.w.finish("ALL CLEAR");
+        } else if (this.butterfly || this.pyramid || this.clover)
+          this.w.finish("ALL CLEAR");
         else if (this.rocket) this.w.finish("LIFTOFF");
         else
           this.w.finish(

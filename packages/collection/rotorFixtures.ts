@@ -2,6 +2,22 @@ import type { Segment } from "./drives";
 import type { Machine } from "./machines";
 import { PI, cos, sin } from "./system";
 
+export const shellColors = [
+  "#d1dcea",
+  "#20d8f3",
+  "#bc7df8",
+  "#30dead",
+  "#ffc038",
+];
+export const pairColors = [
+  "#37b7ff",
+  "#a674ff",
+  "#ff5078",
+  "#ffae19",
+  "#fff191",
+];
+export const shellAt = (x: number, y: number) =>
+  1 + (x > 0 ? 1 : 0) + (y > 0 ? 2 : 0);
 export const densityColors = ["#21d9aa", "#39bfff", "#ff5684", "#ffb529"];
 export const evolutionColors = [
   "#25b5ff",
@@ -33,6 +49,12 @@ export function rotorFixtures(m: Machine, bar: Segment) {
   const { a, c } = m;
   const pin = (x: number, y: number) => bar(x, y, x, y, 4, 2);
   switch (c.rotor_pins) {
+    case "Shell pins":
+    case "Pair pins":
+      for (const x of [-129, 129])
+        for (const y of [-129, 129])
+          bar(x, y, x, y, c.rotor_pins === "Shell pins" ? 13 : 11, 2);
+      break;
     case "Thermal pins":
       for (const x of [-132, 132])
         for (const y of [-132, 132]) bar(x, y, x, y, 13, 2);

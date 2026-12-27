@@ -4,6 +4,7 @@ objectives = {
     "tower_lights": "What will the windows reveal?",
     "gift_swing": "Will the gift land in the basket?",
     "frog_catch": "Can the frog catch the fly?",
+    "ice_stack": "Stack every scoop on the cone",
     "midnight_snack": "How many bites until the cookie disappears?",
     "sand_name": "What will the tide leave behind?",
     "bottle_flip": "Can it land upright?",

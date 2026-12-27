@@ -143,9 +143,9 @@ class Scene(Strict):
     claim_shape: Literal["Ring", "Wall", "Mosaic"] = Field(
         "Ring", description="Claim layout"
     )
-    brick_shape: Literal["Wall", "Potion", "Rocket", "Butterfly", "Pyramid"] = Field(
-        "Wall", description="Brick layout"
-    )
+    brick_shape: Literal[
+        "Wall", "Potion", "Rocket", "Butterfly", "Pyramid", "Clover"
+    ] = Field("Wall", description="Brick layout")
     race_track: Literal["Lobes", "Diamond"] = Field("Lobes", description="Track shape")
     rotor_pins: Literal[
         "None",
@@ -179,11 +179,14 @@ class Scene(Strict):
         "Growth pins",
         "Density pins",
         "Thermal pins",
+        "Shell pins",
+        "Pair pins",
         "Evolution pins",
         "Ink pins",
     ] = Field("None", description="Pin layout")
     breathing_floor: bool = Field(False, description="Undulating checkerboard surface")
     pinwheel: bool = Field(False, description="Pulse the twist of each spiral arm")
+    beacon_sweep: bool = Field(False, description="Sweep until the beam finds the boat")
     radial_gauge: bool = Field(False, description="Radial lines and measuring gauge")
     equal_groups: bool = Field(False, description="Compare equal groups")
     transit: bool = Field(False, description="Continue past totality")
@@ -207,6 +210,7 @@ class Scene(Strict):
         "Rail wave",
         "Two currents",
         "Figure eight",
+        "Corner",
         "Notches",
         "Counter",
     ] = Field("Tracks", description="Alignment layout")
@@ -224,11 +228,11 @@ class Scene(Strict):
         "Classic", description="Final kernel"
     )
     sky_mode: Literal["Moons", "Choir"] = Field("Moons", description="Orbital pattern")
-    starters: int = Field(1, ge=1, le=4, description="Starting marbles")
+    starters: int = Field(1, ge=1, le=6, description="Starting marbles")
     dispatch_mode: Literal["Sprint", "Dispatch"] = Field(
         "Sprint", description="Lift mode"
     )
-    contrast_mode: Literal["Panels", "Stripes"] = Field(
+    contrast_mode: Literal["Panels", "Stripes", "Pink stripes"] = Field(
         "Panels", description="Contrast layout"
     )
     count_mode: Literal["Lights", "Compare", "Eyes"] = Field(
@@ -385,7 +389,7 @@ class Scene(Strict):
     inscription: str = Field(
         "", max_length=18, description="Sand lettering (blank for seeded word)"
     )
-    tile_layout: Literal["Classic", "Wide left"] = Field(
+    tile_layout: Literal["Classic", "Wide left", "Columns"] = Field(
         "Classic", description="Tile arrangement"
     )
     falling_fan: bool = Field(False, description="Falling fan")

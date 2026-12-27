@@ -166,3 +166,5 @@ This selects one cut per distinct recipe. For only the two Field Rotor variants 
 Run `./simstudio produce --folder A123,B123,A124,B124 --seed 112 --width 270 --height 480 --fps 24 --output storage/pilot124 --json` for eight selections. To reproduce the left rhythm lane separately use `--reference B123-1 --seed 2`. For the nine-cell piece fitting C use `--reference B124-1 --seed 119`.
 
 For Thermal pins, Pinwheel Pulse, the breathing floor and a 13-bar scanner, run `./simstudio produce --folder A125,B125 --seed 125 --width 270 --height 480 --fps 24 --output storage/pilot125 --json`. Select individual recipes with `--reference A125-1`, `A125-2`, `A125-4` or `B125-1`.
+
+Run `./simstudio produce --folder A126,B126,A127,B127 --seed 119 --width 270 --height 480 --fps 24 --output storage/pilot127 --json` to produce all eight recipes. For the cyan group winning the column comparison independently, use `--reference B127-1 --seed 42`.

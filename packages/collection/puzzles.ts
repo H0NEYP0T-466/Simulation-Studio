@@ -175,18 +175,26 @@ export class Puzzle extends System {
     const d = min(1, Math.abs(this.transitX) / 308);
     return Math.round((200 * (Math.acos(d) - d * Math.sqrt(1 - d * d))) / PI);
   }
-  get wideTiles() {
+  get regroupTiles() {
     return (
       this.kind === "tile_count" &&
       this.c.count_mode === "Compare" &&
-      this.c.tile_layout === "Wide left" &&
+      (this.c.tile_layout === "Wide left" ||
+        this.c.tile_layout === "Columns") &&
       !this.c.equal_groups
+    );
+  }
+  get timedComparison() {
+    return (
+      this.regroupTiles ||
+      (this.kind === "contrast" && this.c.contrast_mode === "Pink stripes") ||
+      (this.kind === "size_trick" && this.c.size_layout === "Stacked")
     );
   }
   get groups() {
     if (this.c.equal_groups) return [28, 28];
     const base = min(19, this.c.tiles + 1);
-    const leftWins = this.wideTiles
+    const leftWins = this.regroupTiles
       ? (this.c.seed + floor(this.cycle)) % 2 === 0
       : this.pick % 2 === 1;
     return leftWins ? [base + 1, base] : [base, base + 1];
@@ -263,11 +271,8 @@ export class Puzzle extends System {
         w.finish(k === "orrery" ? "PLANETS ALIGNED" : c.arms + " PAIRS UNITED");
       return;
     }
-    if (k === "size_trick" && c.size_layout === "Stacked") {
-      if (this.finalRound && this.phase >= 0.8) w.finish("SAME SIZE");
+    if (!this.finalRound || this.phase < (this.timedComparison ? 0.8 : 0.92))
       return;
-    }
-    if (!this.finalRound || this.phase < (this.wideTiles ? 0.8 : 0.92)) return;
     const index = this.pick % (m * m);
     switch (k) {
       case "one_line":
@@ -289,7 +294,9 @@ export class Puzzle extends System {
         w.finish("SLOT " + "ABC"[this.fit.target]);
         break;
       case "contrast":
-        w.finish("SAME SHADE");
+        w.finish(
+          c.contrast_mode === "Pink stripes" ? "SAME COLOUR" : "SAME SHADE",
+        );
         break;
       case "parallel":
         w.finish("PARALLEL LINES");
@@ -339,10 +346,7 @@ export class Puzzle extends System {
   }
   get phase() {
     // Keep the comparison reveals on the uncompressed round clock.
-    if (
-      this.wideTiles ||
-      (this.kind === "size_trick" && this.c.size_layout === "Stacked")
-    )
+    if (this.timedComparison)
       return (min(this.progress, 0.999999) * this.c.rounds) % 1;
     return this.cycle % 1;
   }
@@ -559,55 +563,72 @@ export class Puzzle extends System {
       );
       g.restore();
       text(g, 0, -263, f > 0.9 ? "FIT   " + "ABC"[target] : "WHICH SLOT?");
-    } else if (k === "contrast" && c.contrast_mode === "Stripes") {
-      const color = hue(105 + this.variant * 64, 60);
-      const slide = sin(f * 4 * T) * c.stroke * 0.7 * (1 - q);
+    } else if (
+      k === "contrast" &&
+      (c.contrast_mode === "Stripes" || c.contrast_mode === "Pink stripes")
+    ) {
+      const pink = c.contrast_mode === "Pink stripes";
+      const color = pink ? "#ff50cc" : hue(105 + this.variant * 64, 60);
+      const merge = pink ? ease((f - 0.64) / 0.11) : q;
+      const stripes = pink ? 14 : 12;
+      const width = 504 / stripes;
+      const frequency = pink ? 2 + this.variant * 0.2 : 4;
+      const slide = sin(f * frequency * T) * c.stroke * 0.7 * (1 - merge);
       for (const side of [-1, 1]) {
         const y = side * 154;
-        for (let j = 0; j < 12; j++) {
+        for (let j = 0; j < stripes; j++) {
           const v = side < 0 ? (j % 2 ? 247 : 215) : j % 2 ? 48 : 12;
-          const value = Math.round(v + (146 - v) * q);
+          const value = Math.round(v + (146 - v) * merge);
           g.fillStyle = "rgb(" + [value, value, value + 5].join(",") + ")";
-          g.fillRect(-252 + j * 42, y - 139, 43, 278);
+          g.fillRect(-252 + j * width, y - 139, width + 1, 278);
         }
-        g.fillStyle = color;
-        g.fillRect(slide - 67, y * (1 - q) - 67, 134, 134);
       }
-      text(g, 0, -326, q === 1 ? "RGB MATCH" : "WHICH IS DARKER?");
+      g.fillStyle = color;
+      for (const side of [-1, 1])
+        g.fillRect(slide - 67, side * 154 * (1 - merge) - 67, 134, 134);
+      text(g, 0, -326, merge === 1 ? "RGB MATCH" : "WHICH IS DARKER?");
     } else if (
       k === "tile_count" &&
       (c.count_mode === "Compare" || c.equal_groups)
     ) {
       const numbers = this.groups;
-      const wide = this.wideTiles;
-      const regroup = wide ? ease((f - 0.34) / 0.26) : q;
-      const colors = wide
-        ? ["#69ff4b", "#6660ff"]
-        : c.equal_groups
-          ? ["#ffdc54", "#48f4f2"]
-          : ["#ff5b86", "#9afa50"];
-      const showCounts = wide ? f >= 0.8 : q === 1;
+      const timed = this.regroupTiles;
+      const columns = timed && c.tile_layout === "Columns";
+      const regroup = timed ? ease((f - 0.34) / 0.26) : q;
+      const colors = columns
+        ? ["#4affec", "#ff59e2"]
+        : timed
+          ? ["#69ff4b", "#6660ff"]
+          : c.equal_groups
+            ? ["#ffdc54", "#48f4f2"]
+            : ["#ff5b86", "#9afa50"];
+      const showCounts = timed ? f >= 0.8 : q === 1;
       for (const [side, n] of numbers.entries()) {
         const x = side ? 151 : -151;
         const col = colors[side];
         const square = Math.ceil(Math.sqrt(n));
-        const cols = wide
-          ? [square, 5][side]
-          : c.equal_groups
-            ? [4, 7][side]
-            : [5, square][side];
-        const pitch = wide
-          ? 240 / cols
-          : c.equal_groups
-            ? [41, 33][side]
-            : [42, 226 / cols][side];
-        const centerRow = wide
+        let cols, pitch;
+        if (columns) {
+          cols = side ? 2 : 3;
+          pitch = min(70, 294 / Math.ceil(n / cols));
+        } else if (timed) {
+          cols = side ? 5 : square;
+          pitch = 240 / cols;
+        } else if (c.equal_groups) {
+          cols = side ? 7 : 4;
+          pitch = side ? 33 : 41;
+        } else {
+          cols = side ? square : 5;
+          pitch = side ? 226 / cols : 42;
+        }
+        const centerRow = timed
           ? (Math.ceil(n / 5) - 1) / 2
           : c.equal_groups
             ? 2.5
             : 1;
         const size =
-          (pitch - (wide ? 3 : 5)) * (1 - regroup) + (wide ? 40 : 37) * regroup;
+          (pitch - (timed ? 3 : 5)) * (1 - regroup) +
+          (timed ? 40 : 37) * regroup;
         g.fillStyle = col;
         for (let j = 0; j < n; j++) {
           const u = x + ((j % cols) - (cols - 1) / 2) * pitch;

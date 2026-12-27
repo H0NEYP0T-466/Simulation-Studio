@@ -353,3 +353,7 @@ The production build, 38 focused Vitest tests and 10 backend tests passed. All 1
 18 focused TypeScript tests and 10 backend tests passed, as did the production build, ESLint and Ruff on the changed code. All four 270×480, 24 fps pilot exports passed technical QA. Inspection caught a moving edge behind the floor caption, which was moved to the title position.
 
 Rebuilt and rendered A125-2 and A125-4 again. Sampled frames confirmed the updated titles above the animated surfaces.
+
+## Archive through 127
+
+381 recipes cover 886 cut IDs across 254 numbered folders. The production build, 23 focused simulation tests and 10 backend tests passed. All eight 270×480, 24 fps exports passed technical QA. Sampled frames showed overlapping quiz instructions, so striped and comparison quizzes now use their built-in question alone. Full source playback and audio comparisons remain open.

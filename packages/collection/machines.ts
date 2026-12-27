@@ -1,4 +1,11 @@
-import { growthColors, growthScale, inkAt, inkColors } from "./rotorFixtures";
+import {
+  shellColors,
+  shellAt,
+  growthColors,
+  growthScale,
+  inkAt,
+  inkColors,
+} from "./rotorFixtures";
 import { FeedPivot } from "./feed";
 import { paddle } from "./paddles";
 import {
@@ -443,6 +450,10 @@ export class Machine extends System {
         !vy &&
         (x || y)
       ) {
+        if (this.chamber?.shell && r === 13) {
+          b.tint = shellAt(x, y);
+          this.lastFlash.set(this.bars.indexOf(bar), this.t);
+        }
         if (this.chamber?.thermal && r === 13) {
           b.tint = max(0, min(2, (b.tint ?? 1) + (y < 0 ? -1 : 1)));
           this.lastFlash.set(this.bars.indexOf(bar), this.t);
@@ -1273,11 +1284,29 @@ export class Machine extends System {
         (this.chamber?.ink || this.chamber?.growth)
       ) {
         const ink = this.chamber.ink;
-        line(g, x, y, u, v, ink ? "#fff8ee" : growthColors[0], 2 * r);
+        line(
+          g,
+          x,
+          y,
+          u,
+          v,
+          ink || this.chamber.shell ? "#fff8ee" : growthColors[0],
+          2 * r,
+        );
         if (this.c.paddle === "Straight") {
           const arm = Math.round(((atan2(v, u) - this.a) * this.c.arms) / T);
           const tip = ((arm % this.c.arms) + this.c.arms) % this.c.arms;
-          disk(g, u, v, r, ink ? inkColors[1 << (tip % 3)] : "#fff8ee");
+          disk(
+            g,
+            u,
+            v,
+            r,
+            this.chamber.shell
+              ? "#b478ef"
+              : ink
+                ? inkColors[1 << (tip % 3)]
+                : "#fff8ee",
+          );
         }
         continue;
       }
@@ -1287,7 +1316,9 @@ export class Machine extends System {
         !o.vx &&
         !o.vy &&
         (x || y) &&
-        ((this.chamber?.thermal && r === 13) ||
+        ((this.chamber?.shell && r === 13) ||
+          (this.chamber?.pair && r === 11) ||
+          (this.chamber?.thermal && r === 13) ||
           (this.chamber?.density && r === 9) ||
           (this.chamber?.evolution && r === 14) ||
           (this.c.rotor_pins === "Growth pins" && r === 12) ||
@@ -1304,13 +1335,17 @@ export class Machine extends System {
             ? "#063426"
             : lit
               ? "white"
-              : r === 13
-                ? y < 0
-                  ? "#38cfff"
-                  : "#ff8834"
-                : r === 9 || r === 12
-                  ? "#ff69ac"
-                  : inkColors[inkAt(x, y)],
+              : this.chamber?.shell
+                ? shellColors[shellAt(x, y)]
+                : this.chamber?.pair
+                  ? "#fff6a1"
+                  : r === 13
+                    ? y < 0
+                      ? "#38cfff"
+                      : "#ff8834"
+                    : r === 9 || r === 12
+                      ? "#ff69ac"
+                      : inkColors[inkAt(x, y)],
         );
         ring(g, x, y, r, r === 14 ? "#50ef92" : "#fff8ee", 2.5);
         if (r === 14)

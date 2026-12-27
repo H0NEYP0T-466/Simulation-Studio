@@ -1,3 +1,6 @@
+import { IceStack } from "./iceStack";
+import { BeaconSweep } from "./beaconSweep";
+import { Corner } from "./corner";
 import { BreathingFloor } from "./breathingFloor";
 import { PinwheelPulse } from "./pinwheelPulse";
 import { FigureEight } from "./figureEight";
@@ -60,6 +63,10 @@ import { Challenge } from "./challenges";
 import type { Simulation } from "./system";
 export function createSystem(w: World): Simulation | undefined {
   switch (w.c.template) {
+    case "ice_stack":
+      return new IceStack(w);
+    case "beacon":
+      return w.c.beacon_sweep ? new BeaconSweep(w) : new Vignette(w);
     case "parallel":
       return w.c.breathing_floor ? new BreathingFloor(w) : new Puzzle(w);
     case "spiral":
@@ -125,7 +132,6 @@ export function createSystem(w: World): Simulation | undefined {
     case "zipper":
     case "popcorn":
     case "false_spiral":
-    case "beacon":
     case "moire":
     case "web":
     case "tide":
@@ -399,6 +405,7 @@ export function createSystem(w: World): Simulation | undefined {
     case "vault":
       return new Challenge(w);
     case "alignment":
+      if (w.c.alignment_mode === "Corner") return new Corner(w);
       if (w.c.alignment_mode === "Figure eight") return new FigureEight(w);
       if (w.c.alignment_mode === "Counter") return new Counter(w);
       if (w.c.alignment_mode === "Notches") return new Notches(w);

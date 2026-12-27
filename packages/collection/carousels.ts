@@ -903,6 +903,8 @@ export const capsuleGap = (x: number, y: number) =>
 function coloredPins(layout: string) {
   return [
     "Thermal pins",
+    "Shell pins",
+    "Pair pins",
     "Ink pins",
     "Growth pins",
     "Density pins",

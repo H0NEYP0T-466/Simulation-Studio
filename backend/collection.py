@@ -950,6 +950,7 @@ add(
     "Scenes",
     "A127 studio",
     "A lighthouse sweeps the waves. A gold sail flares when the beam crosses it.",
+    beacon_sweep=False,
     rounds=3,
     arms=5,
 )
@@ -2774,4 +2775,14 @@ add(
     rounds=1,
     speed=1.0,
     spread=0.85,
+)
+add(
+    "ice_stack",
+    "One More Scoop",
+    "Scenes",
+    "A126-4 · A126-5 · A126-7",
+    "Catch falling scoops on a striped cone and balance the stack.",
+    count=8,
+    speed=1.0,
+    gravity=540,
 )
