@@ -588,6 +588,10 @@ export function Editor() {
             (k !== "arms" ||
               c.template !== "orbit_race" ||
               c.race_track !== "Diamond") &&
+            (k !== "rows" || c.template !== "odd" || c.odd_mode === "Arrows") &&
+            (k !== "tiles" ||
+              c.template !== "odd" ||
+              c.odd_mode === "Original") &&
             (k !== "tile_layout" ||
               (c.count_mode === "Compare" && !c.equal_groups)) &&
             (k !== "tiles" ||

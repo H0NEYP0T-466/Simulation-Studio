@@ -143,7 +143,7 @@ class Scene(Strict):
     claim_shape: Literal["Ring", "Wall", "Mosaic"] = Field(
         "Ring", description="Claim layout"
     )
-    brick_shape: Literal["Wall", "Potion", "Rocket", "Butterfly"] = Field(
+    brick_shape: Literal["Wall", "Potion", "Rocket", "Butterfly", "Pyramid"] = Field(
         "Wall", description="Brick layout"
     )
     race_track: Literal["Lobes", "Diamond"] = Field("Lobes", description="Track shape")
@@ -188,10 +188,17 @@ class Scene(Strict):
     fold: bool = Field(False, description="One bead per mirrored track")
     retain_rotor: bool = Field(False, description="Keep rotor after burst")
     alignment_mode: Literal[
-        "Tracks", "Gold", "Bridge", "Heart", "Signals", "Rail wave", "Notches"
+        "Tracks",
+        "Gold",
+        "Bridge",
+        "Heart",
+        "Signals",
+        "Rail wave",
+        "Notches",
+        "Counter",
     ] = Field("Tracks", description="Alignment layout")
     shell_style: Literal["Cups", "Cards"] = Field("Cups", description="Shuffle objects")
-    odd_mode: Literal["Original", "Subtle", "Dotted"] = Field(
+    odd_mode: Literal["Original", "Subtle", "Dotted", "Arrows"] = Field(
         "Original", description="Ring difference"
     )
     size_layout: Literal["Horizontal", "Stacked"] = Field(
@@ -218,7 +225,7 @@ class Scene(Strict):
     stroke_layout: Literal["Deck", "Branch", "Elbow", "Skyline", "Ladder"] = Field(
         "Deck", description="Path puzzle"
     )
-    fit_motion: Literal["Slide", "Turn", "Seven", "Eight"] = Field(
+    fit_motion: Literal["Slide", "Turn", "Seven", "Eight", "Keys"] = Field(
         "Slide", description="Piece motion"
     )
     beat_shape: Literal["Ball", "Square"] = Field("Ball", description="Beat shape")
@@ -369,9 +376,9 @@ class Scene(Strict):
     crystal_style: Literal["Classic", "Stellar"] = Field(
         "Classic", description="Crystal style"
     )
-    feeder_layout: Literal["Single", "Twin plinko", "Rocking ramps"] = Field(
-        "Single", description="Feeder layout"
-    )
+    feeder_layout: Literal[
+        "Single", "Twin plinko", "Rocking ramps", "Seesaws", "Domino pivots"
+    ] = Field("Single", description="Feeder layout")
     caption: str = Field("", max_length=40)
     zoom: float = Field(1, ge=0.6, le=1.1)
     audio: bool = True

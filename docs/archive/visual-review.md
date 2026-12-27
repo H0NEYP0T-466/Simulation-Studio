@@ -359,3 +359,7 @@ The [A111](A111.md), [B111](B111.md), [A112](A112.md) and [B112](B112.md) notes 
 ## A118 and B118
 
 [Seven A cuts](A118.md) and [three B cuts](B118.md) add three presets to existing templates and reuse one earlier flag quiz. All ten cut IDs are available directly.
+
+## Folders 119–120
+
+[A119](A119.md), [B119](B119.md), [A120](A120.md) and [B120](B120.md) cover 20 cuts. B119 reuses the dispatch race.

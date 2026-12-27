@@ -1,3 +1,6 @@
+import { Counter } from "./counter";
+import { MidnightSnack } from "./midnightSnack";
+import { Keys } from "./keys";
 import { SandName } from "./sandName";
 import { BottleFlip } from "./bottleFlip";
 import { Notches } from "./notches";
@@ -121,7 +124,10 @@ export function createSystem(w: World): Simulation | undefined {
       return new Vignette(w);
     case "tile_count":
       return w.c.count_mode === "Eyes" ? new EyePairs(w) : new Puzzle(w);
+    case "midnight_snack":
+      return new MidnightSnack(w);
     case "fit":
+      return w.c.fit_motion === "Keys" ? new Keys(w) : new Puzzle(w);
     case "contrast":
     case "parallel":
     case "size_trick":
@@ -375,6 +381,7 @@ export function createSystem(w: World): Simulation | undefined {
     case "vault":
       return new Challenge(w);
     case "alignment":
+      if (w.c.alignment_mode === "Counter") return new Counter(w);
       if (w.c.alignment_mode === "Notches") return new Notches(w);
       return w.c.alignment_mode === "Rail wave"
         ? new RailWave(w)

@@ -1,4 +1,6 @@
 {
+  "midnight_snack": { "rounds": "Bites", "count": "Chocolate chips" },
+  "odd": { "rows": "Grid width" },
   "sand_name": { "count": "Starfish", "speed": "Tide speed" },
   "feed_mill": { "stroke": "Rotor reach", "arms": "Spokes per rotor" },
   "bottle_flip": { "rounds": "Flips", "speed": "Launch speed" },

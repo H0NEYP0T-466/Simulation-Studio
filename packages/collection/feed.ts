@@ -2,6 +2,7 @@ import type { Machine } from "./machines";
 import type { Segment } from "./drives";
 import {
   type Pen,
+  dt,
   PI,
   T,
   sin,
@@ -12,6 +13,90 @@ import {
   ring,
   disk,
 } from "./system";
+
+// One angular spring per pivot. Store angular velocity across geometry rebuilds.
+export class FeedPivot {
+  angle = 0;
+  omega = 0;
+  constructor(
+    readonly x: number,
+    readonly y: number,
+    readonly half: number,
+    readonly vertical: boolean,
+  ) {}
+  strike(px: number, py: number, nx: number, ny: number) {
+    const lever = ((px - this.x) * ny - (py - this.y) * nx) / this.half;
+    this.omega = max(
+      -8,
+      min(8, this.omega - lever * (this.vertical ? 4.3 : 1.3)),
+    );
+  }
+  update(bar: Segment, index: number) {
+    const limit = this.vertical ? 1.5 : 0.58;
+    this.omega -=
+      dt * (this.angle * (this.vertical ? 6 : 9) + this.omega * 2.4);
+    this.angle += dt * this.omega;
+    if (Math.abs(this.angle) > limit) {
+      this.angle = Math.sign(this.angle) * limit;
+      this.omega *= -0.26;
+    }
+    const a = this.angle + (this.vertical ? PI / 2 : 0),
+      dx = this.half * cos(a),
+      dy = this.half * sin(a);
+    bar(
+      this.x - dx,
+      this.y - dy,
+      this.x + dx,
+      this.y + dy,
+      5,
+      10 + index,
+      this.y * this.omega,
+      -this.x * this.omega,
+      this.omega,
+    );
+  }
+}
+function hingedBoard(m: Machine, bar: Segment, vertical: boolean) {
+  if (!m.feedPivots.length) {
+    if (vertical) {
+      for (const [y, gap] of [
+        [-161, 71],
+        [-55, 84],
+        [42, 64],
+      ]) {
+        for (const i of [-1.5, -0.5, 0.5, 1.5])
+          m.feedPivots.push(new FeedPivot(i * gap, y, 21, true));
+      }
+    } else {
+      for (const [x, y, h] of [
+        [0, -175, 90],
+        [-107, -67, 70],
+        [107, -67, 70],
+        [-91, 45, 68],
+        [91, 45, 68],
+      ])
+        m.feedPivots.push(new FeedPivot(x, y, h, false));
+    }
+  }
+  for (const side of [-1, 1]) {
+    for (const [x, y] of vertical
+      ? [
+          [51, -224],
+          [71, -92],
+          [168, 15],
+          [55, 203],
+        ]
+      : [
+          [61, -235],
+          [159, -16],
+          [55, 203],
+        ]) {
+      bar(side * x, y, side * x, y, 8, 0);
+    }
+  }
+  for (const y of vertical ? [7, 114] : [-103, 7, 114]) bar(0, y, 0, y, 9, 0);
+  m.feedPivots.forEach((pivot, i) => pivot.update(bar, i));
+}
 
 function rockingRamps(m: Machine, bar: Segment) {
   for (const side of [-1, 1]) {
@@ -52,8 +137,11 @@ export function feed(m: Machine, bar: Segment) {
     case "hopper_gears": {
       if (broken) break;
       if (k === "feed_mill" && c.feeder_layout !== "Single") {
-        const rocking = c.feeder_layout === "Rocking ramps";
-        if (rocking) rockingRamps(m, bar);
+        const rocking = c.feeder_layout !== "Twin plinko";
+        const hinged =
+          c.feeder_layout === "Seesaws" || c.feeder_layout === "Domino pivots";
+        if (hinged) hingedBoard(m, bar, c.feeder_layout === "Domino pivots");
+        else if (rocking) rockingRamps(m, bar);
         else {
           for (let row = 0; row < 4; row++) {
             const count = [7, 5, 3, 2][row];
@@ -71,7 +159,7 @@ export function feed(m: Machine, bar: Segment) {
             bar(28 * side, -10, 28 * side, 74, 5, 1);
           }
           const cx = (rocking ? 127 : 151) * side,
-            cy = rocking ? 164 : 111,
+            cy = hinged ? 159 : rocking ? 164 : 111,
             spin = -side * s;
           bar(cx, cy, cx, cy, 17, 3);
           for (let j = 0; j < n; j++) {

@@ -678,8 +678,9 @@ add(
     "Odd One Out",
     "Perception",
     "B100 · B110 · A131 studio · A308 remake-v2",
-    "Find the ring whose opening faces the wrong way before time runs out.",
+    "Find the symbol pointing the wrong way before time runs out.",
     odd_mode="Original",
+    rows=7,
     tiles=9,
     speed=1.1,
     radius=8,
@@ -1395,7 +1396,7 @@ drive(
 drive(
     "feed_mill",
     "Gravity Feeder",
-    "A026 · A027 · A117-1 · A118-1",
+    "A026 · A027 · A117-1 · A118-1 · A119-1 · A120-1",
     "A hopper feeds a rotor or a twin plinko mill. Impacts multiply marbles until the drum bursts.",
     feeder_layout="Single",
     arms=4,
@@ -2729,4 +2730,13 @@ add(
     inscription="",
     count=6,
     speed=1.0,
+)
+add(
+    "midnight_snack",
+    "Midnight Snack",
+    "Scenes",
+    "A120-4 · A120-5 · A120-7",
+    "A sleeping crescent floats above the stars while a cookie vanishes bite by bite.",
+    count=15,
+    rounds=4,
 )

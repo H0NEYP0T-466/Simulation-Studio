@@ -65,10 +65,31 @@ export class Challenge extends System {
           (i + 1 + floor(this.w.rng() * (this.c.count - 1))) % this.c.count;
       this.swaps.push([i, other]);
     }
-    if (this.kind === "odd") this.marked = floor(this.w.rng() * this.grid ** 2);
+    if (this.kind === "odd") {
+      // Keep the arrow location independent of the hidden body pool.
+      const draw =
+        this.c.odd_mode === "Arrows"
+          ? (Math.imul(this.c.seed, 2654435761) >>> 0) / 4294967296
+          : this.w.rng();
+      this.marked = floor(draw * this.grid ** 2);
+    }
     this.step();
   }
+  get oddRevealed() {
+    return this.c.odd_mode === "Arrows"
+      ? this.progress >= 0.8
+      : this.progress > 0.82;
+  }
+  get oddAnswer() {
+    return (
+      "ROW " +
+      (floor(this.marked / this.grid) + 1) +
+      "  COLUMN " +
+      ((this.marked % this.grid) + 1)
+    );
+  }
   get grid() {
+    if (this.c.odd_mode === "Arrows") return this.c.rows;
     return this.c.odd_mode === "Dotted"
       ? 6
       : this.c.odd_mode === "Subtle"
@@ -317,14 +338,8 @@ export class Challenge extends System {
       if (k === "rhythm" || k === "shell_game") w.finish(this.label);
       if (k === "gold_star")
         w.finish("GOLD LIGHT FOUND", true, this.balls[this.marked]);
-      if (k === "odd")
-        w.finish(
-          "ROW " +
-            (floor(this.marked / this.grid) + 1) +
-            "  COLUMN " +
-            ((this.marked % this.grid) + 1),
-        );
     }
+    if (k === "odd" && this.oddRevealed) w.finish(this.oddAnswer);
     if (k === "breath" || k === "blink") {
       this.label =
         (k === "blink" ? "COUNT BOTH EYES" : "BREATH") +
@@ -396,7 +411,37 @@ export class Challenge extends System {
       q = this.progress,
       n = c.count,
       a = this.a;
-    if (k === "odd") {
+    if (k === "odd" && c.odd_mode === "Arrows") {
+      const m = this.grid,
+        s = 556 / m;
+      for (let j = 0; j < m * m; j++) {
+        const x = ((j % m) + 0.5 - m / 2) * s;
+        const y = (floor(j / m) + 0.5 - m / 2) * s;
+        const highlight = j === this.marked && this.oddRevealed;
+        if (highlight) ring(g, x, y, s * 0.46, "white", 3);
+        g.save();
+        g.translate(x, y);
+        if (j === this.marked) g.rotate(-PI / 4);
+        g.fillStyle = highlight ? "#53eaff" : "#fff34f";
+        g.beginPath();
+        g.moveTo(s * 0.32, 0);
+        g.lineTo(-s * 0.25, s * 0.21);
+        g.lineTo(-s * 0.25, -s * 0.21);
+        g.closePath();
+        g.fill();
+        g.restore();
+      }
+      text(
+        g,
+        0,
+        304,
+        this.oddRevealed ? this.oddAnswer : "ONE IS TURNED",
+        "#53eaff",
+        22,
+      );
+      line(g, -278, 330, 278, 330, "#343b46", 4);
+      line(g, -278, 330, -278 + 556 * min(1, q / 0.8), 330, "#fff34f", 4);
+    } else if (k === "odd") {
       const m = this.grid,
         dotted = c.odd_mode === "Dotted",
         subtle = dotted || c.odd_mode === "Subtle",

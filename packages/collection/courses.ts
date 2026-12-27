@@ -334,6 +334,9 @@ export class Demolition extends System {
   get potion() {
     return this.kind === "brick" && this.c.brick_shape === "Potion";
   }
+  get pyramid() {
+    return this.kind === "brick" && this.c.brick_shape === "Pyramid";
+  }
   get butterfly() {
     return this.kind === "brick" && this.c.brick_shape === "Butterfly";
   }
@@ -349,12 +352,13 @@ export class Demolition extends System {
       this.potion ||
       this.rocket ||
       this.butterfly ||
+      this.pyramid ||
       this.claimWall ||
       (this.kind === "brick" && this.c.wall_mode === "Convert")
     );
   }
   get gridRows() {
-    if (this.butterfly) return this.c.tiles;
+    if (this.butterfly || this.pyramid) return this.c.tiles;
     if (this.rocket) return this.c.tiles + 3;
     return (
       this.c.tiles +
@@ -369,7 +373,10 @@ export class Demolition extends System {
     );
   }
   get tileHeight() {
-    return (this.butterfly ? 211 : this.rocket ? 193 : 145) / this.gridRows;
+    return (
+      (this.butterfly || this.pyramid ? 211 : this.rocket ? 193 : 145) /
+      this.gridRows
+    );
   }
   get falling() {
     return (
@@ -406,7 +413,20 @@ export class Demolition extends System {
     const k = this.kind,
       n = this.c.tiles;
     this.blocks = [];
-    if (this.butterfly) {
+    if (this.pyramid) {
+      // Repeating each odd width twice produces 145 blocks for 17 rows.
+      for (let row = 0; row < n; row++) {
+        const half = floor(row / 2);
+        for (let col = -half; col <= half; col++)
+          this.blocks.push({
+            x: (570 * col) / n,
+            y: 450 * ((row + 0.5) / n - 0.5),
+            hp: 2,
+            tone: 190 + (86 * row) / (n - 1),
+          });
+      }
+      this.label = this.blocks.length + " LEFT";
+    } else if (this.butterfly) {
       const widths = [
         1, 11, 13, 15, 17, 17, 17, 15, 13, 11, 11, 13, 13, 13, 11, 9, 1,
       ];
@@ -645,6 +665,7 @@ export class Demolition extends System {
       b.y = this.solar ? 273 : this.radial ? 0 : 236;
       b.vx = 145 + this.w.rng() * 120;
       b.vy = -330;
+      if (this.pyramid) b.y = 255;
       if (k === "tile_rivals") {
         b.tint = b.id % 2;
         b.x = b.id % 2 ? 275 : -275;
@@ -816,6 +837,7 @@ export class Demolition extends System {
     this.label = this.rocket
       ? this.blocks.length + " BRICKS LEFT"
       : this.blocks.length + " / " + this.initial + " LEFT";
+    if (this.pyramid) this.label = this.blocks.length + " LEFT";
     const [left, right] = this.teams;
     if (this.kind === "tile_rivals")
       this.label =
@@ -840,7 +862,7 @@ export class Demolition extends System {
               " • " +
               right,
           );
-        } else if (this.butterfly) this.w.finish("ALL CLEAR");
+        } else if (this.butterfly || this.pyramid) this.w.finish("ALL CLEAR");
         else if (this.rocket) this.w.finish("LIFTOFF");
         else
           this.w.finish(
@@ -923,8 +945,9 @@ export class Demolition extends System {
             line(g, b.x + 3, b.y, b.x + x, b.y - 4, "#112946", 2);
           }
         }
-        if (this.ice && b.hp === 2) disk(g, b.x, b.y, 3, "#fafaff");
-        if (this.kind === "diamond" && b.hp === 1)
+        if ((this.ice || this.pyramid) && b.hp === 2)
+          disk(g, b.x, b.y, 3, "#fafaff");
+        if ((this.kind === "diamond" || this.pyramid) && b.hp === 1)
           line(g, b.x - x, b.y + y, b.x + x, b.y - y, "#19172d");
       }
     }

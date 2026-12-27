@@ -331,3 +331,7 @@ The corrected B116 export in storage/check116final passed QA and shows one headi
 ### A118 and B118
 
 347 distinct recipes reference 796 file IDs across 236 numbered folders. Three new settings reuse existing designs, and B118 shares the B098 flag recipe. The production build, lint, ten focused Vitest tests and ten Python checks passed. All four ten-second 270 × 480, 24 fps MP4s in storage/check118 passed QA without warnings. Sampled the rendered ramp burst, fan realignment, six-arm crystal and flag reveal. Seed 11513459 showed Italy as A above Germany and France. The fan uses Studio’s default finish sparks. The source review used chronological samples and did not compare audio or continuous playback.
+
+## Archive through 120
+
+816 cut IDs across 240 numbered folders. Chronological visual samples only. Build, 16 focused simulation tests and 10 Python tests passed. Seven 270×480 exports visually sampled. B120 needs a rerun after a mid-batch schema change. Keep worker and runtime versions matched throughout production.

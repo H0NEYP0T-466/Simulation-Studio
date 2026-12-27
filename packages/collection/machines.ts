@@ -1,3 +1,4 @@
+import { FeedPivot } from "./feed";
 import { paddle } from "./paddles";
 import {
   isCapsule,
@@ -57,6 +58,7 @@ type Bar = {
   index: number;
 };
 export class Machine extends System {
+  feedPivots: FeedPivot[] = [];
   shifts = 0;
   rotorPoints = [0, 0];
   chamber?: Chamber;
@@ -450,6 +452,8 @@ export class Machine extends System {
         ].includes(this.c.rotor_pins)
       )
         this.lastFlash.set(this.bars.indexOf(bar), this.t);
+      if (this.kind === "feed_mill" && index >= 10)
+        this.feedPivots[index - 10]?.strike(px, py, nx, ny);
       if (this.kind === "planetary") {
         b.vx -= ny * spin * r * 0.44;
         b.vy += nx * spin * r * 0.44;
@@ -1188,6 +1192,47 @@ export class Machine extends System {
                   : k === "chroma_shift"
                     ? prism[index]
                     : p[index % p.length];
+      if (k === "feed_mill" && this.feedPivots.length) {
+        const vertical = this.c.feeder_layout === "Domino pivots";
+        if (index === 0 || index === 3) {
+          disk(
+            g,
+            x,
+            y,
+            r,
+            index === 3 ? "#241535" : vertical ? "#ffc044" : "#56c4fc",
+          );
+          ring(g, x, y, r, index === 3 ? "#ff7d4a" : "white", 2);
+        } else {
+          line(
+            g,
+            x,
+            y,
+            u,
+            v,
+            index === 2
+              ? vertical
+                ? "#39d4ef"
+                : "#ef3859"
+              : vertical
+                ? "#fffbe7"
+                : "#ff9a34",
+            2 * r,
+          );
+          if (index >= 10) {
+            for (const [a, b] of [
+              [x, y],
+              [u, v],
+            ])
+              disk(g, a, b, 5, vertical ? "#eb374c" : "#ffdb44");
+            if (!vertical) {
+              disk(g, (x + u) / 2, (y + v) / 2, 9, "white");
+              disk(g, (x + u) / 2, (y + v) / 2, 7, "#52b5f2");
+            }
+          } else disk(g, u, v, 4, "white");
+        }
+        continue;
+      }
       if (k === "feed_mill" && this.c.feeder_layout === "Rocking ramps") {
         if (index === 0) disk(g, x, y, r, "#ffc73a");
         else if (index === 3) {

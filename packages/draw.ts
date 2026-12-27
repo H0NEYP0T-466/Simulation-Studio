@@ -343,7 +343,21 @@ export function draw(canvas: HTMLCanvasElement, w: World) {
               ? "Watch the ripple return"
               : catalog.find((t) => t.id === c.template)?.objective
       : undefined;
-  if (c.hud && fan) {
+  if (c.hud && c.template === "brick" && c.brick_shape === "Pyramid") {
+    const tall = edge > 425;
+    g.font = tall ? "bold 36px sans-serif" : "bold 20px sans-serif";
+    g.fillStyle = w.result ? "#ffda73" : "white";
+    lettering(w.result?.label ?? label, tall ? -edge * 0.72 : -edge + 23, 620);
+    if (!w.result) {
+      g.fillStyle = "#83ddff";
+      g.font = tall ? "bold 24px sans-serif" : "bold 16px sans-serif";
+      lettering(
+        c.caption || "TWO HITS TO BREAK",
+        tall ? edge * 0.72 : edge - 17,
+        620,
+      );
+    }
+  } else if (c.hud && fan) {
     const tall = edge > 425;
     g.font = tall ? "bold 40px sans-serif" : "bold 20px sans-serif";
     lettering(
@@ -361,7 +375,7 @@ export function draw(canvas: HTMLCanvasElement, w: World) {
   } else if (
     c.hud &&
     c.template === "alignment" &&
-    c.alignment_mode === "Notches"
+    ["Notches", "Counter"].includes(c.alignment_mode)
   ) {
     const tall = edge > 425;
     g.font = tall ? "bold 40px sans-serif" : "bold 20px sans-serif";
@@ -370,7 +384,10 @@ export function draw(canvas: HTMLCanvasElement, w: World) {
     g.fillStyle = "#83ddff";
     g.font = tall ? "bold 22px sans-serif" : "bold 16px sans-serif";
     lettering(
-      c.caption || "ALIGN " + c.count + " NOTCHES AT THE TOP",
+      c.caption ||
+        (c.alignment_mode === "Counter"
+          ? "FREEZE THE COUNTER AT 100"
+          : "ALIGN " + c.count + " NOTCHES AT THE TOP"),
       tall ? edge * 0.72 : edge - 17,
       620,
     );
