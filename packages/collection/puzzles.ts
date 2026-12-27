@@ -227,7 +227,8 @@ export class Puzzle extends System {
       this.kind === "tile_count" &&
       this.c.count_mode === "Compare" &&
       (this.c.tile_layout === "Wide left" ||
-        this.c.tile_layout === "Columns") &&
+        this.c.tile_layout === "Columns" ||
+        this.c.tile_layout === "Wide strip") &&
       !this.c.equal_groups
     );
   }
@@ -708,15 +709,18 @@ export class Puzzle extends System {
       const timed = this.regroupTiles || equalSquares;
       const columns = timed && c.tile_layout === "Columns";
       const regroup = timed ? ease((f - 0.34) / 0.26) : q;
-      const colors = equalSquares
-        ? ["#625aff", "#ff814f"]
-        : columns
-          ? ["#4affec", "#ff59e2"]
-          : timed
-            ? ["#69ff4b", "#6660ff"]
-            : c.equal_groups
-              ? ["#ffdc54", "#48f4f2"]
-              : ["#ff5b86", "#9afa50"];
+      const strip = c.tile_layout === "Wide strip" && timed;
+      const colors = strip
+        ? ["#ff66ce", "#dbfc46"]
+        : equalSquares
+          ? ["#625aff", "#ff814f"]
+          : columns
+            ? ["#4affec", "#ff59e2"]
+            : timed
+              ? ["#69ff4b", "#6660ff"]
+              : c.equal_groups
+                ? ["#ffdc54", "#48f4f2"]
+                : ["#ff5b86", "#9afa50"];
       const showCounts = timed ? f >= 0.8 : q === 1;
       for (const [side, n] of numbers.entries()) {
         const x = side ? 151 : -151;
@@ -726,6 +730,9 @@ export class Puzzle extends System {
         if (equalSquares) {
           cols = side ? 4 : 5;
           pitch = side ? 51 : 40;
+        } else if (strip) {
+          cols = side ? 3 : 7;
+          pitch = side ? 56 : 34;
         } else if (columns) {
           cols = side ? 2 : 3;
           pitch = min(70, 294 / Math.ceil(n / cols));

@@ -984,6 +984,8 @@ add(
     "Scenes",
     "A147 studio",
     "A sailboat pitches with the tangent of a traveling wave between moving wave layers.",
+    storm_crossing=False,
+    count=38,
     speed=1.7,
     stroke=130,
 )
@@ -2493,6 +2495,7 @@ drive(
     rotor_pins="None",
     mass_gravity=False,
     reversible_pairs=False,
+    layered_shells=False,
     bead_clusters=False,
     starters=1,
     retain_rotor=False,

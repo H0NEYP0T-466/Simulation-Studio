@@ -13,6 +13,7 @@ import { TwistedLadder } from "./twistedLadder";
 import { KiteRescue } from "./kiteRescue";
 import { HungryAccretion } from "./hungryAccretion";
 import { MidnightSpark } from "./midnightSpark";
+import { Ports } from "./ports";
 import { Pocket } from "./pocket";
 import { MagnetLift } from "./magnetLift";
 import { Spokes } from "./spokes";
@@ -461,6 +462,7 @@ export function createSystem(w: World): Simulation | undefined {
     case "vault":
       return new Challenge(w);
     case "alignment":
+      if (w.c.alignment_mode === "Ports") return new Ports(w);
       if (w.c.alignment_mode === "Capsule landing")
         return new CapsuleLanding(w);
       if (w.c.alignment_mode === "Comets") return new CometMatch(w);

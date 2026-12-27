@@ -483,7 +483,9 @@ export class Machine extends System {
           this.lastFlash.set(this.bars.indexOf(bar), this.t);
         }
         if (this.chamber?.shell && r === 13) {
-          b.tint = shellAt(x, y);
+          b.tint = this.c.layered_shells
+            ? 1 + Number(x * y > 0)
+            : shellAt(x, y);
           this.lastFlash.set(this.bars.indexOf(bar), this.t);
         }
         if (this.chamber?.thermal && r === 13) {

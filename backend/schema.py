@@ -227,6 +227,8 @@ class Scene(Strict):
     )
     wave_targets: bool = Field(False, description="Oscillate targets in vertical lanes")
     petals: int = Field(0, ge=0, le=10, description="Radial petals (0 for original clock)")
+    storm_crossing: bool = Field(False, description="Ride out rain until sunrise")
+    layered_shells: bool = Field(False, description="Impact strips a protective ring")
     drifting_seed: bool = Field(False, description="Carry a seed on the wind before sprouting")
     nested_targets: bool = Field(False, description="Counter-rotate targets on nested tracks")
     reversible_pairs: bool = Field(False, description="Split promoted pairs back into two lower tiers")
@@ -266,6 +268,7 @@ class Scene(Strict):
         "Follow gold",
         "Capsule landing",
         "Spokes",
+        "Ports",
         "Pocket",
         "Racers",
         "Figure eight",
@@ -457,7 +460,7 @@ class Scene(Strict):
     inscription: str = Field(
         "", max_length=18, description="Sand lettering (blank for seeded word)"
     )
-    tile_layout: Literal["Classic", "Wide left", "Columns", "Equal squares"] = Field(
+    tile_layout: Literal["Classic", "Wide left", "Columns", "Wide strip", "Equal squares"] = Field(
         "Classic", description="Tile arrangement"
     )
     falling_fan: bool = Field(False, description="Falling fan")

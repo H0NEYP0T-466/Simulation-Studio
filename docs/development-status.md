@@ -391,3 +391,7 @@ Production build passed, along with 138 focused Vitest checks and 11 backend tes
 ### Archive 146
 
 450 recipes map 1,076 distinct cuts in 292 numbered folders. Three parameterized variants and one reused preset. Production build, 11 focused simulation tests and 11 backend tests passed. Four CLI renders and one rotor revision passed QA at 270×480, 24 fps. The initial rotor whitened too early. Scaling impact charge by active population restored the violet to pink to cyan progression before the white burst. Always build the runtime after the client because the client build clears dist.
+
+### Archive 147
+
+454 recipes map 1,086 distinct cuts in 294 numbered folders. Four parameterized variants and no new template IDs. Production build, nine simulation tests and eleven backend tests passed. Four CLI MP4s and a storm revision passed QA at 270×480 and 24 fps. The first storm used a clipped viewport and waves obscured the hull. The revised framing and phase separation keep the boat and sun visible in sampled frames.

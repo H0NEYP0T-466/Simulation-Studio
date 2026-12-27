@@ -102,7 +102,8 @@ export class Vignette extends System {
     if (k === "web" && this.woven === 1)
       w.finish(c.arms * c.rings + " LINKS WOVEN");
     if (this.settle === 1) {
-      if (k === "tide") w.finish("FINISH BUOY REACHED");
+      if (k === "tide")
+        w.finish(c.storm_crossing ? "CLEAR SKIES" : "FINISH BUOY REACHED");
       if (k === "zero") w.finish("ON TARGET");
       if (k === "beacon") w.finish("SAIL IN SIGHT");
       if (k === "fireflies") w.finish(c.count + " LIGHTS IN SYNC");
@@ -647,7 +648,8 @@ export class Vignette extends System {
       c = this.c;
     g.save();
     g.beginPath();
-    g.rect(-280, -275, 560, 550);
+    if (k === "tide" && c.storm_crossing) g.rect(-1400, -1400, 2800, 2800);
+    else g.rect(-280, -275, 560, 550);
     g.clip();
     g.fillStyle = "#142045";
     g.fillRect(-280, -275, 560, 550);
@@ -766,15 +768,38 @@ export class Vignette extends System {
       const tide = k === "tide",
         time = tide ? this.a : this.t,
         omega = tide ? 0.017 + 0.006 * this.variant : 0.01 * c.arms;
-      const height = tide ? c.stroke * 0.51 : 18;
+      const storm = tide && c.storm_crossing;
+      const height = tide ? c.stroke * (storm ? 0.86 : 0.51) : 18;
+      if (storm) {
+        const sky = g.createLinearGradient(0, -600, 0, 160);
+        sky.addColorStop(0, "#14284c");
+        sky.addColorStop(1, "#4282bd");
+        g.fillStyle = sky;
+        g.fillRect(-2000, -2000, 4000, 4000);
+        const sun = ease((this.progress - 0.8) / 0.18);
+        disk(g, 202, -262, 72 * sun, gold);
+        for (let i = 0; i < c.count; i++) {
+          const x = ((i * 137 + 10000 - this.t * 95) % 830) - 415,
+            y = ((i * 223 + this.t * 430) % 880) - 690;
+          line(
+            g,
+            x,
+            y,
+            x - 10,
+            y + 30,
+            "rgba(179,226,255," + (1 - sun) * 0.5 + ")",
+            2,
+          );
+        }
+      }
       for (let j = 0; j < 3; j++) {
         const wave = (x: number) =>
           (tide ? -12 : 138) +
-          j * 48 +
-          height * sin(omega * x + time + j * 2.1);
+          j * (storm ? 75 : 48) +
+          height * sin(omega * x + time + j * (storm ? 0.42 : 2.1));
         if (tide && j === 1) {
-          const x = this.boatX;
-          if (this.finite) {
+          const x = storm ? 0 : this.boatX;
+          if (this.finite && !storm) {
             line(g, 198, wave(198), 198, wave(198) - 125, "white", 4);
             polygon(
               g,
@@ -788,16 +813,17 @@ export class Vignette extends System {
             g,
             x,
             wave(x),
-            Math.atan((wave(x + 2) - wave(x - 2)) / 4),
+            (storm ? 0.17 : 1) * Math.atan((wave(x + 2) - wave(x - 2)) / 4),
             1.45,
             gold,
           );
         }
         g.fillStyle = ["#215da5", "#478bd0", "#71d7ea"][j];
         g.beginPath();
-        g.moveTo(-280, 280);
-        for (let x = -280; x <= 280; x += 3) g.lineTo(x, wave(x));
-        g.lineTo(280, 280);
+        const edge = storm ? 1400 : 280;
+        g.moveTo(-edge, edge);
+        for (let x = -edge; x <= edge; x += 3) g.lineTo(x, wave(x));
+        g.lineTo(edge, edge);
         g.fill();
       }
     }

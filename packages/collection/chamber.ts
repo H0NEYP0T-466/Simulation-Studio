@@ -152,7 +152,8 @@ export class Chamber {
       if (this.compound) b.tint = 1 << ((b.id + c.seed) % 7);
       if (this.pollination) b.tint = (b.id + c.seed) % 2;
       if (this.light) b.tint = 1 << (b.id % 7);
-      if (this.shell) b.tint = [1, 2, 0, 0, 0][b.id % 5];
+      if (this.shell)
+        b.tint = c.layered_shells ? 1 + (b.id % 2) : [1, 2, 0, 0, 0][b.id % 5];
       if (this.pair)
         b.tint = c.reversible_pairs
           ? b.id % 3 === 0
@@ -297,6 +298,10 @@ export class Chamber {
           : this.density || this.shell
             ? b.tint
             : 0;
+      if (this.shell && c.layered_shells) {
+        b.tint = max(0, (b.tint ?? 0) - 1);
+        other.tint = 0;
+      }
       if (this.pair && c.reversible_pairs) {
         other.tint = b.tint = max(0, (b.tint ?? 0) - 1);
         this.pairedAt.set(b.id, t);

@@ -459,3 +459,7 @@ Ten cuts sampled chronologically. See [A145](A145.md), [the remake](A145-remake.
 ## Folder 146
 
 Ten cuts sampled chronologically. See [A146](A146.md), [the bloom](A146-remake.md), [the seed](A146-studio.md) and [B146](B146.md). Replay with `./simstudio produce --reference A146-1,A146-2,A146-4,B146-1 --seed 40 --width 270 --height 480 --fps 24 --json`.
+
+## Folder 147
+
+Ten cuts sampled chronologically. See [the shell rotor, ports and storm](A147.md) and [the tile comparison](B147.md). Replay with `./simstudio produce --reference A147-1,A147-2,A147-4,B147-1 --seed 40 --width 270 --height 480 --fps 24 --json`.

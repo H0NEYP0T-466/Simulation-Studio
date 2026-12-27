@@ -587,6 +587,11 @@ export function Editor() {
       [
         ...(t.parameters as Key[]).filter(
           (k) =>
+            (k !== "count" ||
+              c.template !== "alignment" ||
+              c.alignment_mode !== "Ports") &&
+            (k !== "count" || c.template !== "tide" || c.storm_crossing) &&
+            (k !== "layered_shells" || c.rotor_pins === "Shell pins") &&
             (k !== "reversible_pairs" ||
               ["Pair pins", "Mercury pins"].includes(c.rotor_pins)) &&
             (c.template !== "tower_lights" ||

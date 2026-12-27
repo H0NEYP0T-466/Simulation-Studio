@@ -463,6 +463,21 @@ export function draw(canvas: HTMLCanvasElement, w: World) {
                                                                                               P.length
                                                                                         ],
         r = b.size ?? c.radius;
+      if (
+        c.template === "field_rotor" &&
+        c.layered_shells &&
+        c.rotor_pins === "Shell pins"
+      ) {
+        circle(b.x, b.y, r * 0.58, "#29bff4");
+        for (let j = 0; j < (b.tint ?? 0); j++) {
+          g.strokeStyle = b.tint === 2 ? "#ffbc27" : "#ff698c";
+          g.lineWidth = 2;
+          g.beginPath();
+          g.arc(b.x, b.y, r * (0.75 + j * 0.22), 0, tau);
+          g.stroke();
+        }
+        continue;
+      }
       b.trail.forEach(({ x, y }, i) => {
         // Large swarms keep four fading points per trajectory.
         if (c.count > 150 && i % 5 !== 4) return;
