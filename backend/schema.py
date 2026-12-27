@@ -177,12 +177,18 @@ class Scene(Strict):
         "Needles",
         "Stepped",
         "Growth pins",
+        "Density pins",
+        "Evolution pins",
         "Ink pins",
     ] = Field("None", description="Pin layout")
     radial_gauge: bool = Field(False, description="Radial lines and measuring gauge")
     equal_groups: bool = Field(False, description="Compare equal groups")
     transit: bool = Field(False, description="Continue past totality")
     last_ring: bool = Field(False, description="Final crossing wins")
+    wave_targets: bool = Field(False, description="Oscillate targets in vertical lanes")
+    prism_mode: Literal["Split", "Reverse"] = Field(
+        "Split", description="Direction of light through the prism"
+    )
     center_target: bool = Field(False, description="Fixed center with rocking orbit")
     mirror_targets: bool = Field(False, description="Mirror targets horizontally")
     storm: bool = Field(False, description="Collect water into a thundercloud")
@@ -197,6 +203,7 @@ class Scene(Strict):
         "Signals",
         "Rail wave",
         "Two currents",
+        "Figure eight",
         "Notches",
         "Counter",
     ] = Field("Tracks", description="Alignment layout")
@@ -228,7 +235,7 @@ class Scene(Strict):
     stroke_layout: Literal["Deck", "Branch", "Elbow", "Skyline", "Ladder", "Hook"] = (
         Field("Deck", description="Path puzzle")
     )
-    fit_motion: Literal["Slide", "Turn", "Seven", "Eight", "Keys"] = Field(
+    fit_motion: Literal["Slide", "Turn", "Seven", "Eight", "Nine", "Keys"] = Field(
         "Slide", description="Piece motion"
     )
     beat_shape: Literal["Ball", "Square"] = Field("Ball", description="Beat shape")
@@ -468,7 +475,7 @@ def registry():
                     name=n,
                     variation="Dynamic",
                     distinct_flags=k == "flag",
-                    **({"count": 1} if k == "gift_swing" else {}),
+                    **({"count": 1} if k in ("frog_catch", "gift_swing") else {}),
                     **{"goal": "Finish", **p},
                 )
             ).model_dump(),

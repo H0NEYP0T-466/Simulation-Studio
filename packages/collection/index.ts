@@ -1,3 +1,6 @@
+import { FigureEight } from "./figureEight";
+import { ReversePrism } from "./reversePrism";
+import { FrogCatch } from "./frogCatch";
 import { TowerLights } from "./towerLights";
 import { GiftSwing } from "./giftSwing";
 import { Counter } from "./counter";
@@ -356,8 +359,13 @@ export function createSystem(w: World): Simulation | undefined {
     case "rps":
     case "absorb":
       return new Swarm(w);
-    case "ellipse":
+    case "frog_catch":
+      return new FrogCatch(w);
     case "prism":
+      return w.c.prism_mode === "Reverse"
+        ? new ReversePrism(w)
+        : new Pattern(w);
+    case "ellipse":
     case "mirror":
     case "fountain":
     case "fireworks":
@@ -387,6 +395,7 @@ export function createSystem(w: World): Simulation | undefined {
     case "vault":
       return new Challenge(w);
     case "alignment":
+      if (w.c.alignment_mode === "Figure eight") return new FigureEight(w);
       if (w.c.alignment_mode === "Counter") return new Counter(w);
       if (w.c.alignment_mode === "Notches") return new Notches(w);
       return ["Rail wave", "Two currents"].includes(w.c.alignment_mode)

@@ -1,4 +1,9 @@
-import { growthColors, inkColors } from "./collection/rotorFixtures";
+import {
+  densityColors,
+  evolutionColors,
+  growthColors,
+  inkColors,
+} from "./collection/rotorFixtures";
 import { bloomColors } from "./collection/transport";
 import { prismColors } from "./collection/conics";
 import { prism } from "./collection/sifters";
@@ -167,87 +172,95 @@ export function draw(canvas: HTMLCanvasElement, w: World) {
         continue;
       }
       const color =
-          c.template === "field_rotor" && c.rotor_pins === "Growth pins"
-            ? growthColors[b.tint ?? 0]
-            : c.template === "field_rotor" && c.rotor_pins === "Ink pins"
-              ? inkColors[b.tint ?? 0]
-              : c.template === "nested_escape" && c.shell_layout === "Opposed"
-                ? "#ffcf42"
-                : c.template === "bass_drop" && c.step_path === "Moons"
-                  ? "#ffbf34"
-                  : c.template === "ring_duel" && c.duel_layout !== "Diagonal"
-                    ? b.id % 2
-                      ? "#ff375b"
-                      : "#38dfff"
-                    : c.template === "gate_drop"
-                      ? c.count === 1
-                        ? "#ffcb46"
-                        : b.id
-                          ? "#ff355f"
-                          : "#31dfff"
-                      : c.template === "tile_rivals" && c.claim_shape !== "Ring"
-                        ? b.tint
-                          ? "#ff335e"
-                          : "#41dfff"
-                        : c.template === "ring_points" &&
-                            c.ring_value === "Single"
-                          ? ["#ff3558", "#31ceff", "#ffd23c"][b.id % 3]
-                          : c.template === "sun_reel" &&
-                              c.target_shape === "Meteor"
-                            ? "hsl(" + (360 * b.id) / c.count + " 94% 65%)"
-                            : c.template === "prism_rain"
-                              ? prismColors[b.tint ?? 0]
-                              : c.template === "infinity_break" ||
-                                  (c.template === "brick" &&
-                                    c.brick_shape !== "Wall") ||
-                                  ([
-                                    "brick",
-                                    "heart",
-                                    "diamond",
-                                    "brick_orbit",
-                                  ].includes(c.template) &&
-                                    c.wall_mode === "Convert")
-                                ? c.template === "brick" &&
-                                  c.brick_shape === "Rocket" &&
-                                  b.tint === 50
-                                  ? "#fff9df"
-                                  : b.tint === undefined
-                                    ? "#fffcef"
-                                    : "hsl(" + b.tint + " 94% 65%)"
-                                : c.template === "rotor_duel"
-                                  ? b.tint === 1
-                                    ? "#ff693b"
-                                    : "#54e4ff"
-                                  : c.template === "chroma_shift"
-                                    ? prism[b.tint ?? 0]
-                                    : c.template === "melon_break"
-                                      ? melon[b.tint ?? 2]
-                                      : c.template === "grade_drum"
-                                        ? (P[b.id % 4] ?? "#ffad4c")
-                                        : c.template === "cherry_fuse"
-                                          ? c.fuse_shape === "Bloom"
-                                            ? bloomColors[b.tint ?? 0]
-                                            : c.fuse_shape === "Crown"
-                                              ? "#ffd051"
-                                              : [
-                                                  "#ff315c",
-                                                  "#b0f055",
-                                                  "#fffdde",
-                                                ][b.tint ?? 0]
-                                          : c.template === "gold_star" &&
-                                              b.tint === 4
-                                            ? "#ffd358"
-                                            : c.template === "infection"
-                                              ? b.tint === 3
-                                                ? "#ff485e"
-                                                : "#62afff"
-                                              : b.tint !== undefined
-                                                ? P[b.tint % P.length]
-                                                : P[
-                                                    c.template === "territory"
-                                                      ? (b.id % 2) * 2
-                                                      : b.id % P.length
-                                                  ],
+          c.template === "field_rotor" && c.rotor_pins === "Density pins"
+            ? densityColors[b.tint ?? 0]
+            : c.template === "field_rotor" && c.rotor_pins === "Evolution pins"
+              ? evolutionColors[b.tint ?? 0]
+              : c.template === "field_rotor" && c.rotor_pins === "Growth pins"
+                ? growthColors[b.tint ?? 0]
+                : c.template === "field_rotor" && c.rotor_pins === "Ink pins"
+                  ? inkColors[b.tint ?? 0]
+                  : c.template === "nested_escape" &&
+                      c.shell_layout === "Opposed"
+                    ? "#ffcf42"
+                    : c.template === "bass_drop" && c.step_path === "Moons"
+                      ? "#ffbf34"
+                      : c.template === "ring_duel" &&
+                          c.duel_layout !== "Diagonal"
+                        ? b.id % 2
+                          ? "#ff375b"
+                          : "#38dfff"
+                        : c.template === "gate_drop"
+                          ? c.count === 1
+                            ? "#ffcb46"
+                            : b.id
+                              ? "#ff355f"
+                              : "#31dfff"
+                          : c.template === "tile_rivals" &&
+                              c.claim_shape !== "Ring"
+                            ? b.tint
+                              ? "#ff335e"
+                              : "#41dfff"
+                            : c.template === "ring_points" &&
+                                c.ring_value === "Single"
+                              ? ["#ff3558", "#31ceff", "#ffd23c"][b.id % 3]
+                              : c.template === "sun_reel" &&
+                                  c.target_shape === "Meteor"
+                                ? "hsl(" + (360 * b.id) / c.count + " 94% 65%)"
+                                : c.template === "prism_rain"
+                                  ? prismColors[b.tint ?? 0]
+                                  : c.template === "infinity_break" ||
+                                      (c.template === "brick" &&
+                                        c.brick_shape !== "Wall") ||
+                                      ([
+                                        "brick",
+                                        "heart",
+                                        "diamond",
+                                        "brick_orbit",
+                                      ].includes(c.template) &&
+                                        c.wall_mode === "Convert")
+                                    ? c.template === "brick" &&
+                                      c.brick_shape === "Rocket" &&
+                                      b.tint === 50
+                                      ? "#fff9df"
+                                      : b.tint === undefined
+                                        ? "#fffcef"
+                                        : "hsl(" + b.tint + " 94% 65%)"
+                                    : c.template === "rotor_duel"
+                                      ? b.tint === 1
+                                        ? "#ff693b"
+                                        : "#54e4ff"
+                                      : c.template === "chroma_shift"
+                                        ? prism[b.tint ?? 0]
+                                        : c.template === "melon_break"
+                                          ? melon[b.tint ?? 2]
+                                          : c.template === "grade_drum"
+                                            ? (P[b.id % 4] ?? "#ffad4c")
+                                            : c.template === "cherry_fuse"
+                                              ? c.fuse_shape === "Bloom"
+                                                ? bloomColors[b.tint ?? 0]
+                                                : c.fuse_shape === "Crown"
+                                                  ? "#ffd051"
+                                                  : [
+                                                      "#ff315c",
+                                                      "#b0f055",
+                                                      "#fffdde",
+                                                    ][b.tint ?? 0]
+                                              : c.template === "gold_star" &&
+                                                  b.tint === 4
+                                                ? "#ffd358"
+                                                : c.template === "infection"
+                                                  ? b.tint === 3
+                                                    ? "#ff485e"
+                                                    : "#62afff"
+                                                  : b.tint !== undefined
+                                                    ? P[b.tint % P.length]
+                                                    : P[
+                                                        c.template ===
+                                                        "territory"
+                                                          ? (b.id % 2) * 2
+                                                          : b.id % P.length
+                                                      ],
         r = b.size ?? c.radius;
       b.trail.forEach(({ x, y }, i) => {
         // Large swarms keep four fading points per trajectory.
@@ -345,17 +358,21 @@ export function draw(canvas: HTMLCanvasElement, w: World) {
   const stacked = c.template === "size_trick" && c.size_layout === "Stacked";
   const prompt =
     w.finite && c.hud && !stacked
-      ? c.template === "odd" && c.odd_mode === "Arrows"
-        ? "Find the tilted arrow"
-        : c.template === "tile_count" && c.count_mode === "Eyes"
-          ? "HOW MANY PAIRS?"
-          : c.template === "ring_points" && c.last_ring
-            ? "FIRST OUT WINS"
-            : c.template === "alignment" && c.alignment_mode === "Signals"
-              ? "CATCH " + c.count + " GREENS"
-              : c.template === "strands" && c.radial_clock
-                ? "Watch the ripple return"
-                : catalog.find((t) => t.id === c.template)?.objective
+      ? c.template === "prism" && c.prism_mode === "Reverse"
+        ? "Colors become one beam"
+        : c.template === "plus_arena" && c.wave_targets
+          ? "EACH PLUS HIT ADDS ONE"
+          : c.template === "odd" && c.odd_mode === "Arrows"
+            ? "Find the tilted arrow"
+            : c.template === "tile_count" && c.count_mode === "Eyes"
+              ? "HOW MANY PAIRS?"
+              : c.template === "ring_points" && c.last_ring
+                ? "FIRST OUT WINS"
+                : c.template === "alignment" && c.alignment_mode === "Signals"
+                  ? "CATCH " + c.count + " GREENS"
+                  : c.template === "strands" && c.radial_clock
+                    ? "Watch the ripple return"
+                    : catalog.find((t) => t.id === c.template)?.objective
       : undefined;
   const opposed =
     c.template === "nested_escape" && c.shell_layout === "Opposed";
@@ -407,7 +424,7 @@ export function draw(canvas: HTMLCanvasElement, w: World) {
   } else if (
     c.hud &&
     c.template === "alignment" &&
-    ["Notches", "Counter"].includes(c.alignment_mode)
+    ["Notches", "Counter", "Figure eight"].includes(c.alignment_mode)
   ) {
     const tall = edge > 425;
     g.font = tall ? "bold 40px sans-serif" : "bold 20px sans-serif";
@@ -417,9 +434,11 @@ export function draw(canvas: HTMLCanvasElement, w: World) {
     g.font = tall ? "bold 22px sans-serif" : "bold 16px sans-serif";
     lettering(
       c.caption ||
-        (c.alignment_mode === "Counter"
-          ? "FREEZE THE COUNTER AT 100"
-          : "ALIGN " + c.count + " NOTCHES AT THE TOP"),
+        (c.alignment_mode === "Figure eight"
+          ? "CATCH THE GOLD MARBLE IN THE GREEN CENTER"
+          : c.alignment_mode === "Counter"
+            ? "FREEZE THE COUNTER AT 100"
+            : "ALIGN " + c.count + " NOTCHES AT THE TOP"),
       tall ? edge * 0.72 : edge - 17,
       620,
     );

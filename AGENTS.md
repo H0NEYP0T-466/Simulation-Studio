@@ -162,3 +162,5 @@ Run `./simstudio produce --folder A118,B118 --seed 11513456 --width 270 --height
 For a mixed batch with the worker and API running, use
 `./simstudio produce --folder A121,B121,A122,B122 --seed 42 --width 270 --height 480 --fps 24 --output storage/pilot122 --json`.
 This selects one cut per distinct recipe. For only the two Field Rotor variants use `--reference A121-1,A122-1` instead of the folder option. Keep the built runtime and backend schema unchanged until all jobs finish.
+
+Run `./simstudio produce --folder A123,B123,A124,B124 --seed 112 --width 270 --height 480 --fps 24 --output storage/pilot124 --json` for eight selections. To reproduce the left rhythm lane separately use `--reference B123-1 --seed 2`. For the nine-cell piece fitting C use `--reference B124-1 --seed 119`.

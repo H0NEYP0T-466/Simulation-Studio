@@ -450,7 +450,8 @@ add(
     "Prism Fan",
     "Optics",
     "A261 · A123 studio",
-    "A narrow beam separates into a fan of spectral paths at the exit face.",
+    "Split a beam into a spectrum or recombine the rays into white light.",
+    prism_mode="Split",
     count=42,
     speed=1.6,
     spread=0.8,
@@ -2646,6 +2647,7 @@ add(
     "A103-2 · A103-3 · A103-6",
     "Strike moving plus signs to add one marble per hit. Fill the arena to break the shell.",
     mirror_targets=False,
+    wave_targets=False,
     center_target=False,
     count=220,
     radius=14,
@@ -2760,4 +2762,14 @@ add(
     "One rope snaps. The gift swings on the other and releases above a basket.",
     gravity=540,
     speed=1.0,
+)
+add(
+    "frog_catch",
+    "One Very Long Tongue",
+    "Scenes",
+    "A124-4 · A124-5 · A124-7",
+    "A frog tracks a fly and catches it with a snapping tongue.",
+    rounds=1,
+    speed=1.0,
+    spread=0.85,
 )

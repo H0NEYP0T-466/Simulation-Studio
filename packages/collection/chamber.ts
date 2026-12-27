@@ -28,6 +28,15 @@ export class Chamber {
   radius: number;
   packedTicks = 0;
   readonly growth: boolean;
+  readonly evolution: boolean;
+  readonly density: boolean;
+  private scale(stage: number) {
+    return this.evolution
+      ? 1 + stage * 0.34
+      : this.density
+        ? 0.85 + stage * 0.1
+        : growthScale(stage);
+  }
   readonly ink: boolean;
   private growthUnit = 0;
   domainArea = 0;
@@ -38,7 +47,13 @@ export class Chamber {
   lastHit = -1;
   constructor(readonly m: Machine) {
     const { kind, c, balls, w } = m;
-    this.growth = kind === "field_rotor" && c.rotor_pins === "Growth pins";
+    this.evolution =
+      kind === "field_rotor" && c.rotor_pins === "Evolution pins";
+    this.density = kind === "field_rotor" && c.rotor_pins === "Density pins";
+    this.growth =
+      this.evolution ||
+      this.density ||
+      (kind === "field_rotor" && c.rotor_pins === "Growth pins");
     this.ink = kind === "field_rotor" && c.rotor_pins === "Ink pins";
     this.initial = m.active = min(
       c.count,
@@ -77,6 +92,8 @@ export class Chamber {
       b.level = 0;
       b.tint = kind === "chroma_shift" ? b.id % 4 : 0;
       if (kind === "blade_bloom" && c.bend === 0) b.tint = b.id % 3;
+      if (this.density) b.tint = b.id % 4;
+      if (this.evolution) b.tint = [2, 1, 0, 0][b.id % 4];
       if (this.ink) b.tint = 1 << (b.id % 3);
       if (kind === "rotor_duel") b.tint = b.id % 2;
       b.x = (b.id - (m.active - 1) * 0.5) * 38 + (w.rng() - 0.5) * 28;
@@ -198,7 +215,8 @@ export class Chamber {
     other.size = b.size;
     other.level = b.level = (b.level ?? 0) + 1;
     if (this.growth) {
-      other.tint = 0;
+      if (this.evolution) b.tint = min(7, (b.tint ?? 0) + 1);
+      other.tint = this.density ? b.tint : 0;
       other.size = this.growthUnit || c.radius;
     } else if (m.kind === "chroma_shift" || this.ink) other.tint = b.tint;
     else other.tint = b.tint = b.level;
@@ -359,7 +377,7 @@ export class Chamber {
     if (this.growth) {
       let areaUnits = 0;
       for (let i = 0; i < m.active; i++)
-        areaUnits += growthScale(m.balls[i].tint ?? 0) ** 2;
+        areaUnits += this.scale(m.balls[i].tint ?? 0) ** 2;
       this.growthUnit = this.radius * Math.sqrt(m.active / areaUnits);
     }
     const lag =
@@ -370,7 +388,7 @@ export class Chamber {
     for (let i = 0; i < m.active; i++) {
       const b = m.balls[i];
       b.size = this.growth
-        ? this.growthUnit * growthScale(b.tint ?? 0)
+        ? this.growthUnit * this.scale(b.tint ?? 0)
         : this.radius;
       if (m.kind === "grade_drum") {
         b.tint = b.id % 4;
@@ -757,7 +775,7 @@ export class Chamber {
       const d = hypot(b.x, b.y);
       b.size =
         (this.growth
-          ? this.growthUnit * growthScale(b.tint ?? 0)
+          ? this.growthUnit * this.scale(b.tint ?? 0)
           : this.radius) *
         max(0, 1 - 0.65 * phase) *
         min(1, max(0, (550 - d) / 100));

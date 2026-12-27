@@ -892,5 +892,7 @@ export const capsuleGap = (x: number, y: number) =>
   258 - hypot(x, capsuleOffset(y));
 
 function coloredPins(layout: string) {
-  return layout === "Ink pins" || layout === "Growth pins";
+  return ["Ink pins", "Growth pins", "Density pins", "Evolution pins"].includes(
+    layout,
+  );
 }

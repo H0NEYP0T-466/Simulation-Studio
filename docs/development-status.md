@@ -341,3 +341,7 @@ The corrected B116 export in storage/check116final passed QA and shows one headi
 362 recipes map 836 file IDs from 244 numbered folders. The eight recipes for folders 121–122 add two scenes and six variants. Reviewed chronological samples across the different cuts. Full uninterrupted playback and source audio comparison remain open. A123-1 and A124-1 have preliminary visual samples only and are outside this total.
 
 The production build, 38 focused Vitest tests and 10 backend tests passed. All 16 representative 270×480, 24 fps exports for 119–122 passed technical QA without warnings, including the B120 retry. Sampled frames showed that the Arrows puzzle inherited a ring prompt, so the renderer now requests a tilted arrow. Export tests here cover one framing per recipe.
+
+## Archive through 124
+
+369 recipes for 856 file IDs across 248 numbered folders. Added one scene and six variations, reusing Rhythm for B123. Built the production bundles, ran 26 focused TypeScript tests and 10 backend tests, and checked eight 270×480 exports at 24 fps. All passed. Sampled frames confirm the two bursts, gold center crossing, white beam, lane reveal, spill, fly catch outcome and slot C. Review is based on chronological frame samples. Full source playback and audio comparisons remain open.

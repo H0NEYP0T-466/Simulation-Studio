@@ -129,6 +129,11 @@ const octominoes = [
   [2, 3, 6, 9, 10, 12, 13, 14],
   [1, 2, 4, 5, 6, 8, 9, 10],
 ];
+const nonominoes = [
+  [1, 2, 5, 8, 9, 10, 13, 14, 15],
+  [1, 5, 6, 8, 9, 10, 13, 14, 15],
+  [1, 4, 5, 6, 7, 8, 9, 12, 13],
+];
 const fruits = ["APPLE", "ORANGE", "PEAR"];
 const unit = (v: number) => min(1, max(0, v));
 const ease = (v: number) => (1 - cos(PI * unit(v))) / 2;
@@ -194,13 +199,14 @@ export class Puzzle extends System {
     return this.pick % 3;
   }
   get fit() {
-    if (this.c.fit_motion === "Eight") {
+    if (this.c.fit_motion === "Eight" || this.c.fit_motion === "Nine") {
+      const masks = this.c.fit_motion === "Nine" ? nonominoes : octominoes;
       const round = floor(this.cycle);
       const target = (floor(this.c.seed / 3) + round + 2) % 3;
       return {
         target,
         candidates: [0, 1, 2].map(
-          (i) => octominoes[(this.c.seed + round + i - target + 3) % 3],
+          (i) => masks[(this.c.seed + round + i - target + 3) % 3],
         ),
       };
     }
@@ -462,10 +468,14 @@ export class Puzzle extends System {
             ? "START AT A, B OR C?"
             : "ONE LINE   •   NO RETRACING",
       );
-    } else if (k === "fit" && c.fit_motion === "Eight") {
+    } else if (
+      k === "fit" &&
+      (c.fit_motion === "Eight" || c.fit_motion === "Nine")
+    ) {
       const { target, candidates } = this.fit;
-      const mint = "#49ffce",
-        pink = "#ef6aff";
+      const nine = c.fit_motion === "Nine";
+      const pieceColor = nine ? "#5276ff" : "#49ffce",
+        accent = nine ? "#ff6565" : "#ef6aff";
       const drawPiece = (cells: number[], color: string) => {
         const cx = (1 + max(...cells.map((cell) => cell % 4))) / 2;
         const cy = (1 + max(...cells.map((cell) => floor(cell / 4)))) / 2;
@@ -483,7 +493,7 @@ export class Puzzle extends System {
         g.save();
         g.translate((i - 1) * 198, 135);
         drawPiece(cells, "#314156");
-        text(g, 0, 105, "ABC"[i], pink, 32);
+        text(g, 0, 105, "ABC"[i], accent, 32);
         g.restore();
       });
       const turns = unit(f / 0.66) * 5;
@@ -494,18 +504,18 @@ export class Puzzle extends System {
       g.rotate(angle);
       const scale = 1.44 - 0.44 * drop;
       g.scale(scale, scale);
-      drawPiece(candidates[target], mint);
+      drawPiece(candidates[target], pieceColor);
       g.restore();
       text(
         g,
         0,
         -280,
         drop === 1 ? "EXACT FIT" : "WHICH SLOT FITS?",
-        drop === 1 ? pink : "white",
+        drop === 1 ? accent : "white",
         32,
       );
       line(g, -270, 291, 270, 291, "#314156", 5);
-      line(g, -270, 291, -270 + 540 * unit(f / 0.88), 291, mint, 5);
+      line(g, -270, 291, -270 + 540 * unit(f / 0.88), 291, pieceColor, 5);
     } else if (k === "fit") {
       const { target, candidates } = this.fit;
       const piece = (i: number, x: number, y: number, col: string) => {

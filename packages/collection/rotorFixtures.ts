@@ -2,6 +2,17 @@ import type { Segment } from "./drives";
 import type { Machine } from "./machines";
 import { PI, cos, sin } from "./system";
 
+export const densityColors = ["#21d9aa", "#39bfff", "#ff5684", "#ffb529"];
+export const evolutionColors = [
+  "#25b5ff",
+  "#28d3a6",
+  "#a0ed33",
+  "#ffcc25",
+  "#ff8239",
+  "#ff4688",
+  "#ae60ff",
+  "#ead6ff",
+];
 export const growthColors = ["#21d8ef", "#aa70ff", "#ff63ac", "#ffc53a"];
 // Bit masks for cyan (1), magenta (2), yellow (4) and their mixtures.
 export const inkColors = [
@@ -22,6 +33,18 @@ export function rotorFixtures(m: Machine, bar: Segment) {
   const { a, c } = m;
   const pin = (x: number, y: number) => bar(x, y, x, y, 4, 2);
   switch (c.rotor_pins) {
+    case "Density pins":
+      for (let i = 0; i < 6; i++) {
+        const angle = (i * PI) / 3 - PI / 2,
+          x = 160 * cos(angle),
+          y = 160 * sin(angle);
+        bar(x, y, x, y, 9, 2);
+      }
+      break;
+    case "Evolution pins":
+      for (const x of [-120, 120])
+        for (const y of [-120, 120]) bar(x, y, x, y, 14, 2);
+      break;
     case "Growth pins":
       for (const x of [-141, 141])
         for (const y of [-141, 141]) bar(x, y, x, y, 12, 2);

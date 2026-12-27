@@ -367,3 +367,7 @@ The [A111](A111.md), [B111](B111.md), [A112](A112.md) and [B112](B112.md) notes 
 ## Folders 121–122
 
 [A121](A121.md), [B121](B121.md), [A122](A122.md) and [B122](B122.md) add eight recipes for 20 cuts. Field Rotor uses pink pin impacts to advance size tiers. Each new marble starts small. Ink pins combine cyan, magenta and yellow on contact, and splits inherit the mixture. These rules interpret visible changes in the reference clips.
+
+## Folders 123–124
+
+[A123](A123.md), [B123](B123.md), [A124](A124.md) and [B124](B124.md) cover 20 cuts. B123 reuses the square rhythm challenge. Six new variations and one new scene bring the archive to 369 recipes.

@@ -880,10 +880,16 @@ export class Machine extends System {
         } else if (c.field_mode === "Pulse" || c.field_mode === "Halo") {
           const r = max(1, hypot(b.x, b.y));
           const pulse = c.field_mode === "Pulse";
+          if (chamber?.density && !pulse) {
+            const bias =
+              (dt * c.pull * (238 - 42 * (b.tint ?? 0) - r) * 0.19) / r;
+            b.vx += b.x * bias;
+            b.vy += b.y * bias;
+          }
           const f =
             (dt *
               c.pull *
-              (pulse ? -18 : 42) *
+              (pulse ? -18 : chamber?.density ? 0 : 42) *
               (0.7 + 0.3 * sin(2 * this.a)) *
               max(0, 1 - r / (pulse ? 165 : 200))) /
             r;
@@ -1275,7 +1281,9 @@ export class Machine extends System {
         !o.vx &&
         !o.vy &&
         (x || y) &&
-        ((this.c.rotor_pins === "Growth pins" && r === 12) ||
+        ((this.chamber?.density && r === 9) ||
+          (this.chamber?.evolution && r === 14) ||
+          (this.c.rotor_pins === "Growth pins" && r === 12) ||
           (this.c.rotor_pins === "Ink pins" && r === 16))
       ) {
         const lit =
@@ -1285,9 +1293,29 @@ export class Machine extends System {
           x,
           y,
           r,
-          lit ? "white" : r === 12 ? "#ff69ac" : inkColors[inkAt(x, y)],
+          r === 14
+            ? "#063426"
+            : lit
+              ? "white"
+              : r === 9 || r === 12
+                ? "#ff69ac"
+                : inkColors[inkAt(x, y)],
         );
-        ring(g, x, y, r, "#fff8ee", 2.5);
+        ring(g, x, y, r, r === 14 ? "#50ef92" : "#fff8ee", 2.5);
+        if (r === 14)
+          for (let i = 0; i < 10; i++) {
+            const dx = cos((i * T) / 10),
+              dy = sin((i * T) / 10);
+            line(
+              g,
+              x + dx * r,
+              y + dy * r,
+              x + dx * (r + 4),
+              y + dy * (r + 4),
+              "#50ef92",
+              2,
+            );
+          }
         continue;
       }
       if (k === "feed_mill" && this.feedPivots.length) {
