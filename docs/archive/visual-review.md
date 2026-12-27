@@ -379,3 +379,7 @@ The [A111](A111.md), [B111](B111.md), [A112](A112.md) and [B112](B112.md) notes 
 ## Folders 126–127
 
 [A126](A126.md), [B126](B126.md), [A127](A127.md) and [B127](B127.md) add eight recipes across twenty cuts. Shell pins and Pair pins share Field Rotor's chamber, capacity and burst rules.
+
+## Folders 128
+
+[A128](A128.md) and [B128](B128.md) cover ten more cuts. The flag reveal reuses the earlier nine-column quiz. The other recipes add a seven-band light mixer, triple scoring in Gold Ring Rally and a new lava climb scene.

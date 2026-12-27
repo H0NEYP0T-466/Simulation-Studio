@@ -168,3 +168,5 @@ Run `./simstudio produce --folder A123,B123,A124,B124 --seed 112 --width 270 --h
 For Thermal pins, Pinwheel Pulse, the breathing floor and a 13-bar scanner, run `./simstudio produce --folder A125,B125 --seed 125 --width 270 --height 480 --fps 24 --output storage/pilot125 --json`. Select individual recipes with `--reference A125-1`, `A125-2`, `A125-4` or `B125-1`.
 
 Run `./simstudio produce --folder A126,B126,A127,B127 --seed 119 --width 270 --height 480 --fps 24 --output storage/pilot127 --json` to produce all eight recipes. For the cyan group winning the column comparison independently, use `--reference B127-1 --seed 42`.
+
+For the 128 recipes, run `./simstudio produce --folder A128 --seed 248 --width 270 --height 480 --fps 24 --output storage/pilot128 --json`. To request the 8–10 pink win alone use `--reference A128-2 --seed 249` at default duration. For Germany as C after Nigeria and Belgium use `./simstudio produce --reference B128-1 --seed 63019582 --json`. Run the quiz separately because batch positions increment the seed.

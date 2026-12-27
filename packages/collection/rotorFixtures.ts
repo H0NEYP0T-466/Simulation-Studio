@@ -2,6 +2,42 @@ import type { Segment } from "./drives";
 import type { Machine } from "./machines";
 import { PI, cos, sin } from "./system";
 
+const bands = [
+  "#ff4251",
+  "#ff8f22",
+  "#ffd93a",
+  "#2fea85",
+  "#2be6f4",
+  "#3382ff",
+  "#b567ff",
+];
+export function lightBand(x: number, y: number) {
+  return (Math.round(((Math.atan2(y, x) + PI / 2) * 7) / (2 * PI)) + 7) % 7;
+}
+function mixLight(mask: number) {
+  if (!mask) return "#ffffff";
+  const index = Math.log2(mask);
+  if (Number.isInteger(index)) return bands[index];
+  const colors = bands.filter((_, i) => mask & (1 << i));
+  const channel = (shift: number) =>
+    Math.min(
+      255,
+      Math.round(
+        colors.reduce(
+          (total, c) => total + ((parseInt(c.slice(1), 16) >> shift) & 255),
+          0,
+        ) / Math.sqrt(colors.length),
+      ),
+    );
+  return "rgb(" + [16, 8, 0].map(channel).join(",") + ")";
+}
+// Seven bands give just 128 possible mixtures. Cache both hot paths.
+const lightColors = Array.from({ length: 128 }, (_, mask) => mixLight(mask));
+export const lightColor = (mask: number) => lightColors[mask];
+export const lightScale = Array.from(
+  { length: 128 },
+  (_, mask) => 0.65 + 0.34 * mask.toString(2).split("1").length,
+);
 export const shellColors = [
   "#d1dcea",
   "#20d8f3",
@@ -49,6 +85,14 @@ export function rotorFixtures(m: Machine, bar: Segment) {
   const { a, c } = m;
   const pin = (x: number, y: number) => bar(x, y, x, y, 4, 2);
   switch (c.rotor_pins) {
+    case "Light pins":
+      for (let i = 0; i < 7; i++) {
+        const a = (2 * PI * i) / 7 - PI / 2,
+          x = 150 * cos(a),
+          y = 150 * sin(a);
+        bar(x, y, x, y, 10, 2);
+      }
+      break;
     case "Shell pins":
     case "Pair pins":
       for (const x of [-129, 129])

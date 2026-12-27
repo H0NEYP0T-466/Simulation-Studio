@@ -1,4 +1,5 @@
 import {
+  lightColor,
   shellColors,
   pairColors,
   densityColors,
@@ -174,113 +175,137 @@ export function draw(canvas: HTMLCanvasElement, w: World) {
         continue;
       }
       const color =
-          c.template === "field_rotor" && c.rotor_pins === "Shell pins"
-            ? shellColors[b.tint ?? 0]
-            : c.template === "field_rotor" && c.rotor_pins === "Pair pins"
-              ? pairColors[b.tint ?? 0]
-              : c.template === "field_rotor" && c.rotor_pins === "Thermal pins"
-                ? ["#36ceff", "#f3496d", "#ffa735"][b.tint ?? 1]
-                : c.template === "field_rotor" &&
-                    c.rotor_pins === "Density pins"
-                  ? densityColors[b.tint ?? 0]
+          c.template === "field_rotor" && c.rotor_pins === "Light pins"
+            ? lightColor(b.tint ?? 0)
+            : c.template === "ring_points" &&
+                c.count === 2 &&
+                c.ring_value === "Triple"
+              ? b.id === 0
+                ? "#38dfff"
+                : "#ff375b"
+              : c.template === "field_rotor" && c.rotor_pins === "Shell pins"
+                ? shellColors[b.tint ?? 0]
+                : c.template === "field_rotor" && c.rotor_pins === "Pair pins"
+                  ? pairColors[b.tint ?? 0]
                   : c.template === "field_rotor" &&
-                      c.rotor_pins === "Evolution pins"
-                    ? evolutionColors[b.tint ?? 0]
+                      c.rotor_pins === "Thermal pins"
+                    ? ["#36ceff", "#f3496d", "#ffa735"][b.tint ?? 1]
                     : c.template === "field_rotor" &&
-                        c.rotor_pins === "Growth pins"
-                      ? growthColors[b.tint ?? 0]
+                        c.rotor_pins === "Density pins"
+                      ? densityColors[b.tint ?? 0]
                       : c.template === "field_rotor" &&
-                          c.rotor_pins === "Ink pins"
-                        ? inkColors[b.tint ?? 0]
-                        : c.template === "nested_escape" &&
-                            c.shell_layout === "Opposed"
-                          ? "#ffcf42"
-                          : c.template === "bass_drop" &&
-                              c.step_path === "Moons"
-                            ? "#ffbf34"
-                            : c.template === "ring_duel" &&
-                                c.duel_layout !== "Diagonal"
-                              ? b.id % 2
-                                ? "#ff375b"
-                                : "#38dfff"
-                              : c.template === "gate_drop"
-                                ? c.count === 1
-                                  ? "#ffcb46"
-                                  : b.id
-                                    ? "#ff355f"
-                                    : "#31dfff"
-                                : c.template === "tile_rivals" &&
-                                    c.claim_shape !== "Ring"
-                                  ? b.tint
-                                    ? "#ff335e"
-                                    : "#41dfff"
-                                  : c.template === "ring_points" &&
-                                      c.ring_value === "Single"
-                                    ? ["#ff3558", "#31ceff", "#ffd23c"][
-                                        b.id % 3
-                                      ]
-                                    : c.template === "sun_reel" &&
-                                        c.target_shape === "Meteor"
-                                      ? "hsl(" +
-                                        (360 * b.id) / c.count +
-                                        " 94% 65%)"
-                                      : c.template === "prism_rain"
-                                        ? prismColors[b.tint ?? 0]
-                                        : c.template === "infinity_break" ||
-                                            (c.template === "brick" &&
-                                              c.brick_shape !== "Wall") ||
-                                            ([
-                                              "brick",
-                                              "heart",
-                                              "diamond",
-                                              "brick_orbit",
-                                            ].includes(c.template) &&
-                                              c.wall_mode === "Convert")
-                                          ? c.template === "brick" &&
-                                            c.brick_shape === "Rocket" &&
-                                            b.tint === 50
-                                            ? "#fff9df"
-                                            : b.tint === undefined
-                                              ? "#fffcef"
-                                              : "hsl(" + b.tint + " 94% 65%)"
-                                          : c.template === "rotor_duel"
-                                            ? b.tint === 1
-                                              ? "#ff693b"
-                                              : "#54e4ff"
-                                            : c.template === "chroma_shift"
-                                              ? prism[b.tint ?? 0]
-                                              : c.template === "melon_break"
-                                                ? melon[b.tint ?? 2]
-                                                : c.template === "grade_drum"
-                                                  ? (P[b.id % 4] ?? "#ffad4c")
-                                                  : c.template === "cherry_fuse"
-                                                    ? c.fuse_shape === "Bloom"
-                                                      ? bloomColors[b.tint ?? 0]
-                                                      : c.fuse_shape === "Crown"
-                                                        ? "#ffd051"
-                                                        : [
-                                                            "#ff315c",
-                                                            "#b0f055",
-                                                            "#fffdde",
-                                                          ][b.tint ?? 0]
+                          c.rotor_pins === "Evolution pins"
+                        ? evolutionColors[b.tint ?? 0]
+                        : c.template === "field_rotor" &&
+                            c.rotor_pins === "Growth pins"
+                          ? growthColors[b.tint ?? 0]
+                          : c.template === "field_rotor" &&
+                              c.rotor_pins === "Ink pins"
+                            ? inkColors[b.tint ?? 0]
+                            : c.template === "nested_escape" &&
+                                c.shell_layout === "Opposed"
+                              ? "#ffcf42"
+                              : c.template === "bass_drop" &&
+                                  c.step_path === "Moons"
+                                ? "#ffbf34"
+                                : c.template === "ring_duel" &&
+                                    c.duel_layout !== "Diagonal"
+                                  ? b.id % 2
+                                    ? "#ff375b"
+                                    : "#38dfff"
+                                  : c.template === "gate_drop"
+                                    ? c.count === 1
+                                      ? "#ffcb46"
+                                      : b.id
+                                        ? "#ff355f"
+                                        : "#31dfff"
+                                    : c.template === "tile_rivals" &&
+                                        c.claim_shape !== "Ring"
+                                      ? b.tint
+                                        ? "#ff335e"
+                                        : "#41dfff"
+                                      : c.template === "ring_points" &&
+                                          c.ring_value === "Single"
+                                        ? ["#ff3558", "#31ceff", "#ffd23c"][
+                                            b.id % 3
+                                          ]
+                                        : c.template === "sun_reel" &&
+                                            c.target_shape === "Meteor"
+                                          ? "hsl(" +
+                                            (360 * b.id) / c.count +
+                                            " 94% 65%)"
+                                          : c.template === "prism_rain"
+                                            ? prismColors[b.tint ?? 0]
+                                            : c.template === "infinity_break" ||
+                                                (c.template === "brick" &&
+                                                  c.brick_shape !== "Wall") ||
+                                                ([
+                                                  "brick",
+                                                  "heart",
+                                                  "diamond",
+                                                  "brick_orbit",
+                                                ].includes(c.template) &&
+                                                  c.wall_mode === "Convert")
+                                              ? c.template === "brick" &&
+                                                c.brick_shape === "Rocket" &&
+                                                b.tint === 50
+                                                ? "#fff9df"
+                                                : b.tint === undefined
+                                                  ? "#fffcef"
+                                                  : "hsl(" +
+                                                    b.tint +
+                                                    " 94% 65%)"
+                                              : c.template === "rotor_duel"
+                                                ? b.tint === 1
+                                                  ? "#ff693b"
+                                                  : "#54e4ff"
+                                                : c.template === "chroma_shift"
+                                                  ? prism[b.tint ?? 0]
+                                                  : c.template === "melon_break"
+                                                    ? melon[b.tint ?? 2]
                                                     : c.template ===
-                                                          "gold_star" &&
-                                                        b.tint === 4
-                                                      ? "#ffd358"
+                                                        "grade_drum"
+                                                      ? (P[b.id % 4] ??
+                                                        "#ffad4c")
                                                       : c.template ===
-                                                          "infection"
-                                                        ? b.tint === 3
-                                                          ? "#ff485e"
-                                                          : "#62afff"
-                                                        : b.tint !== undefined
-                                                          ? P[b.tint % P.length]
-                                                          : P[
-                                                              c.template ===
-                                                              "territory"
-                                                                ? (b.id % 2) * 2
-                                                                : b.id %
-                                                                  P.length
-                                                            ],
+                                                          "cherry_fuse"
+                                                        ? c.fuse_shape ===
+                                                          "Bloom"
+                                                          ? bloomColors[
+                                                              b.tint ?? 0
+                                                            ]
+                                                          : c.fuse_shape ===
+                                                              "Crown"
+                                                            ? "#ffd051"
+                                                            : [
+                                                                "#ff315c",
+                                                                "#b0f055",
+                                                                "#fffdde",
+                                                              ][b.tint ?? 0]
+                                                        : c.template ===
+                                                              "gold_star" &&
+                                                            b.tint === 4
+                                                          ? "#ffd358"
+                                                          : c.template ===
+                                                              "infection"
+                                                            ? b.tint === 3
+                                                              ? "#ff485e"
+                                                              : "#62afff"
+                                                            : b.tint !==
+                                                                undefined
+                                                              ? P[
+                                                                  b.tint %
+                                                                    P.length
+                                                                ]
+                                                              : P[
+                                                                  c.template ===
+                                                                  "territory"
+                                                                    ? (b.id %
+                                                                        2) *
+                                                                      2
+                                                                    : b.id %
+                                                                      P.length
+                                                                ],
         r = b.size ?? c.radius;
       b.trail.forEach(({ x, y }, i) => {
         // Large swarms keep four fading points per trajectory.
@@ -406,6 +431,34 @@ export function draw(canvas: HTMLCanvasElement, w: World) {
   const currents =
     c.template === "alignment" && c.alignment_mode === "Two currents";
   if (
+    c.hud &&
+    c.template === "ring_points" &&
+    c.ring_value === "Triple" &&
+    c.count === 2 &&
+    w.system &&
+    "points" in w.system
+  ) {
+    const tall = edge > 425;
+    const scores = w.system.points as number[];
+    g.font = tall ? "bold 48px sans-serif" : "bold 20px sans-serif";
+    for (let i = 0; i < 2; i++) {
+      g.save();
+      g.translate(i ? 82 : -82, 0);
+      g.fillStyle = i ? "#ff375b" : "#38dfff";
+      lettering(String(scores[i]), tall ? -edge * 0.68 : -edge + 24, 145);
+      g.restore();
+    }
+    g.fillStyle = resultColor;
+    g.font = tall ? "bold 30px sans-serif" : "bold 17px sans-serif";
+    lettering(w.result?.label ?? label, tall ? edge * 0.61 : edge - 32, 620);
+    g.fillStyle = "#ffda73";
+    g.font = tall ? "bold 23px sans-serif" : "bold 14px sans-serif";
+    lettering(
+      c.caption || "GOLD RINGS SCORE THREE",
+      tall ? edge * 0.72 : edge - 12,
+      620,
+    );
+  } else if (
     c.hud &&
     (opposed ||
       currents ||

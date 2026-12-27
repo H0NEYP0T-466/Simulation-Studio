@@ -1,4 +1,6 @@
 import {
+  lightBand,
+  lightColor,
   shellColors,
   shellAt,
   growthColors,
@@ -142,7 +144,20 @@ export class Machine extends System {
   get nested() {
     return this.kind === "nested_escape" || this.rally;
   }
+  private goldFlash?: { at: number; x: number; y: number };
+  get triple() {
+    return this.rally && this.c.ring_value === "Triple";
+  }
+  private raceSpeed(i: number) {
+    const sign = i % 2 ? -1 : 1;
+    return (
+      sign *
+      this.c.speed *
+      (this.triple ? 1 + 0.4 * sin(this.c.seed + i * 4.1) : 1)
+    );
+  }
   bonus(i: number) {
+    if (this.triple) return i % 3 === 0;
     return this.rally && this.c.ring_value === "Bonus" && i % 3 === 2;
   }
   get rounded() {
@@ -189,7 +204,7 @@ export class Machine extends System {
       b.hidden = b.id >= this.active;
       if (this.rally) {
         this.points.push(0);
-        b.mark = String(b.id + 1);
+        if (!this.triple || this.c.count !== 2) b.mark = String(b.id + 1);
       }
       if (this.nested) {
         b.x *= 0.29;
@@ -198,11 +213,11 @@ export class Machine extends System {
     }
     if (gated.has(this.kind)) this.gates = new Gates(this);
     this.geometry();
-    if (this.opposed) {
+    if (this.opposed || this.triple) {
       this.label = this.c.rings + " RINGS LEFT";
       this.shellOffsets = Array.from(
         { length: this.c.rings },
-        () => this.w.rng() * PI,
+        () => this.w.rng() * (this.triple ? T : PI),
       );
     }
     if (this.c.goal === "Fill & burst") this.chamber = new Chamber(this);
@@ -450,6 +465,10 @@ export class Machine extends System {
         !vy &&
         (x || y)
       ) {
+        if (this.chamber?.light && r === 10) {
+          b.tint = (b.tint ?? 0) | (1 << lightBand(x, y));
+          this.lastFlash.set(this.bars.indexOf(bar), this.t);
+        }
         if (this.chamber?.shell && r === 13) {
           b.tint = shellAt(x, y);
           this.lastFlash.set(this.bars.indexOf(bar), this.t);
@@ -582,6 +601,14 @@ export class Machine extends System {
     return this.grouped ? floor(i / 3) : i;
   }
   gate(i: number) {
+    if (this.triple) {
+      return {
+        angle: this.shellOffsets[i] + this.t * this.raceSpeed(i),
+        radius: 85 + (226 * i) / max(1, this.c.rings - 1),
+        gap: (this.c.gap * PI) / 360,
+        amount: 1,
+      };
+    }
     if (this.opposed) {
       return {
         angle: this.shellOffsets[i] + this.t * this.shellSpeed(i),
@@ -646,6 +673,7 @@ export class Machine extends System {
           (i + 1) *
           (this.grouped ||
           this.opposed ||
+          this.triple ||
           (this.rally && this.c.ring_value === "Single")
             ? 0.85
             : 0.7)) /
@@ -661,7 +689,7 @@ export class Machine extends System {
           this.opposed && b.x * cos(angle) + b.y * sin(angle) < 0;
         const ahead = this.opposed
           ? angle + (opposite ? PI : 0) + this.shellSpeed(i) * 0.045
-          : angle + (this.shellIndex(i) % 2 ? -1 : 1) * this.c.speed * 0.045;
+          : angle + this.raceSpeed(this.shellIndex(i)) * 0.045;
         const reach = radius + 25;
         b.vx +=
           (min(940, max(-940, (reach * cos(ahead) - b.x) * 14)) - b.vx) * 0.17;
@@ -676,7 +704,11 @@ export class Machine extends System {
     ) {
       this.cue(b, 2 * i, true);
       if (multi) {
-        if (this.rally) this.points[b.id] += this.bonus(i) ? 2 : 1;
+        if (this.rally) {
+          const value = this.bonus(i) ? (this.triple ? 3 : 2) : 1;
+          this.points[b.id] += value;
+          if (value === 3) this.goldFlash = { at: this.t, x: b.x, y: b.y };
+        }
         if (++this.openings === this.c.rings) {
           if (this.rally && this.finite) {
             if (this.c.last_ring) {
@@ -688,6 +720,17 @@ export class Machine extends System {
               winner = this.points.indexOf(high);
             if (this.points.lastIndexOf(high) === winner)
               this.w.winner = winner;
+            if (this.triple && this.c.count === 2) {
+              this.w.finish(
+                this.w.winner === undefined
+                  ? "TIE"
+                  : winner === 0
+                    ? "BLUE WINS"
+                    : "PINK WINS",
+              );
+              for (const racer of this.balls) racer.hidden = true;
+              return;
+            }
             this.w.finish(
               (this.w.winner === undefined
                 ? "TIE"
@@ -1076,6 +1119,9 @@ export class Machine extends System {
           w.score > 0,
         );
       if (w.score === n) w.finish("ALL " + n + " ESCAPED");
+    } else if (this.triple && this.c.count === 2) {
+      const left = this.c.rings - this.openings;
+      this.label = left + (left === 1 ? " RING LEFT" : " RINGS LEFT");
     } else if (this.rally) {
       this.label =
         this.points.length <= 5
@@ -1107,6 +1153,14 @@ export class Machine extends System {
   paint(g: Pen, p: string[]) {
     const k = this.kind;
     if (["ring_points", "nested_escape", "sieve", "shutter"].includes(k)) {
+      if (this.triple && this.c.count === 2 && this.w.result?.success) {
+        text(g, 0, 0, this.points.join("  /  "), "#fff6de", 49);
+        return;
+      }
+      if (this.goldFlash && this.t - this.goldFlash.at < 0.38) {
+        const { x, y, at } = this.goldFlash;
+        text(g, x, y - 25 - 60 * (this.t - at), "+3", "#ffd348", 30);
+      }
       if (this.opposed && this.w.result?.success) {
         text(g, 0, 0, "ALL CLEAR", "#fff7de", 48);
         return;
@@ -1127,6 +1181,13 @@ export class Machine extends System {
       }
       for (let i = this.openings; i < (this.nested ? this.c.rings : 1); i++) {
         const { angle, radius, gap, amount } = this.gate(i);
+        if (this.triple) {
+          const color = this.bonus(i)
+            ? "#ffc12e"
+            : hue(305 + (218 * i) / max(1, this.c.rings - 1), 58);
+          ring(g, 0, 0, radius, color, 6, angle + gap, angle + T - gap);
+          continue;
+        }
         for (let j = 0; j < amount; j++)
           ring(
             g,
@@ -1290,7 +1351,9 @@ export class Machine extends System {
           y,
           u,
           v,
-          ink || this.chamber.shell ? "#fff8ee" : growthColors[0],
+          ink || this.chamber.shell || this.chamber.light
+            ? "#fff8ee"
+            : growthColors[0],
           2 * r,
         );
         if (this.c.paddle === "Straight") {
@@ -1316,7 +1379,8 @@ export class Machine extends System {
         !o.vx &&
         !o.vy &&
         (x || y) &&
-        ((this.chamber?.shell && r === 13) ||
+        ((this.chamber?.light && r === 10) ||
+          (this.chamber?.shell && r === 13) ||
           (this.chamber?.pair && r === 11) ||
           (this.chamber?.thermal && r === 13) ||
           (this.chamber?.density && r === 9) ||
@@ -1335,17 +1399,19 @@ export class Machine extends System {
             ? "#063426"
             : lit
               ? "white"
-              : this.chamber?.shell
-                ? shellColors[shellAt(x, y)]
-                : this.chamber?.pair
-                  ? "#fff6a1"
-                  : r === 13
-                    ? y < 0
-                      ? "#38cfff"
-                      : "#ff8834"
-                    : r === 9 || r === 12
-                      ? "#ff69ac"
-                      : inkColors[inkAt(x, y)],
+              : this.chamber?.light
+                ? lightColor(1 << lightBand(x, y))
+                : this.chamber?.shell
+                  ? shellColors[shellAt(x, y)]
+                  : this.chamber?.pair
+                    ? "#fff6a1"
+                    : r === 13
+                      ? y < 0
+                        ? "#38cfff"
+                        : "#ff8834"
+                      : r === 9 || r === 12
+                        ? "#ff69ac"
+                        : inkColors[inkAt(x, y)],
         );
         ring(g, x, y, r, r === 14 ? "#50ef92" : "#fff8ee", 2.5);
         if (r === 14)

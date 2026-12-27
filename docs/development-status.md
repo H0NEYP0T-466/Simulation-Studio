@@ -357,3 +357,11 @@ Rebuilt and rendered A125-2 and A125-4 again. Sampled frames confirmed the updat
 ## Archive through 127
 
 381 recipes cover 886 cut IDs across 254 numbered folders. The production build, 23 focused simulation tests and 10 backend tests passed. All eight 270×480, 24 fps exports passed technical QA. Sampled frames showed overlapping quiz instructions, so striped and comparison quizzes now use their built-in question alone. Full source playback and audio comparisons remain open.
+
+## Archive through 128
+
+384 recipes map 896 unique cut IDs in 256 numbered folders. The inventory comparison through 128 leaves only the empty B081-3 unmatched. Coverage means chronological visual samples, without full uninterrupted playback or source audio comparison.
+
+Production build, 22 focused TypeScript tests and 10 backend tests passed. Six pilot exports at 270×480 and 24 fps passed technical QA, including the Germany quiz with exact options, the light mixer, the lava summit, pink's 10–8 win and two rechecks of the earlier quiz captions. Seed 249 keeps the same scoring sequence as seed 21 while moving the last ring claim later in the clip.
+
+The additional seed 249 export showed 3–0, 5–5, 5–9 and 8–10 in the sampled frames. Its QA report had no warnings.

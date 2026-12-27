@@ -1,4 +1,4 @@
-import { growthScale } from "./rotorFixtures";
+import { growthScale, lightScale } from "./rotorFixtures";
 import { isCapsule, carousels, capsuleGap, loadAt } from "./carousels";
 import { contour, rippled, insideFan } from "./sifters";
 import { clearance, constrain } from "./linkages";
@@ -32,20 +32,23 @@ export class Chamber {
   readonly density: boolean;
   readonly thermal: boolean;
   readonly shell: boolean;
+  readonly light: boolean;
   readonly pair: boolean;
   private pairedAt = new Map<number, number>();
   private scale(stage: number) {
-    return this.pair
-      ? [1, 1.65, 2.35, 3.1, 4][stage]
-      : this.shell
-        ? stage === 0
-          ? 0.74
-          : 1.05
-        : this.evolution
-          ? 1 + stage * 0.34
-          : this.density
-            ? 0.85 + stage * 0.1
-            : growthScale(stage);
+    return this.light
+      ? lightScale[stage]
+      : this.pair
+        ? [1, 1.65, 2.35, 3.1, 4][stage]
+        : this.shell
+          ? stage === 0
+            ? 0.74
+            : 1.05
+          : this.evolution
+            ? 1 + stage * 0.34
+            : this.density
+              ? 0.85 + stage * 0.1
+              : growthScale(stage);
   }
   readonly ink: boolean;
   private growthUnit = 0;
@@ -59,11 +62,13 @@ export class Chamber {
     const { kind, c, balls, w } = m;
     this.evolution =
       kind === "field_rotor" && c.rotor_pins === "Evolution pins";
+    this.light = kind === "field_rotor" && c.rotor_pins === "Light pins";
     this.shell = kind === "field_rotor" && c.rotor_pins === "Shell pins";
     this.pair = kind === "field_rotor" && c.rotor_pins === "Pair pins";
     this.thermal = kind === "field_rotor" && c.rotor_pins === "Thermal pins";
     this.density = kind === "field_rotor" && c.rotor_pins === "Density pins";
     this.growth =
+      this.light ||
       this.pair ||
       this.shell ||
       this.evolution ||
@@ -107,6 +112,7 @@ export class Chamber {
       b.level = 0;
       b.tint = kind === "chroma_shift" ? b.id % 4 : 0;
       if (kind === "blade_bloom" && c.bend === 0) b.tint = b.id % 3;
+      if (this.light) b.tint = 1 << (b.id % 7);
       if (this.shell) b.tint = [1, 2, 0, 0, 0][b.id % 5];
       if (this.pair) b.tint = b.id % 3 === 0 ? 2 : 0;
       if (this.thermal) b.tint = [0, 0, 1, 2][b.id % 4];
@@ -234,7 +240,11 @@ export class Chamber {
     other.level = b.level = (b.level ?? 0) + 1;
     if (this.growth) {
       if (this.evolution) b.tint = min(7, (b.tint ?? 0) + 1);
-      other.tint = this.density || this.shell ? b.tint : 0;
+      other.tint = this.light
+        ? 1 << (other.id % 7)
+        : this.density || this.shell
+          ? b.tint
+          : 0;
       other.size = this.growthUnit || c.radius;
     } else if (m.kind === "chroma_shift" || this.ink || this.thermal)
       other.tint = b.tint;

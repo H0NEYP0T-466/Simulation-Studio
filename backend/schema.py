@@ -139,7 +139,9 @@ class Scene(Strict):
     duel_layout: Literal["Diagonal", "Parallel", "Stacked"] = Field(
         "Diagonal", description="Racer layout"
     )
-    ring_value: Literal["Bonus", "Single"] = Field("Bonus", description="Ring scoring")
+    ring_value: Literal["Bonus", "Single", "Triple"] = Field(
+        "Bonus", description="Ring scoring"
+    )
     claim_shape: Literal["Ring", "Wall", "Mosaic"] = Field(
         "Ring", description="Claim layout"
     )
@@ -181,6 +183,7 @@ class Scene(Strict):
         "Thermal pins",
         "Shell pins",
         "Pair pins",
+        "Light pins",
         "Evolution pins",
         "Ink pins",
     ] = Field("None", description="Pin layout")
@@ -228,7 +231,7 @@ class Scene(Strict):
         "Classic", description="Final kernel"
     )
     sky_mode: Literal["Moons", "Choir"] = Field("Moons", description="Orbital pattern")
-    starters: int = Field(1, ge=1, le=6, description="Starting marbles")
+    starters: int = Field(1, ge=1, le=8, description="Starting marbles")
     dispatch_mode: Literal["Sprint", "Dispatch"] = Field(
         "Sprint", description="Lift mode"
     )

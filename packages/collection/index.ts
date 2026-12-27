@@ -1,3 +1,4 @@
+import { LavaClimb } from "./lavaClimb";
 import { IceStack } from "./iceStack";
 import { BeaconSweep } from "./beaconSweep";
 import { Corner } from "./corner";
@@ -63,6 +64,8 @@ import { Challenge } from "./challenges";
 import type { Simulation } from "./system";
 export function createSystem(w: World): Simulation | undefined {
   switch (w.c.template) {
+    case "lava_climb":
+      return new LavaClimb(w);
     case "ice_stack":
       return new IceStack(w);
     case "beacon":
