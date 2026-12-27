@@ -158,3 +158,7 @@ Run `./simstudio produce --folder A117,B117 --seed 117 --width 270 --height 480 
 ### Archive 118
 
 Run `./simstudio produce --folder A118,B118 --seed 11513456 --width 270 --height 480 --fps 24 --json` for Rocking ramps, Falling fan, Stellar and a quiz with Italy as answer A. Run `./simstudio produce --reference B118-1 --seed 11513459 --json` for the quiz alone. B098, B108 and B118 share a recipe so combining those folders deduplicates it.
+
+For a mixed batch with the worker and API running, use
+`./simstudio produce --folder A121,B121,A122,B122 --seed 42 --width 270 --height 480 --fps 24 --output storage/pilot122 --json`.
+This selects one cut per distinct recipe. For only the two Field Rotor variants use `--reference A121-1,A122-1` instead of the folder option. Keep the built runtime and backend schema unchanged until all jobs finish.

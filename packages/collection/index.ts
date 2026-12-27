@@ -1,3 +1,5 @@
+import { TowerLights } from "./towerLights";
+import { GiftSwing } from "./giftSwing";
 import { Counter } from "./counter";
 import { MidnightSnack } from "./midnightSnack";
 import { Keys } from "./keys";
@@ -53,6 +55,10 @@ import { Challenge } from "./challenges";
 import type { Simulation } from "./system";
 export function createSystem(w: World): Simulation | undefined {
   switch (w.c.template) {
+    case "tower_lights":
+      return new TowerLights(w);
+    case "gift_swing":
+      return new GiftSwing(w);
     case "glider":
       return new Glider(w);
     case "rain":
@@ -383,7 +389,7 @@ export function createSystem(w: World): Simulation | undefined {
     case "alignment":
       if (w.c.alignment_mode === "Counter") return new Counter(w);
       if (w.c.alignment_mode === "Notches") return new Notches(w);
-      return w.c.alignment_mode === "Rail wave"
+      return ["Rail wave", "Two currents"].includes(w.c.alignment_mode)
         ? new RailWave(w)
         : new Challenge(w);
   }

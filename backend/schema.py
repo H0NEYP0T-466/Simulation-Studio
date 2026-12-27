@@ -176,6 +176,8 @@ class Scene(Strict):
         "Chimes",
         "Needles",
         "Stepped",
+        "Growth pins",
+        "Ink pins",
     ] = Field("None", description="Pin layout")
     radial_gauge: bool = Field(False, description="Radial lines and measuring gauge")
     equal_groups: bool = Field(False, description="Compare equal groups")
@@ -194,6 +196,7 @@ class Scene(Strict):
         "Heart",
         "Signals",
         "Rail wave",
+        "Two currents",
         "Notches",
         "Counter",
     ] = Field("Tracks", description="Alignment layout")
@@ -222,8 +225,8 @@ class Scene(Strict):
         "Lights", description="Counting task"
     )
     flag_choices: bool = Field(False, description="Show three choices")
-    stroke_layout: Literal["Deck", "Branch", "Elbow", "Skyline", "Ladder"] = Field(
-        "Deck", description="Path puzzle"
+    stroke_layout: Literal["Deck", "Branch", "Elbow", "Skyline", "Ladder", "Hook"] = (
+        Field("Deck", description="Path puzzle")
     )
     fit_motion: Literal["Slide", "Turn", "Seven", "Eight", "Keys"] = Field(
         "Slide", description="Piece motion"
@@ -232,9 +235,9 @@ class Scene(Strict):
     dish_mode: Literal["Continuous", "Shutter"] = Field(
         "Continuous", description="Dish mode"
     )
-    chain_mode: Literal["Classic", "Joined", "Gapped", "Vertical", "Drop"] = Field(
-        "Classic", description="Chain mode"
-    )
+    chain_mode: Literal[
+        "Classic", "Joined", "Gapped", "Vertical", "Drop", "Reverse drop"
+    ] = Field("Classic", description="Chain mode")
     mirror_mode: Literal["Flat", "Bent"] = Field("Flat", description="Mirror mode")
     mirror_layout: Literal["Single", "Trefoil", "Quatrefoil"] = Field(
         "Single", description="Mirror layout"
@@ -276,7 +279,7 @@ class Scene(Strict):
         "Orbit", description="Infection ending"
     )
     oval_layers: int = Field(3, ge=2, le=5, description="Oval gates per side")
-    shell_layout: Literal["Independent", "Triads"] = Field(
+    shell_layout: Literal["Independent", "Triads", "Opposed"] = Field(
         "Independent", description="Shell grouping"
     )
     focal_length: int = Field(46, ge=28, le=66, description="Focal length")
@@ -366,6 +369,9 @@ class Scene(Strict):
     glow: bool = True
     sparks: bool = True
     hud: bool = True
+    tower_symbol: Literal["Heart", "Star", "Moon", "Seeded"] = Field(
+        "Heart", description="Window pattern"
+    )
     inscription: str = Field(
         "", max_length=18, description="Sand lettering (blank for seeded word)"
     )
@@ -462,6 +468,7 @@ def registry():
                     name=n,
                     variation="Dynamic",
                     distinct_flags=k == "flag",
+                    **({"count": 1} if k == "gift_swing" else {}),
                     **{"goal": "Finish", **p},
                 )
             ).model_dump(),

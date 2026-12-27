@@ -2,11 +2,38 @@ import type { Segment } from "./drives";
 import type { Machine } from "./machines";
 import { PI, cos, sin } from "./system";
 
+export const growthColors = ["#21d8ef", "#aa70ff", "#ff63ac", "#ffc53a"];
+// Bit masks for cyan (1), magenta (2), yellow (4) and their mixtures.
+export const inkColors = [
+  "#ffffff",
+  "#00dfef",
+  "#ff2099",
+  "#6144f5",
+  "#ffe626",
+  "#24d67b",
+  "#ff5438",
+  "#604475",
+];
+export const inkAt = (x: number, y: number) => (y > 0 ? 4 : x < 0 ? 1 : 2);
+export const growthScale = (stage: number) => [1, 1.28, 1.58, 1.95][stage];
+
 // Index 2 fixtures deflect marbles without multiplying them.
 export function rotorFixtures(m: Machine, bar: Segment) {
   const { a, c } = m;
   const pin = (x: number, y: number) => bar(x, y, x, y, 4, 2);
   switch (c.rotor_pins) {
+    case "Growth pins":
+      for (const x of [-141, 141])
+        for (const y of [-141, 141]) bar(x, y, x, y, 12, 2);
+      break;
+    case "Ink pins":
+      for (let i = 0; i < 3; i++) {
+        const angle = -PI / 6 + (i * 2 * PI) / 3;
+        const x = 176 * cos(angle),
+          y = 176 * sin(angle);
+        bar(x, y, x, y, 16, 2);
+      }
+      break;
     case "Stepped":
       for (const [x, y, outer] of [
         [-60, -184, -168],

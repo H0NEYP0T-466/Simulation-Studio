@@ -1,3 +1,4 @@
+import { growthColors, growthScale, inkAt, inkColors } from "./rotorFixtures";
 import { FeedPivot } from "./feed";
 import { paddle } from "./paddles";
 import {
@@ -44,6 +45,7 @@ import {
   disk,
   ring,
   line,
+  text,
 } from "./system";
 
 type Bar = {
@@ -189,6 +191,13 @@ export class Machine extends System {
     }
     if (gated.has(this.kind)) this.gates = new Gates(this);
     this.geometry();
+    if (this.opposed) {
+      this.label = this.c.rings + " RINGS LEFT";
+      this.shellOffsets = Array.from(
+        { length: this.c.rings },
+        () => this.w.rng() * PI,
+      );
+    }
     if (this.c.goal === "Fill & burst") this.chamber = new Chamber(this);
   }
   geometry() {
@@ -430,6 +439,25 @@ export class Machine extends System {
       if (
         this.kind === "field_rotor" &&
         index === 2 &&
+        !vx &&
+        !vy &&
+        (x || y)
+      ) {
+        if (this.c.rotor_pins === "Growth pins" && r === 12) {
+          const stage = b.tint ?? 0;
+          b.tint = min(3, stage + 1);
+          b.size =
+            ((b.size ?? this.c.radius) * growthScale(b.tint)) /
+            growthScale(stage);
+          this.lastFlash.set(this.bars.indexOf(bar), this.t);
+        } else if (this.c.rotor_pins === "Ink pins" && r === 16) {
+          b.tint = (b.tint ?? 0) | inkAt(x, y);
+          this.lastFlash.set(this.bars.indexOf(bar), this.t);
+        }
+      }
+      if (
+        this.kind === "field_rotor" &&
+        index === 2 &&
         r === 4 &&
         ["Staggered", "Helix", "Warped", "Levers", "Slopes"].includes(
           this.c.rotor_pins,
@@ -525,6 +553,13 @@ export class Machine extends System {
       } else this.cue(b);
     }
   }
+  private shellOffsets: number[] = [];
+  get opposed() {
+    return this.kind === "nested_escape" && this.c.shell_layout === "Opposed";
+  }
+  private shellSpeed(i: number) {
+    return this.c.speed * (0.45 + (1.19 * i) / max(1, this.c.rings - 1));
+  }
   get grouped() {
     return this.kind === "nested_escape" && this.c.shell_layout === "Triads";
   }
@@ -532,6 +567,14 @@ export class Machine extends System {
     return this.grouped ? floor(i / 3) : i;
   }
   gate(i: number) {
+    if (this.opposed) {
+      return {
+        angle: this.shellOffsets[i] + this.t * this.shellSpeed(i),
+        radius: 86 + (226 * i) / max(1, this.c.rings - 1),
+        gap: min(0.4 * PI, (this.c.gap * PI) / 360),
+        amount: 2,
+      };
+    }
     const k = this.kind,
       a = this.a,
       amount = k === "sieve" ? this.c.arms : 1;
@@ -555,7 +598,7 @@ export class Machine extends System {
     const multi = this.nested,
       i = multi ? this.openings : 0;
     if (this.finite && multi && i >= this.c.rings) {
-      if (this.grouped) {
+      if (this.grouped || this.opposed) {
         if (hypot(b.x, b.y) > 485) b.hidden = true;
         return;
       }
@@ -586,7 +629,9 @@ export class Machine extends System {
       const due =
         (this.c.duration *
           (i + 1) *
-          (this.grouped || (this.rally && this.c.ring_value === "Single")
+          (this.grouped ||
+          this.opposed ||
+          (this.rally && this.c.ring_value === "Single")
             ? 0.85
             : 0.7)) /
         this.c.rings;
@@ -596,8 +641,12 @@ export class Machine extends System {
         this.t > due - 0.16 &&
         (!this.rally || !this.balls.some((o) => distance(o) < distance(b)))
       ) {
-        const ahead =
-          angle + (this.shellIndex(i) % 2 ? -1 : 1) * this.c.speed * 0.045;
+        // Aim at whichever of the two moving gaps is closer to this marble.
+        const opposite =
+          this.opposed && b.x * cos(angle) + b.y * sin(angle) < 0;
+        const ahead = this.opposed
+          ? angle + (opposite ? PI : 0) + this.shellSpeed(i) * 0.045
+          : angle + (this.shellIndex(i) % 2 ? -1 : 1) * this.c.speed * 0.045;
         const reach = radius + 25;
         b.vx +=
           (min(940, max(-940, (reach * cos(ahead) - b.x) * 14)) - b.vx) * 0.17;
@@ -636,6 +685,13 @@ export class Machine extends System {
           }
           if (this.rally) this.points.fill(0);
           if (this.finite) {
+            if (this.opposed) {
+              const outward = atan2(b.y, b.x);
+              b.vx = 650 * cos(outward);
+              b.vy = 650 * sin(outward);
+              this.w.finish("ESCAPED", true, b);
+              return;
+            }
             if (this.grouped) {
               b.vx = 650 * cos(angle);
               b.vy = 650 * sin(angle);
@@ -1006,7 +1062,7 @@ export class Machine extends System {
         this.label += "   " + (this.c.rings - this.openings) + " RINGS LEFT";
     } else if (k === "nested_escape") {
       this.label =
-        this.c.shell_layout === "Triads"
+        this.grouped || this.opposed
           ? this.c.rings - this.openings + " RINGS LEFT"
           : this.openings + " / " + this.c.rings + " BROKEN";
     } else {
@@ -1028,6 +1084,10 @@ export class Machine extends System {
   paint(g: Pen, p: string[]) {
     const k = this.kind;
     if (["ring_points", "nested_escape", "sieve", "shutter"].includes(k)) {
+      if (this.opposed && this.w.result?.success) {
+        text(g, 0, 0, "ALL CLEAR", "#fff7de", 48);
+        return;
+      }
       if (this.grouped && this.w.result?.success) {
         const age = this.t - this.w.result.at;
         for (let i = 0; i < this.c.rings; i++) {
@@ -1056,9 +1116,11 @@ export class Machine extends System {
                 : this.bonus(i)
                   ? "#ffd348"
                   : "#92ccff"
-              : this.grouped
-                ? hue(48 + (290 * i) / this.c.rings)
-                : p[(i + j) % p.length],
+              : this.opposed
+                ? hue(269 + (215 * i) / max(1, this.c.rings - 1), 56)
+                : this.grouped
+                  ? hue(48 + (290 * i) / this.c.rings)
+                  : p[(i + j) % p.length],
             this.bonus(i) ? 10 : 5,
             angle + (T * j) / amount + gap,
             angle + (T * (j + 1)) / amount - gap,
@@ -1192,6 +1254,42 @@ export class Machine extends System {
                   : k === "chroma_shift"
                     ? prism[index]
                     : p[index % p.length];
+      if (
+        k === "field_rotor" &&
+        index === 0 &&
+        this.c.paddle_color === "Ice" &&
+        (this.chamber?.ink || this.chamber?.growth)
+      ) {
+        const ink = this.chamber.ink;
+        line(g, x, y, u, v, ink ? "#fff8ee" : growthColors[0], 2 * r);
+        if (this.c.paddle === "Straight") {
+          const arm = Math.round(((atan2(v, u) - this.a) * this.c.arms) / T);
+          const tip = ((arm % this.c.arms) + this.c.arms) % this.c.arms;
+          disk(g, u, v, r, ink ? inkColors[1 << (tip % 3)] : "#fff8ee");
+        }
+        continue;
+      }
+      if (
+        k === "field_rotor" &&
+        index === 2 &&
+        !o.vx &&
+        !o.vy &&
+        (x || y) &&
+        ((this.c.rotor_pins === "Growth pins" && r === 12) ||
+          (this.c.rotor_pins === "Ink pins" && r === 16))
+      ) {
+        const lit =
+          this.t - (this.lastFlash.get(this.bars.indexOf(o)) ?? -1) < 0.12;
+        disk(
+          g,
+          x,
+          y,
+          r,
+          lit ? "white" : r === 12 ? "#ff69ac" : inkColors[inkAt(x, y)],
+        );
+        ring(g, x, y, r, "#fff8ee", 2.5);
+        continue;
+      }
       if (k === "feed_mill" && this.feedPivots.length) {
         const vertical = this.c.feeder_layout === "Domino pivots";
         if (index === 0 || index === 3) {

@@ -85,6 +85,28 @@ export const ladderPath = [
   [2, 1],
   [3, 1],
 ].map(([x, y]) => [(x - 1.5) * 141, (y - 1.5) * 141]);
+// Only the first of the three labeled vertices has odd degree.
+export const hookPath = [
+  [0, 0],
+  [0, 1],
+  [1, 1],
+  [1, 2],
+  [0, 2],
+  [0, 3],
+  [1, 3],
+  [2, 3],
+  [3, 3],
+  [3, 2],
+  [2, 2],
+  [2, 1],
+  [2, 0],
+  [1, 0],
+  [1, 1],
+  [2, 1],
+  [3, 1],
+  [3, 0],
+  [2, 0],
+].map(([x, y]) => [(x - 1.5) * 154, (y - 1.5) * 154]);
 const house = [
   [-173, 217],
   [173, -81],
@@ -165,6 +187,8 @@ export class Puzzle extends System {
     return leftWins ? [base + 1, base] : [base, base + 1];
   }
   get startLetter() {
+    if (this.c.stroke_layout === "Hook")
+      return (this.c.seed + floor(this.cycle)) % 3;
     if (this.c.stroke_layout === "Ladder" && this.c.variation !== "Dynamic")
       return 1;
     return this.pick % 3;
@@ -241,12 +265,10 @@ export class Puzzle extends System {
     const index = this.pick % (m * m);
     switch (k) {
       case "one_line":
-        if (c.stroke_layout === "Ladder") {
+        if (c.stroke_layout === "Ladder" || c.stroke_layout === "Hook") {
+          const path = c.stroke_layout === "Hook" ? hookPath : ladderPath;
           w.finish(
-            "ABC"[this.startLetter] +
-              " / " +
-              (ladderPath.length - 1) +
-              " EDGES",
+            "ABC"[this.startLetter] + " / " + (path.length - 1) + " EDGES",
           );
           break;
         }
@@ -343,19 +365,27 @@ export class Puzzle extends System {
       r = c.radius;
     this.label = "ROUND " + (1 + floor(this.cycle)) + " / " + c.rounds;
     if (k === "one_line") {
-      const ladder = c.stroke_layout === "Ladder",
+      const hook = c.stroke_layout === "Hook",
+        ladder = c.stroke_layout === "Ladder",
         elbow = c.stroke_layout === "Elbow",
-        branch = c.stroke_layout === "Branch" || elbow || ladder,
-        path = ladder
-          ? ladderPath
-          : branch
-            ? elbow
-              ? elbowPath
-              : branchPath
-            : (paths[this.cards[floor(this.cycle)]] ?? house),
+        branch = c.stroke_layout === "Branch" || elbow || ladder || hook,
+        path = hook
+          ? hookPath
+          : ladder
+            ? ladderPath
+            : branch
+              ? elbow
+                ? elbowPath
+                : branchPath
+              : (paths[this.cards[floor(this.cycle)]] ?? house),
         edges = path.length - 1,
-        v = edges * (ladder ? unit((f - 0.31) / 0.58) : unit((f - 0.2) / 0.68)),
-        flip = (ladder && c.variation !== "Dynamic") || this.pick % 2 ? 1 : -1;
+        v =
+          edges *
+          (hook || ladder ? unit((f - 0.31) / 0.58) : unit((f - 0.2) / 0.68)),
+        flip =
+          hook || (ladder && c.variation !== "Dynamic") || this.pick % 2
+            ? 1
+            : -1;
       g.save();
       g.scale(flip, 1);
       for (let i = 0; i < edges; i++) {
@@ -370,7 +400,7 @@ export class Puzzle extends System {
             y,
             x + (u - x) * t,
             y + (w - y) * t,
-            ladder ? "#c4ff48" : branch ? "#ff54cb" : p[0],
+            hook ? "#52ffa2" : ladder ? "#c4ff48" : branch ? "#ff54cb" : p[0],
             7,
           );
         if (v >= i && v < i + 1)
@@ -379,16 +409,19 @@ export class Puzzle extends System {
             x + (u - x) * t,
             y + (w - y) * t,
             r + 7,
-            ladder ? "#c4ff48" : "white",
+            hook ? "#52ffa2" : ladder ? "#c4ff48" : "white",
           );
       }
-      for (const [x, y] of path) disk(g, x, y, r, ladder ? "white" : p[1]);
+      for (const [x, y] of path)
+        disk(g, x, y, r, hook || ladder ? "white" : p[1]);
       if (branch)
-        for (const [j, index] of (ladder
-          ? [0, 8, 11]
-          : elbow
-            ? [0, 13, 10]
-            : [0, 2, 13]
+        for (const [j, index] of (hook
+          ? [0, 13, 1]
+          : ladder
+            ? [0, 8, 11]
+            : elbow
+              ? [0, 13, 10]
+              : [0, 2, 13]
         ).entries()) {
           const [x, y] = path[index];
           const active = !v || j === 0;
@@ -397,7 +430,13 @@ export class Puzzle extends System {
             x,
             y,
             30,
-            active ? (ladder ? "#50b4ff" : "#bdff46") : "#3e4659",
+            active
+              ? hook
+                ? "#be62ff"
+                : ladder
+                  ? "#50b4ff"
+                  : "#bdff46"
+              : "#3e4659",
           );
 
           g.save();

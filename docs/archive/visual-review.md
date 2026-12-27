@@ -363,3 +363,7 @@ The [A111](A111.md), [B111](B111.md), [A112](A112.md) and [B112](B112.md) notes 
 ## Folders 119–120
 
 [A119](A119.md), [B119](B119.md), [A120](A120.md) and [B120](B120.md) cover 20 cuts. B119 reuses the dispatch race.
+
+## Folders 121–122
+
+[A121](A121.md), [B121](B121.md), [A122](A122.md) and [B122](B122.md) add eight recipes for 20 cuts. Field Rotor uses pink pin impacts to advance size tiers. Each new marble starts small. Ink pins combine cyan, magenta and yellow on contact, and splits inherit the mixture. These rules interpret visible changes in the reference clips.

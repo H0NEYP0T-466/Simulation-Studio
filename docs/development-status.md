@@ -335,3 +335,9 @@ The corrected B116 export in storage/check116final passed QA and shows one headi
 ## Archive through 120
 
 816 cut IDs across 240 numbered folders. Chronological visual samples only. Build, 16 focused simulation tests and 10 Python tests passed. Seven 270×480 exports visually sampled. B120 needs a rerun after a mid-batch schema change. Keep worker and runtime versions matched throughout production.
+
+## Archive through 122
+
+362 recipes map 836 file IDs from 244 numbered folders. The eight recipes for folders 121–122 add two scenes and six variants. Reviewed chronological samples across the different cuts. Full uninterrupted playback and source audio comparison remain open. A123-1 and A124-1 have preliminary visual samples only and are outside this total.
+
+The production build, 38 focused Vitest tests and 10 backend tests passed. All 16 representative 270×480, 24 fps exports for 119–122 passed technical QA without warnings, including the B120 retry. Sampled frames showed that the Arrows puzzle inherited a ring prompt, so the renderer now requests a tilted arrow. Export tests here cover one framing per recipe.

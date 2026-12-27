@@ -1,3 +1,4 @@
+import { growthScale } from "./rotorFixtures";
 import { isCapsule, carousels, capsuleGap, loadAt } from "./carousels";
 import { contour, rippled, insideFan } from "./sifters";
 import { clearance, constrain } from "./linkages";
@@ -26,6 +27,9 @@ export class Chamber {
   initial: number;
   radius: number;
   packedTicks = 0;
+  readonly growth: boolean;
+  readonly ink: boolean;
+  private growthUnit = 0;
   domainArea = 0;
   get restricted() {
     return this.m.kind === "split_bed" || this.m.kind === "rocker_jaw";
@@ -34,6 +38,8 @@ export class Chamber {
   lastHit = -1;
   constructor(readonly m: Machine) {
     const { kind, c, balls, w } = m;
+    this.growth = kind === "field_rotor" && c.rotor_pins === "Growth pins";
+    this.ink = kind === "field_rotor" && c.rotor_pins === "Ink pins";
     this.initial = m.active = min(
       c.count,
       kind === "feed_mill" && c.feeder_layout === "Seesaws"
@@ -71,6 +77,7 @@ export class Chamber {
       b.level = 0;
       b.tint = kind === "chroma_shift" ? b.id % 4 : 0;
       if (kind === "blade_bloom" && c.bend === 0) b.tint = b.id % 3;
+      if (this.ink) b.tint = 1 << (b.id % 3);
       if (kind === "rotor_duel") b.tint = b.id % 2;
       b.x = (b.id - (m.active - 1) * 0.5) * 38 + (w.rng() - 0.5) * 28;
       b.y =
@@ -190,7 +197,10 @@ export class Chamber {
     other.trail = [];
     other.size = b.size;
     other.level = b.level = (b.level ?? 0) + 1;
-    if (m.kind === "chroma_shift") other.tint = b.tint;
+    if (this.growth) {
+      other.tint = 0;
+      other.size = this.growthUnit || c.radius;
+    } else if (m.kind === "chroma_shift" || this.ink) other.tint = b.tint;
     else other.tint = b.tint = b.level;
     // Estimate time remaining per doubling. Let early generations recharge
     // more slowly and give late arrivals another chance to catch the blades.
@@ -345,6 +355,13 @@ export class Chamber {
     );
     const fill = (m.active - this.initial) / max(1, m.c.count - this.initial);
     this.radius = m.c.radius + max(0, target - m.c.radius) * Math.sqrt(fill);
+    // Preserve total disc area while distributing it across the growth stages.
+    if (this.growth) {
+      let areaUnits = 0;
+      for (let i = 0; i < m.active; i++)
+        areaUnits += growthScale(m.balls[i].tint ?? 0) ** 2;
+      this.growthUnit = this.radius * Math.sqrt(m.active / areaUnits);
+    }
     const lag =
       m.progress -
       (0.68 * Math.log2(m.active / this.initial)) /
@@ -352,7 +369,9 @@ export class Chamber {
     const boost = max(0, min(2, (lag - 0.07) * 9));
     for (let i = 0; i < m.active; i++) {
       const b = m.balls[i];
-      b.size = this.radius;
+      b.size = this.growth
+        ? this.growthUnit * growthScale(b.tint ?? 0)
+        : this.radius;
       if (m.kind === "grade_drum") {
         b.tint = b.id % 4;
         b.size = this.radius * (0.87 + 0.09 * b.tint);
@@ -401,7 +420,7 @@ export class Chamber {
     const { m } = this,
       diameter = 2 * this.radius,
       riders = m.gates?.track.size ? m.gates.track : undefined,
-      graded = !settling && m.kind === "grade_drum";
+      graded = !settling && (m.kind === "grade_drum" || this.growth);
     for (let i = 0; i < m.active; i++) {
       const b = m.balls[i];
       if (riders?.has(i)) continue;
@@ -508,7 +527,7 @@ export class Chamber {
             dx = x - b.x,
             dy = y - b.y,
             d = dx * dx + dy * dy,
-            size = m.kind === "grade_drum" ? (b.size ?? r) : r;
+            size = m.kind === "grade_drum" || this.growth ? (b.size ?? r) : r;
           if (d < size * size) {
             covered++;
             quadrants[+(x > 0) + 2 * +(y > 0)]++;
@@ -737,7 +756,9 @@ export class Chamber {
       b.vy += delta * 210;
       const d = hypot(b.x, b.y);
       b.size =
-        this.radius *
+        (this.growth
+          ? this.growthUnit * growthScale(b.tint ?? 0)
+          : this.radius) *
         max(0, 1 - 0.65 * phase) *
         min(1, max(0, (550 - d) / 100));
       if (d >= 550) {

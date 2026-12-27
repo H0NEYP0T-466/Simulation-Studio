@@ -15,25 +15,40 @@ import {
 export class RailWave extends System {
   hideBodies = true;
   label = "WAIT FOR THE ALIGNMENT";
+  currents = this.c.alignment_mode === "Two currents";
+  half = Math.ceil(this.balls.length / 2);
   lastCue = -1;
   hits = this.balls.map(() => -1);
+  extent = this.currents ? 264 : 228;
   spacing = 600 / max(1, this.balls.length - 1);
   radius = min(this.c.radius, 0.42 * this.spacing);
   lockTime = this.c.duration * (this.finite ? 0.88 : 1);
   // Consecutive integer half-period counts first coincide at the end.
   rates = this.balls.map(
     (b) =>
-      (PI * (this.c.rounds + b.id + Math.round(Math.abs(this.variant) * 3))) /
+      (PI *
+        (this.c.rounds +
+          (this.currents ? b.id % this.half : b.id) +
+          (this.currents ? 0 : Math.round(Math.abs(this.variant) * 3)))) /
       this.lockTime,
   );
-  amplitude = this.c.seed % 2 ? 205 : -205;
+  amplitudes = this.balls.map((b) =>
+    this.currents
+      ? (b.id < this.half ? 1 : -1) * (241 + 6 * sin(this.c.seed))
+      : this.c.seed % 2
+        ? 205
+        : -205,
+  );
 
   constructor(w: World) {
     super(w);
     for (const b of this.balls) {
       b.y = (b.id - (this.balls.length - 1) / 2) * this.spacing;
       b.vy = 0;
-      b.tint = 260 + (235 * b.id) / max(1, this.balls.length - 1);
+      const u = b.id / max(1, this.balls.length - 1);
+      b.tint = this.currents
+        ? 305 + 240 * u
+        : 260 + (235 * b.id) / max(1, this.balls.length - 1);
     }
     this.step();
   }
@@ -42,10 +57,10 @@ export class RailWave extends System {
     const locked = this.t >= this.lockTime;
     for (const b of this.balls) {
       const rate = this.rates[b.id];
-      const x = locked ? 0 : this.amplitude * sin(rate * this.t);
+      const x = locked ? 0 : this.amplitudes[b.id] * sin(rate * this.t);
       const crossed = b.x * x <= 0 && b.x !== 0;
       b.x = x;
-      b.vx = locked ? 0 : this.amplitude * rate * cos(rate * this.t);
+      b.vx = locked ? 0 : this.amplitudes[b.id] * rate * cos(rate * this.t);
       if (!this.w.tick || !crossed) continue;
       this.hits[b.id] = this.t;
       if (
@@ -65,15 +80,19 @@ export class RailWave extends System {
     const r = this.radius;
     for (const b of this.balls) {
       const color = hue(b.tint!, 55);
-      line(g, -228, b.y, 228, b.y, "#333858", 3);
-      for (const side of [-228, 228]) disk(g, side, b.y, 3.5, color);
-      g.fillStyle = this.t - this.hits[b.id] < 0.1 ? color : "#2b405e";
-      g.beginPath();
-      g.roundRect(-15, b.y - h / 2, 30, h, min(4, h / 3));
-      g.fill();
+      line(g, -this.extent, b.y, this.extent, b.y, "#333858", 3);
+      for (const side of [-this.extent, this.extent])
+        disk(g, side, b.y, 3.5, color);
+      if (!this.currents) {
+        g.fillStyle = this.t - this.hits[b.id] < 0.1 ? color : "#2b405e";
+        g.beginPath();
+        g.roundRect(-15, b.y - h / 2, 30, h, min(4, h / 3));
+        g.fill();
+      }
       if (this.c.trails && this.t < this.lockTime) {
         const tail =
-          this.amplitude * sin(this.rates[b.id] * max(0, this.t - 0.055));
+          this.amplitudes[b.id] *
+          sin(this.rates[b.id] * max(0, this.t - 0.055));
         g.globalAlpha = 0.35;
         line(g, tail, b.y, b.x, b.y, color, r);
         g.globalAlpha = 1;

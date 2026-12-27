@@ -201,6 +201,7 @@ add(
     "A037-2 · A037-3 · B067-1 · B067-2",
     "Each successful passage shatters one shared rotating shell.",
     shell_layout="Independent",
+    radius=9,
     count=4,
     rings=7,
     speed=1.5,
@@ -2739,4 +2740,24 @@ add(
     "A sleeping crescent floats above the stars while a cookie vanishes bite by bite.",
     count=15,
     rounds=4,
+)
+add(
+    "tower_lights",
+    "Wake the Tower",
+    "Scenes",
+    "A121-4 · A121-5 · A121-7",
+    "A wave of lit windows travels down a tower before a hidden symbol appears.",
+    tower_symbol="Heart",
+    count=11,
+    tiles=15,
+    speed=1.0,
+)
+add(
+    "gift_swing",
+    "Cut the Right Rope",
+    "Scenes",
+    "A122-4 · A122-5 · A122-7",
+    "One rope snaps. The gift swings on the other and releases above a basket.",
+    gravity=540,
+    speed=1.0,
 )

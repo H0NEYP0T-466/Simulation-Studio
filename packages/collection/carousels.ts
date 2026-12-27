@@ -255,7 +255,10 @@ export function carousel(m: Machine, bar: Segment) {
         }
     }
     if (c.field_mode !== "Binary") bar(0, 0, 0, 0, hub, 2);
-    if (c.field_mode === "Binary" || orbitalField(c.field_mode)) {
+    if (
+      !(c.field_mode === "Halo" && coloredPins(c.rotor_pins)) &&
+      (c.field_mode === "Binary" || orbitalField(c.field_mode))
+    ) {
       for (const node of fieldNodes(m)) {
         const omega = node.rate;
         bar(
@@ -586,6 +589,12 @@ export function drawCarousel(m: Machine, g: Pen, p: string[]) {
   }
   if (
     k === "field_rotor" &&
+    c.field_mode === "Halo" &&
+    coloredPins(c.rotor_pins)
+  ) {
+    if (!m.chamber?.released) disk(g, 0, 0, hubRadius(m), "#071825");
+  } else if (
+    k === "field_rotor" &&
     c.field_mode !== "Dipole" &&
     c.field_mode !== "Toroid"
   ) {
@@ -881,3 +890,7 @@ export function drawCarousel(m: Machine, g: Pen, p: string[]) {
 }
 export const capsuleGap = (x: number, y: number) =>
   258 - hypot(x, capsuleOffset(y));
+
+function coloredPins(layout: string) {
+  return layout === "Ink pins" || layout === "Growth pins";
+}

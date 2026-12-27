@@ -32,19 +32,22 @@ export class PivotChain extends System {
   constructor(w: World) {
     super(w);
     this.vertical = this.c.chain_mode === "Vertical";
-    const drop = this.c.chain_mode === "Drop",
+    const reverse = this.c.chain_mode === "Reverse drop",
+      drop = reverse || this.c.chain_mode === "Drop",
       sliding = this.vertical || drop,
       turnSteps = sliding ? 2 : 3;
     const n = this.balls.length,
       rows = min(this.c.rows, max(1, floor(n / 2))),
       rise = 510 / max(1, rows - 1);
+    const lockRow = reverse ? floor(rows / 2) : sliding ? max(0, rows - 2) : 1;
     for (let row = 0; row < rows; row++) {
       const start = floor((row * n) / rows),
         cols = floor(((row + 1) * n) / rows) - start,
-        sign = row % 2 ? -1 : 1,
+        sign = (row % 2 ? -1 : 1) * (reverse ? -1 : 1),
         span = 510 / max(1, cols - 1),
         lockColumn = Math.round(
-          (cols - 1) * (sliding ? 0.5 : 0.6 + this.variant * 0.16),
+          (cols - 1) *
+            (reverse ? 0.6 : sliding ? 0.5 : 0.6 + this.variant * 0.16),
         );
       for (let j = 0; j < cols; j++) {
         const body = this.balls[start + j],
@@ -56,7 +59,7 @@ export class PivotChain extends System {
           body,
           dx: turn ? 0 : sign * min(span, 62),
           dy: turn ? rise / turnSteps : 0,
-          lock: row === (sliding ? max(0, rows - 2) : 1) && j === lockColumn,
+          lock: row === lockRow && j === lockColumn,
         });
 
         if (turn && (sliding || this.c.chain_mode === "Joined")) {
@@ -155,9 +158,22 @@ export class PivotChain extends System {
   }
 
   paint(g: Pen) {
-    const drop = this.c.chain_mode === "Drop",
-      accent = drop ? "#ff4269" : this.vertical ? "#bf59ff" : "#569cff",
-      green = drop ? "#5094ff" : this.vertical ? "#41ffab" : "#b5ff4c";
+    const reverse = this.c.chain_mode === "Reverse drop",
+      drop = this.c.chain_mode === "Drop",
+      accent = reverse
+        ? "#ffdc43"
+        : drop
+          ? "#ff4269"
+          : this.vertical
+            ? "#bf59ff"
+            : "#569cff",
+      standing = reverse
+        ? "#c861ff"
+        : drop
+          ? "#5094ff"
+          : this.vertical
+            ? "#41ffab"
+            : "#b5ff4c";
     for (const {
       body: { x, y, lane },
       dx,
@@ -166,7 +182,13 @@ export class PivotChain extends System {
     } of this.pivots) {
       const reach = 0.13 + 0.87 * sin((lane * PI) / 2),
         width = min(19, Math.hypot(dx, dy) * 0.47),
-        color = lock ? accent : lane === 1 ? "#e6fcd4" : green;
+        color = lock
+          ? accent
+          : lane === 1
+            ? reverse
+              ? "#f5e6ff"
+              : "#e6fcd4"
+            : standing;
       line(g, x, y, x + dx * reach, y + dy * reach, color, width);
       disk(g, x, y, width * 0.62, color);
       if (lock)
@@ -189,7 +211,7 @@ export class PivotChain extends System {
         292,
         -264 + (528 * this.down) / this.pivots.length,
         292,
-        green,
+        standing,
         6,
       );
   }
