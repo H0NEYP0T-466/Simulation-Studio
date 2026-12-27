@@ -384,7 +384,7 @@ def produce(
     ] = False,
     count: Annotated[int | None, typer.Option(min=1, max=200)] = None,
     seed: int = 42,
-    duration: int = 10,
+    duration: int | None = None,
     width: int = 1080,
     height: int = 1920,
     fps: int = 30,
@@ -425,7 +425,7 @@ def produce(
             "width": width,
             "height": height,
             "fps": fps,
-            "duration": duration,
+            "duration": 10 if duration is None else duration,
             "format": "mp4",
         },
     }
@@ -438,6 +438,9 @@ def produce(
             if recipe["template"] != c["template"]:
                 raise ValueError("Unexpected template order")
             c.update(recipe.get("settings", {}))
+            c.update(recipe.get("presentation", {}))
+            if duration is not None:
+                c["duration"] = duration
     if paddle or arms is not None:
         # Explicit operator choices take precedence over reviewed preset settings.
         names = [row["template"] for row in rows]

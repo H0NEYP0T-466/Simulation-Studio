@@ -377,3 +377,9 @@ The additional seed 249 export showed 3–0, 5–5, 5–9 and 8–10 in the samp
 ## Archive through 132
 
 400 recipes for 936 distinct cuts across 264 numbered folders. Production build, 27 focused TypeScript tests and 10 backend tests passed. Four 270×480, 24 fps, nine-second pilot videos passed QA. Sampled frames confirmed lattice growth, rolling-circle illusion, both chain tails clearing the platform and C completing 14 edges. The spoke source runs 9.2 seconds. The pilot rounds to whole seconds. No source audio comparison was performed.
+
+### Archive 133–144 integration and review
+
+443 recipes cover 1,056 cut IDs across 288 numbered folders. Five new standalone templates remain after consolidating Midnight and Neon with Windows in Light Sequences. Field Rotor can render seven visual beads per collider. These share a trajectory and do not independently collide. Domino Shortcut compares finish times with a seeded pace variation. Presentation defaults are separate from mechanic parameters.
+
+Production build passed, along with 138 focused Vitest checks and 11 backend tests. Seven initial and five follow-up CLI exports passed QA at 270×480 and 24 fps. Sampled frames showed the rotor filling and bursting, the capsule touching down and opposite domino winners for seeds 1 and 2. Full playback of the original cuts and full-resolution equivalence remain unverified.

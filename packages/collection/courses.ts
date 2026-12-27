@@ -5,6 +5,7 @@ import {
   type Pen,
   dt,
   T,
+  PI,
   sin,
   cos,
   abs,
@@ -338,6 +339,9 @@ export class Demolition extends System {
   get clover() {
     return this.kind === "brick" && this.c.brick_shape === "Clover";
   }
+  get hexagon() {
+    return this.kind === "brick" && this.c.brick_shape === "Hexagon";
+  }
   get pyramid() {
     return this.kind === "brick" && this.c.brick_shape === "Pyramid";
   }
@@ -363,6 +367,8 @@ export class Demolition extends System {
     );
   }
   get gridRows() {
+    if (this.claimWall && this.c.claim_shape === "Checker") return this.c.tiles;
+    if (this.hexagon) return this.c.tiles - 2;
     if (this.butterfly || this.pyramid) return this.c.tiles;
     if (this.rocket) return this.c.tiles + 3;
     return (
@@ -381,8 +387,11 @@ export class Demolition extends System {
   get tileHeight() {
     if (this.clover) return 174 / this.c.tiles;
     return (
-      (this.butterfly || this.pyramid ? 211 : this.rocket ? 193 : 145) /
-      this.gridRows
+      (this.butterfly || this.pyramid || this.hexagon
+        ? 211
+        : this.rocket
+          ? 193
+          : 145) / this.gridRows
     );
   }
   get falling() {
@@ -422,6 +431,24 @@ export class Demolition extends System {
     this.blocks = [];
     if (this.clover) {
       this.blocks = cloverBlocks(n);
+      this.label = this.blocks.length + " LEFT";
+    } else if (this.hexagon) {
+      const widths = [5, 7, 9, 11, 13, 13, 15, 13, 13, 11, 9, 7, 5],
+        rows = this.gridRows;
+      for (let j = 0; j < rows; j++) {
+        const u = (j + 0.5) / rows,
+          row = floor(u * widths.length);
+        for (let i = 0; i < n; i++) {
+          const x = (i + 0.5) / n - 0.5;
+          if (abs(x) * 15 >= widths[row] / 2) continue;
+          this.blocks.push({
+            x: 570 * x,
+            y: 450 * u - 239,
+            hp: 1,
+            tone: 48 + 185 * u + 14 * sin((PI * (row + abs(x) * 15)) / 2),
+          });
+        }
+      }
       this.label = this.blocks.length + " LEFT";
     } else if (this.pyramid) {
       // Repeating each odd width twice produces 145 blocks for 17 rows.
@@ -495,6 +522,12 @@ export class Demolition extends System {
             this.claimWall &&
             this.c.claim_shape === "Mosaic" &&
             (i + j) % 3 === 0
+          )
+            continue;
+          if (
+            this.claimWall &&
+            this.c.claim_shape === "Checker" &&
+            (floor(i / 3) + floor(j / 3)) % 2 !== 0
           )
             continue;
           const col = 15 * abs(u),
@@ -692,11 +725,17 @@ export class Demolition extends System {
   }
   step() {
     const radial = this.radial,
-      r = radial ? (this.freeOrbs ? 14 : 10) : 186 / this.c.tiles;
+      r = radial ? (this.freeOrbs ? 14 : 10) : 186 / this.c.tiles,
+      // Every brick shares the same bounds throughout this physics tick.
+      wallGrid = this.wallGrid,
+      falling = this.falling,
+      progress = this.progress,
+      reachX = (wallGrid ? this.tileWidth : r) + this.c.radius,
+      reachY = (wallGrid ? this.tileHeight : r) + this.c.radius;
     for (const b of this.balls) {
       if (b.hidden) continue;
       if (this.w.result) {
-        if (this.falling) {
+        if (falling) {
           b.vy += dt * 1050;
           b.x += dt * b.vx;
           b.y += dt * b.vy;
@@ -723,14 +762,14 @@ export class Demolition extends System {
       }
       if (
         this.finite &&
-        this.progress >
+        progress >
           (this.ice || this.freeOrbs
             ? 0.51
             : this.kind === "ice_skull"
               ? 0.48
-              : this.wallGrid
+              : wallGrid
                 ? 0.52
-                : this.falling
+                : falling
                   ? 0.63
                   : 0.52) &&
         this.blocks.length
@@ -744,24 +783,23 @@ export class Demolition extends System {
           d = hypot(dx, dy) || 1;
         const steering = min(
           0.32,
-          (this.progress -
-            (this.kind === "ice_skull" || this.ice ? 0.4 : 0.52)) *
+          (progress - (this.kind === "ice_skull" || this.ice ? 0.4 : 0.52)) *
             0.8,
         );
         b.vx += ((385 * dx) / d - b.vx) * steering;
         b.vy += ((385 * dy) / d - b.vy) * steering;
       }
       const pace = this.solar
-        ? ((0.058 + max(0, this.progress - 0.48) * 3.1) * 10) / this.c.duration
-        : this.falling && this.finite
-          ? ((0.22 + max(0, this.progress - 0.47) * 2.4) * 10) / this.c.duration
+        ? ((0.058 + max(0, progress - 0.48) * 3.1) * 10) / this.c.duration
+        : falling && this.finite
+          ? ((0.22 + max(0, progress - 0.47) * 2.4) * 10) / this.c.duration
           : this.finite && this.kind !== "diamond"
             ? (this.kind === "heart" ? 0.36 : 0.56) +
-              min(0.8, max(0, this.progress - 0.45) * 2)
+              min(0.8, max(0, progress - 0.45) * 2)
             : 1;
       const speed = this.ice
         ? 1.32 + 0.69 * this.c.speed
-        : this.wallGrid
+        : wallGrid
           ? 1.12 + 0.66 * this.c.speed
           : this.kind === "ice_skull"
             ? 1.25 + 0.55 * this.c.speed
@@ -794,22 +832,19 @@ export class Demolition extends System {
         const tile = this.blocks[i],
           x = b.x - tile.x,
           y = b.y - tile.y;
-        const rx = this.wallGrid ? this.tileWidth : r,
-          ry = this.wallGrid ? this.tileHeight : r;
-        if (abs(x) > rx + this.c.radius || abs(y) > ry + this.c.radius)
-          continue;
+        if (abs(x) > reachX || abs(y) > reachY) continue;
         const d = hypot(x, y) || 1;
-        if (radial && this.falling && d > r + this.c.radius) continue;
+        if (radial && falling && d > r + this.c.radius) continue;
         this.bounce(b, x / d, y / d, 0, 1);
         if (this.finite && this.t - (tile.lastHit ?? -1) < 0.06) continue;
         if (this.kind === "ice_skull" && this.t < (b.ready ?? 0)) break;
         tile.lastHit = this.t;
-        if (this.falling && this.t < (b.ready ?? 0)) break;
+        if (falling && this.t < (b.ready ?? 0)) break;
         if (--tile.hp === 0) {
           this.blocks.splice(i, 1);
           if (this.kind === "tile_rivals") this.teams[b.tint ?? 0]++;
           this.cue(b, i % 14, true);
-          if (this.falling && this.finite)
+          if (falling && this.finite)
             b.ready =
               this.t +
               this.c.duration *
@@ -817,7 +852,7 @@ export class Demolition extends System {
                   ? 0.031
                   : this.ice
                     ? 0.012
-                    : this.wallGrid
+                    : wallGrid
                       ? 0.013
                       : 0.024);
           if (this.active < this.c.count) {
@@ -827,12 +862,12 @@ export class Demolition extends System {
             if (
               this.freeOrbs ||
               this.ice ||
-              (this.wallGrid && !this.claimWall) ||
+              (wallGrid && !this.claimWall) ||
               this.kind === "infinity_break"
             )
               child.tint = tile.tone;
             if (this.kind === "melon_break") child.tint = tile.tone;
-            if (this.falling && this.finite) child.ready = b.ready;
+            if (falling && this.finite) child.ready = b.ready;
             child.x = tile.x;
             child.y = tile.y;
             this.launch(child, 380);
@@ -847,7 +882,8 @@ export class Demolition extends System {
     this.label = this.rocket
       ? this.blocks.length + " BRICKS LEFT"
       : this.blocks.length + " / " + this.initial + " LEFT";
-    if (this.pyramid || this.clover) this.label = this.blocks.length + " LEFT";
+    if (this.pyramid || this.clover || this.hexagon)
+      this.label = this.blocks.length + " LEFT";
     const [left, right] = this.teams;
     if (this.kind === "tile_rivals")
       this.label =
@@ -872,7 +908,12 @@ export class Demolition extends System {
               " • " +
               right,
           );
-        } else if (this.butterfly || this.pyramid || this.clover)
+        } else if (
+          this.butterfly ||
+          this.pyramid ||
+          this.clover ||
+          this.hexagon
+        )
           this.w.finish("ALL CLEAR");
         else if (this.rocket) this.w.finish("LIFTOFF");
         else
@@ -926,7 +967,7 @@ export class Demolition extends System {
           : this.kind === "melon_break"
             ? melon[b.tone]
             : this.kind === "tile_rivals"
-              ? this.c.claim_shape === "Mosaic"
+              ? ["Mosaic", "Checker"].includes(this.c.claim_shape)
                 ? "hsl(196 35% " + (73 - b.y * 0.13) + "%)"
                 : "#bbc5dc"
               : hue(b.tone),

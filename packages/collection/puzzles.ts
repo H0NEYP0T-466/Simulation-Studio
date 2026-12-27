@@ -125,6 +125,25 @@ export const bridgePath = [
   [2, 3],
   [1, 3],
 ].map(([x, y]) => [(x - 1.5) * 154, (y - 1.5) * 154]);
+// Euler trail for the stepped outline. Only the left junction is offered
+// as an odd-degree start; the other odd vertex is the top inside corner.
+export const steppedPath = [
+  [0, 1],
+  [0, 2],
+  [0, 3],
+  [1, 3],
+  [2, 3],
+  [3, 3],
+  [3, 2],
+  [2, 2],
+  [2, 1],
+  [2, 0],
+  [1, 0],
+  [0, 0],
+  [0, 1],
+  [1, 1],
+  [1, 0],
+].map(([x, y]) => [(x - 1.5) * 154, (y - 1.5) * 154]);
 const house = [
   [-173, 217],
   [173, -81],
@@ -151,6 +170,16 @@ const nonominoes = [
   [1, 2, 5, 8, 9, 10, 13, 14, 15],
   [1, 5, 6, 8, 9, 10, 13, 14, 15],
   [1, 4, 5, 6, 7, 8, 9, 12, 13],
+];
+const decominoes = [
+  [1, 2, 5, 6, 7, 8, 9, 10, 11, 12],
+  [1, 6, 10, 11, 12, 15, 17, 20, 21, 22],
+  [1, 6, 10, 11, 12, 13, 15, 16, 21, 22],
+];
+const undecinoes = [
+  [1, 2, 3, 7, 8, 11, 12, 16, 17, 20, 21],
+  [1, 2, 3, 7, 8, 12, 16, 17, 18, 21, 22],
+  [1, 2, 3, 8, 11, 12, 13, 16, 17, 20, 21],
 ];
 const fruits = ["APPLE", "ORANGE", "PEAR"];
 const unit = (v: number) => min(1, max(0, v));
@@ -210,7 +239,10 @@ export class Puzzle extends System {
     );
   }
   get groups() {
-    if (this.c.equal_groups) return [28, 28];
+    if (this.c.equal_groups)
+      return this.c.tile_layout === "Equal squares"
+        ? [this.c.tiles, this.c.tiles]
+        : [28, 28];
     const base = min(19, this.c.tiles + 1);
     const leftWins = this.regroupTiles
       ? (this.c.seed + floor(this.cycle)) % 2 === 0
@@ -218,15 +250,26 @@ export class Puzzle extends System {
     return leftWins ? [base + 1, base] : [base, base + 1];
   }
   get startLetter() {
-    if (this.c.stroke_layout === "Hook" || this.c.stroke_layout === "Bridge")
+    if (
+      this.c.stroke_layout === "Hook" ||
+      this.c.stroke_layout === "Bridge" ||
+      this.c.stroke_layout === "Stepped"
+    )
       return (this.c.seed + floor(this.cycle)) % 3;
     if (this.c.stroke_layout === "Ladder" && this.c.variation !== "Dynamic")
       return 1;
     return this.pick % 3;
   }
   get fit() {
-    if (this.c.fit_motion === "Eight" || this.c.fit_motion === "Nine") {
-      const masks = this.c.fit_motion === "Nine" ? nonominoes : octominoes;
+    if (["Eight", "Nine", "Ten", "Eleven"].includes(this.c.fit_motion)) {
+      const masks =
+        this.c.fit_motion === "Eleven"
+          ? undecinoes
+          : this.c.fit_motion === "Ten"
+            ? decominoes
+            : this.c.fit_motion === "Nine"
+              ? nonominoes
+              : octominoes;
       const round = floor(this.cycle);
       const target = (floor(this.c.seed / 3) + round + 2) % 3;
       return {
@@ -297,14 +340,17 @@ export class Puzzle extends System {
         if (
           c.stroke_layout === "Ladder" ||
           c.stroke_layout === "Hook" ||
-          c.stroke_layout === "Bridge"
+          c.stroke_layout === "Bridge" ||
+          c.stroke_layout === "Stepped"
         ) {
           const path =
-            c.stroke_layout === "Bridge"
-              ? bridgePath
-              : c.stroke_layout === "Hook"
-                ? hookPath
-                : ladderPath;
+            c.stroke_layout === "Stepped"
+              ? steppedPath
+              : c.stroke_layout === "Bridge"
+                ? bridgePath
+                : c.stroke_layout === "Hook"
+                  ? hookPath
+                  : ladderPath;
           w.finish(
             "ABC"[this.startLetter] + " / " + (path.length - 1) + " EDGES",
           );
@@ -402,61 +448,76 @@ export class Puzzle extends System {
       r = c.radius;
     this.label = "ROUND " + (1 + floor(this.cycle)) + " / " + c.rounds;
     if (k === "one_line") {
-      const hook = c.stroke_layout === "Hook",
+      const stepped = c.stroke_layout === "Stepped",
+        hook = c.stroke_layout === "Hook",
         bridge = c.stroke_layout === "Bridge",
         ladder = c.stroke_layout === "Ladder",
         elbow = c.stroke_layout === "Elbow",
         branch =
-          c.stroke_layout === "Branch" || elbow || ladder || hook || bridge,
-        path = bridge
-          ? bridgePath
-          : hook
-            ? hookPath
-            : ladder
-              ? ladderPath
-              : elbow
-                ? elbowPath
-                : branch
-                  ? branchPath
-                  : (paths[this.cards[floor(this.cycle)]] ?? house),
+          c.stroke_layout === "Branch" ||
+          elbow ||
+          ladder ||
+          hook ||
+          bridge ||
+          stepped,
+        path = stepped
+          ? steppedPath
+          : bridge
+            ? bridgePath
+            : hook
+              ? hookPath
+              : ladder
+                ? ladderPath
+                : elbow
+                  ? elbowPath
+                  : branch
+                    ? branchPath
+                    : (paths[this.cards[floor(this.cycle)]] ?? house),
         edges = path.length - 1,
         v =
           edges *
-          (hook || ladder || bridge
+          (hook || ladder || bridge || stepped
             ? unit((f - 0.31) / 0.58)
             : unit((f - 0.2) / 0.68)),
         flip =
           bridge ||
+          stepped ||
           hook ||
           (ladder && c.variation !== "Dynamic") ||
           this.pick % 2
             ? 1
             : -1;
-      const ink = bridge
-        ? "#51adff"
-        : hook
-          ? "#52ffa2"
-          : ladder
-            ? "#c4ff48"
-            : branch
-              ? "#ff54cb"
-              : p[0];
-      const marker = bridge
-        ? "#ff5288"
-        : hook
-          ? "#be62ff"
-          : ladder
-            ? "#50b4ff"
-            : "#bdff46";
-      const labels = bridge
-        ? [0, 12, 6]
-        : hook
-          ? [0, 13, 1]
-          : ladder
-            ? [0, 8, 11]
-            : elbow
-              ? [0, 13, 10]
-              : [0, 2, 13];
+      const ink = stepped
+        ? "#be75f7"
+        : bridge
+          ? "#51adff"
+          : hook
+            ? "#52ffa2"
+            : ladder
+              ? "#c4ff48"
+              : branch
+                ? "#ff54cb"
+                : p[0];
+      const marker = stepped
+        ? "#ffdc5b"
+        : bridge
+          ? "#ff5288"
+          : hook
+            ? "#be62ff"
+            : ladder
+              ? "#50b4ff"
+              : "#bdff46";
+      const labels = stepped
+        ? [0, 5, 4]
+        : bridge
+          ? [0, 12, 6]
+          : hook
+            ? [0, 13, 1]
+            : ladder
+              ? [0, 8, 11]
+              : elbow
+                ? [0, 13, 10]
+                : [0, 2, 13];
       g.save();
       g.scale(flip, 1);
       for (let i = 0; i < edges; i++) {
@@ -471,11 +532,11 @@ export class Puzzle extends System {
             x + (u - x) * t,
             y + (w - y) * t,
             r + 7,
-            hook || ladder || bridge ? ink : "white",
+            hook || ladder || bridge || stepped ? ink : "white",
           );
       }
       for (const [x, y] of path)
-        disk(g, x, y, r, hook || ladder || bridge ? "white" : p[1]);
+        disk(g, x, y, r, hook || ladder || bridge || stepped ? "white" : p[1]);
       if (branch)
         for (const [j, index] of labels.entries()) {
           const [x, y] = path[index];
@@ -507,22 +568,40 @@ export class Puzzle extends System {
       );
     } else if (
       k === "fit" &&
-      (c.fit_motion === "Eight" || c.fit_motion === "Nine")
+      ["Eight", "Nine", "Ten", "Eleven"].includes(c.fit_motion)
     ) {
       const { target, candidates } = this.fit;
-      const nine = c.fit_motion === "Nine";
-      const pieceColor = nine ? "#5276ff" : "#49ffce",
-        accent = nine ? "#ff6565" : "#ef6aff";
+      const nine = c.fit_motion === "Nine",
+        ten = c.fit_motion === "Ten",
+        eleven = c.fit_motion === "Eleven";
+      const cols = ten || eleven ? 5 : 4,
+        cellSize = ten || eleven ? 30 : 36;
+      const pieceColor = eleven
+          ? "#ff5765"
+          : ten
+            ? "#e64aff"
+            : nine
+              ? "#5276ff"
+              : "#49ffce",
+        accent = eleven
+          ? "#64ee92"
+          : ten
+            ? "#e8ff4b"
+            : nine
+              ? "#ff6565"
+              : "#ef6aff";
       const drawPiece = (cells: number[], color: string) => {
-        const cx = (1 + max(...cells.map((cell) => cell % 4))) / 2;
-        const cy = (1 + max(...cells.map((cell) => floor(cell / 4)))) / 2;
+        const xs = cells.map((cell) => cell % cols),
+          ys = cells.map((cell) => floor(cell / cols));
+        const cx = (1 + min(...xs) + max(...xs)) / 2;
+        const cy = (1 + min(...ys) + max(...ys)) / 2;
         g.fillStyle = color;
         for (const cell of cells)
           g.fillRect(
-            ((cell % 4) - cx) * 36 + 1,
-            (floor(cell / 4) - cy) * 36 + 1,
-            34,
-            34,
+            ((cell % cols) - cx) * cellSize + 1,
+            (floor(cell / cols) - cy) * cellSize + 1,
+            cellSize - 2,
+            cellSize - 2,
           );
       };
       const drop = ease((f - 0.68) / 0.2);
@@ -625,23 +704,29 @@ export class Puzzle extends System {
       (c.count_mode === "Compare" || c.equal_groups)
     ) {
       const numbers = this.groups;
-      const timed = this.regroupTiles;
+      const equalSquares = c.equal_groups && c.tile_layout === "Equal squares";
+      const timed = this.regroupTiles || equalSquares;
       const columns = timed && c.tile_layout === "Columns";
       const regroup = timed ? ease((f - 0.34) / 0.26) : q;
-      const colors = columns
-        ? ["#4affec", "#ff59e2"]
-        : timed
-          ? ["#69ff4b", "#6660ff"]
-          : c.equal_groups
-            ? ["#ffdc54", "#48f4f2"]
-            : ["#ff5b86", "#9afa50"];
+      const colors = equalSquares
+        ? ["#625aff", "#ff814f"]
+        : columns
+          ? ["#4affec", "#ff59e2"]
+          : timed
+            ? ["#69ff4b", "#6660ff"]
+            : c.equal_groups
+              ? ["#ffdc54", "#48f4f2"]
+              : ["#ff5b86", "#9afa50"];
       const showCounts = timed ? f >= 0.8 : q === 1;
       for (const [side, n] of numbers.entries()) {
         const x = side ? 151 : -151;
         const col = colors[side];
         const square = Math.ceil(Math.sqrt(n));
         let cols, pitch;
-        if (columns) {
+        if (equalSquares) {
+          cols = side ? 4 : 5;
+          pitch = side ? 51 : 40;
+        } else if (columns) {
           cols = side ? 2 : 3;
           pitch = min(70, 294 / Math.ceil(n / cols));
         } else if (timed) {
@@ -669,8 +754,16 @@ export class Puzzle extends System {
           const endX = x + ((j % 5) - 2) * 43;
           const endY = (floor(j / 5) - centerRow) * 43;
           g.fillRect(
-            u + (endX - u) * regroup - size / 2,
-            v + (endY - v) * regroup - size / 2,
+            u +
+              (endX - u) * regroup -
+              size / 2 +
+              (equalSquares && side
+                ? 13 * sin(PI * regroup) * sin(j * 2.3)
+                : 0),
+            v +
+              (endY - v) * regroup -
+              size / 2 +
+              (equalSquares && side ? 9 * sin(PI * regroup) * cos(j * 1.7) : 0),
             size,
             size,
           );

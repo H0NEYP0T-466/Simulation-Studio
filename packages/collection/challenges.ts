@@ -450,7 +450,8 @@ export class Challenge extends System {
     } else if (k === "odd") {
       const m = this.grid,
         dotted = c.odd_mode === "Dotted",
-        subtle = dotted || c.odd_mode === "Subtle",
+        turned = c.odd_mode === "Turned",
+        subtle = dotted || turned || c.odd_mode === "Subtle",
         s = 556 / m;
       for (let j = 0; j < m * m; j++) {
         if (dotted)
@@ -463,7 +464,7 @@ export class Challenge extends System {
           );
         const u = dotted
           ? -PI / 2 + (j === this.marked ? PI / 4 : 0)
-          : c.odd_mode === "Subtle"
+          : c.odd_mode === "Subtle" || turned
             ? PI - (j === this.marked ? PI / 4 : 0)
             : 0.28 * sin(a) + this.variant * PI + (j === this.marked ? PI : 0);
         if (subtle && q > 0.82 && j === this.marked)
@@ -472,7 +473,7 @@ export class Challenge extends System {
             ((j % m) + 0.5 - m / 2) * s,
             (floor(j / m) + 0.5 - m / 2) * s,
             s * 0.47,
-            "white",
+            turned ? "#ff66b6" : "white",
             4,
           );
         ring(
@@ -484,10 +485,14 @@ export class Challenge extends System {
             ? q > 0.82 && j === this.marked
               ? dotted
                 ? "#86ff52"
-                : "#ffe947"
+                : turned
+                  ? "#ff66b6"
+                  : "#ffe947"
               : dotted
                 ? "#ff5278"
-                : "#eb58ee"
+                : turned
+                  ? "#4be1ef"
+                  : "#eb58ee"
             : q > 0.82 && j === this.marked
               ? p[p.length - 1]
               : p[0],

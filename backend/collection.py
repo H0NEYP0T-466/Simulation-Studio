@@ -188,11 +188,13 @@ add(
     "accretion",
     "Event Horizon",
     "Fields",
-    "A150",
-    "A dissipative central well consumes orbiting dust and feeds a new outer stream.",
+    "A150 · A134-4",
+    "Orbiting dust falls into a growing central well. Choose recycling and a supernova, or permanent absorption in a tilted accretion disk.",
     count=90,
     pull=90,
     radius=4,
+    speed=1.4,
+    accretion_mode="Recycle",
 )
 add(
     "nested_escape",
@@ -650,6 +652,8 @@ add(
     "A181 · A143 studio · B091",
     "A falling line of tiles races around the turns of a serpentine course.",
     chain_mode="Classic",
+    path_ratio=1.24,
+    pink_speed=1.0,
     count=66,
     rows=6,
     speed=1.3,
@@ -960,6 +964,7 @@ add(
     "Illusions",
     "A137 studio",
     "Two dense gratings turn against one another and generate moving interference bands.",
+    comb_wave=False,
     tiles=18,
     rounds=2,
 )
@@ -968,7 +973,8 @@ add(
     "Silk Architect",
     "Scenes",
     "A144 studio",
-    "Watch a spider connect the spokes of its web in a widening spiral.",
+    "Watch a spider connect the spokes of its web in a widening or inward spiral.",
+    web_inward=False,
     arms=10,
     rings=7,
 )
@@ -2485,6 +2491,8 @@ drive(
     "A bent rotor splits marbles in a selectable force field. Watch the flow change as the chamber fills.",
     field_mode="Dipole",
     rotor_pins="None",
+    mass_gravity=False,
+    bead_clusters=False,
     starters=1,
     retain_rotor=False,
     paddle="Original",
@@ -2597,6 +2605,7 @@ add(
     count=160,
     spread=0.92,
     path_ratio=1.24,
+    pink_speed=1.0,
 )
 
 add(
@@ -2628,6 +2637,8 @@ add(
     "Pairs of beads oscillate on horizontal tracks at adjacent frequencies. Watch for the instant all pairs cross the center.",
     fold=False,
     radial_clock=False,
+    ribbon_loop=False,
+    rounds=4,
     count=34,
     speed=1.4,
     spread=0.94,
@@ -2651,6 +2662,7 @@ add(
     "Strike moving plus signs to add one marble per hit. Fill the arena to break the shell.",
     mirror_targets=False,
     wave_targets=False,
+    line_targets=False,
     twin_orbits=False,
     starters=3,
     center_target=False,
@@ -2696,6 +2708,7 @@ add(
     count=1,
     speed=1.2,
     spread=0.9,
+    paper_folds=False,
 )
 add(
     "boot_garden",
@@ -2750,10 +2763,15 @@ add(
 )
 add(
     "tower_lights",
-    "Wake the Tower",
+    "Light Sequences",
     "Scenes",
-    "A121-4 · A121-5 · A121-7",
-    "A wave of lit windows travels down a tower before a hidden symbol appears.",
+    "A121 studio · A133 studio · A141 studio",
+    "Reveal a window symbol, light a midnight countdown or switch on a neon shop sign in stages.",
+    light_scene="Windows",
+    rounds=10,
+    radius=12,
+    arms=3,
+    inscription="NOODLES",
     tower_symbol="Heart",
     count=11,
     tiles=15,
@@ -2827,4 +2845,68 @@ add(
     count=16,
     gravity=540,
     speed=1.0,
+)
+
+
+add(
+    "kite_rescue",
+    "Rescue the Kite",
+    "Scenes",
+    "A135-4 · A135-5 · A135-7",
+    "Wind builds tension in a snagged kite until it frees itself, trailing leaves and rising over the hills.",
+    count=32,
+    pull=75,
+    speed=1.4,
+    radius=13,
+)
+
+add(
+    "elevator_guess",
+    "Which Elevator Opens?",
+    "Puzzles",
+    "A136-4 · A136-5 · A136-7",
+    "Compare independently paced elevator countdowns. Only the first to zero opens and reveals its rider.",
+    arms=3,
+    rounds=12,
+    speed=1.0,
+    count=3,
+    radius=13,
+)
+
+add(
+    "tea_whale",
+    "A Whale in the Tea",
+    "Scenes",
+    "A138-4 · A138-5 · A138-7",
+    "Tea changes into a blue pond. A tiny whale breaches, sprays water and splashes back inside.",
+    count=24,
+    speed=1.0,
+    radius=12,
+    spread=0.8,
+)
+
+add(
+    "arch_builder",
+    "Build an Arch Without Glue",
+    "Scenes",
+    "A139-4 · A139-5 · A139-7",
+    "Wedge stones land alternately on a curved support. Insert the keystone and lower the support to show the completed arch.",
+    arms=10,
+    count=11,
+    speed=1.0,
+    radius=12,
+    rows=5,
+)
+
+add(
+    "shadow_dance",
+    "Can the Shadow Keep Up?",
+    "Scenes",
+    "A140-4 · A140-5 · A140-7",
+    "The dancer performs a repeating set of poses and the shadow follows the same motions with an adjustable delay.",
+    count=2,
+    rounds=4,
+    speed=1.0,
+    spread=0.45,
+    radius=12,
 )

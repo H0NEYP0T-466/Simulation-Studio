@@ -85,6 +85,23 @@ export function rotorFixtures(m: Machine, bar: Segment) {
   const { a, c } = m;
   const pin = (x: number, y: number) => bar(x, y, x, y, 4, 2);
   switch (c.rotor_pins) {
+    case "Giant core":
+      for (let i = 0; i < 6; i++) {
+        const q = (i * PI) / 3 - PI / 2,
+          x = 190 * cos(q),
+          y = 190 * sin(q);
+        bar(x, y, x, y, 11, 2);
+      }
+      break;
+    case "Heat cycle pins":
+    case "Molten pins":
+      for (let i = 0; i < 6; i++) {
+        const angle = (i * PI) / 3,
+          x = 164 * cos(angle),
+          y = 164 * sin(angle);
+        bar(x, y, x, y, 11, 2);
+      }
+      break;
     case "Lattice pins":
     case "Droplet pins":
       for (let i = 0; i < 6; i++) {
@@ -102,6 +119,24 @@ export function rotorFixtures(m: Machine, bar: Segment) {
         bar(x, y, x, y, 12, 2);
       }
       break;
+    case "Tree core":
+      for (let i = 0; i < 5; i++) {
+        const a = (2 * PI * i) / 5 - PI / 2;
+        bar(218 * cos(a), 218 * sin(a), 218 * cos(a), 218 * sin(a), 8, 2);
+      }
+      break;
+    case "Pollination pins":
+      for (const x of [-136, 136])
+        for (const y of [-125, 125]) bar(x, y, x, y, 10, 2);
+      break;
+    case "Compound pins":
+      for (const x of [-136, 136])
+        for (const y of [-136, 136]) bar(x, y, x, y, 10, 2);
+      break;
+    case "Dipole pins":
+      for (const x of [-136, 136])
+        for (const y of [-136, 136]) bar(x, y, x, y, 9, 2);
+      break;
     case "Cluster pins":
       for (const x of [-125, 125])
         for (const y of [-125, 125]) bar(x, y, x, y, 12, 2);
@@ -114,6 +149,12 @@ export function rotorFixtures(m: Machine, bar: Segment) {
         bar(x, y, x, y, 10, 2);
       }
       break;
+    case "Mercury pins":
+      for (let i = 0; i < 3; i++) {
+        const q = (2 * PI * i) / 3 - PI / 2;
+        bar(168 * cos(q), 168 * sin(q), 168 * cos(q), 168 * sin(q), 11, 2);
+      }
+      break;
     case "Shell pins":
     case "Pair pins":
       for (const x of [-129, 129])
@@ -123,6 +164,10 @@ export function rotorFixtures(m: Machine, bar: Segment) {
     case "Thermal pins":
       for (const x of [-132, 132])
         for (const y of [-132, 132]) bar(x, y, x, y, 13, 2);
+      break;
+    case "Osmosis pins":
+      for (const x of [-130, 130])
+        for (const y of [-130, 130]) bar(x, y, x, y, 10, 2);
       break;
     case "Density pins":
       for (let i = 0; i < 6; i++) {

@@ -25,6 +25,7 @@ export class CloudFish extends System {
   hiddenByCloud = false;
   private facing = 1;
   private tilt = 0;
+  private turnCue = false;
 
   constructor(w: World) {
     super(w);
@@ -40,6 +41,10 @@ export class CloudFish extends System {
     // Keep a full crossing within the clip even at the slowest swim speed.
     const t = min(1, this.progress * (0.97 + 0.035 * this.c.speed));
     const turn = ease((t - 0.21) / 0.06);
+    if (!this.turnCue && turn >= 1) {
+      this.turnCue = true;
+      this.cue(b, 4);
+    }
     const rise = ease((t - 0.23) / 0.38);
     const fly = ease((t - 0.6) / 0.4);
     const x =

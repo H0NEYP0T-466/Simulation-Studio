@@ -15,6 +15,7 @@ export class BottleFlip extends System {
   impacts = 0;
   landedAt = -1;
   settled = false;
+  private apexCue = false;
   // Gravity and launch energy set the arc. Playback is in slow motion.
   rise = 276 + this.variant * 21 - 48 * Math.tanh((this.c.gravity - 540) / 410);
   flight =
@@ -42,6 +43,10 @@ export class BottleFlip extends System {
     const b = this.balls[0],
       u = Math.min(1, this.t / this.flight);
     if (this.landedAt < 0) {
+      if (!this.apexCue && u >= 0.5) {
+        this.apexCue = true;
+        this.cue(b, 3);
+      }
       const extra = Math.max(0, Math.min(1, (u - 0.12) / 0.76));
       this.angle =
         (T + this.tilt) * u +

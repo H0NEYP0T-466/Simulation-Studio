@@ -15,6 +15,17 @@ export const parse = (input: unknown) => {
   z.object({ schema_version: z.literal("1.0"), template: z.string() }).parse(
     copy,
   );
+  if (
+    copy &&
+    typeof copy === "object" &&
+    "template" in copy &&
+    (copy.template === "midnight_spark" || copy.template === "neon_sign")
+  ) {
+    Object.assign(copy, {
+      light_scene: copy.template === "neon_sign" ? "Neon" : "Midnight",
+      template: "tower_lights",
+    });
+  }
   if (!valid(copy)) throw Error(JSON.stringify(valid.errors));
   const c = copy as Scene;
   if (

@@ -49,6 +49,20 @@ export function capsuleOffset(y: number) {
 
 function hubRadius(m: Machine) {
   const { c } = m;
+  if (
+    c.field_mode === "Halo" &&
+    ["Giant core", "Implosion core"].includes(c.rotor_pins)
+  ) {
+    if (!m.chamber) return 26;
+    const initial = m.chamber?.initial ?? c.starters;
+    const fill = max(
+      0,
+      min(1, (m.active - initial) / max(1, c.count - initial)),
+    );
+    return c.rotor_pins === "Implosion core"
+      ? 26 + 108 * Math.pow(fill, 3)
+      : 26 + 108 * fill;
+  }
   if (c.field_mode === "Halo" && c.rotor_pins === "Lattice pins")
     return latticeRadius(m);
   switch (c.field_mode) {
@@ -219,6 +233,24 @@ export function carousel(m: Machine, bar: Segment) {
   } else if (k === "field_rotor") {
     const hub = hubRadius(m);
     rotorFixtures(m, bar);
+    if (c.rotor_pins === "Tree core") {
+      const fill = m.active / c.count,
+        length = 42 + 44 * fill;
+      for (let i = 0; i < c.arms; i++) {
+        const q = a + (T * i) / c.arms,
+          x = length * cos(q),
+          y = length * sin(q);
+        bar(0, 0, x, y, 5, 0, 0, 0, s);
+        for (const side of [-1, 1]) {
+          const d = 0.56 * length,
+            q2 = q + side * 0.8,
+            u = x + d * cos(q2),
+            v = y + d * sin(q2);
+          bar(x, y, u, v, 4, 0, 0, 0, s);
+        }
+      }
+      return true;
+    }
     // Stationary pins deflect marbles but never trigger multiplication.
     const pin = (x: number, y: number) => bar(x, y, x, y, 4, 2);
     if (c.rotor_pins === "Rails") {
@@ -597,8 +629,35 @@ export function drawCarousel(m: Machine, g: Pen, p: string[]) {
     coloredPins(c.rotor_pins)
   ) {
     if (!m.chamber?.released) disk(g, 0, 0, hubRadius(m), "#071825");
+    if (
+      !m.chamber?.released &&
+      ["Giant core", "Implosion core"].includes(c.rotor_pins)
+    ) {
+      const r = hubRadius(m),
+        f = (r - 26) / 108;
+      const shine = g.createRadialGradient(-r * 0.35, -r * 0.35, 0, 0, 0, r);
+      shine.addColorStop(0, "#fffbed");
+      shine.addColorStop(
+        0.34,
+        c.rotor_pins === "Implosion core"
+          ? "hsl(187 83% " + (47 + 44 * f) + "%)"
+          : "hsl(" + (208 - 161 * f) + " 95% 67%)",
+      );
+      shine.addColorStop(1, "hsl(" + (218 - 174 * f) + " 90% 25%)");
+      g.fillStyle = shine;
+      g.beginPath();
+      g.arc(0, 0, r, 0, T);
+      g.fill();
+      ring(g, 0, 0, r, "#fff4c5", 2 + 3 * f);
+    }
     if (!m.chamber?.released && c.rotor_pins === "Lattice pins")
       drawLattice(m, g);
+    if (c.rotor_pins === "Pollination pins" && !m.chamber?.released)
+      line(g, 0, -300, 0, 300, "#ba8fe055", 2);
+    if (c.rotor_pins === "Heat cycle pins" && !m.chamber?.released)
+      ring(g, 0, 0, 280, "#f4526c", 4);
+    if (c.rotor_pins === "Molten pins" && !m.chamber?.released)
+      ring(g, 0, 0, 280, "#ff8224", 4);
     if (c.rotor_pins === "Thermal pins" && !m.chamber?.released) {
       for (const side of [0, 1]) {
         g.beginPath();
@@ -913,6 +972,11 @@ function coloredPins(layout: string) {
     "Pair pins",
     "Light pins",
     "Droplet pins",
+    "Molten pins",
+    "Giant core",
+    "Implosion core",
+    "Pollination pins",
+    "Heat cycle pins",
     "Lattice pins",
     "Tier pins",
     "Cluster pins",

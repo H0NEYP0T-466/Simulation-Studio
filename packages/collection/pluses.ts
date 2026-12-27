@@ -20,7 +20,12 @@ export class PlusArena extends System {
   readonly radius: number;
   readonly targets: { x: number; y: number; ready: number }[];
   private get waves() {
-    return this.c.wave_targets && !this.c.center_target && !this.c.twin_orbits;
+    return (
+      !this.c.line_targets &&
+      this.c.wave_targets &&
+      !this.c.center_target &&
+      !this.c.twin_orbits
+    );
   }
   private waveSpeeds: number[] = [];
   private angularSpeed = this.c.speed;
@@ -34,7 +39,14 @@ export class PlusArena extends System {
     this.targets = Array.from(
       {
         length:
-          this.c.arms + (this.c.twin_orbits ? 2 : this.c.center_target ? 1 : 0),
+          this.c.arms +
+          (this.c.line_targets
+            ? 0
+            : this.c.twin_orbits
+              ? 2
+              : this.c.center_target
+                ? 1
+                : 0),
       },
       () => ({
         x: 0,
@@ -60,6 +72,7 @@ export class PlusArena extends System {
 
   private get mirrored() {
     return (
+      !this.c.line_targets &&
       !this.waves &&
       !this.c.center_target &&
       this.c.mirror_targets &&
@@ -67,11 +80,22 @@ export class PlusArena extends System {
     );
   }
   private turnRate(i: number) {
-    return this.c.twin_orbits && i >= this.c.arms
+    return !this.c.line_targets && this.c.twin_orbits && i >= this.c.arms
       ? -1.2 * this.angularSpeed
       : this.angularSpeed;
   }
   private orbit() {
+    if (this.c.line_targets) {
+      const phase = this.a * 0.94,
+        angle = -0.32 + 1.8 * sin(phase);
+      this.angularSpeed = 1.8 * 0.94 * this.c.speed * cos(phase);
+      for (let i = 0; i < this.targets.length; i++) {
+        const d = -204 + (408 * i) / max(1, this.targets.length - 1);
+        this.targets[i].x = d * cos(angle);
+        this.targets[i].y = d * sin(angle);
+      }
+      return;
+    }
     if (this.c.twin_orbits) {
       // Both orbits rock together. The inner pair counter-rotates 20% faster.
       const phase =

@@ -257,7 +257,14 @@ function Gallery({ compact = false }: { compact?: boolean } = {}) {
         f,
         options,
         t: cut
-          ? { ...t, defaults: parse({ ...t.defaults, ...cut.settings }) }
+          ? {
+              ...t,
+              defaults: parse({
+                ...t.defaults,
+                ...cut.settings,
+                ...cut.presentation,
+              }),
+            }
           : t,
       },
     ];

@@ -415,16 +415,17 @@ export class Machine extends System {
     this.cue(b, 12, true);
   }
   strike(b: Marble, bar: Bar) {
-    const { x, y, u, v, r, vx, vy, spin, index } = bar;
+    const { x, y, u, v, r } = bar;
     const span =
       r + (b.size ?? this.c.radius) + (this.kind === "planetary" ? 10 : 0);
     if (
-      b.x < min(x, u) - span ||
-      b.x > max(x, u) + span ||
-      b.y < min(y, v) - span ||
-      b.y > max(y, v) + span
+      b.x < Math.min(x, u) - span ||
+      b.x > Math.max(x, u) + span ||
+      b.y < Math.min(y, v) - span ||
+      b.y > Math.max(y, v) + span
     )
       return;
+    const { vx, vy, spin, index } = bar;
     const dx = u - x,
       dy = v - y,
       proj = max(
@@ -465,6 +466,14 @@ export class Machine extends System {
         !vy &&
         (x || y)
       ) {
+        if (this.chamber?.heatCycle && r === 11) {
+          b.tint = min(1, (b.tint ?? 0) + 0.1);
+          this.lastFlash.set(this.bars.indexOf(bar), this.t);
+        }
+        if (this.chamber?.molten && r === 11) {
+          b.tint = 1;
+          this.lastFlash.set(this.bars.indexOf(bar), this.t);
+        }
         if (this.chamber?.light && r === 10) {
           b.tint = (b.tint ?? 0) | (1 << lightBand(x, y));
           this.lastFlash.set(this.bars.indexOf(bar), this.t);
@@ -594,6 +603,9 @@ export class Machine extends System {
   get opposed() {
     return this.kind === "nested_escape" && this.c.shell_layout === "Opposed";
   }
+  get reversing() {
+    return this.kind === "nested_escape" && this.c.shell_layout === "Reversals";
+  }
   private shellSpeed(i: number) {
     return this.c.speed * (0.45 + (1.19 * i) / max(1, this.c.rings - 1));
   }
@@ -627,7 +639,8 @@ export class Machine extends System {
       angle:
         k === "shutter"
           ? floor(a) * PI * 0.58
-          : a * (this.shellIndex(i) % 2 ? -1 : 1) +
+          : (this.reversing ? 2.5 * sin(a * 0.4) : a) *
+              (this.shellIndex(i) % 2 ? -1 : 1) +
             this.shellIndex(i) * 1.7 +
             (this.grouped ? (i % 3) * 0.065 : 0),
       radius: this.nested ? 75 + (215 * i) / max(1, this.c.rings - 1) : 292,
@@ -643,7 +656,7 @@ export class Machine extends System {
     const multi = this.nested,
       i = multi ? this.openings : 0;
     if (this.finite && multi && i >= this.c.rings) {
-      if (this.grouped || this.opposed) {
+      if (this.grouped || this.opposed || this.reversing) {
         if (hypot(b.x, b.y) > 485) b.hidden = true;
         return;
       }
@@ -753,12 +766,14 @@ export class Machine extends System {
               this.w.finish("ESCAPED", true, b);
               return;
             }
-            if (this.grouped) {
+            if (this.grouped || this.reversing) {
               b.vx = 650 * cos(angle);
               b.vy = 650 * sin(angle);
             }
             this.w.finish(
-              this.grouped ? "ESCAPED!" : this.openings + " RINGS BROKEN",
+              this.grouped || this.reversing
+                ? "ESCAPED!"
+                : this.openings + " RINGS BROKEN",
               true,
               b,
             );
@@ -803,6 +818,30 @@ export class Machine extends System {
       (c.field_mode === "Binary" || c.field_mode === "Vortices")
         ? fieldNodes(this)
         : [];
+    // Split events change the active count mid-tick, but the field stays fixed.
+    const zeroGravity =
+      (k === "field_rotor" &&
+        (c.field_mode === "Dipole" || c.field_mode === "Compass")) ||
+      [
+        "iris",
+        "gravity_clock",
+        "shrink",
+        "accretion",
+        "binary",
+        "quadrupole",
+        "repulsor",
+      ].includes(k);
+    const canEscape = [
+      "ring_points",
+      "nested_escape",
+      "sieve",
+      "shutter",
+    ].includes(k);
+    const haloPulse =
+      k === "field_rotor" &&
+      (c.field_mode === "Pulse" || c.field_mode === "Halo")
+        ? 0.7 + 0.3 * sin(2 * this.a)
+        : 0;
     const end = chamber ? this.active : this.balls.length;
     for (let i = 0; i < end; i++) {
       const b = this.balls[i];
@@ -869,6 +908,16 @@ export class Machine extends System {
         b.vy += force * (0.25 * b.x - b.y);
       }
       if (k === "field_rotor" && !chamber?.released) {
+        if (c.mass_gravity) {
+          const r = max(36, hypot(b.x, b.y)),
+            mass = min(
+              4,
+              Math.max(0.4, ((b.size ?? c.radius) / c.radius) ** 2),
+            );
+          const f = (dt * c.pull * mass * 0.85) / r;
+          b.vx -= b.x * f;
+          b.vy -= b.y * f;
+        }
         if (c.field_mode === "Coriolis") {
           // Rotate the velocity without adding kinetic energy, then pull toward the drain.
           const q = 2 * c.speed * dt,
@@ -941,8 +990,23 @@ export class Machine extends System {
         } else if (c.field_mode === "Pulse" || c.field_mode === "Halo") {
           const r = max(1, hypot(b.x, b.y));
           const pulse = c.field_mode === "Pulse";
+          if (c.rotor_pins === "Tree core") {
+            const strength = dt * c.pull * 0.16;
+            b.vx -= b.x * strength;
+            b.vy -= b.y * strength;
+          }
+          if (c.rotor_pins === "Implosion core") {
+            const strength =
+              dt * c.pull * 0.11 * (0.2 + (0.8 * this.active) / c.count);
+            b.vx -= b.x * strength;
+            b.vy -= b.y * strength;
+          }
           if (chamber?.thermal && !pulse)
             b.vy += dt * c.pull * 0.16 * ((b.tint ?? 1) * 165 - 165 - b.y);
+          if (chamber?.osmosis && !pulse) {
+            const target = -145 + 96 * (b.tint ?? 0);
+            b.vy += dt * c.pull * 0.13 * (target - b.y);
+          }
           if (chamber?.density && !pulse) {
             const bias =
               (dt * c.pull * (238 - 42 * (b.tint ?? 0) - r) * 0.19) / r;
@@ -953,7 +1017,7 @@ export class Machine extends System {
             (dt *
               c.pull *
               (pulse ? -18 : chamber?.density || chamber?.thermal ? 0 : 42) *
-              (0.7 + 0.3 * sin(2 * this.a)) *
+              haloPulse *
               max(0, 1 - r / (pulse ? 165 : 200))) /
             r;
           b.vx += b.x * f;
@@ -992,27 +1056,13 @@ export class Machine extends System {
         b,
         k === "flip_capsule"
           ? c.gravity * direction(this.a) * 2.1
-          : [
-                "iris",
-                ...(c.field_mode === "Dipole" || c.field_mode === "Compass"
-                  ? ["field_rotor"]
-                  : []),
-                "gravity_clock",
-                "shrink",
-                "accretion",
-                "binary",
-                "quadrupole",
-                "repulsor",
-                "cross_press",
-              ].includes(k)
-            ? k === "cross_press"
-              ? c.gravity
-              : 0
-            : chamber
+          : zeroGravity
+            ? 0
+            : chamber && k !== "cross_press"
               ? c.gravity * (1 - this.active / c.count)
               : c.gravity,
       );
-      if (["ring_points", "nested_escape", "sieve", "shutter"].includes(k)) {
+      if (canEscape) {
         this.escape(b);
         continue;
       }
@@ -1134,7 +1184,7 @@ export class Machine extends System {
         this.label += "   " + (this.c.rings - this.openings) + " RINGS LEFT";
     } else if (k === "nested_escape") {
       this.label =
-        this.grouped || this.opposed
+        this.grouped || this.opposed || this.reversing
           ? this.c.rings - this.openings + " RINGS LEFT"
           : this.openings + " / " + this.c.rings + " BROKEN";
     } else {
@@ -1168,7 +1218,7 @@ export class Machine extends System {
         text(g, 0, 0, "ALL CLEAR", "#fff7de", 48);
         return;
       }
-      if (this.grouped && this.w.result?.success) {
+      if ((this.grouped || this.reversing) && this.w.result?.success) {
         const age = this.t - this.w.result.at;
         for (let i = 0; i < this.c.rings; i++) {
           const r = 125 + 9 * i + 23 * sin(3 * age + i * 0.23);
@@ -1205,9 +1255,11 @@ export class Machine extends System {
                   : "#92ccff"
               : this.opposed
                 ? hue(269 + (215 * i) / max(1, this.c.rings - 1), 56)
-                : this.grouped
-                  ? hue(48 + (290 * i) / this.c.rings)
-                  : p[(i + j) % p.length],
+                : this.reversing
+                  ? hue(50 + (210 * i) / Math.max(1, this.c.rings - 1))
+                  : this.grouped
+                    ? hue(48 + (290 * i) / this.c.rings)
+                    : p[(i + j) % p.length],
             this.bonus(i) ? 10 : 5,
             angle + (T * j) / amount + gap,
             angle + (T * (j + 1)) / amount - gap,
@@ -1378,11 +1430,48 @@ export class Machine extends System {
       }
       if (
         k === "field_rotor" &&
+        (this.chamber?.compound ||
+          this.chamber?.osmosis ||
+          this.chamber?.pollination) &&
+        index === 2 &&
+        r === 10
+      ) {
+        disk(g, x, y, r, "#263505");
+        ring(
+          g,
+          x,
+          y,
+          r,
+          this.chamber?.pollination
+            ? x < 0
+              ? "#ff556c"
+              : "#48cdec"
+            : this.chamber?.osmosis
+              ? "#4be3ce"
+              : "#b6e84c",
+          2,
+        );
+        continue;
+      }
+      if (
+        k === "field_rotor" &&
+        this.chamber?.dipole &&
+        index === 2 &&
+        r === 9
+      ) {
+        disk(g, x, y, r, "#23180a");
+        ring(g, x, y, r, "#ffca58", 2.5);
+        continue;
+      }
+      if (
+        k === "field_rotor" &&
         index === 2 &&
         !o.vx &&
         !o.vy &&
         (x || y) &&
-        (((this.chamber?.droplets || this.c.rotor_pins === "Lattice pins") &&
+        (((this.chamber?.molten ||
+          this.chamber?.droplets ||
+          this.c.rotor_pins === "Lattice pins") &&
           r === 11) ||
           ((this.chamber?.tiers || this.chamber?.cluster) && r === 12) ||
           (this.chamber?.light && r === 10) ||
@@ -1401,38 +1490,44 @@ export class Machine extends System {
           x,
           y,
           r,
-          this.chamber?.droplets || this.c.rotor_pins === "Lattice pins"
-            ? "#072036"
-            : r === 14
-              ? "#063426"
-              : lit
-                ? "white"
-                : this.chamber?.cluster
-                  ? "#ffba26"
-                  : this.chamber?.light
-                    ? lightColor(1 << lightBand(x, y))
-                    : this.chamber?.shell
-                      ? shellColors[shellAt(x, y)]
-                      : this.chamber?.pair
-                        ? "#fff6a1"
-                        : r === 13
-                          ? y < 0
-                            ? "#38cfff"
-                            : "#ff8834"
-                          : r === 9 || r === 12
-                            ? "#ff69ac"
-                            : inkColors[inkAt(x, y)],
+          this.chamber?.molten
+            ? lit
+              ? "#ffbc54"
+              : "#371906"
+            : this.chamber?.droplets || this.c.rotor_pins === "Lattice pins"
+              ? "#072036"
+              : r === 14
+                ? "#063426"
+                : lit
+                  ? "white"
+                  : this.chamber?.cluster
+                    ? "#ffba26"
+                    : this.chamber?.light
+                      ? lightColor(1 << lightBand(x, y))
+                      : this.chamber?.shell
+                        ? shellColors[shellAt(x, y)]
+                        : this.chamber?.pair
+                          ? "#fff6a1"
+                          : r === 13
+                            ? y < 0
+                              ? "#38cfff"
+                              : "#ff8834"
+                            : r === 9 || r === 12
+                              ? "#ff69ac"
+                              : inkColors[inkAt(x, y)],
         );
         ring(
           g,
           x,
           y,
           r,
-          this.chamber?.droplets || this.c.rotor_pins === "Lattice pins"
-            ? "#40c7ff"
-            : r === 14
-              ? "#50ef92"
-              : "#fff8ee",
+          this.chamber?.molten
+            ? "#ff8a29"
+            : this.chamber?.droplets || this.c.rotor_pins === "Lattice pins"
+              ? "#40c7ff"
+              : r === 14
+                ? "#50ef92"
+                : "#fff8ee",
           2.5,
         );
         if (r === 14)

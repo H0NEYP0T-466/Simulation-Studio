@@ -175,169 +175,265 @@ export function draw(canvas: HTMLCanvasElement, w: World) {
         continue;
       }
       const color =
-          c.template === "field_rotor" && c.rotor_pins === "Lattice pins"
-            ? ["#fa557b", "#ba77ed", "#ed5781", "#7c70ff"][b.id % 4]
-            : c.template === "field_rotor" && c.rotor_pins === "Droplet pins"
-              ? ["#16bfff", "#ff3268", "#a767ef", "#ffb723", "#17da93"][
-                  b.tint ?? 0
-                ]
-              : c.template === "field_rotor" && c.rotor_pins === "Tier pins"
-                ? ["#269ee3", "#ff5273", "#ffd32b"][b.tint ?? 0]
+          c.template === "field_rotor" && c.rotor_pins === "Heat cycle pins"
+            ? "hsl(" +
+              ((b.tint ?? 0) < 0.16 ? 220 : 8 + 48 * (b.tint ?? 0)) +
+              " 87% 58%)"
+            : c.template === "field_rotor" && c.rotor_pins === "Dipole pins"
+              ? b.tint
+                ? "#ff4876"
+                : "#26d7ed"
+              : c.template === "field_rotor" && c.rotor_pins === "Tree core"
+                ? ["#2cbbe8", "#34dabe", "#e85cb4", "#ffbe48"][
+                    Math.min(3, Math.floor((b.level ?? 0) / 2))
+                  ]
                 : c.template === "field_rotor" &&
-                    c.rotor_pins === "Cluster pins"
-                  ? ["#9aea30", "#ffa924", "#f54599", "#1cdaee"][b.tint ?? 0]
+                    c.rotor_pins === "Pollination pins"
+                  ? ["#ff4b62", "#29c9e7", "#b583f5"][b.tint ?? 0]
                   : c.template === "field_rotor" &&
-                      c.rotor_pins === "Light pins"
-                    ? lightColor(b.tint ?? 0)
-                    : c.template === "ring_points" &&
-                        c.count === 2 &&
-                        c.ring_value === "Triple"
-                      ? b.id === 0
-                        ? "#38dfff"
-                        : "#ff375b"
+                      c.rotor_pins === "Implosion core"
+                    ? ["#b45bf6", "#ec62bf", "#ffbd3d", "#fff1ac", "#f7ffff"][
+                        Math.min(4, Math.floor((b.level ?? 0) / 2))
+                      ]
+                    : c.template === "field_rotor" &&
+                        c.rotor_pins === "Giant core"
+                      ? P[(b.id + c.seed) % P.length]
                       : c.template === "field_rotor" &&
-                          c.rotor_pins === "Shell pins"
-                        ? shellColors[b.tint ?? 0]
+                          c.rotor_pins === "Molten pins"
+                        ? "hsl(" +
+                          (13 + 32 * (b.tint ?? 0)) +
+                          " 100% " +
+                          (37 + 31 * (b.tint ?? 0)) +
+                          "%)"
                         : c.template === "field_rotor" &&
-                            c.rotor_pins === "Pair pins"
-                          ? pairColors[b.tint ?? 0]
+                            c.rotor_pins === "Lattice pins"
+                          ? ["#fa557b", "#ba77ed", "#ed5781", "#7c70ff"][
+                              b.id % 4
+                            ]
                           : c.template === "field_rotor" &&
-                              c.rotor_pins === "Thermal pins"
-                            ? ["#36ceff", "#f3496d", "#ffa735"][b.tint ?? 1]
+                              c.rotor_pins === "Droplet pins"
+                            ? [
+                                "#16bfff",
+                                "#ff3268",
+                                "#a767ef",
+                                "#ffb723",
+                                "#17da93",
+                              ][b.tint ?? 0]
                             : c.template === "field_rotor" &&
-                                c.rotor_pins === "Density pins"
-                              ? densityColors[b.tint ?? 0]
+                                c.rotor_pins === "Tier pins"
+                              ? ["#269ee3", "#ff5273", "#ffd32b"][b.tint ?? 0]
                               : c.template === "field_rotor" &&
-                                  c.rotor_pins === "Evolution pins"
-                                ? evolutionColors[b.tint ?? 0]
+                                  c.rotor_pins === "Cluster pins"
+                                ? ["#9aea30", "#ffa924", "#f54599", "#1cdaee"][
+                                    b.tint ?? 0
+                                  ]
                                 : c.template === "field_rotor" &&
-                                    c.rotor_pins === "Growth pins"
-                                  ? growthColors[b.tint ?? 0]
-                                  : c.template === "field_rotor" &&
-                                      c.rotor_pins === "Ink pins"
-                                    ? inkColors[b.tint ?? 0]
-                                    : c.template === "nested_escape" &&
-                                        c.shell_layout === "Opposed"
-                                      ? "#ffcf42"
-                                      : c.template === "bass_drop" &&
-                                          c.step_path === "Moons"
-                                        ? "#ffbf34"
-                                        : c.template === "ring_duel" &&
-                                            c.duel_layout !== "Diagonal"
-                                          ? b.id % 2
-                                            ? "#ff375b"
-                                            : "#38dfff"
-                                          : c.template === "gate_drop"
-                                            ? c.count === 1
-                                              ? "#ffcb46"
-                                              : b.id
-                                                ? "#ff355f"
-                                                : "#31dfff"
-                                            : c.template === "tile_rivals" &&
-                                                c.claim_shape !== "Ring"
-                                              ? b.tint
-                                                ? "#ff335e"
-                                                : "#41dfff"
-                                              : c.template === "ring_points" &&
-                                                  c.ring_value === "Single"
+                                    (c.rotor_pins === "Light pins" ||
+                                      c.rotor_pins === "Compound pins")
+                                  ? lightColor(b.tint ?? 0)
+                                  : c.template === "ring_points" &&
+                                      c.count === 2 &&
+                                      c.ring_value === "Triple"
+                                    ? b.id === 0
+                                      ? "#38dfff"
+                                      : "#ff375b"
+                                    : c.template === "field_rotor" &&
+                                        c.rotor_pins === "Shell pins"
+                                      ? shellColors[b.tint ?? 0]
+                                      : c.template === "field_rotor" &&
+                                          (c.rotor_pins === "Pair pins" ||
+                                            c.rotor_pins === "Mercury pins")
+                                        ? (c.rotor_pins === "Mercury pins"
+                                            ? [
+                                                "#dce6eb",
+                                                "#90d9f8",
+                                                "#ebfaff",
+                                                "#a9cfe1",
+                                                "#ffffff",
+                                              ]
+                                            : pairColors)[b.tint ?? 0]
+                                        : c.template === "field_rotor" &&
+                                            c.rotor_pins === "Thermal pins"
+                                          ? ["#36ceff", "#f3496d", "#ffa735"][
+                                              b.tint ?? 1
+                                            ]
+                                          : c.template === "field_rotor" &&
+                                              (c.rotor_pins ===
+                                                "Density pins" ||
+                                                c.rotor_pins === "Osmosis pins")
+                                            ? (c.rotor_pins === "Osmosis pins"
                                                 ? [
-                                                    "#ff3558",
-                                                    "#31ceff",
-                                                    "#ffd23c",
-                                                  ][b.id % 3]
-                                                : c.template === "sun_reel" &&
-                                                    c.target_shape === "Meteor"
-                                                  ? "hsl(" +
-                                                    (360 * b.id) / c.count +
-                                                    " 94% 65%)"
-                                                  : c.template === "prism_rain"
-                                                    ? prismColors[b.tint ?? 0]
+                                                    "#2addab",
+                                                    "#39bfff",
+                                                    "#ffb529",
+                                                    "#ff5684",
+                                                  ]
+                                                : densityColors)[b.tint ?? 0]
+                                            : c.template === "field_rotor" &&
+                                                c.rotor_pins ===
+                                                  "Evolution pins"
+                                              ? evolutionColors[b.tint ?? 0]
+                                              : c.template === "field_rotor" &&
+                                                  c.rotor_pins === "Growth pins"
+                                                ? growthColors[b.tint ?? 0]
+                                                : c.template ===
+                                                      "field_rotor" &&
+                                                    c.rotor_pins === "Ink pins"
+                                                  ? inkColors[b.tint ?? 0]
+                                                  : c.template ===
+                                                        "nested_escape" &&
+                                                      [
+                                                        "Opposed",
+                                                        "Reversals",
+                                                      ].includes(c.shell_layout)
+                                                    ? "#ffcf42"
                                                     : c.template ===
-                                                          "infinity_break" ||
-                                                        (c.template ===
-                                                          "brick" &&
-                                                          c.brick_shape !==
-                                                            "Wall") ||
-                                                        ([
-                                                          "brick",
-                                                          "heart",
-                                                          "diamond",
-                                                          "brick_orbit",
-                                                        ].includes(
-                                                          c.template,
-                                                        ) &&
-                                                          c.wall_mode ===
-                                                            "Convert")
-                                                      ? c.template ===
-                                                          "brick" &&
-                                                        c.brick_shape ===
-                                                          "Rocket" &&
-                                                        b.tint === 50
-                                                        ? "#fff9df"
-                                                        : b.tint === undefined
-                                                          ? "#fffcef"
-                                                          : "hsl(" +
-                                                            b.tint +
-                                                            " 94% 65%)"
+                                                          "bass_drop" &&
+                                                        c.step_path === "Moons"
+                                                      ? "#ffbf34"
                                                       : c.template ===
-                                                          "rotor_duel"
-                                                        ? b.tint === 1
-                                                          ? "#ff693b"
-                                                          : "#54e4ff"
+                                                            "ring_duel" &&
+                                                          c.duel_layout !==
+                                                            "Diagonal"
+                                                        ? b.id % 2
+                                                          ? "#ff375b"
+                                                          : "#38dfff"
                                                         : c.template ===
-                                                            "chroma_shift"
-                                                          ? prism[b.tint ?? 0]
+                                                            "gate_drop"
+                                                          ? c.count === 1
+                                                            ? "#ffcb46"
+                                                            : b.id
+                                                              ? "#ff355f"
+                                                              : "#31dfff"
                                                           : c.template ===
-                                                              "melon_break"
-                                                            ? melon[b.tint ?? 2]
+                                                                "tile_rivals" &&
+                                                              c.claim_shape !==
+                                                                "Ring"
+                                                            ? b.tint
+                                                              ? "#ff335e"
+                                                              : "#41dfff"
                                                             : c.template ===
-                                                                "grade_drum"
-                                                              ? (P[b.id % 4] ??
-                                                                "#ffad4c")
+                                                                  "ring_points" &&
+                                                                c.ring_value ===
+                                                                  "Single"
+                                                              ? [
+                                                                  "#ff3558",
+                                                                  "#31ceff",
+                                                                  "#ffd23c",
+                                                                ][b.id % 3]
                                                               : c.template ===
-                                                                  "cherry_fuse"
-                                                                ? c.fuse_shape ===
-                                                                  "Bloom"
-                                                                  ? bloomColors[
+                                                                    "sun_reel" &&
+                                                                  c.target_shape ===
+                                                                    "Meteor"
+                                                                ? "hsl(" +
+                                                                  (360 * b.id) /
+                                                                    c.count +
+                                                                  " 94% 65%)"
+                                                                : c.template ===
+                                                                    "prism_rain"
+                                                                  ? prismColors[
                                                                       b.tint ??
                                                                         0
                                                                     ]
-                                                                  : c.fuse_shape ===
-                                                                      "Crown"
-                                                                    ? "#ffd051"
-                                                                    : [
-                                                                        "#ff315c",
-                                                                        "#b0f055",
-                                                                        "#fffdde",
-                                                                      ][
-                                                                        b.tint ??
-                                                                          0
-                                                                      ]
-                                                                : c.template ===
-                                                                      "gold_star" &&
-                                                                    b.tint === 4
-                                                                  ? "#ffd358"
                                                                   : c.template ===
-                                                                      "infection"
-                                                                    ? b.tint ===
-                                                                      3
-                                                                      ? "#ff485e"
-                                                                      : "#62afff"
-                                                                    : b.tint !==
-                                                                        undefined
-                                                                      ? P[
-                                                                          b.tint %
-                                                                            P.length
-                                                                        ]
-                                                                      : P[
-                                                                          c.template ===
-                                                                          "territory"
-                                                                            ? (b.id %
-                                                                                2) *
-                                                                              2
-                                                                            : b.id %
-                                                                              P.length
-                                                                        ],
+                                                                        "infinity_break" ||
+                                                                      (c.template ===
+                                                                        "brick" &&
+                                                                        c.brick_shape !==
+                                                                          "Wall") ||
+                                                                      ([
+                                                                        "brick",
+                                                                        "heart",
+                                                                        "diamond",
+                                                                        "brick_orbit",
+                                                                      ].includes(
+                                                                        c.template,
+                                                                      ) &&
+                                                                        c.wall_mode ===
+                                                                          "Convert")
+                                                                    ? c.template ===
+                                                                        "brick" &&
+                                                                      c.brick_shape ===
+                                                                        "Rocket" &&
+                                                                      b.tint ===
+                                                                        50
+                                                                      ? "#fff9df"
+                                                                      : b.tint ===
+                                                                          undefined
+                                                                        ? "#fffcef"
+                                                                        : "hsl(" +
+                                                                          b.tint +
+                                                                          " 94% 65%)"
+                                                                    : c.template ===
+                                                                        "rotor_duel"
+                                                                      ? b.tint ===
+                                                                        1
+                                                                        ? "#ff693b"
+                                                                        : "#54e4ff"
+                                                                      : c.template ===
+                                                                          "chroma_shift"
+                                                                        ? prism[
+                                                                            b.tint ??
+                                                                              0
+                                                                          ]
+                                                                        : c.template ===
+                                                                            "melon_break"
+                                                                          ? melon[
+                                                                              b.tint ??
+                                                                                2
+                                                                            ]
+                                                                          : c.template ===
+                                                                              "grade_drum"
+                                                                            ? (P[
+                                                                                b.id %
+                                                                                  4
+                                                                              ] ??
+                                                                              "#ffad4c")
+                                                                            : c.template ===
+                                                                                "cherry_fuse"
+                                                                              ? c.fuse_shape ===
+                                                                                "Bloom"
+                                                                                ? bloomColors[
+                                                                                    b.tint ??
+                                                                                      0
+                                                                                  ]
+                                                                                : c.fuse_shape ===
+                                                                                    "Crown"
+                                                                                  ? "#ffd051"
+                                                                                  : [
+                                                                                      "#ff315c",
+                                                                                      "#b0f055",
+                                                                                      "#fffdde",
+                                                                                    ][
+                                                                                      b.tint ??
+                                                                                        0
+                                                                                    ]
+                                                                              : c.template ===
+                                                                                    "gold_star" &&
+                                                                                  b.tint ===
+                                                                                    4
+                                                                                ? "#ffd358"
+                                                                                : c.template ===
+                                                                                    "infection"
+                                                                                  ? b.tint ===
+                                                                                    3
+                                                                                    ? "#ff485e"
+                                                                                    : "#62afff"
+                                                                                  : b.tint !==
+                                                                                      undefined
+                                                                                    ? P[
+                                                                                        b.tint %
+                                                                                          P.length
+                                                                                      ]
+                                                                                    : P[
+                                                                                        c.template ===
+                                                                                        "territory"
+                                                                                          ? (b.id %
+                                                                                              2) *
+                                                                                            2
+                                                                                          : b.id %
+                                                                                            P.length
+                                                                                      ],
         r = b.size ?? c.radius;
       b.trail.forEach(({ x, y }, i) => {
         // Large swarms keep four fading points per trajectory.
@@ -359,9 +455,24 @@ export function draw(canvas: HTMLCanvasElement, w: World) {
         g.scale(stretch, 1 / stretch);
         g.translate(-b.x, -b.y);
       }
-      circle(b.x, b.y, r, color);
+      if (c.template === "field_rotor" && c.bead_clusters) {
+        // One collider bounds seven beads. Rotate the cluster with its velocity.
+        const angle = Math.atan2(b.vy, b.vx) + b.id;
+        g.shadowBlur = 0;
+        circle(b.x, b.y, r * 0.31, color);
+        for (let j = 0; j < 6; j++) {
+          const a = angle + (tau * j) / 6;
+          circle(
+            b.x + r * 0.665 * Math.cos(a),
+            b.y + r * 0.665 * Math.sin(a),
+            r * 0.3,
+            color,
+          );
+        }
+      } else circle(b.x, b.y, r, color);
       g.shadowBlur = 0;
-      circle(b.x - r * 0.3, b.y - r * 0.3, r * 0.32, "#ffffffbb");
+      if (!(c.template === "field_rotor" && c.bead_clusters))
+        circle(b.x - r * 0.3, b.y - r * 0.3, r * 0.32, "#ffffffbb");
       if (droplet) {
         g.restore();
         g.shadowBlur = 0;
@@ -450,7 +561,8 @@ export function draw(canvas: HTMLCanvasElement, w: World) {
   const stacked = c.template === "size_trick" && c.size_layout === "Stacked";
   const prompt =
     w.finite && c.hud && !stacked
-      ? (c.template === "contrast" && c.contrast_mode !== "Panels") ||
+      ? c.template === "magnet_lift" ||
+        (c.template === "contrast" && c.contrast_mode !== "Panels") ||
         (c.template === "tile_count" && c.count_mode === "Compare") ||
         (c.template === "parallel" && c.breathing_floor)
         ? undefined
@@ -571,6 +683,7 @@ export function draw(canvas: HTMLCanvasElement, w: World) {
       "Corner",
       "Racers",
       "Spokes",
+      "Pocket",
     ].includes(c.alignment_mode)
   ) {
     const tall = edge > 425;
@@ -581,17 +694,19 @@ export function draw(canvas: HTMLCanvasElement, w: World) {
     g.font = tall ? "bold 22px sans-serif" : "bold 16px sans-serif";
     lettering(
       c.caption ||
-        (c.alignment_mode === "Spokes"
-          ? "STRAIGHT LINES ONLY"
-          : c.alignment_mode === "Racers"
-            ? "PUT BOTH RACERS ON THE FINISH LINE"
-            : c.alignment_mode === "Corner"
-              ? "COMPLETE THE LAST CORNER"
-              : c.alignment_mode === "Figure eight"
-                ? "CATCH THE GOLD MARBLE IN THE GREEN CENTER"
-                : c.alignment_mode === "Counter"
-                  ? "FREEZE THE COUNTER AT 100"
-                  : "ALIGN " + c.count + " NOTCHES AT THE TOP"),
+        (c.alignment_mode === "Pocket"
+          ? "CENTER THE BALL OVER THE POCKET"
+          : c.alignment_mode === "Spokes"
+            ? "STRAIGHT LINES ONLY"
+            : c.alignment_mode === "Racers"
+              ? "PUT BOTH RACERS ON THE FINISH LINE"
+              : c.alignment_mode === "Corner"
+                ? "COMPLETE THE LAST CORNER"
+                : c.alignment_mode === "Figure eight"
+                  ? "CATCH THE GOLD MARBLE IN THE GREEN CENTER"
+                  : c.alignment_mode === "Counter"
+                    ? "FREEZE THE COUNTER AT 100"
+                    : "ALIGN " + c.count + " NOTCHES AT THE TOP"),
       tall ? edge * 0.72 : edge - 17,
       620,
     );

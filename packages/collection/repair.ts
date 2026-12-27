@@ -32,6 +32,7 @@ export class Repair extends System {
   seatedAt: number | null = null;
   angle = 0;
   toothAngle = 0;
+  private approachCue = false;
   constructor(w: World) {
     super(w);
     this.missing = floor(w.rng() * this.c.tiles);
@@ -50,6 +51,10 @@ export class Repair extends System {
     // Approach from outside the rim, then slide radially into the moving
     // socket. Stop the relative rotation before entering the tooth band.
     const offset = this.sweep * (1 - smooth(q / 0.79));
+    if (!this.approachCue && q >= 0.48) {
+      this.approachCue = true;
+      this.cue(tooth, 5);
+    }
     this.toothAngle = gap + offset;
     const radius =
       seat + 92 * (1 - smooth((q - 0.8) / 0.2)) + 74 * (1 - smooth(q / 0.58));

@@ -587,6 +587,19 @@ export function Editor() {
       [
         ...(t.parameters as Key[]).filter(
           (k) =>
+            (c.template !== "tower_lights" ||
+              [
+                "goal",
+                "light_scene",
+                ...(c.light_scene === "Neon"
+                  ? ["arms", "inscription", "speed"]
+                  : c.light_scene === "Midnight"
+                    ? ["count", "rounds", "radius"]
+                    : ["count", "tiles", "tower_symbol", "speed"]),
+              ].includes(k)) &&
+            ((k !== "pink_speed" && k !== "path_ratio") ||
+              c.chain_mode === "Shortcut") &&
+            (k !== "rounds" || c.template !== "strands" || c.ribbon_loop) &&
             (k !== "arms" ||
               c.template !== "orbit_race" ||
               c.race_track !== "Diamond") &&

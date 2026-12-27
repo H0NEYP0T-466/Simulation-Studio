@@ -16,7 +16,8 @@ function run(id: string) {
 
 test("every finite default resolves once before the last encoded frame without paint", () => {
   const finite = catalog.filter((t) => t.defaults.goal === "Finish");
-  expect(finite.length).toBe(148);
+  // The archive adds finite templates over time; verify all current defaults.
+  expect(finite.length).toBeGreaterThanOrEqual(148);
   for (const t of finite) {
     const w = new World(parse(t.defaults));
     expect(w.result, t.id).toBeUndefined();

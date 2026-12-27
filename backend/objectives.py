@@ -1,7 +1,7 @@
 """Viewer prompts for finite scenes. Keep answers out of these strings."""
 
 objectives = {
-    "tower_lights": "What will the windows reveal?",
+    "tower_lights": "Watch the lights reveal the final scene",
     "gift_swing": "Will the gift land in the basket?",
     "frog_catch": "Can the frog catch the fly?",
     "ice_stack": "Stack every scoop on the cone",
@@ -9,6 +9,11 @@ objectives = {
     "untie_knot": "Follow the two gold ends",
     "vinyl_weather": "Watch the rain hit the record",
     "magnet_lift": "Lift both chains clear of the platform",
+    "shadow_dance": "Can the shadow keep up with the dancer?",
+    "arch_builder": "Build the arch before removing the support",
+    "tea_whale": "What is hiding in the tea?",
+    "elevator_guess": "Which elevator opens first?",
+    "kite_rescue": "Will the wind free the trapped kite?",
     "midnight_snack": "How many bites until the cookie disappears?",
     "sand_name": "What will the tide leave behind?",
     "bottle_flip": "Can it land upright?",

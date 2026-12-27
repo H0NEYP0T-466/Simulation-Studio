@@ -395,3 +395,59 @@ The [A111](A111.md), [B111](B111.md), [A112](A112.md) and [B112](B112.md) notes 
 ## Folders 132
 
 [A132](A132.md) and [B132](B132.md) add ten cuts across four recipes. Three extend Field Rotor, Alignment and One Line. The new scene simulates chains rising from a platform.
+
+## Folders 133
+
+[A133](A133.md), [A133 remake](A133-remake.md), [A133 studio](A133-studio.md), and [B133](B133.md) cover ten individually visually sampled cuts. Reuse Off Beat for three cuts, extend Field Rotor and Alignment, and add the parameterized Midnight Spark countdown. TypeScript checking and 13 focused tests passed. Four representative 270x480/24fps CLI renders passed QA and their chronological frame sheets were individually visually inspected; behavior matches the observed main mechanics, with a smaller rotor body pool and seeded Rhythm lane variation. Ledger: 403 recipes, 946 mapped cut IDs. Through 133, B081-3 remains the known unreadable exception.
+
+## Folders 134
+
+[A134](A134.md) and [B134](B134.md) cover ten individually sampled cuts with four new reusable parameter variations, not duplicate templates. Production build passed; 23 focused and existing completion tests passed. Four CLI renders passed QA and were visually inspected. The final review notes differences from the original outcomes and pool sizes.
+
+## Folders 135
+
+[A135](A135.md) and [B135](B135.md) cover ten individually visually sampled cuts. Extend Field Rotor with heat-cycle pins, reuse Gold Ring Rally and Barcode Beats, and add the reusable wind-driven Kite Rescue scene. The current 34-test regression subset and production build passed. Four new representative CLI outputs and two refined A134 outputs passed QA and were visually inspected. Colors, seed-selected outcomes, body pools, and procedural notes differ from source recordings. Ledger now has 411 recipes, 966 distinct mapped cut IDs (no duplicates) and 272 templates. B081-3 remains the unreadable exception through folder 135. Next: A136 and B136.
+
+## Folders 136
+
+[A136](A136.md) and [B136](B136.md) cover ten individually visually sampled cuts. Add a Dipole pins variation, Twisted ladder alignment, and parameterized elevator countdown puzzle; reuse B106's radial gauge recipe. Forty-two focused and completion tests passed. Production build passed; four representative CLI renders passed QA and were individually visually inspected. Ledger: 414 recipes, 976 distinct mapped IDs, 273 templates. Next: A137/B137.
+
+## Folders 137
+
+[A137](A137.md) and [B137](B137.md) cover ten individually visually sampled cuts. Reuse Tier pins, add Square frame alignment, refine the existing Dancing Combs with a wave-comb mode, and add Equal squares to Tile Count. All ten focused tests passed after correcting archive duration values to the schema's integer seconds; the previous 42 tests also passed. Production build passed. Four representative renders and the refined comb-wave render passed QA and were individually inspected. Ledger through 137: 418 recipes, 986 distinct mapped IDs, 273 templates. Next: A138/B138.
+
+## Folders 138
+
+[A138](A138.md) and [B138](B138.md) cover ten individually visually sampled cuts. Add Compound pins to Field Rotor and a rotating line-target mode to Plus Arena, plus the reusable Tea Whale vignette. B138 reuses the seeded nine-column flag quiz. Twenty focused tests passed across folders 137–138, production build passed, and four representative CLI renders passed QA and visual inspection. Ledger through 138: 421 recipes, 996 distinct mapped IDs and 274 templates. Next: A139/B139.
+
+The initial full regression run reported 1,233 passed and six failures. B073-1 timed out under concurrent load: its individual longer-timeout run passed. Four older vignettes and the elevator had no qualifying cue by the five-second deterministic replay checkpoint, despite matching positions and event streams. Meaningful early cues were added without changing their motion. The six replay checks (including the new whale) and 31 affected-scene tests passed, alongside 22 folder 136/138 tests. A full rerun is still required for the latest revision.
+
+## Folders 139
+
+[A139](A139.md) and [B139](B139.md) cover ten individually visually sampled cuts. Reuse Field Rotor with Implosion core, Strands with Ribbon loop, add Arch Builder, and reuse the earlier sorted/mixed lift Dispatch recipe. Eleven focused and replay tests passed. Production build passed; the four representative renders and two revised elevator/whale renders passed QA and were individually visually inspected. Ledger: 424 recipes, 1,006 distinct mapped cut IDs, 275 templates. All referenced IDs exist in the 2,906-cut inventory; B081-3 remains the only unmapped cut through folder 139. Next: A140/B140.
+
+## Folder 140 preliminary visual inspection (not mapped yet)
+
+Sixteen chronological frames of each of the ten cuts were independently inspected. A140-1 shows two turquoise spokes and four pins; initially large mint beads, then blue and smaller gold/red beads sort into zones before the burst. A140-2/3/6 show two red and cyan comets on a shared circular path, coinciding in green at repeated brief perfect moments. A140-4/5/7 show a yellow stick figure performing poses with a dark shadow repeating those poses slightly later on a peach/pink gradient. B140-1/2/3 show a nine-by-nine grid of cyan rings, one rotated gap, and a pink highlight at row 2 column 5. Existing density/size rotor modes, Alignment and Odd One Out are likely reuse candidates; the shadow scene needs a distinct adjustable delay/pose mechanism. No ledger or source implementation has been changed for this folder yet.
+
+The complete regression rerun at the verified folder 139 checkpoint passed all 1,263 tests across 87 files, including the deterministic scene replay fixes and the previously timing-out conservation test. Zero failures.
+
+## Folders 140
+
+[A140](A140.md) and [B140](B140.md) are now mapped and verified, superseding the earlier preliminary inspection. Add Osmosis pins, Comets alignment, Turned odd-ring mode and the reusable Shadow Dance scene. Eleven focused/replay tests passed; ten main folder tests passed after adjusting Shadow Dance's end hold to pass preflight. Production build and all four representative QA and frame inspection checks passed. Ledger through 140: 428 recipes, 1,016 distinct mapped cuts, 276 templates. Next: A141/B141.
+
+## Folders 141
+
+[A141](A141.md) and [B141](B141.md) cover ten individually visually sampled cuts. Add Pollination pins and Hexagon brick shape to existing templates and add a parameterized Neon Sign vignette; reuse Reverse drop domino. Ten main focused tests and the new scene replay passed; production build and four representative render QA and visual inspections passed. The pollination rendering was more purple than the source, so subsequent work refines its hybrid color propagation. Ledger through 141: 432 recipes, 1,026 distinct mapped cuts, 277 templates. Next: A142/B142.
+
+## Folders 142
+
+[A142](A142.md) and [B142](B142.md) cover ten individually visually sampled cuts, all as reusable parameter variations: Mercury pins, reversing nested rings, paper-fold Glider and Stepped one-stroke layout. Eighteen 141/142 tests passed and the build passed; four representative renders and a refined A141 pollination output passed QA and were visually inspected. The revised pollination variant now retains red/cyan beads alongside purple. A142 ring colors are refined in a later run. Ledger through 142: 436 recipes, 1,036 unique mapped cuts, 277 templates. Next: A143/B143.
+
+## Folders 143
+
+[A143](A143.md) and [B143](B143.md) cover ten individually visually sampled cuts. Add Tree core to Field Rotor, Follow gold to Alignment and Shortcut to Domino; reuse existing square rhythm-drift recipe. Eighteen 142/143 tests passed, production build succeeded and four representative renders plus revised colored reversing-ring render passed QA and individual visual inspection. Ledger: 439 recipes, 1,046 distinct mapped cut IDs, 277 templates. Next: A144/B144.
+
+## Folder 144
+
+All ten cuts were sampled at sixteen points each during review. A144-1 uses mass-dependent attraction with Pair pins and a two-arm gold paddle. A144-2/3/6 use Capsule landing in Alignment. A144-4/5/7 use Web with spokes first and inward weaving. B144-1/2/3 use Fit with an eleven-cell rotating piece. All four recipes passed CLI video QA at 270×480 and 24 fps. These checks cover representative renders and visual samples only.

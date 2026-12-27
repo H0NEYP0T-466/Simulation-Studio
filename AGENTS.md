@@ -176,3 +176,7 @@ Use `./simstudio produce --folder A129,B129,A130,B130 --seed 10 --width 270 --he
 Use `./simstudio produce --reference A131-1,A131-2,A131-4,B131-1 --seed 40 --width 270 --height 480 --fps 24 --output storage/pilot131 --json` for droplets, twin orbits, penguins and the vertical domino gate. For the third-row, fifth-column penguin alone use `--reference A131-4 --seed 42`.
 
 Use `./simstudio produce --folder A132,B132 --seed 128 --duration 9 --width 270 --height 480 --fps 24 --output storage/pilot132 --json` for the four 132 recipes. The last position gets seed 131. To reproduce C as the valid Bridge start independently use `--reference B132-1 --seed 131`.
+
+### Archive recipes through 144
+
+Run `./simstudio templates reviewed --folder A144 --json` to discover settings. Merge template defaults, recipe settings, then presentation. Explicit duration wins. Use `./simstudio produce --reference A143-4,A143-4 --seed 1 --width 270 --height 480 --fps 24 --json` to render two different winners. The Shortcut recipe matches pink_speed to path_ratio for a close race. Use light_scene on tower_lights for Windows, Midnight or Neon. The former midnight_spark and neon_sign scene IDs migrate on configuration import.

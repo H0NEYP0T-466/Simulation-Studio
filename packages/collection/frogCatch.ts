@@ -13,6 +13,7 @@ export class FrogCatch extends System {
   tongue = 0;
   caught = false;
   swallowed = false;
+  private tracked = false;
   constructor(w: World) {
     super(w);
     this.step();
@@ -32,10 +33,14 @@ export class FrogCatch extends System {
     const b = this.balls[0];
     if (this.round !== Math.floor(q)) {
       this.round = Math.floor(q);
-      this.caught = this.swallowed = b.hidden = false;
+      this.tracked = this.caught = this.swallowed = b.hidden = false;
     }
     this.phase = q - this.round;
     const f = this.phase;
+    if (!this.tracked && f >= 0.32) {
+      this.tracked = true;
+      this.cue(b, 2);
+    }
     const target = this.flight(Math.min(f, 0.7));
     this.tongue = ease((f - 0.63) / 0.07) * (1 - ease((f - 0.7) / 0.115));
     if (f >= 0.7 && !this.caught) {

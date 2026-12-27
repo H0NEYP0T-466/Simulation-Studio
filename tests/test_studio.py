@@ -638,3 +638,35 @@ def test_design_families():
         ).status_code
         == 422
     )
+
+
+def test_review_presentation_and_lighting_migration():
+    import cli
+
+    templates = {t["id"]: t for t in registry()}
+    for row in cli.reviewed():
+        presentation = row.get("presentation", {})
+        assert set(presentation) <= {"duration", "name", "background", "palette", "trails", "hud"}
+        Scene.model_validate(templates[row["template"]]["defaults"] | row.get("settings", {}) | presentation)
+    for old, mode in [("neon_sign", "Neon"), ("midnight_spark", "Midnight")]:
+        scene = Scene.model_validate({"template": old})
+        assert (scene.template, scene.light_scene) == ("tower_lights", mode)
+
+
+@pytest.mark.parametrize("duration,expected", [(None, 8), (13, 13)])
+def test_review_duration_precedence(monkeypatch, capsys, duration, expected):
+    import cli
+
+    def service(path, data=None):
+        if path == "health":
+            return {"runtime": "test"}
+        if path == "simulations/generate":
+            return [next(t["defaults"] for t in registry() if t["id"] == "alignment")]
+        assert path == "simulations/preflight-batch"
+        return [{"result": {"success": True}, "warnings": []}]
+
+    monkeypatch.setattr(cli, "call", service)
+    cli.produce(reference="A144-2", duration=duration, preflight_only=True)
+    scene = json.loads(capsys.readouterr().out)["scenes"][0]
+    assert scene["duration"] == expected
+    assert scene["alignment_mode"] == "Capsule landing"

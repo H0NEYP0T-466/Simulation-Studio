@@ -30,30 +30,38 @@ export class Chamber {
   readonly growth: boolean;
   readonly evolution: boolean;
   readonly density: boolean;
+  readonly osmosis: boolean;
   readonly thermal: boolean;
   readonly shell: boolean;
   readonly light: boolean;
   readonly tiers: boolean;
   readonly cluster: boolean;
+  readonly dipole: boolean;
+  readonly compound: boolean;
+  readonly pollination: boolean;
   readonly droplets: boolean;
+  readonly molten: boolean;
+  readonly heatCycle: boolean;
   readonly pair: boolean;
   private pairedAt = new Map<number, number>();
   private scale(stage: number) {
-    return this.tiers
-      ? [1, 1.8, 3][stage]
-      : this.light
-        ? lightScale[stage]
-        : this.pair
-          ? [1, 1.65, 2.35, 3.1, 4][stage]
-          : this.shell
-            ? stage === 0
-              ? 0.74
-              : 1.05
-            : this.evolution
-              ? 1 + stage * 0.34
-              : this.density
-                ? 0.85 + stage * 0.1
-                : growthScale(stage);
+    return this.osmosis
+      ? [1.45, 1.08, 0.74, 0.56][stage]
+      : this.tiers
+        ? [1, 1.8, 3][stage]
+        : this.light
+          ? lightScale[stage]
+          : this.pair
+            ? [1, 1.65, 2.35, 3.1, 4][stage]
+            : this.shell
+              ? stage === 0
+                ? 0.74
+                : 1.05
+              : this.evolution
+                ? 1 + stage * 0.34
+                : this.density
+                  ? 0.85 + stage * 0.1
+                  : growthScale(stage);
   }
   readonly ink: boolean;
   private growthUnit = 0;
@@ -68,13 +76,23 @@ export class Chamber {
     this.evolution =
       kind === "field_rotor" && c.rotor_pins === "Evolution pins";
     this.tiers = kind === "field_rotor" && c.rotor_pins === "Tier pins";
+    this.molten = kind === "field_rotor" && c.rotor_pins === "Molten pins";
+    this.heatCycle =
+      kind === "field_rotor" && c.rotor_pins === "Heat cycle pins";
     this.droplets = kind === "field_rotor" && c.rotor_pins === "Droplet pins";
     this.cluster = kind === "field_rotor" && c.rotor_pins === "Cluster pins";
+    this.dipole = kind === "field_rotor" && c.rotor_pins === "Dipole pins";
+    this.compound = kind === "field_rotor" && c.rotor_pins === "Compound pins";
+    this.pollination =
+      kind === "field_rotor" && c.rotor_pins === "Pollination pins";
     this.light = kind === "field_rotor" && c.rotor_pins === "Light pins";
     this.shell = kind === "field_rotor" && c.rotor_pins === "Shell pins";
-    this.pair = kind === "field_rotor" && c.rotor_pins === "Pair pins";
+    this.pair =
+      kind === "field_rotor" &&
+      ["Pair pins", "Mercury pins"].includes(c.rotor_pins);
     this.thermal = kind === "field_rotor" && c.rotor_pins === "Thermal pins";
     this.density = kind === "field_rotor" && c.rotor_pins === "Density pins";
+    this.osmosis = kind === "field_rotor" && c.rotor_pins === "Osmosis pins";
     this.growth =
       this.tiers ||
       this.light ||
@@ -82,6 +100,7 @@ export class Chamber {
       this.shell ||
       this.evolution ||
       this.density ||
+      this.osmosis ||
       (kind === "field_rotor" && c.rotor_pins === "Growth pins");
     this.ink = kind === "field_rotor" && c.rotor_pins === "Ink pins";
     this.initial = m.active = min(
@@ -122,13 +141,20 @@ export class Chamber {
       b.tint = kind === "chroma_shift" ? b.id % 4 : 0;
       if (kind === "blade_bloom" && c.bend === 0) b.tint = b.id % 3;
       if (this.tiers) b.tint = b.id === 0 ? 1 : 0;
+      if (this.molten) b.tint = 0.45;
+      if (this.heatCycle) b.tint = 0.08 + 0.24 * w.rng();
       if (this.droplets) b.tint = b.id % 5;
       if (this.cluster) b.tint = b.id % 4;
+      if (this.dipole) b.tint = (b.id + c.seed) % 2;
+      if (this.compound) b.tint = 1 << ((b.id + c.seed) % 7);
+      if (this.pollination) b.tint = (b.id + c.seed) % 2;
       if (this.light) b.tint = 1 << (b.id % 7);
       if (this.shell) b.tint = [1, 2, 0, 0, 0][b.id % 5];
-      if (this.pair) b.tint = b.id % 3 === 0 ? 2 : 0;
+      if (this.pair)
+        b.tint = c.rotor_pins === "Mercury pins" ? 0 : b.id % 3 === 0 ? 2 : 0;
       if (this.thermal) b.tint = [0, 0, 1, 2][b.id % 4];
       if (this.density) b.tint = b.id % 4;
+      if (this.osmosis) b.tint = 0;
       if (this.evolution) b.tint = [2, 1, 0, 0][b.id % 4];
       if (this.ink) b.tint = 1 << (b.id % 3);
       if (kind === "rotor_duel") b.tint = b.id % 2;
@@ -252,13 +278,24 @@ export class Chamber {
     other.level = b.level = (b.level ?? 0) + 1;
     if (this.growth) {
       if (this.evolution) b.tint = min(7, (b.tint ?? 0) + 1);
+      if (this.osmosis) b.tint = min(3, Math.floor((b.level ?? 0) / 3));
       other.tint = this.light
         ? 1 << (other.id % 7)
-        : this.density || this.shell
-          ? b.tint
-          : 0;
+        : this.osmosis
+          ? min(3, Math.floor((other.level ?? 0) / 2))
+          : this.density || this.shell
+            ? b.tint
+            : 0;
       other.size = this.growthUnit || c.radius;
-    } else if (this.droplets) other.tint = other.id % 5;
+    } else if (this.heatCycle)
+      other.tint = b.tint = min(1, (b.tint ?? 0) + 0.17);
+    else if (this.molten) other.tint = b.tint = 1;
+    else if (this.droplets) other.tint = other.id % 5;
+    else if (this.dipole) other.tint = 1 - (b.tint ?? 0);
+    else if (this.compound) other.tint = 1 << ((other.id + c.seed) % 7);
+    else if (this.pollination)
+      other.tint =
+        b.tint === 2 && other.id % 3 === 0 ? (other.id + w.c.seed) % 2 : b.tint;
     else if (
       m.kind === "chroma_shift" ||
       this.ink ||
@@ -364,14 +401,15 @@ export class Chamber {
   cohere() {
     const { m, radius } = this;
     if (
-      !(this.cluster || this.droplets) ||
+      !(this.cluster || this.droplets || this.molten || this.dipole) ||
       this.released ||
       this.burstAt !== null
     )
       return;
-    const reach = radius * (this.droplets ? 2.6 : 3.6);
+    const reach = radius * (this.dipole ? 4.6 : this.droplets ? 2.6 : 3.6);
     for (let i = 0; i < m.active; i++) {
       const a = m.balls[i];
+      if (this.molten) a.tint = max(0, (a.tint ?? 0) - dt * 0.34);
       for (let j = i + 1; j < m.active; j++) {
         const b = m.balls[j];
         if (this.cluster && a.tint !== b.tint) continue;
@@ -383,9 +421,38 @@ export class Chamber {
           nx = x / d,
           ny = y / d;
         const separating = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
+        if (this.dipole) {
+          // A bounded, symmetric toy force: opposite polarities attract,
+          // like polarities repel. The contact solver handles physical overlap.
+          const strength = m.c.pull * 24 * (1 - d / reach);
+          const direction = a.tint === b.tint ? -1 : 1;
+          const impulse =
+            dt *
+            (direction * strength +
+              (direction > 0 ? Math.max(0, separating) * 7 : 0));
+          a.vx += nx * impulse;
+          a.vy += ny * impulse;
+          b.vx -= nx * impulse;
+          b.vy -= ny * impulse;
+          continue;
+        }
+        // Cooler glass resists separation. Contacts conduct heat without
+        // increasing the total stored in the pair.
+        let viscosity = 1;
+        if (this.molten) {
+          const heat = a.tint ?? 0,
+            other = b.tint ?? 0;
+          const delta = (other - heat) * dt * 4;
+          a.tint = heat + delta;
+          b.tint = other - delta;
+          viscosity = 2.2 - 0.9 * (heat + other);
+        }
         const impulse =
           dt *
-          Math.min(4800, Math.max(0, (d - 2 * radius) * 180 + separating * 16));
+          min(
+            4800,
+            max(0, (d - 2 * radius) * 180 + separating * 16 * viscosity),
+          );
         a.vx += nx * impulse;
         a.vy += ny * impulse;
         b.vx -= nx * impulse;
@@ -394,7 +461,8 @@ export class Chamber {
     }
   }
   prepare() {
-    if (this.cluster || this.droplets) this.cohere();
+    if (this.cluster || this.droplets || this.molten || this.dipole)
+      this.cohere();
     const { m } = this;
     // Grow discs as the population rises so a bounded pool can fill the drum.
     let area = m.wall ** 2;
@@ -467,6 +535,15 @@ export class Chamber {
       (0.68 * Math.log2(m.active / this.initial)) /
         max(1, Math.log2(m.c.count / this.initial));
     const boost = max(0, min(2, (lag - 0.07) * 9));
+    const drawIn =
+      !this.released &&
+      [
+        "split_vanes",
+        "tier_rotor",
+        "tripod",
+        "eight_swarm",
+        "field_rotor",
+      ].includes(m.kind);
     for (let i = 0; i < m.active; i++) {
       const b = m.balls[i];
       b.size = this.growth
@@ -496,16 +573,7 @@ export class Chamber {
         continue;
       }
       if (m.kind === "flip_capsule") continue;
-      if (
-        [
-          "split_vanes",
-          "tier_rotor",
-          "tripod",
-          "eight_swarm",
-          "field_rotor",
-        ].includes(m.kind) &&
-        !this.released
-      ) {
+      if (drawIn) {
         b.vx -= dt * 5 * b.x;
         b.vy -= dt * 5 * b.y;
       }
@@ -524,13 +592,12 @@ export class Chamber {
     for (let i = 0; i < m.active; i++) {
       const b = m.balls[i];
       if (riders?.has(i)) continue;
+      const size = b.size ?? this.radius;
       for (let j = i + 1; j < m.active; j++) {
         if (riders?.has(j)) continue;
         const o = m.balls[j],
           dx = o.x - b.x,
-          contact = graded
-            ? (b.size ?? this.radius) + (o.size ?? this.radius)
-            : diameter;
+          contact = graded ? size + (o.size ?? this.radius) : diameter;
         if (Math.abs(dx) >= contact) continue;
         const dy = o.y - b.y,
           squared = dx * dx + dy * dy;
@@ -544,6 +611,40 @@ export class Chamber {
         o.x += nx * overlap;
         o.y += ny * overlap;
         const impulse = max(0, (b.vx - o.vx) * nx + (b.vy - o.vy) * ny) * 0.96;
+        if (
+          this.pollination &&
+          !settling &&
+          impulse > 75 &&
+          b.tint !== o.tint &&
+          m.t - (this.pairedAt.get(i) ?? -1) > 0.34 &&
+          m.t - (this.pairedAt.get(j) ?? -1) > 0.34
+        ) {
+          if ((b.tint ?? 0) < 2 && (o.tint ?? 0) < 2) {
+            if ((i + j) % 2) b.tint = 2;
+            else o.tint = 2;
+          } else if (m.w.rng() < 0.08) {
+            if (b.tint === 2) o.tint = 2;
+            else b.tint = 2;
+          }
+          this.pairedAt.set(i, m.t);
+          this.pairedAt.set(j, m.t);
+        }
+        // An abstract reaction palette, not a chemical model: hard impacts
+        // combine color masks. A cooldown avoids repeated contact reactions.
+        if (
+          this.compound &&
+          !settling &&
+          impulse > 95 &&
+          b.tint !== o.tint &&
+          m.t - (this.pairedAt.get(i) ?? -1) > 0.4 &&
+          m.t - (this.pairedAt.get(j) ?? -1) > 0.4
+        ) {
+          const mixed = (b.tint ?? 1) | (o.tint ?? 2);
+          b.tint = mixed;
+          o.tint = 1 << ((j + m.c.seed + Math.floor(m.t * 3)) % 7);
+          this.pairedAt.set(i, m.t);
+          this.pairedAt.set(j, m.t);
+        }
         // Equal tiers trade a promotion for a fresh starter on a hard hit.
         if (
           this.pair &&
@@ -742,6 +843,8 @@ export class Chamber {
   disperse() {
     const { m, phase } = this;
     const delta = dt / max(dt, m.c.duration - this.burstAt!);
+    if (this.heatCycle)
+      for (const b of m.balls) b.tint = max(0, (b.tint ?? 0) - delta * 3.2);
     if (m.bin && (m.kind === "staged_jaws" || m.kind === "chute_stamp")) {
       for (const b of m.balls) {
         if (b.hidden) continue;

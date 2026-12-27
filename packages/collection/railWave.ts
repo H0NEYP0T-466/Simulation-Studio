@@ -17,6 +17,7 @@ export class RailWave extends System {
   label = "WAIT FOR THE ALIGNMENT";
   diamond = this.c.alignment_mode === "Diamond wave";
   currents = this.c.alignment_mode === "Two currents";
+  gold = this.c.alignment_mode === "Follow gold";
   half = Math.ceil(this.balls.length / 2);
   lastCue = -1;
   hits = this.balls.map(() => -1);
@@ -68,10 +69,17 @@ export class RailWave extends System {
     const locked = this.t >= this.lockTime;
     for (const b of this.balls) {
       const rate = this.rates[b.id];
-      const x = locked ? 0 : this.amplitudes[b.id] * sin(rate * this.t);
+      const x = locked
+        ? 0
+        : this.amplitudes[b.id] *
+          (this.gold ? cos(rate * this.t) : sin(rate * this.t));
       const crossed = b.x * x <= 0 && b.x !== 0;
       b.x = x;
-      b.vx = locked ? 0 : this.amplitudes[b.id] * rate * cos(rate * this.t);
+      b.vx = locked
+        ? 0
+        : this.amplitudes[b.id] *
+          rate *
+          (this.gold ? -sin(rate * this.t) : cos(rate * this.t));
       if (!this.w.tick || !crossed) continue;
       this.hits[b.id] = this.t;
       if (
@@ -90,11 +98,20 @@ export class RailWave extends System {
     const h = min(37, this.spacing * 0.9);
     const r = this.radius;
     for (const b of this.balls) {
-      const color = hue(b.tint!, 55);
+      const highlight =
+        this.gold &&
+        Math.abs(b.id - (this.t / this.lockTime) * (this.balls.length - 1)) <
+          1.9;
+      const color = this.gold
+        ? highlight
+          ? "#ffcc44"
+          : "#3ad6ee"
+        : hue(b.tint!, 55);
       const extent = this.extents[b.id];
       line(g, -extent, b.y, extent, b.y, "#333858", 3);
       for (const side of [-extent, extent]) disk(g, side, b.y, 3.5, color);
-      if (!this.currents && !this.diamond) {
+      if (this.gold && highlight) disk(g, 0, b.y, 3.5, "#ffcc44");
+      if (!this.currents && !this.diamond && !this.gold) {
         g.fillStyle = this.t - this.hits[b.id] < 0.1 ? color : "#2b405e";
         g.beginPath();
         g.roundRect(-15, b.y - h / 2, 30, h, min(4, h / 3));
@@ -103,7 +120,9 @@ export class RailWave extends System {
       if (this.c.trails && this.t < this.lockTime) {
         const tail =
           this.amplitudes[b.id] *
-          sin(this.rates[b.id] * max(0, this.t - 0.055));
+          (this.gold
+            ? cos(this.rates[b.id] * max(0, this.t - 0.055))
+            : sin(this.rates[b.id] * max(0, this.t - 0.055)));
         g.globalAlpha = 0.35;
         line(g, tail, b.y, b.x, b.y, color, r);
         g.globalAlpha = 1;
@@ -118,7 +137,10 @@ export class RailWave extends System {
       );
       shine.addColorStop(0, "white");
       shine.addColorStop(0.25, color);
-      shine.addColorStop(0.85, hue(b.tint!, 30));
+      shine.addColorStop(
+        0.85,
+        this.gold ? (highlight ? "#976315" : "#165985") : hue(b.tint!, 30),
+      );
       shine.addColorStop(1, color);
       g.fillStyle = shine;
       g.beginPath();

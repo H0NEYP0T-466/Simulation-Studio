@@ -151,11 +151,11 @@ class Scene(Strict):
     ring_value: Literal["Bonus", "Single", "Triple"] = Field(
         "Bonus", description="Ring scoring"
     )
-    claim_shape: Literal["Ring", "Wall", "Mosaic"] = Field(
+    claim_shape: Literal["Ring", "Wall", "Mosaic", "Checker"] = Field(
         "Ring", description="Claim layout"
     )
     brick_shape: Literal[
-        "Wall", "Potion", "Rocket", "Butterfly", "Pyramid", "Clover"
+        "Wall", "Potion", "Rocket", "Butterfly", "Pyramid", "Clover", "Hexagon"
     ] = Field("Wall", description="Brick layout")
     race_track: Literal["Lobes", "Diamond"] = Field("Lobes", description="Track shape")
     rotor_pins: Literal[
@@ -189,19 +189,33 @@ class Scene(Strict):
         "Stepped",
         "Growth pins",
         "Density pins",
+        "Osmosis pins",
         "Thermal pins",
         "Shell pins",
         "Pair pins",
+        "Mercury pins",
         "Light pins",
         "Tier pins",
         "Cluster pins",
+        "Dipole pins",
+        "Compound pins",
+        "Pollination pins",
+        "Tree core",
         "Droplet pins",
         "Lattice pins",
+        "Molten pins",
+        "Giant core",
+        "Implosion core",
+        "Heat cycle pins",
         "Evolution pins",
         "Ink pins",
     ] = Field("None", description="Pin layout")
+    accretion_mode: Literal["Recycle", "Consume"] = Field(
+        "Recycle", description="Accretion flow"
+    )
     breathing_floor: bool = Field(False, description="Undulating checkerboard surface")
     pinwheel: bool = Field(False, description="Pulse the twist of each spiral arm")
+    comb_wave: bool = Field(False, description="Wave-shaped cyan and cream combs")
     beacon_sweep: bool = Field(False, description="Sweep until the beam finds the boat")
     radial_gauge: bool = Field(False, description="Radial lines and measuring gauge")
     equal_groups: bool = Field(False, description="Compare equal groups")
@@ -211,6 +225,9 @@ class Scene(Strict):
         False, description="Opposing inner and outer target orbits"
     )
     wave_targets: bool = Field(False, description="Oscillate targets in vertical lanes")
+    line_targets: bool = Field(
+        False, description="Rotate the plus targets in a straight row"
+    )
     prism_mode: Literal["Split", "Reverse"] = Field(
         "Split", description="Direction of light through the prism"
     )
@@ -218,8 +235,17 @@ class Scene(Strict):
     mirror_targets: bool = Field(False, description="Mirror targets horizontally")
     storm: bool = Field(False, description="Collect water into a thundercloud")
     radial_clock: bool = Field(False, description="Link beads on radial spokes")
+    ribbon_loop: bool = Field(
+        False, description="Link beads into a moving closed ribbon"
+    )
     fold: bool = Field(False, description="One bead per mirrored track")
+    paper_folds: bool = Field(False, description="Fold a sheet before its flight")
     retain_rotor: bool = Field(False, description="Keep rotor after burst")
+    bead_clusters: bool = Field(False, description="Draw each marble as a cluster of small beads")
+    mass_gravity: bool = Field(
+        False, description="More massive marbles feel stronger central attraction"
+    )
+    web_inward: bool = Field(False, description="Build spokes first and weave inward")
     alignment_mode: Literal[
         "Tracks",
         "Gold",
@@ -229,7 +255,13 @@ class Scene(Strict):
         "Rail wave",
         "Two currents",
         "Diamond wave",
+        "Twisted ladder",
+        "Square frame",
+        "Comets",
+        "Follow gold",
+        "Capsule landing",
         "Spokes",
+        "Pocket",
         "Racers",
         "Figure eight",
         "Corner",
@@ -237,9 +269,9 @@ class Scene(Strict):
         "Counter",
     ] = Field("Tracks", description="Alignment layout")
     shell_style: Literal["Cups", "Cards"] = Field("Cups", description="Shuffle objects")
-    odd_mode: Literal["Original", "Subtle", "Dotted", "Arrows", "Swing", "Penguins"] = (
-        Field("Original", description="Ring difference")
-    )
+    odd_mode: Literal[
+        "Original", "Subtle", "Dotted", "Arrows", "Swing", "Penguins", "Turned"
+    ] = Field("Original", description="Ring difference")
     size_layout: Literal["Horizontal", "Stacked"] = Field(
         "Horizontal", description="Disc layout"
     )
@@ -262,11 +294,11 @@ class Scene(Strict):
     )
     flag_choices: bool = Field(False, description="Show three choices")
     stroke_layout: Literal[
-        "Deck", "Branch", "Elbow", "Skyline", "Ladder", "Hook", "Bridge"
+        "Deck", "Branch", "Elbow", "Skyline", "Ladder", "Hook", "Bridge", "Stepped"
     ] = Field("Deck", description="Path puzzle")
-    fit_motion: Literal["Slide", "Turn", "Seven", "Eight", "Nine", "Keys"] = Field(
-        "Slide", description="Piece motion"
-    )
+    fit_motion: Literal[
+        "Slide", "Turn", "Seven", "Eight", "Nine", "Ten", "Eleven", "Keys"
+    ] = Field("Slide", description="Piece motion")
     beat_shape: Literal["Ball", "Square"] = Field("Ball", description="Beat shape")
     dish_mode: Literal["Continuous", "Shutter"] = Field(
         "Continuous", description="Dish mode"
@@ -279,6 +311,7 @@ class Scene(Strict):
         "Drop",
         "Reverse drop",
         "Vertical gate",
+        "Shortcut",
     ] = Field("Classic", description="Chain mode")
     mirror_mode: Literal["Flat", "Bent"] = Field("Flat", description="Mirror mode")
     mirror_layout: Literal["Single", "Trefoil", "Quatrefoil"] = Field(
@@ -321,11 +354,13 @@ class Scene(Strict):
         "Orbit", description="Infection ending"
     )
     oval_layers: int = Field(3, ge=2, le=5, description="Oval gates per side")
-    shell_layout: Literal["Independent", "Triads", "Opposed"] = Field(
+    shell_layout: Literal["Independent", "Triads", "Opposed", "Reversals"] = Field(
         "Independent", description="Shell grouping"
     )
     focal_length: int = Field(46, ge=28, le=66, description="Focal length")
     peg_sway: int = Field(0, ge=0, le=24, description="Peg sway")
+    pink_speed: float = Field(1.0, ge=0.6, le=1.8, description="Pink domino speed multiplier")
+    light_scene: Literal["Windows", "Midnight", "Neon"] = Field("Windows", description="Lighting sequence")
     path_ratio: float = Field(1.24, ge=1.05, le=1.34, description="Path ratio")
     slit_width: int = Field(7, ge=2, le=30, description="Slit width")
     pin_shape: Literal["Circle", "Heart", "Butterfly", "Lotus"] = Field(
@@ -417,7 +452,7 @@ class Scene(Strict):
     inscription: str = Field(
         "", max_length=18, description="Sand lettering (blank for seeded word)"
     )
-    tile_layout: Literal["Classic", "Wide left", "Columns"] = Field(
+    tile_layout: Literal["Classic", "Wide left", "Columns", "Equal squares"] = Field(
         "Classic", description="Tile arrangement"
     )
     falling_fan: bool = Field(False, description="Falling fan")
@@ -438,6 +473,13 @@ class Scene(Strict):
     duration: int = Field(10, ge=1, le=120)
     quality: int = Field(19, ge=14, le=32)
     format: Literal["mp4", "webm"] = "mp4"
+
+    @model_validator(mode="before")
+    @classmethod
+    def migrate_lighting(cls, data: Any) -> Any:
+        if isinstance(data, dict) and data.get("template") in ("midnight_spark", "neon_sign"):
+            return data | {"template": "tower_lights", "light_scene": "Neon" if data["template"] == "neon_sign" else "Midnight"}
+        return data
 
     @model_validator(mode="after")
     def budget(self):

@@ -1,3 +1,19 @@
+import { CapsuleLanding } from "./capsuleLanding";
+import { DominoShortcut } from "./dominoShortcut";
+import { OrigamiFlight } from "./origamiFlight";
+import { NeonSign } from "./neonSign";
+import { ShadowDance } from "./shadowDance";
+import { CometMatch } from "./cometMatch";
+import { ArchBuilder } from "./archBuilder";
+import { RibbonEngine } from "./ribbonEngine";
+import { TeaWhale } from "./teaWhale";
+import { SquareFrame } from "./squareFrame";
+import { ElevatorGuess } from "./elevatorGuess";
+import { TwistedLadder } from "./twistedLadder";
+import { KiteRescue } from "./kiteRescue";
+import { HungryAccretion } from "./hungryAccretion";
+import { MidnightSpark } from "./midnightSpark";
+import { Pocket } from "./pocket";
 import { MagnetLift } from "./magnetLift";
 import { Spokes } from "./spokes";
 import { Penguins } from "./penguins";
@@ -70,6 +86,16 @@ import { Challenge } from "./challenges";
 import type { Simulation } from "./system";
 export function createSystem(w: World): Simulation | undefined {
   switch (w.c.template) {
+    case "shadow_dance":
+      return new ShadowDance(w);
+    case "arch_builder":
+      return new ArchBuilder(w);
+    case "tea_whale":
+      return new TeaWhale(w);
+    case "elevator_guess":
+      return new ElevatorGuess(w);
+    case "kite_rescue":
+      return new KiteRescue(w);
     case "magnet_lift":
       return new MagnetLift(w);
     case "odd":
@@ -89,11 +115,13 @@ export function createSystem(w: World): Simulation | undefined {
     case "spiral":
       return w.c.pinwheel ? new PinwheelPulse(w) : new Pattern(w);
     case "tower_lights":
+      if (w.c.light_scene === "Neon") return new NeonSign(w);
+      if (w.c.light_scene === "Midnight") return new MidnightSpark(w);
       return new TowerLights(w);
     case "gift_swing":
       return new GiftSwing(w);
     case "glider":
-      return new Glider(w);
+      return w.c.paper_folds ? new OrigamiFlight(w) : new Glider(w);
     case "rain":
       return w.c.storm ? new Storm(w) : new Vignette(w);
     case "hatch":
@@ -117,7 +145,11 @@ export function createSystem(w: World): Simulation | undefined {
     case "cloud_fish":
       return new CloudFish(w);
     case "strands":
-      return w.c.radial_clock ? new RippleClock(w) : new Strands(w);
+      return w.c.ribbon_loop
+        ? new RibbonEngine(w)
+        : w.c.radial_clock
+          ? new RippleClock(w)
+          : new Strands(w);
     case "plus_arena":
       return new PlusArena(w);
     case "lift":
@@ -127,6 +159,7 @@ export function createSystem(w: World): Simulation | undefined {
     case "parabola":
       return w.c.dish_mode === "Shutter" ? new ShutterDish(w) : new Pattern(w);
     case "domino":
+      if (w.c.chain_mode === "Shortcut") return new DominoShortcut(w);
       return w.c.chain_mode === "Classic"
         ? new Challenge(w)
         : new PivotChain(w);
@@ -354,12 +387,15 @@ export function createSystem(w: World): Simulation | undefined {
     case "quadrupole":
     case "repulsor":
     case "gravity_clock":
-    case "accretion":
     case "nested_escape":
     case "sieve":
     case "shutter":
     case "chime":
       return new Machine(w);
+    case "accretion":
+      return w.c.accretion_mode === "Consume"
+        ? new HungryAccretion(w)
+        : new Machine(w);
     case "gate_drop":
       return new GateDrop(w);
     case "slalom":
@@ -421,15 +457,24 @@ export function createSystem(w: World): Simulation | undefined {
     case "vault":
       return new Challenge(w);
     case "alignment":
+      if (w.c.alignment_mode === "Capsule landing")
+        return new CapsuleLanding(w);
+      if (w.c.alignment_mode === "Comets") return new CometMatch(w);
+      if (w.c.alignment_mode === "Square frame") return new SquareFrame(w);
+      if (w.c.alignment_mode === "Twisted ladder") return new TwistedLadder(w);
+      if (w.c.alignment_mode === "Pocket") return new Pocket(w);
       if (w.c.alignment_mode === "Spokes") return new Spokes(w);
       if (w.c.alignment_mode === "Racers") return new Racers(w);
       if (w.c.alignment_mode === "Corner") return new Corner(w);
       if (w.c.alignment_mode === "Figure eight") return new FigureEight(w);
       if (w.c.alignment_mode === "Counter") return new Counter(w);
       if (w.c.alignment_mode === "Notches") return new Notches(w);
-      return ["Rail wave", "Two currents", "Diamond wave"].includes(
-        w.c.alignment_mode,
-      )
+      return [
+        "Rail wave",
+        "Two currents",
+        "Diamond wave",
+        "Follow gold",
+      ].includes(w.c.alignment_mode)
         ? new RailWave(w)
         : new Challenge(w);
   }

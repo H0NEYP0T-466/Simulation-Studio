@@ -380,6 +380,34 @@ export class Vignette extends System {
       g.beginPath();
       g.rect(-272, -248, 544, 496);
       g.clip();
+      if (c.comb_wave) {
+        // Dense overlapping curved combs. Their relative phase and slight
+        // pitch difference create the low-frequency moving interference bands.
+        g.fillStyle = "#132f3a";
+        g.fillRect(-272, -248, 544, 496);
+        const count = 2 * m,
+          pitch = 544 / count;
+        const turn = 0.085 * sin(T * f);
+        for (const dir of [-1, 1]) {
+          g.strokeStyle = dir < 0 ? "#fff0cbd9" : "#6ed9edc9";
+          g.lineWidth = pitch * 0.46;
+          for (let j = -count; j <= count; j++) {
+            g.beginPath();
+            for (let y = -248; y <= 248; y += 5) {
+              const wave =
+                (dir < 0 ? 8 : 12) *
+                sin(y * 0.024 + dir * T * f + dir * this.variant);
+              const x =
+                j * pitch * (dir < 0 ? 1 : 1.035) + dir * y * turn + wave;
+              if (y === -248) g.moveTo(x, y);
+              else g.lineTo(x, y);
+            }
+            g.stroke();
+          }
+        }
+        g.restore();
+        return;
+      }
       for (const dir of [-1, 1]) {
         g.save();
         g.rotate(
@@ -393,6 +421,51 @@ export class Vignette extends System {
       }
       g.restore();
     } else if (k === "web") {
+      if (c.web_inward) {
+        const p = this.woven,
+          spoke = clip(p / 0.26) * n;
+        let x = 0,
+          y = 0;
+        for (let j = 0; j < n; j++) {
+          const f = clip(spoke - j),
+            a = (j * T) / n;
+          if (f > 0) {
+            x = 290 * cos(a) * f;
+            y = 290 * sin(a) * f;
+            line(g, 0, 0, x, y, "#64829a", 2);
+          }
+        }
+        if (p > 0.26) {
+          const total = n * c.rings,
+            v = clip((p - 0.26) / 0.74) * total;
+          x = 283;
+          y = 0;
+          for (let i = 0; i < v; i++) {
+            const a = ((i + 1) * T) / n,
+              r = 283 * (1 - (i + 1) / (total + 1)),
+              f = min(1, v - i);
+            const u = x + (r * cos(a) - x) * f,
+              w = y + (r * sin(a) - y) * f;
+            line(g, x, y, u, w, "#e3ecf4", 2.5);
+            x = u;
+            y = w;
+          }
+        }
+        for (let j = 0; j < 8; j++)
+          line(
+            g,
+            x,
+            y,
+            x + 26 * cos((j * T) / 8),
+            y + 26 * sin((j * T) / 8),
+            "#fb729e",
+            3,
+          );
+        disk(g, x, y, 16, "#f96998");
+        disk(g, x - 5, y - 4, 3, "white");
+        disk(g, x + 5, y - 4, 3, "white");
+        return;
+      }
       const v = this.woven * n * c.rings;
       for (let j = 0; j < n; j++)
         line(
