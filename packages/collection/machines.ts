@@ -1436,6 +1436,26 @@ export class Machine extends System {
         ring(g, o.x, o.y, 17, "#ffecdb", 3);
         continue;
       }
+      if (k === "field_rotor" && this.c.rotor_pins === "Team pins") {
+        const colors = ["#ffc040", "#30da99", "#31bef8", "#ff5878"];
+        if (o.r === 13 && o.index === 2) {
+          ring(g, o.x, o.y, 13, colors[+(o.x > 0) + 2 * +(o.y > 0)], 4);
+          continue;
+        }
+        if (o.index === 0 && this.c.paddle === "Straight") {
+          const i = Math.round(((atan2(o.v, o.u) - this.a) * this.c.arms) / T);
+          line(
+            g,
+            o.x,
+            o.y,
+            o.u,
+            o.v,
+            colors[(((i % this.c.arms) + this.c.arms) % this.c.arms) % 4],
+            2 * o.r,
+          );
+          continue;
+        }
+      }
       const { x, y, u, v, r, index } = o,
         col =
           k === "field_rotor" &&

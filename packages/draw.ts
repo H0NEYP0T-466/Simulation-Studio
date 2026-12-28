@@ -483,6 +483,16 @@ export function draw(canvas: HTMLCanvasElement, w: World) {
         circle(b.x - r * 0.31, b.y - r * 0.32, r * 0.24, "#ffffffaa");
         continue;
       }
+      if (c.template === "field_rotor" && c.rotor_pins === "Team pins") {
+        circle(
+          b.x,
+          b.y,
+          r,
+          ["#ffc040", "#30da99", "#31bef8", "#ff5878"][b.id % 4],
+        );
+        circle(b.x - 0.3 * r, b.y - 0.3 * r, 0.23 * r, "#ffffffaa");
+        continue;
+      }
       if (c.template === "field_rotor" && c.rotor_pins === "Takeover pins") {
         circle(b.x, b.y, r, "hsl(" + 45 * (b.tint ?? 0) + " 78% 52%)");
         circle(b.x - r * 0.3, b.y - r * 0.3, r * 0.23, "#ffffff88");

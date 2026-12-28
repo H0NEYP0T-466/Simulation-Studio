@@ -481,3 +481,5 @@ A153/B153. Ten cuts inspected through chronological samples. Three extensions an
 A154–B155. Twenty cuts reviewed through chronological frames. Seven recipes added and B154 linked to B094. Eight 270×480 CLI MP4s passed QA and were visually sampled. The sliding diamond locked, mirror led, gates opened, both rotors burst and Team B won 64–33. The generated slot was B. Changed the barbell title after inspection.
 
 A156/B156. Ten cuts sampled separately. Reused the B096 illusion. Added three variations. Four CLI MP4s passed technical QA. The sock toe clipped the right edge in the initial export. Moved the landing left by 60 scene units for a second check.
+
+A157/B157. Individually sampled all ten cuts. Six QA-passing exports showed the team burst, rail alignment, mountain, correct 15–14 puzzle result, revised brick title and full sock toe. Adjusted the sky height afterwards for title contrast.

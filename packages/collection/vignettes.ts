@@ -648,6 +648,58 @@ export class Vignette extends System {
       c = this.c;
     g.save();
     g.beginPath();
+    if (k === "zipper" && c.roller_reveal) {
+      const x = -352 + 766 * ease(f);
+      const sky = g.createLinearGradient(0, -460, 0, 210);
+      sky.addColorStop(0, "#48bdff");
+      sky.addColorStop(1, "#fff0bb");
+      g.fillStyle = sky;
+      g.fillRect(-600, -430, 1200, 930);
+      disk(g, 130 + this.noise[2] * 72, -242, 87, "#ffbd32");
+      for (let i = -3; i <= 3; i++) {
+        const px = i * 151,
+          top = -176 + this.noise[i + 4] * 152;
+        polygon(
+          g,
+          i % 2 ? "#274971" : "#162d52",
+          [px - 237, 310],
+          [px, top],
+          [px + 237, 310],
+        );
+        polygon(
+          g,
+          "#fff9da",
+          [px - 77, top + 101],
+          [px, top],
+          [px + 77, top + 101],
+          [px + 16, top + 73],
+          [px - 27, top + 116],
+        );
+      }
+      g.fillStyle = "#33d5a1";
+      g.beginPath();
+      g.moveTo(-600, 500);
+      for (let j = -600; j <= 600; j += 10)
+        g.lineTo(j, 235 + 29 * sin(j * 0.014));
+      g.lineTo(600, 500);
+      g.fill();
+      if (x < 360) {
+        g.fillStyle = "#182244";
+        g.fillRect(x, -427, 360 - x, 854);
+        g.fillStyle = gold;
+        g.fillRect(x - 34, -427, 68, 854);
+        for (let j = 0; j < c.tiles; j++) {
+          g.fillStyle = "#ff8c39";
+          g.fillRect(x - 34, -427 + (854 * j) / c.tiles, 68, 427 / c.tiles);
+        }
+        for (const y of [-427, 427]) {
+          disk(g, x, y, 36, gold);
+          disk(g, x, y, 23, "#172344");
+        }
+      }
+      g.restore();
+      return;
+    }
     if (k === "tide" && c.storm_crossing) g.rect(-1400, -1400, 2800, 2800);
     else g.rect(-280, -275, 560, 550);
     g.clip();

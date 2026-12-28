@@ -17,7 +17,7 @@ export class Strands extends System {
   hideBodies = true;
   readonly rails: number;
   get single() {
-    return this.c.fold || this.c.slow_pearl;
+    return this.c.fold || this.c.slow_pearl || this.c.odd_even;
   }
   readonly base: number;
   private departed = false;
@@ -48,25 +48,28 @@ export class Strands extends System {
     let aligned = true;
     for (const b of this.balls) {
       // The fold has one bead per rail. Opposite rows share a frequency.
-      const rail = this.c.slow_pearl
-        ? b.id
-        : this.c.fold
-          ? floor(abs(b.id - (this.rails - 1) / 2))
-          : floor(b.id / 2);
+      const rail =
+        this.c.slow_pearl || this.c.odd_even
+          ? b.id
+          : this.c.fold
+            ? floor(abs(b.id - (this.rails - 1) / 2))
+            : floor(b.id / 2);
       const turns = elapsed * (this.base + rail);
-      const offset = 250 * this.c.spread * sin(PI * turns);
+      const sign = this.c.odd_even && b.id % 2 ? -1 : 1;
+      const offset = sign * 250 * this.c.spread * sin(PI * turns);
       if (this.single) {
         const past = max(0, elapsed - 0.005);
         this.tails[b.id] =
           elapsed === 1
             ? offset
-            : 250 * this.c.spread * sin(PI * past * (this.base + rail));
+            : sign * 250 * this.c.spread * sin(PI * past * (this.base + rail));
       }
       b.x = !this.single && b.id % 2 ? -offset : offset;
       if (abs(b.x) > 0.001) aligned = false;
       if (
         floor(turns) > b.lane &&
-        (this.c.slow_pearl ||
+        (this.c.odd_even ||
+          this.c.slow_pearl ||
           (this.c.fold ? b.id < this.rails / 2 : b.id % 2 === 0))
       )
         this.cue(b);
@@ -84,13 +87,17 @@ export class Strands extends System {
     const radius = min(this.c.radius, 218 / max(1, this.rails - 1));
     for (let i = 0; i < this.rails; i++) {
       const y = this.balls[this.single ? i : 2 * i].y;
-      const tone = this.c.slow_pearl
-        ? i === 0
-          ? 45
-          : 110 + (232 * i) / max(1, this.rails - 1)
-        : this.c.fold
-          ? 215 + (235 * i) / max(1, this.rails - 1)
-          : 174 + (222 * i) / max(1, this.rails - 1);
+      const tone = this.c.odd_even
+        ? i % 2
+          ? 348
+          : 186
+        : this.c.slow_pearl
+          ? i === 0
+            ? 45
+            : 110 + (232 * i) / max(1, this.rails - 1)
+          : this.c.fold
+            ? 215 + (235 * i) / max(1, this.rails - 1)
+            : 174 + (222 * i) / max(1, this.rails - 1);
       const color = hue(tone);
       line(g, -268, y, 268, y, "#34445d", 2);
       if (!this.c.slow_pearl) {

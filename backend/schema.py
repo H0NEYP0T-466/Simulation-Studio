@@ -201,6 +201,7 @@ class Scene(Strict):
         "Vented pins",
         "Bowl pins",
         "Orbit bumpers",
+        "Team pins",
         "Checkpoint pins",
         "Cluster pins",
         "Dipole pins",
@@ -235,6 +236,8 @@ class Scene(Strict):
     slow_pearl: bool = Field(False, description="Track a single gold pearl above faster rails")
     star_bounce: bool = Field(False, description="Launch a falling star from an elastic rainbow")
     bowl_pins: int = Field(4, ge=3, le=12, description="Equally spaced bowl deflectors")
+    odd_even: bool = Field(False, description="Alternate opposing red and cyan rails")
+    roller_reveal: bool = Field(False, description="Unroll a mountain panorama horizontally")
     sock_escape: bool = Field(False, description="Release a spinning sock through the washer door")
     umbrella_rain: bool = Field(False, description="Sound a chime when rain hits an umbrella")
     gate_count: int = Field(4, ge=2, le=8, description="Number of rotating checkpoint gates")
@@ -487,7 +490,7 @@ class Scene(Strict):
     inscription: str = Field(
         "", max_length=18, description="Sand lettering (blank for seeded word)"
     )
-    tile_layout: Literal["Classic", "Wide left", "Columns", "Wide strip", "Equal squares"] = Field(
+    tile_layout: Literal["Classic", "Wide left", "Columns", "Wide strip", "Right strip", "Equal squares"] = Field(
         "Classic", description="Tile arrangement"
     )
     falling_fan: bool = Field(False, description="Falling fan")

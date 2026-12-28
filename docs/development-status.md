@@ -413,3 +413,5 @@ A153/B153. Production build passed, 11 focused Vitest checks passed. Verified fi
 Through A155/B155, 482 recipes cover 1,166 unique cut IDs. 28 focused Vitest checks and 11 selected backend checks passed. The strict build reached the default Node heap limit, then revealed a missing ellipse argument in the mirror renderer. Fixed the argument and raised the compiler heap ceiling to 6144 MiB. Production build and eight reference exports passed.
 
 Folder 156. Production build, ten focused checks and 11 backend checks passed before the landing adjustment. Added a regression assertion for the landing margin.
+
+Through A157/B157, 489 recipes and 1,186 cut IDs. 21 focused simulation and 11 backend checks passed, plus production build. Verified six CLI videos at 270×480 and 24 fps including both corrections from 155–156.

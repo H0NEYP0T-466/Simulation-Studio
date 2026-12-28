@@ -123,6 +123,13 @@ export function rotorFixtures(m: Machine, bar: Segment) {
         bar(x, y, x, y, 11, 2);
       }
       break;
+    case "Team pins":
+      for (let i = 0; i < 4; i++) {
+        const x = i % 2 ? 125 : -125,
+          y = i < 2 ? -125 : 125;
+        bar(x, y, x, y, 13, 2);
+      }
+      break;
     case "Checkpoint pins":
       checkpoints(m, bar);
       for (const x of [-124, 124])

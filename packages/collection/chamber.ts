@@ -270,6 +270,10 @@ export class Chamber {
         b.y = 117;
         b.x = (b.id - (m.active - 1) * 0.5) * 46;
       }
+      if (kind === "field_rotor" && c.rotor_pins === "Team pins") {
+        b.x = (b.id % 2 ? 1 : -1) * (146 + 42 * w.rng());
+        b.y = (b.id % 4 < 2 ? -1 : 1) * (146 + 42 * w.rng());
+      }
       if (m.gates) b.y = -82;
       if (m.gates?.gyro || m.gates?.rings.length === 3) {
         b.x *= 0.45;

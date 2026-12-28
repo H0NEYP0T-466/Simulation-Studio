@@ -918,7 +918,8 @@ add(
     "Unzip the Dawn",
     "Scenes",
     "A101 studio",
-    "A moving slider parts the starry sky to reveal a mountain sunrise.",
+    "Reveal a mountain sunrise with a zipper or horizontal roller.",
+    roller_reveal=False,
     rounds=2,
     tiles=22,
 )
@@ -2657,6 +2658,7 @@ add(
     "A101-2 · A101-3 · A101-6",
     "Follow a slow gold pearl or watch oscillating pairs align at the center.",
     slow_pearl=False,
+    odd_even=False,
     fold=False,
     radial_clock=False,
     petals=0,
