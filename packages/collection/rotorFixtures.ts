@@ -151,6 +151,16 @@ export function rotorFixtures(m: Machine, bar: Segment) {
       for (const x of [-115, 115])
         for (const y of [-115, 115]) bar(x, y, x, y, 13, 2);
       break;
+    case "Paired ramps":
+      for (const side of [-1, 1]) {
+        for (const row of [-1, 1]) {
+          const x = side * 72,
+            y = row * 112;
+          bar(x, y, side * 230, y - 39, 4, 2);
+          bar(x, y, x, y, 12, 2);
+        }
+      }
+      break;
     case "Pulse sectors":
     case "Team pins":
       for (let i = 0; i < 4; i++) {

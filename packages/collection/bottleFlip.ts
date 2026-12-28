@@ -38,7 +38,67 @@ export class BottleFlip extends System {
     super(w);
     this.step();
   }
+  butterAt = -1;
+  toss() {
+    const b = this.balls[0],
+      u = Math.min(1, this.t / this.flight);
+    this.angle = T * this.c.rounds * u;
+    b.x = 12 * sin(T * u);
+    b.y = 175 - 4 * (this.rise + 55) * u * (1 - u);
+    b.vx = (12 * T * cos(T * u)) / this.flight;
+    b.vy = (-4 * (this.rise + 55) * (1 - 2 * u)) / this.flight;
+    this.label = "THE PERFECT PANCAKE";
+    if (u < 1) return;
+    b.vx = b.vy = 0;
+    if (this.landedAt < 0) {
+      this.landedAt = this.t;
+      this.cue(b, 4);
+    }
+    if (this.progress >= 0.89 && this.butterAt < 0) {
+      this.butterAt = this.t;
+      this.cue(b, 10, true);
+      this.w.finish("BUTTER ON TOP");
+    }
+  }
+  skillet(g: Pen) {
+    const b = this.balls[0];
+    const oval = (y: number, w: number, h: number, color: string) => {
+      g.fillStyle = color;
+      g.beginPath();
+      g.ellipse(0, y, w, h, 0, 0, T);
+      g.fill();
+    };
+    line(g, 106, 195, 285, 138, "#487ca4", 30);
+    oval(210, 175, 62, "#101526");
+    oval(192, 175, 62, "#334368");
+    oval(192, 160, 50, "#131930");
+    const h = 6 + 36 * Math.abs(cos(this.angle));
+    oval(b.y + 7, 131, h, "#bd5925");
+    oval(b.y, 131, h, cos(this.angle) > 0 ? "#ffbf48" : "#e99733");
+    if (this.landedAt < 0) return;
+    const u = Math.min(
+      1,
+      (this.t - this.landedAt) / (this.c.duration * 0.89 - this.flight),
+    );
+    const y = -245 + 399 * u * u;
+    g.fillStyle = "#fff3ad";
+    g.fillRect(-28, y - 24, 56, 28);
+    g.fillStyle = "#ffffe6";
+    g.fillRect(-28, y - 24, 56, 10);
+    if (this.butterAt >= 0) {
+      const q = Math.min(1, (this.t - this.butterAt) / 0.6);
+      for (let i = 0; i < 14; i++)
+        disk(
+          g,
+          155 * q * cos(i * 2.4),
+          150 - 340 * q * (1 - q) * Math.abs(sin(i * 2.4)),
+          5 * (1 - q),
+          "#fff6c5",
+        );
+    }
+  }
   step() {
+    if (this.c.pancake) return this.toss();
     if (this.settled) return;
     const b = this.balls[0],
       u = Math.min(1, this.t / this.flight);
@@ -95,6 +155,7 @@ export class BottleFlip extends System {
     }
   }
   paint(g: Pen) {
+    if (this.c.pancake) return this.skillet(g);
     const b = this.balls[0];
     const sky = g.createLinearGradient(0, -540, 0, 470);
     sky.addColorStop(0, "#334a76");

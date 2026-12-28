@@ -550,6 +550,7 @@ export class Machine extends System {
           "Honeycomb",
           "Triangles",
           "Chimes",
+          "Paired ramps",
           "Spiral rails",
           "Flash pins",
           "Needles",
@@ -771,6 +772,21 @@ export class Machine extends System {
         if (this.rally) {
           const value = this.bonus(i) ? (this.triple ? 3 : 2) : 1;
           this.points[b.id] += value;
+          if (
+            this.finite &&
+            !this.c.last_ring &&
+            this.c.first_to > 0 &&
+            this.points[b.id] >= this.c.first_to
+          ) {
+            this.openings++;
+            this.w.winner = b.id;
+            this.w.finish(
+              "#" + (b.id + 1) + " WINS  •  " + this.points[b.id] + " PTS",
+              true,
+              b,
+            );
+            return;
+          }
           if (value === 3) this.goldFlash = { at: this.t, x: b.x, y: b.y };
         }
         if (++this.openings === this.c.rings) {
@@ -1471,6 +1487,22 @@ export class Machine extends System {
         disk(g, o.x, o.y, 17, o.index === 2 ? "#fc5268" : "#ffb333");
         ring(g, o.x, o.y, 17, "#ffecdb", 3);
         continue;
+      }
+      if (
+        k === "field_rotor" &&
+        this.c.rotor_pins === "Paired ramps" &&
+        o.index === 2
+      ) {
+        if (o.r === 4) {
+          line(g, o.x, o.y, o.u, o.v, o.y < 0 ? "#65d4ff" : "#ff7088", 8);
+          continue;
+        }
+        if (o.r === 12) {
+          if (this.t - (this.lastFlash.get(this.bars.indexOf(o)) ?? -1) < 0.18)
+            disk(g, o.x, o.y, 12, "#fff8c7");
+          ring(g, o.x, o.y, 12, "#ffb84d", 4);
+          continue;
+        }
       }
       if (
         k === "field_rotor" &&

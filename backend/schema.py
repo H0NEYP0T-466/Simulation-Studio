@@ -205,6 +205,7 @@ class Scene(Strict):
         "Team pins",
         "Flash pins",
         "Pulse sectors",
+        "Paired ramps",
         "Spiral rails",
         "Checkpoint pins",
         "Cluster pins",
@@ -243,6 +244,8 @@ class Scene(Strict):
     odd_even: bool = Field(False, description="Alternate opposing red and cyan rails")
     roller_reveal: bool = Field(False, description="Unroll a mountain panorama horizontally")
     sock_escape: bool = Field(False, description="Release a spinning sock through the washer door")
+    pancake: bool = Field(False, description="Flip a pancake and finish with butter")
+    first_to: int = Field(0, ge=0, le=20, description="Points to win before rings run out (0 disables)")
     door_eyes: bool = Field(False, description="Reveal eyes behind the final door")
     ink_race: bool = Field(False, description="Race rising ink to the surface")
     vertical_rain: bool = Field(False, description="Bounce droplets in neighboring vertical lanes")

@@ -698,6 +698,10 @@ export function draw(canvas: HTMLCanvasElement, w: World) {
       : undefined;
   if (prompt && c.template === "lava_climb" && c.ink_race)
     prompt = "Reach the surface before the ink";
+  if (prompt && c.template === "ring_points" && c.first_to && !c.last_ring)
+    prompt = "First to " + c.first_to + " wins";
+  if (prompt && c.template === "bottle_flip" && c.pancake)
+    prompt = "Catch it in the pan";
   const opposed =
     c.template === "nested_escape" && c.shell_layout === "Opposed";
   const currents =
