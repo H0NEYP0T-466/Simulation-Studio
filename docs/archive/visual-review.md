@@ -495,3 +495,5 @@ A161/B161. Ten files sampled across four recipes. The CLI produced four 270×480
 A162/B162. Ten files sampled, four shared options. All four 270×480 CLI exports at 24 fps passed QA. Viewed spiral rupture, castle clearance, eye reveal and nineteen-edge trail. Castle seed 41 initially stalled with ten bricks. The launch is now centered on the gate and steering starts earlier.
 
 A163/B163. Ten files sampled. Four CLI pilots passed QA at 270×480, 24 fps. Verified paired ramps and burst, early five-point victory, butter after landing and seeded lane one reveal. The reference drifts in lane three.
+
+A164/B164. Seven cuts sampled. Three CLI MP4s passed QA at 270×480 and 24 fps. Visually verified the hub and burst, fifteen-bead alignment and green piece entering slot A.

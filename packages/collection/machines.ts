@@ -1545,7 +1545,7 @@ export class Machine extends System {
       }
       if (
         k === "field_rotor" &&
-        this.c.rotor_pins === "Pulse sectors" &&
+        ["Pulse sectors", "Corner pins"].includes(this.c.rotor_pins) &&
         o.index === 2 &&
         o.r === 13
       ) {

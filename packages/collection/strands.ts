@@ -17,7 +17,9 @@ export class Strands extends System {
   hideBodies = true;
   readonly rails: number;
   get single() {
-    return this.c.fold || this.c.slow_pearl || this.c.odd_even;
+    return (
+      this.c.fold || this.c.single_rail || this.c.slow_pearl || this.c.odd_even
+    );
   }
   readonly base: number;
   private departed = false;
@@ -49,7 +51,7 @@ export class Strands extends System {
     for (const b of this.balls) {
       // The fold has one bead per rail. Opposite rows share a frequency.
       const rail =
-        this.c.slow_pearl || this.c.odd_even
+        this.c.single_rail || this.c.slow_pearl || this.c.odd_even
           ? b.id
           : this.c.fold
             ? floor(abs(b.id - (this.rails - 1) / 2))
@@ -84,6 +86,8 @@ export class Strands extends System {
   }
 
   paint(g: Pen) {
+    if (this.c.single_rail && this.label === "ALIGNED")
+      line(g, 0, -300, 0, 300, "#ffffee", 3);
     const radius = min(this.c.radius, 218 / max(1, this.rails - 1));
     for (let i = 0; i < this.rails; i++) {
       const y = this.balls[this.single ? i : 2 * i].y;

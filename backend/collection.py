@@ -2663,6 +2663,7 @@ add(
     "A101-2 · A101-3 · A101-6",
     "Follow a slow gold pearl or watch oscillating pairs align at the center.",
     slow_pearl=False,
+    single_rail=False,
     odd_even=False,
     vertical_rain=False,
     fold=False,

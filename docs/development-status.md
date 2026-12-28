@@ -427,3 +427,5 @@ Through A161/B161, 503 recipes cover 1,226 unique cut IDs across 322 folders. Ni
 Through A162/B162. 507 recipes, 1,236 unique cut IDs and 324 folders. Production build, thirteen focused tests, eleven backend checks and four exports passed.
 
 Through A163/B163. 510 recipes, 1,246 unique cut IDs and 326 folders. Production build, nine focused tests, eleven backend checks and four exports passed. Reused B103 for three additional cuts.
+
+Through A164/B164. 512 recipes, 1,253 unique cut IDs and 328 folders. Production build, 52 regression tests across eight files, eleven selected backend checks and three pilot exports passed. Only B081-3 lacks a mapping through this range.

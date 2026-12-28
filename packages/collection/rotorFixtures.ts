@@ -161,6 +161,7 @@ export function rotorFixtures(m: Machine, bar: Segment) {
         }
       }
       break;
+    case "Corner pins":
     case "Pulse sectors":
     case "Team pins":
       for (let i = 0; i < 4; i++) {

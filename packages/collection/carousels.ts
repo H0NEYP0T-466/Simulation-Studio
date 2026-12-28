@@ -52,7 +52,7 @@ function hubRadius(m: Machine) {
   const { c } = m;
   if (
     c.growing_hub &&
-    c.rotor_pins === "Tier pins" &&
+    ["Tier pins", "Corner pins"].includes(c.rotor_pins) &&
     c.field_mode === "Halo"
   ) {
     const fill = max(0, (m.active - c.starters) / max(1, c.count - c.starters));
@@ -337,6 +337,7 @@ export function carousel(m: Machine, bar: Segment) {
             "Team pins",
             "Flash pins",
             "Pulse sectors",
+            "Corner pins",
             "Paired ramps",
             "Checkpoint pins",
           ].includes(c.rotor_pins)
@@ -668,7 +669,7 @@ export function drawCarousel(m: Machine, g: Pen, p: string[]) {
       if (c.rotor_pins === "Orbit bumpers") ring(g, 0, 0, 230, "#ffd89944", 2);
       if (c.rotor_pins === "Bowl pins")
         for (const r of [100, 172, 248, 285]) ring(g, 0, 0, r, "#f2a54d55", 2);
-      if (c.growing_hub && c.rotor_pins === "Tier pins")
+      if (c.growing_hub && ["Tier pins", "Corner pins"].includes(c.rotor_pins))
         ring(g, 0, 0, hubRadius(m), "#ffae43", 4);
     }
     if (
@@ -1021,6 +1022,7 @@ function coloredPins(layout: string) {
     "Team pins",
     "Flash pins",
     "Pulse sectors",
+    "Corner pins",
     "Paired ramps",
     "Spiral rails",
     "Checkpoint pins",

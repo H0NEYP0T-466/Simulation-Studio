@@ -205,6 +205,7 @@ class Scene(Strict):
         "Team pins",
         "Flash pins",
         "Pulse sectors",
+        "Corner pins",
         "Paired ramps",
         "Spiral rails",
         "Checkpoint pins",
@@ -238,6 +239,7 @@ class Scene(Strict):
     twin_orbits: bool = Field(
         False, description="Opposing inner and outer target orbits"
     )
+    single_rail: bool = Field(False, description="One rainbow bead per rail with consecutive frequencies")
     slow_pearl: bool = Field(False, description="Track a single gold pearl above faster rails")
     star_bounce: bool = Field(False, description="Launch a falling star from an elastic rainbow")
     bowl_pins: int = Field(4, ge=3, le=12, description="Equally spaced bowl deflectors")
