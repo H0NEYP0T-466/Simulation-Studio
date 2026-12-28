@@ -348,6 +348,12 @@ export class Demolition extends System {
   get hexagon() {
     return this.kind === "brick" && this.c.brick_shape === "Hexagon";
   }
+  get castle() {
+    return this.kind === "brick" && this.c.brick_shape === "Castle";
+  }
+  get doubleWall() {
+    return this.castle || this.pyramid;
+  }
   get pyramid() {
     return this.kind === "brick" && this.c.brick_shape === "Pyramid";
   }
@@ -366,7 +372,7 @@ export class Demolition extends System {
       this.potion ||
       this.rocket ||
       this.butterfly ||
-      this.pyramid ||
+      this.doubleWall ||
       this.clover ||
       this.hourglass ||
       this.claimWall ||
@@ -374,10 +380,12 @@ export class Demolition extends System {
     );
   }
   get gridRows() {
+    if (this.castle) return this.c.tiles - 1;
     if (this.barbell) return 7;
     if (this.claimWall && this.c.claim_shape === "Checker") return this.c.tiles;
     if (this.hexagon) return this.c.tiles - 2;
-    if (this.butterfly || this.pyramid || this.hourglass) return this.c.tiles;
+    if (this.butterfly || this.doubleWall || this.hourglass)
+      return this.c.tiles;
     if (this.rocket) return this.c.tiles + 3;
     return (
       this.c.tiles +
@@ -397,7 +405,7 @@ export class Demolition extends System {
     if (this.barbell) return 237 / this.c.tiles;
     if (this.clover) return 174 / this.c.tiles;
     return (
-      (this.butterfly || this.pyramid || this.hourglass || this.hexagon
+      (this.butterfly || this.doubleWall || this.hourglass || this.hexagon
         ? 211
         : this.rocket
           ? 193
@@ -472,6 +480,23 @@ export class Demolition extends System {
             tone: 65 + (230 * row) / (n - 1),
           });
       }
+      this.label = this.blocks.length + " LEFT";
+    } else if (this.castle) {
+      const rows = n - 1;
+      for (let row = 0; row < rows; row++)
+        for (let col = 0; col < n; col++) {
+          const x = (col + 0.5) / n - 0.5,
+            d = abs(x);
+          if (row === 0 && d > 0.15) continue;
+          if (row < Math.round(rows * 0.31) && d > 0.15 && d < 0.265) continue;
+          if (row >= Math.round(rows * 0.69) && d < 0.09) continue;
+          this.blocks.push({
+            x: x * 570,
+            y: 450 * ((row + 0.5) / rows - 0.5),
+            hp: 2,
+            tone: 190 + (95 * row) / (rows - 1),
+          });
+        }
       this.label = this.blocks.length + " LEFT";
     } else if (this.pyramid) {
       // Repeating each odd width twice produces 145 blocks for 17 rows.
@@ -748,7 +773,8 @@ export class Demolition extends System {
       b.y = this.solar ? 273 : this.radial ? 0 : 236;
       b.vx = 145 + this.w.rng() * 120;
       b.vy = -330;
-      if (this.pyramid || this.hourglass) b.y = 255;
+      if (this.doubleWall || this.hourglass) b.y = 255;
+      if (this.castle) b.vx = (this.w.rng() - 0.5) * 120;
       if (k === "tile_rivals") {
         b.tint = b.id % 2;
         b.x = b.id % 2 ? 275 : -275;
@@ -803,15 +829,17 @@ export class Demolition extends System {
       if (
         this.finite &&
         progress >
-          (this.ice || this.freeOrbs
-            ? 0.51
-            : this.kind === "ice_skull"
-              ? 0.48
-              : wallGrid
-                ? 0.52
-                : falling
-                  ? 0.63
-                  : 0.52) &&
+          (this.castle
+            ? 0.38
+            : this.ice || this.freeOrbs
+              ? 0.51
+              : this.kind === "ice_skull"
+                ? 0.48
+                : wallGrid
+                  ? 0.52
+                  : falling
+                    ? 0.63
+                    : 0.52) &&
         this.blocks.length
       ) {
         // Distribute the homing volley over the remaining targets.
@@ -823,7 +851,12 @@ export class Demolition extends System {
           d = hypot(dx, dy) || 1;
         const steering = min(
           0.32,
-          (progress - (this.kind === "ice_skull" || this.ice ? 0.4 : 0.52)) *
+          (progress -
+            (this.castle
+              ? 0.38
+              : this.kind === "ice_skull" || this.ice
+                ? 0.4
+                : 0.52)) *
             0.8,
         );
         b.vx += ((385 * dx) / d - b.vx) * steering;
@@ -832,7 +865,9 @@ export class Demolition extends System {
       const pace = this.solar
         ? ((0.058 + max(0, progress - 0.48) * 3.1) * 10) / this.c.duration
         : falling && this.finite
-          ? ((0.22 + max(0, progress - 0.47) * 2.4) * 10) / this.c.duration
+          ? (((this.castle ? 0.38 : 0.22) + max(0, progress - 0.47) * 2.4) *
+              10) /
+            this.c.duration
           : this.finite && this.kind !== "diamond"
             ? (this.kind === "heart" ? 0.36 : 0.56) +
               min(0.8, max(0, progress - 0.45) * 2)
@@ -922,7 +957,7 @@ export class Demolition extends System {
     this.label = this.rocket
       ? this.blocks.length + " BRICKS LEFT"
       : this.blocks.length + " / " + this.initial + " LEFT";
-    if (this.pyramid || this.clover || this.hourglass || this.hexagon)
+    if (this.doubleWall || this.clover || this.hourglass || this.hexagon)
       this.label = this.blocks.length + " LEFT";
     const [left, right] = this.teams;
     if (this.kind === "tile_rivals")
@@ -950,7 +985,7 @@ export class Demolition extends System {
           );
         } else if (
           this.butterfly ||
-          this.pyramid ||
+          this.doubleWall ||
           this.clover ||
           this.hourglass ||
           this.hexagon
@@ -1038,9 +1073,9 @@ export class Demolition extends System {
             line(g, b.x + 3, b.y, b.x + x, b.y - 4, "#112946", 2);
           }
         }
-        if ((this.ice || this.pyramid) && b.hp === 2)
+        if ((this.ice || this.doubleWall) && b.hp === 2)
           disk(g, b.x, b.y, 3, "#fafaff");
-        if ((this.kind === "diamond" || this.pyramid) && b.hp === 1)
+        if ((this.kind === "diamond" || this.doubleWall) && b.hp === 1)
           line(g, b.x - x, b.y + y, b.x + x, b.y - y, "#19172d");
       }
     }

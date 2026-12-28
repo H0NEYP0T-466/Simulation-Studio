@@ -108,7 +108,11 @@ export class Vignette extends System {
       if (k === "beacon") w.finish("SAIL IN SIGHT");
       if (k === "fireflies") w.finish(c.count + " LIGHTS IN SYNC");
     }
-    if (this.cycle < c.rounds - 1 || this.f < 0.95) return;
+    if (
+      this.cycle < c.rounds - 1 ||
+      this.f < (k === "doors" && c.door_eyes ? 0.55 : 0.95)
+    )
+      return;
     switch (k) {
       case "doors":
         w.finish(c.rounds + " DOORS OPEN");
@@ -509,7 +513,13 @@ export class Vignette extends System {
       g.clip();
       if (this.finite && q >= c.rounds - 1) {
         disk(g, 0, 0, 116, gold);
-        text(g, 0, 0, "EXIT", c.background, 42);
+        if (c.door_eyes) {
+          for (const x of [-48, 48]) {
+            disk(g, x, 0, 42, "white");
+            disk(g, x + 6 * sin(this.a), 0, 20, "#121426");
+            disk(g, x - 5, -8, 6, "white");
+          }
+        } else text(g, 0, 0, "EXIT", c.background, 42);
       }
       for (
         let j = 0;

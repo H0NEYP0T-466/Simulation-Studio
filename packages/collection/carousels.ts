@@ -1020,6 +1020,7 @@ function coloredPins(layout: string) {
     "Team pins",
     "Flash pins",
     "Pulse sectors",
+    "Spiral rails",
     "Checkpoint pins",
     "Charge pins",
     "Molten pins",

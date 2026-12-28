@@ -550,6 +550,7 @@ export class Machine extends System {
           "Honeycomb",
           "Triangles",
           "Chimes",
+          "Spiral rails",
           "Flash pins",
           "Needles",
           "Stepped",
@@ -598,7 +599,11 @@ export class Machine extends System {
           !(this.kind === "spoke_maze" && index !== 0) &&
           this.kind !== "air_curtain" &&
           !(this.kind === "twin_satellites" && index === 2) &&
-          !(this.kind === "field_rotor" && index === 2) &&
+          !(
+            this.kind === "field_rotor" &&
+            index === 2 &&
+            !(this.c.rotor_pins === "Spiral rails" && bar.r === 13)
+          ) &&
           !(this.kind === "tripod" && index === 2) &&
           !(this.kind === "split_vanes" && index === 2) &&
           !(this.kind === "square_orbit" && index === 2) &&
@@ -1466,6 +1471,31 @@ export class Machine extends System {
         disk(g, o.x, o.y, 17, o.index === 2 ? "#fc5268" : "#ffb333");
         ring(g, o.x, o.y, 17, "#ffecdb", 3);
         continue;
+      }
+      if (
+        k === "field_rotor" &&
+        this.c.rotor_pins === "Spiral rails" &&
+        o.index === 2
+      ) {
+        if (o.r === 4) {
+          const phase = atan2(o.y, o.x) - ((hypot(o.x, o.y) - 79) * 0.31) / 6.8;
+          line(
+            g,
+            o.x,
+            o.y,
+            o.u,
+            o.v,
+            cos(phase) > 0 ? "#63caff" : "#ffab58",
+            5,
+          );
+          continue;
+        }
+        if (o.r === 13) {
+          if (this.t - (this.lastFlash.get(this.bars.indexOf(o)) ?? -1) < 0.3)
+            disk(g, o.x, o.y, 17, "#ffb454");
+          ring(g, o.x, o.y, 13, "#ffe2ce", 3);
+          continue;
+        }
       }
       if (
         k === "field_rotor" &&

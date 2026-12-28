@@ -60,7 +60,7 @@ BODY_LIMITS = {
     "corner_twins": 420,
     "ripple_gates": 760,
     "infection": 139,
-    "brick": 190,
+    "brick": 230,
     "parabola": 322,
     "heart": 156,
     "gate_drop": 2,
@@ -158,7 +158,7 @@ class Scene(Strict):
         "Ring", description="Claim layout"
     )
     brick_shape: Literal[
-        "Wall", "Potion", "Rocket", "Butterfly", "Pyramid", "Clover", "Hexagon", "Hourglass"
+        "Wall", "Potion", "Rocket", "Butterfly", "Pyramid", "Clover", "Hexagon", "Hourglass", "Castle"
     ] = Field("Wall", description="Brick layout")
     race_track: Literal["Lobes", "Diamond"] = Field("Lobes", description="Track shape")
     rotor_pins: Literal[
@@ -205,6 +205,7 @@ class Scene(Strict):
         "Team pins",
         "Flash pins",
         "Pulse sectors",
+        "Spiral rails",
         "Checkpoint pins",
         "Cluster pins",
         "Dipole pins",
@@ -242,6 +243,7 @@ class Scene(Strict):
     odd_even: bool = Field(False, description="Alternate opposing red and cyan rails")
     roller_reveal: bool = Field(False, description="Unroll a mountain panorama horizontally")
     sock_escape: bool = Field(False, description="Release a spinning sock through the washer door")
+    door_eyes: bool = Field(False, description="Reveal eyes behind the final door")
     ink_race: bool = Field(False, description="Race rising ink to the surface")
     vertical_rain: bool = Field(False, description="Bounce droplets in neighboring vertical lanes")
     plug_charge: bool = Field(False, description="Connect the plug and fill the heart in stages")
@@ -343,7 +345,7 @@ class Scene(Strict):
     )
     flag_choices: bool = Field(False, description="Show three choices")
     stroke_layout: Literal[
-        "Deck", "Branch", "Elbow", "Skyline", "Ladder", "Hook", "Bridge", "Stepped", "Corners"
+        "Deck", "Branch", "Elbow", "Skyline", "Ladder", "Hook", "Bridge", "Stepped", "Corners", "Courtyard"
     ] = Field("Deck", description="Path puzzle")
     fit_motion: Literal[
         "Slide", "Turn", "Seven", "Eight", "Nine", "Ten", "Eleven", "Keys"

@@ -1005,6 +1005,7 @@ add(
     "Illusions",
     "A162 studio",
     "A corridor of colored doors swings open one panel at a time as the camera advances.",
+    door_eyes=False,
     rings=6,
     rounds=5,
 )

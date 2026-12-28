@@ -132,6 +132,25 @@ export function rotorFixtures(m: Machine, bar: Segment) {
         bar(x, y, x, y, 15, 2);
       }
       break;
+    case "Spiral rails":
+      for (let arm = 0; arm < 2; arm++) {
+        for (let i = 0; i < 23; i++) {
+          if (i % 6 === 4) continue;
+          const angle = arm * PI + i * 0.31,
+            r = 79 + i * 6.8;
+          bar(
+            r * cos(angle),
+            r * sin(angle),
+            (r + 6.8) * cos(angle + 0.31),
+            (r + 6.8) * sin(angle + 0.31),
+            4,
+            2,
+          );
+        }
+      }
+      for (const x of [-115, 115])
+        for (const y of [-115, 115]) bar(x, y, x, y, 13, 2);
+      break;
     case "Pulse sectors":
     case "Team pins":
       for (let i = 0; i < 4; i++) {
