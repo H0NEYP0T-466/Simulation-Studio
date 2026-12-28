@@ -1,6 +1,6 @@
 import { test, expect } from "vitest";
 import { World, parse, catalog, preflight } from "./core";
-import ledger from "./review.json";
+import ledger from "./review";
 import type { Machine } from "./collection/machines";
 import type { RingDuel } from "./collection/paths";
 import type { Demolition } from "./collection/courses";

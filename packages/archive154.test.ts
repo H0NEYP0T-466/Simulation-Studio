@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
 import { catalog, parse, World } from "./core";
 import type { Machine } from "./collection/machines";
-import ledger from "./review.json";
+import ledger from "./review";
 test.each([2, 4, 6, 8])(
   "closed gates block and clear before burst, %i gates",
   (gate_count) => {

@@ -4,7 +4,7 @@ import { Fanout, crossed } from "./collection/fanout";
 import { Machine } from "./collection/machines";
 import { BoostRace } from "./collection/boostRace";
 import { SilkLoop, SunReel } from "./collection/folds";
-import ledger from "./review.json";
+import ledger from "./review";
 function config(cut: string, seed = 42) {
   const row = ledger.find((r) => r.files.includes(cut))!;
   return parse({

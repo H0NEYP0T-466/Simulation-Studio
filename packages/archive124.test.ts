@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
 import { catalog, parse, preflight, World } from "./core";
 import { Machine } from "./collection/machines";
-import review from "./review.json";
+import review from "./review";
 function scene(id: string, seed: number) {
   const row = review.find((r) => r.files.includes(id))!;
   return parse({

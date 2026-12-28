@@ -4,7 +4,7 @@ import type { Machine } from "./collection/machines";
 import type { Demolition } from "./collection/courses";
 import { NeonSign } from "./collection/neonSign";
 import { PivotChain } from "./collection/pivot";
-import ledger from "./review.json";
+import ledger from "./review";
 function scene(ref: string, seed: number) {
   const row = ledger.find((r) => r.files.includes(ref))!;
   return parse({

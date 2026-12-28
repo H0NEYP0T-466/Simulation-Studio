@@ -29,6 +29,7 @@ export class ConveyorPick extends System {
   grip = 0;
   held = false;
   shift = 0;
+  private lastRoller = 0;
   constructor(w: World) {
     super(w);
     this.step();
@@ -36,6 +37,10 @@ export class ConveyorPick extends System {
   step() {
     const t = this.progress - this.stop;
     this.shift = (this.side * this.travel * min(0, t)) / this.stop;
+    const roller = Math.floor(this.shift / 44);
+    if (this.t > 0 && roller !== this.lastRoller)
+      this.cue(this.balls[this.target], -9);
+    this.lastRoller = roller;
     this.depth = smooth((t + 0.15) / 0.15) - smooth((t - 0.08) / 0.23);
     this.grip = smooth(t / 0.08);
     const b = this.balls[this.target];

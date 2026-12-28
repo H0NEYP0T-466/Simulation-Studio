@@ -2,7 +2,7 @@ import { expect, test } from "vitest";
 import { catalog, parse } from "./core";
 import { flagChoices } from "./collection/quiz";
 import { questions } from "./variation";
-import ledger from "./review.json";
+import ledger from "./review";
 
 test("B128 reproduces Nigeria, Belgium and Germany with Germany in C", () => {
   const recipe = ledger.find((row) => row.files.includes("B128-1"))!;

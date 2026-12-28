@@ -3,7 +3,7 @@ import { World, catalog, parse, preflight } from "./core";
 import type { Machine } from "./collection/machines";
 import { PlusArena } from "./collection/pluses";
 import { TeaWhale } from "./collection/teaWhale";
-import ledger from "./review.json";
+import ledger from "./review";
 function scene(ref: string, seed: number) {
   const row = ledger.find((r) => r.files.includes(ref))!;
   return parse({

@@ -4,7 +4,7 @@ import { Fanout } from "./collection/fanout";
 import { Machine } from "./collection/machines";
 import { RippleGates } from "./collection/ripple";
 import { Demolition, Swarm } from "./collection/courses";
-import ledger from "./review.json";
+import ledger from "./review";
 function config(cut: string, seed = 42) {
   const row = ledger.find((r) => r.files.includes(cut))!;
   return parse({

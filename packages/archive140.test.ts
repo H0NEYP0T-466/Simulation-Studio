@@ -4,7 +4,7 @@ import type { Machine } from "./collection/machines";
 import { CometMatch } from "./collection/cometMatch";
 import { ShadowDance } from "./collection/shadowDance";
 import { Challenge } from "./collection/challenges";
-import ledger from "./review.json";
+import ledger from "./review";
 function scene(ref: string, seed: number) {
   const row = ledger.find((r) => r.files.includes(ref))!;
   return parse({

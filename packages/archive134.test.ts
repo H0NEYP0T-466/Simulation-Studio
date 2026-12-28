@@ -4,7 +4,7 @@ import type { Puzzle } from "./collection/puzzles";
 import type { Machine } from "./collection/machines";
 import type { Demolition } from "./collection/courses";
 import { HungryAccretion } from "./collection/hungryAccretion";
-import ledger from "./review.json";
+import ledger from "./review";
 function scene(ref: string, seed: number) {
   const row = ledger.find((r) => r.files.includes(ref))!;
   return parse({

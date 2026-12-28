@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
 import { catalog, parse, preflight, World } from "./core";
 import { Machine } from "./collection/machines";
-import ledger from "./review.json";
+import ledger from "./review";
 
 function config(seed: number) {
   return parse({

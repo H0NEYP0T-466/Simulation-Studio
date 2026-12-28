@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
 import { catalog, parse, World, preflight } from "./core";
 import type { Machine } from "./collection/machines";
-import ledger from "./review.json";
+import ledger from "./review";
 function config(id: string, seed: number) {
   const row = ledger.find((r) => r.files.includes(id))!;
   return parse({

@@ -5,7 +5,7 @@ import { countries, questions } from "./variation";
 import type { Machine } from "./collection/machines";
 import type { DispatchRace } from "./collection/dispatch";
 import type { Puzzle } from "./collection/puzzles";
-import ledger from "./review.json";
+import ledger from "./review";
 function scene(cut: string, seed = 42) {
   const row = ledger.find((r) => r.files.includes(cut))!;
   return parse({

@@ -16,7 +16,7 @@ import {
   RainbowStore,
 } from "./collection/slit";
 import { SilkLoop } from "./collection/folds";
-import ledger from "./review.json";
+import ledger from "./review";
 
 function scene(cut: string, seed = 42) {
   const row = ledger.find((r) => r.files.includes(cut))!;

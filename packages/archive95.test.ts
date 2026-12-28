@@ -4,7 +4,7 @@ import { branchPath, type Puzzle } from "./collection/puzzles";
 import type { Machine } from "./collection/machines";
 import type { PaintFlood } from "./collection/arcade";
 import type { SilkLoop } from "./collection/folds";
-import ledger from "./review.json";
+import ledger from "./review";
 function scene(cut: string, seed = 42) {
   const row = ledger.find((r) => r.files.includes(cut))!;
   return parse({

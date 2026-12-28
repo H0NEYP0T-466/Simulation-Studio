@@ -1,6 +1,6 @@
 import { test, expect } from "vitest";
 import { World, parse, catalog } from "./core";
-import ledger from "./review.json";
+import ledger from "./review";
 function scene(cut: string, seed = 42) {
   const row = ledger.find((r) => r.files.includes(cut))!;
   return parse({

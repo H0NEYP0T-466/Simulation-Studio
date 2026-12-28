@@ -27,7 +27,7 @@ import "@fontsource-variable/inter/index.css";
 import "./style.css";
 import { type Scene, catalog, parse } from "../../packages/core";
 import contract from "../../packages/contract.json";
-import review from "../../packages/review.json";
+import review from "../../packages/review";
 import { Editor, Still } from "./editor";
 import { answers } from "../../packages/variation";
 import {

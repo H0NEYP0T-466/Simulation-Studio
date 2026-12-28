@@ -5,7 +5,7 @@ import { Demolition, Swarm } from "./collection/courses";
 import { GateDrop } from "./collection/gateDrop";
 import { Harvest } from "./collection/harvest";
 import { Fuse } from "./collection/transport";
-import ledger from "./review.json";
+import ledger from "./review";
 function config(cut: string, seed = 42) {
   const row = ledger.find((r) => r.files.includes(cut))!;
   return parse({

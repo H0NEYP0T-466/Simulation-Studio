@@ -2,7 +2,7 @@ import { expect, test } from "vitest";
 import { catalog, parse, preflight, World } from "./core";
 import { Machine } from "./collection/machines";
 import { latticeSize, latticeRadius } from "./collection/lattice";
-import ledger from "./review.json";
+import ledger from "./review";
 function config(seed: number) {
   return parse({
     ...catalog.find((t) => t.id === "field_rotor")!.defaults,

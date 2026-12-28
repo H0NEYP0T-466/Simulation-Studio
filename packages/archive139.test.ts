@@ -3,7 +3,7 @@ import { World, catalog, parse, preflight } from "./core";
 import { ArchBuilder } from "./collection/archBuilder";
 import { RibbonEngine } from "./collection/ribbonEngine";
 import type { Machine } from "./collection/machines";
-import ledger from "./review.json";
+import ledger from "./review";
 function scene(ref: string, seed: number) {
   const row = ledger.find((r) => r.files.includes(ref))!;
   return parse({

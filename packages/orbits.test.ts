@@ -2,7 +2,7 @@ import { expect, test } from "vitest";
 import { catalog, parse, preflight, World } from "./core";
 import { FocalRelay, GravityReactor } from "./collection/orbits";
 import { Demolition } from "./collection/courses";
-import ledger from "./review.json";
+import ledger from "./review";
 function scene(id: string, seed = 42) {
   const row = ledger.find((r) => r.files.includes(id))!;
   return parse({

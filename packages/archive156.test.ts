@@ -2,7 +2,7 @@ import { expect, test } from "vitest";
 import { catalog, parse, World } from "./core";
 import type { Machine } from "./collection/machines";
 import type { SockEscape } from "./collection/sockEscape";
-import ledger from "./review.json";
+import ledger from "./review";
 function scene(id: string, seed: number) {
   const row = ledger.find((r) => r.files.includes(id))!;
   return parse({
