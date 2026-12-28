@@ -411,3 +411,5 @@ A152/B152. Four recipes across ten cuts. All 18 targeted Vitest checks passed an
 A153/B153. Production build passed, 11 focused Vitest checks passed. Verified five CLI outputs at 270×480 and 24 fps. B153 seed 7 selects lane 3.
 
 Through A155/B155, 482 recipes cover 1,166 unique cut IDs. 28 focused Vitest checks and 11 selected backend checks passed. The strict build reached the default Node heap limit, then revealed a missing ellipse argument in the mirror renderer. Fixed the argument and raised the compiler heap ceiling to 6144 MiB. Production build and eight reference exports passed.
+
+Folder 156. Production build, ten focused checks and 11 backend checks passed before the landing adjustment. Added a regression assertion for the landing margin.

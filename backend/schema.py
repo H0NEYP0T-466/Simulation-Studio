@@ -200,6 +200,7 @@ class Scene(Strict):
         "Tier pins",
         "Vented pins",
         "Bowl pins",
+        "Orbit bumpers",
         "Checkpoint pins",
         "Cluster pins",
         "Dipole pins",
@@ -234,6 +235,7 @@ class Scene(Strict):
     slow_pearl: bool = Field(False, description="Track a single gold pearl above faster rails")
     star_bounce: bool = Field(False, description="Launch a falling star from an elastic rainbow")
     bowl_pins: int = Field(4, ge=3, le=12, description="Equally spaced bowl deflectors")
+    sock_escape: bool = Field(False, description="Release a spinning sock through the washer door")
     umbrella_rain: bool = Field(False, description="Sound a chime when rain hits an umbrella")
     gate_count: int = Field(4, ge=2, le=8, description="Number of rotating checkpoint gates")
     future_mirror: bool = Field(False, description="Let a reflected marble anticipate the next bounce")
@@ -387,7 +389,7 @@ class Scene(Strict):
         "Orbit", description="Infection ending"
     )
     oval_layers: int = Field(3, ge=2, le=5, description="Oval gates per side")
-    shell_layout: Literal["Independent", "Triads", "Opposed", "Reversals"] = Field(
+    shell_layout: Literal["Independent", "Triads", "Opposed", "Reversals", "Narrowing"] = Field(
         "Independent", description="Shell grouping"
     )
     focal_length: int = Field(46, ge=28, le=66, description="Focal length")

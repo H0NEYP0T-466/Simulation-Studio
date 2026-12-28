@@ -128,6 +128,16 @@ export function rotorFixtures(m: Machine, bar: Segment) {
       for (const x of [-124, 124])
         for (const y of [-124, 124]) bar(x, y, x, y, 11, 2);
       break;
+    case "Orbit bumpers": {
+      const spin = -0.27 * c.speed;
+      for (let i = 0; i < c.bowl_pins; i++) {
+        const q = spin * m.t + (2 * PI * i) / c.bowl_pins,
+          x = 230 * cos(q),
+          y = 230 * sin(q);
+        bar(x, y, x, y, 17, 2, -spin * y, spin * x);
+      }
+      break;
+    }
     case "Bowl pins":
       if (c.bowl_pins !== 4) {
         for (let i = 0; i < c.bowl_pins; i++) {

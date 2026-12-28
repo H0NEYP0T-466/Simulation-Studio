@@ -465,7 +465,12 @@ export function draw(canvas: HTMLCanvasElement, w: World) {
         r = b.size ?? c.radius;
       if (
         c.template === "field_rotor" &&
-        ["Bowl pins", "Vented pins", "Checkpoint pins"].includes(c.rotor_pins)
+        [
+          "Bowl pins",
+          "Vented pins",
+          "Orbit bumpers",
+          "Checkpoint pins",
+        ].includes(c.rotor_pins)
       ) {
         const hue = (b.id * 137 + c.seed * 13) % 360;
         circle(b.x, b.y, r, "hsl(" + hue + " 76% 39%)");

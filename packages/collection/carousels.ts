@@ -320,6 +320,13 @@ export function carousel(m: Machine, bar: Segment) {
     }
     for (let j = 0; j < n; j++) {
       const t = a + (T * j) / n;
+      if (c.rotor_pins === "Orbit bumpers" && c.paddle === "Straight") {
+        const x = 165 * cos(t),
+          y = 165 * sin(t);
+        bar(hub * cos(t), hub * sin(t), x, y, 5, 0, 0, 0, s);
+        bar(x, y, x, y, 17, 0, -s * y, s * x);
+        continue;
+      }
       if (c.paddle !== "Original") {
         paddle(
           c,
@@ -652,6 +659,7 @@ export function drawCarousel(m: Machine, g: Pen, p: string[]) {
     if (!m.chamber?.released) {
       disk(g, 0, 0, hubRadius(m), "#071825");
       if (c.rotor_pins === "Checkpoint pins") checkpoints(m, undefined, g);
+      if (c.rotor_pins === "Orbit bumpers") ring(g, 0, 0, 230, "#ffd89944", 2);
       if (c.rotor_pins === "Bowl pins")
         for (const r of [100, 172, 248, 285]) ring(g, 0, 0, r, "#f2a54d55", 2);
       if (c.growing_hub && c.rotor_pins === "Tier pins")
@@ -1003,6 +1011,7 @@ function coloredPins(layout: string) {
     "Takeover pins",
     "Vented pins",
     "Bowl pins",
+    "Orbit bumpers",
     "Checkpoint pins",
     "Charge pins",
     "Molten pins",

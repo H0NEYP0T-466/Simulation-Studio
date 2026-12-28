@@ -25,7 +25,7 @@ objectives = {
     "repair": "Fill the missing tooth",
     "train": "Will the last car make it across?",
     "strands": "When will the beads line up?",
-    "cloud_fish": "Where did the fish go?",
+    "cloud_fish": "Watch for the escape",
     "plus_arena": "Hit a plus to add a marble",
     "corner_twins": "Hit a corner to make twins",
     "ripple_gates": "Cross an oval gate to split",

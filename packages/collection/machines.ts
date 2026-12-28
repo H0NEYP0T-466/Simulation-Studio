@@ -632,6 +632,9 @@ export class Machine extends System {
   get opposed() {
     return this.kind === "nested_escape" && this.c.shell_layout === "Opposed";
   }
+  get narrowing() {
+    return this.kind === "nested_escape" && this.c.shell_layout === "Narrowing";
+  }
   get reversing() {
     return this.kind === "nested_escape" && this.c.shell_layout === "Reversals";
   }
@@ -675,9 +678,16 @@ export class Machine extends System {
       radius: this.nested ? 75 + (215 * i) / max(1, this.c.rings - 1) : 292,
       gap:
         min(
-          this.grouped || (this.rally && amount > 1)
-            ? (this.c.gap * PI) / 360
-            : this.w.hole,
+          this.narrowing
+            ? max(
+                this.c.radius / (75 + (215 * i) / max(1, this.c.rings - 1)) +
+                  0.08,
+                ((this.c.gap * PI) / 360) *
+                  (1 - (0.6 * i) / max(1, this.c.rings - 1)),
+              )
+            : this.grouped || (this.rally && amount > 1)
+              ? (this.c.gap * PI) / 360
+              : this.w.hole,
           (PI / amount) * 0.78,
         ) * (k === "shutter" ? 0.5 + 0.5 * cos(T * a) : 1),
       amount,
@@ -687,7 +697,7 @@ export class Machine extends System {
     const multi = this.nested,
       i = multi ? this.openings : 0;
     if (this.finite && multi && i >= this.c.rings) {
-      if (this.grouped || this.opposed || this.reversing) {
+      if (this.grouped || this.opposed || this.narrowing || this.reversing) {
         if (hypot(b.x, b.y) > 485) b.hidden = true;
         return;
       }
@@ -719,6 +729,7 @@ export class Machine extends System {
         (this.c.duration *
           (i + 1) *
           (this.grouped ||
+          this.narrowing ||
           this.opposed ||
           this.triple ||
           (this.rally && this.c.ring_value === "Single")
@@ -797,12 +808,12 @@ export class Machine extends System {
               this.w.finish("ESCAPED", true, b);
               return;
             }
-            if (this.grouped || this.reversing) {
+            if (this.grouped || this.narrowing || this.reversing) {
               b.vx = 650 * cos(angle);
               b.vy = 650 * sin(angle);
             }
             this.w.finish(
-              this.grouped || this.reversing
+              this.grouped || this.narrowing || this.reversing
                 ? "ESCAPED!"
                 : this.openings + " RINGS BROKEN",
               true,
@@ -1219,7 +1230,7 @@ export class Machine extends System {
         this.label += "   " + (this.c.rings - this.openings) + " RINGS LEFT";
     } else if (k === "nested_escape") {
       this.label =
-        this.grouped || this.opposed || this.reversing
+        this.grouped || this.opposed || this.narrowing || this.reversing
           ? this.c.rings - this.openings + " RINGS LEFT"
           : this.openings + " / " + this.c.rings + " BROKEN";
     } else {
@@ -1253,7 +1264,10 @@ export class Machine extends System {
         text(g, 0, 0, "ALL CLEAR", "#fff7de", 48);
         return;
       }
-      if ((this.grouped || this.reversing) && this.w.result?.success) {
+      if (
+        (this.grouped || this.narrowing || this.reversing) &&
+        this.w.result?.success
+      ) {
         const age = this.t - this.w.result.at;
         for (let i = 0; i < this.c.rings; i++) {
           const r = 125 + 9 * i + 23 * sin(3 * age + i * 0.23);
@@ -1302,7 +1316,7 @@ export class Machine extends System {
                   : "#92ccff"
               : this.opposed
                 ? hue(269 + (215 * i) / max(1, this.c.rings - 1), 56)
-                : this.reversing
+                : this.reversing || this.narrowing
                   ? hue(50 + (210 * i) / Math.max(1, this.c.rings - 1))
                   : this.grouped
                     ? hue(48 + (290 * i) / this.c.rings)
@@ -1412,6 +1426,16 @@ export class Machine extends System {
         (o.x !== o.u || o.y !== o.v)
       )
         continue;
+      if (
+        k === "field_rotor" &&
+        this.c.rotor_pins === "Orbit bumpers" &&
+        o.r === 17 &&
+        o.x === o.u
+      ) {
+        disk(g, o.x, o.y, 17, o.index === 2 ? "#fc5268" : "#ffb333");
+        ring(g, o.x, o.y, 17, "#ffecdb", 3);
+        continue;
+      }
       const { x, y, u, v, r, index } = o,
         col =
           k === "field_rotor" &&

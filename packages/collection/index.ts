@@ -1,3 +1,4 @@
+import { SockEscape } from "./sockEscape";
 import { UmbrellaRain } from "./umbrellaRain";
 import { FutureMirror } from "./futureMirror";
 import { StarBounce } from "./starBounce";
@@ -159,6 +160,7 @@ export function createSystem(w: World): Simulation | undefined {
     case "orrery":
       return w.c.sky_mode === "Choir" ? new SolarChoir(w) : new Puzzle(w);
     case "cloud_fish":
+      if (w.c.sock_escape) return new SockEscape(w);
       return new CloudFish(w);
     case "strands":
       return w.c.ribbon_loop
