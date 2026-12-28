@@ -477,3 +477,5 @@ A151/B151. Ten cuts sampled individually, four existing templates extended. CLI 
 A152/B152. Ten cuts sampled separately. Four CLI exports passed QA at 270×480, 24 fps. The output shows the vented rotor shedding marbles, paired targets filling the arena, steaming bread and a complete B-start trace. Seed 40 used a pale palette for the rotor.
 
 A153/B153. Ten cuts inspected through chronological samples. Three extensions and one reused rhythm recipe. Four exports plus the A152 vented rotor color revision passed QA. Output samples show the gold pearl leading the rails, a rebound from the net, outward packing and the right beat reveal.
+
+A154–B155. Twenty cuts reviewed through chronological frames. Seven recipes added and B154 linked to B094. Eight 270×480 CLI MP4s passed QA and were visually sampled. The sliding diamond locked, mirror led, gates opened, both rotors burst and Team B won 64–33. The generated slot was B. Changed the barbell title after inspection.

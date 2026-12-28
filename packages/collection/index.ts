@@ -1,3 +1,5 @@
+import { UmbrellaRain } from "./umbrellaRain";
+import { FutureMirror } from "./futureMirror";
 import { StarBounce } from "./starBounce";
 import { BakeLoaf } from "./bakeLoaf";
 import { CapsuleLanding } from "./capsuleLanding";
@@ -99,6 +101,7 @@ export function createSystem(w: World): Simulation | undefined {
     case "melting_clock":
       return new MeltingClock(w);
     case "shadow_dance":
+      if (w.c.future_mirror) return new FutureMirror(w);
       return new ShadowDance(w);
     case "arch_builder":
       return new ArchBuilder(w);
@@ -135,6 +138,7 @@ export function createSystem(w: World): Simulation | undefined {
     case "glider":
       return w.c.paper_folds ? new OrigamiFlight(w) : new Glider(w);
     case "rain":
+      if (w.c.umbrella_rain) return new UmbrellaRain(w);
       return w.c.storm ? new Storm(w) : new Vignette(w);
     case "hatch":
       return new Hatch(w);
@@ -481,7 +485,11 @@ export function createSystem(w: World): Simulation | undefined {
       if (w.c.alignment_mode === "Capsule landing")
         return new CapsuleLanding(w);
       if (w.c.alignment_mode === "Comets") return new CometMatch(w);
-      if (w.c.alignment_mode === "Square frame") return new SquareFrame(w);
+      if (
+        w.c.alignment_mode === "Square frame" ||
+        w.c.alignment_mode === "Diamond pause"
+      )
+        return new SquareFrame(w);
       if (w.c.alignment_mode === "Twisted ladder") return new TwistedLadder(w);
       if (w.c.alignment_mode === "Pocket") return new Pocket(w);
       if (w.c.alignment_mode === "Spokes") return new Spokes(w);

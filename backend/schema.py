@@ -153,7 +153,7 @@ class Scene(Strict):
     ring_value: Literal["Bonus", "Single", "Triple"] = Field(
         "Bonus", description="Ring scoring"
     )
-    claim_shape: Literal["Ring", "Wall", "Mosaic", "Checker"] = Field(
+    claim_shape: Literal["Ring", "Wall", "Mosaic", "Checker", "Barbell"] = Field(
         "Ring", description="Claim layout"
     )
     brick_shape: Literal[
@@ -200,6 +200,7 @@ class Scene(Strict):
         "Tier pins",
         "Vented pins",
         "Bowl pins",
+        "Checkpoint pins",
         "Cluster pins",
         "Dipole pins",
         "Compound pins",
@@ -232,6 +233,10 @@ class Scene(Strict):
     )
     slow_pearl: bool = Field(False, description="Track a single gold pearl above faster rails")
     star_bounce: bool = Field(False, description="Launch a falling star from an elastic rainbow")
+    bowl_pins: int = Field(4, ge=3, le=12, description="Equally spaced bowl deflectors")
+    umbrella_rain: bool = Field(False, description="Sound a chime when rain hits an umbrella")
+    gate_count: int = Field(4, ge=2, le=8, description="Number of rotating checkpoint gates")
+    future_mirror: bool = Field(False, description="Let a reflected marble anticipate the next bounce")
     paired_targets: bool = Field(False, description="Move plus signs in translating pairs")
     bake_loaf: bool = Field(False, description="Bake scored dough instead of popping kernels")
     wave_targets: bool = Field(False, description="Oscillate targets in vertical lanes")
@@ -280,6 +285,7 @@ class Scene(Strict):
         "Diamond wave",
         "Twisted ladder",
         "Square frame",
+        "Diamond pause",
         "Comets",
         "Follow gold",
         "Circle wave",

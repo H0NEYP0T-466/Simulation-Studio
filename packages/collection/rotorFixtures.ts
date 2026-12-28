@@ -1,3 +1,4 @@
+import { checkpoints } from "./checkpoints";
 import type { Segment } from "./drives";
 import type { Machine } from "./machines";
 import { PI, cos, sin } from "./system";
@@ -122,7 +123,22 @@ export function rotorFixtures(m: Machine, bar: Segment) {
         bar(x, y, x, y, 11, 2);
       }
       break;
+    case "Checkpoint pins":
+      checkpoints(m, bar);
+      for (const x of [-124, 124])
+        for (const y of [-124, 124]) bar(x, y, x, y, 11, 2);
+      break;
     case "Bowl pins":
+      if (c.bowl_pins !== 4) {
+        for (let i = 0; i < c.bowl_pins; i++) {
+          const angle = (2 * PI * (i + 0.25)) / c.bowl_pins;
+          const x = 174 * cos(angle),
+            y = 174 * sin(angle);
+          bar(x, y, x, y, 12, 2);
+        }
+        break;
+      }
+    // falls through
     case "Vented pins":
       for (const x of [-108, 108])
         for (const y of [-108, 108]) bar(x, y, x, y, 12, 2);

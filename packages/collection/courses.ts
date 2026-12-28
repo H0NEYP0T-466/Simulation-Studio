@@ -333,6 +333,9 @@ export class Demolition extends System {
   get claimWall() {
     return this.kind === "tile_rivals" && this.c.claim_shape !== "Ring";
   }
+  get barbell() {
+    return this.kind === "tile_rivals" && this.c.claim_shape === "Barbell";
+  }
   get potion() {
     return this.kind === "brick" && this.c.brick_shape === "Potion";
   }
@@ -371,6 +374,7 @@ export class Demolition extends System {
     );
   }
   get gridRows() {
+    if (this.barbell) return 7;
     if (this.claimWall && this.c.claim_shape === "Checker") return this.c.tiles;
     if (this.hexagon) return this.c.tiles - 2;
     if (this.butterfly || this.pyramid || this.hourglass) return this.c.tiles;
@@ -381,6 +385,7 @@ export class Demolition extends System {
     );
   }
   get tileWidth() {
+    if (this.barbell) return 269 / this.c.tiles;
     if (this.clover) return 199 / this.c.tiles;
     if (this.rocket) return 232 / this.c.tiles;
     return (
@@ -389,6 +394,7 @@ export class Demolition extends System {
     );
   }
   get tileHeight() {
+    if (this.barbell) return 237 / this.c.tiles;
     if (this.clover) return 174 / this.c.tiles;
     return (
       (this.butterfly || this.pyramid || this.hourglass || this.hexagon
@@ -523,6 +529,23 @@ export class Demolition extends System {
                   ? 189
                   : 50;
           this.blocks.push({ x: 500 * u, y: 444 * v - 234, hp: 1, tone });
+        }
+      }
+    } else if (this.barbell) {
+      // Five continuous courses with matching raised weights top and bottom.
+      const inset = Math.round((2 * n) / 17),
+        span = Math.round((3 * n) / 17);
+      for (let row = -3; row <= 3; row++) {
+        for (let col = 0; col < n; col++) {
+          const edge = min(col, n - 1 - col);
+          if (abs(row) === 3 && (edge < inset || edge >= inset + span))
+            continue;
+          this.blocks.push({
+            x: 570 * ((col + 0.5) / n - 0.5),
+            y: (510 * row) / n,
+            hp: 1,
+            tone: 0,
+          });
         }
       }
     } else if (this.claimWall || this.heartGrid || this.potion) {
@@ -985,7 +1008,7 @@ export class Demolition extends System {
           : this.kind === "melon_break"
             ? melon[b.tone]
             : this.kind === "tile_rivals"
-              ? ["Mosaic", "Checker"].includes(this.c.claim_shape)
+              ? ["Mosaic", "Checker", "Barbell"].includes(this.c.claim_shape)
                 ? "hsl(196 35% " + (73 - b.y * 0.13) + "%)"
                 : "#bbc5dc"
               : hue(b.tone),

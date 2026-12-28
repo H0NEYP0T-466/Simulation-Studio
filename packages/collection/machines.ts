@@ -1404,6 +1404,14 @@ export class Machine extends System {
       g.restore();
     }
     for (const o of this.bars) {
+      if (
+        k === "field_rotor" &&
+        this.c.field_mode === "Halo" &&
+        this.c.rotor_pins === "Checkpoint pins" &&
+        o.index === 2 &&
+        (o.x !== o.u || o.y !== o.v)
+      )
+        continue;
       const { x, y, u, v, r, index } = o,
         col =
           k === "field_rotor" &&

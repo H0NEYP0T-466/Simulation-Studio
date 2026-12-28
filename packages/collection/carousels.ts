@@ -1,3 +1,4 @@
+import { checkpoints } from "./checkpoints";
 import { drawLattice, latticeRadius } from "./lattice";
 import { rotorFixtures } from "./rotorFixtures";
 import { paddle } from "./paddles";
@@ -325,7 +326,11 @@ export function carousel(m: Machine, bar: Segment) {
           bar,
           t,
           hub,
-          c.rotor_pins === "Vented pins" ? 188 : 239,
+          c.rotor_pins === "Checkpoint pins"
+            ? 158
+            : c.rotor_pins === "Vented pins"
+              ? 188
+              : 239,
           5,
           0,
         );
@@ -646,6 +651,7 @@ export function drawCarousel(m: Machine, g: Pen, p: string[]) {
   ) {
     if (!m.chamber?.released) {
       disk(g, 0, 0, hubRadius(m), "#071825");
+      if (c.rotor_pins === "Checkpoint pins") checkpoints(m, undefined, g);
       if (c.rotor_pins === "Bowl pins")
         for (const r of [100, 172, 248, 285]) ring(g, 0, 0, r, "#f2a54d55", 2);
       if (c.growing_hub && c.rotor_pins === "Tier pins")
@@ -997,6 +1003,7 @@ function coloredPins(layout: string) {
     "Takeover pins",
     "Vented pins",
     "Bowl pins",
+    "Checkpoint pins",
     "Charge pins",
     "Molten pins",
     "Giant core",
