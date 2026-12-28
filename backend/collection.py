@@ -2723,6 +2723,7 @@ add(
     "Machines",
     "A109-4 · A109-5 · A109-7",
     "A loose tooth circles the turning gear and locks into the moving gap.",
+    repair_shape="Gear",
     tiles=14,
     speed=1.2,
 )

@@ -23,6 +23,32 @@ function smooth(t: number) {
   return u * u * (3 - 2 * u);
 }
 
+const masks = {
+  Cat: [
+    "00100000100",
+    "01110001110",
+    "01111111110",
+    "01111111110",
+    "11001110011",
+    "11001110011",
+    "11111111111",
+    "01111111110",
+    "00111111100",
+    "00011111000",
+  ],
+  Heart: [
+    "00110001100",
+    "01111011110",
+    "11111111111",
+    "11111111111",
+    "11111111111",
+    "01111111110",
+    "00111111100",
+    "00011111000",
+    "00001110000",
+    "00000100000",
+  ],
+};
 export class Repair extends System {
   hideBodies = true;
   readonly missing: number;
@@ -42,7 +68,29 @@ export class Repair extends System {
     this.step();
   }
 
+  get pixel() {
+    return {
+      x: ((this.c.seed % 3) - 1) * 48,
+      y: ((this.c.seed % 2) + 0.5) * 48,
+    };
+  }
+  chase() {
+    const b = this.balls[0],
+      u = min(1, this.progress / (0.86 - 0.055 * Math.tanh(this.c.speed - 1)));
+    const a = -T * 0.37 + u * T * 0.83;
+    const r = 351 * (1 - smooth((u - 0.63) / 0.37));
+    b.x = r * cos(a) + this.pixel.x * (1 - r / 351);
+    b.y = r * sin(a) + this.pixel.y * (1 - r / 351);
+    b.vx = b.vy = 0;
+    this.label = "ONE MISSING PIXEL";
+    if (u === 1 && this.seatedAt === null) {
+      this.seatedAt = this.t;
+      this.cue(b, 12, true);
+      this.w.finish("COMPLETE", true, b);
+    }
+  }
   step() {
+    if (this.c.repair_shape !== "Gear") return this.chase();
     const { c } = this;
     const tooth = this.balls[0];
     this.angle = this.a * this.spin;
@@ -73,6 +121,25 @@ export class Repair extends System {
   }
 
   paint(g: Pen) {
+    const shape = this.c.repair_shape;
+    if (shape === "Cat" || shape === "Heart") {
+      masks[shape].forEach((row, j) => {
+        g.fillStyle =
+          shape === "Cat"
+            ? "hsl(" + (20 + 2.6 * j) + " 96% 60%)"
+            : "hsl(" + (331 + j * 3) + " 90% 64%)";
+        for (let i = 0; i < row.length; i++) {
+          const x = (i - 5) * 48,
+            y = (j - 4.5) * 48;
+          if (row[i] === "1" && (x !== this.pixel.x || y !== this.pixel.y))
+            g.fillRect(x - 22, y - 22, 44, 44);
+        }
+      });
+      const b = this.balls[0];
+      g.fillStyle = shape === "Cat" ? "#ff4279" : "#fff1a9";
+      g.fillRect(b.x - 22, b.y - 22, 44, 44);
+      return;
+    }
     const n = this.c.tiles,
       half = min(35, (seat * PI * 0.63) / n);
     const tooth = (a: number, x: number, y: number, color: string) => {

@@ -702,6 +702,8 @@ export function draw(canvas: HTMLCanvasElement, w: World) {
     prompt = "First to " + c.first_to + " wins";
   if (prompt && c.template === "bottle_flip" && c.pancake)
     prompt = "Catch it in the pan";
+  if (prompt && c.template === "repair" && c.repair_shape !== "Gear")
+    prompt = "Find the missing pixel";
   const opposed =
     c.template === "nested_escape" && c.shell_layout === "Opposed";
   const currents =

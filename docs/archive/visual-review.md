@@ -497,3 +497,5 @@ A162/B162. Ten files sampled, four shared options. All four 270×480 CLI exports
 A163/B163. Ten files sampled. Four CLI pilots passed QA at 270×480, 24 fps. Verified paired ramps and burst, early five-point victory, butter after landing and seeded lane one reveal. The reference drifts in lane three.
 
 A164/B164. Seven cuts sampled. Three CLI MP4s passed QA at 270×480 and 24 fps. Visually verified the hub and burst, fifteen-bead alignment and green piece entering slot A.
+
+A165/B165. Ten files sampled. Four CLI MP4s passed QA at 270×480 and 24 fps. Confirmed four mint arcs and rupture, seventeen-pair convergence, the final pink pixel and eleven activated bars.

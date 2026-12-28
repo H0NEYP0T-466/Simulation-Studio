@@ -161,6 +161,23 @@ export function rotorFixtures(m: Machine, bar: Segment) {
         }
       }
       break;
+    case "Broken halo":
+      for (const x of [-154, 154])
+        for (const y of [-154, 154]) bar(x, y, x, y, 13, 2);
+      for (let arm = 0; arm < 4; arm++) {
+        for (let j = 0; j < 6; j++) {
+          const q = (arm * PI) / 2 - 0.18 + j * 0.15;
+          bar(
+            137 * cos(q),
+            137 * sin(q),
+            137 * cos(q + 0.15),
+            137 * sin(q + 0.15),
+            4,
+            2,
+          );
+        }
+      }
+      break;
     case "Corner pins":
     case "Pulse sectors":
     case "Team pins":

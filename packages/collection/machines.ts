@@ -1545,11 +1545,22 @@ export class Machine extends System {
       }
       if (
         k === "field_rotor" &&
-        ["Pulse sectors", "Corner pins"].includes(this.c.rotor_pins) &&
+        ["Pulse sectors", "Corner pins", "Broken halo"].includes(
+          this.c.rotor_pins,
+        ) &&
         o.index === 2 &&
         o.r === 13
       ) {
         ring(g, o.x, o.y, 13, "#ffd067", 3);
+        continue;
+      }
+      if (
+        k === "field_rotor" &&
+        this.c.rotor_pins === "Broken halo" &&
+        o.r === 4 &&
+        o.index === 2
+      ) {
+        line(g, o.x, o.y, o.u, o.v, "#64efcf", 6);
         continue;
       }
       if (k === "field_rotor" && this.c.rotor_pins === "Team pins") {
