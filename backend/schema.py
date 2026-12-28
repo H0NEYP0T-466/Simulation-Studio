@@ -53,6 +53,8 @@ class Strict(BaseModel):
 
 # Larger pools require bounded contact work. Heart formation uses a spatial grid.
 BODY_LIMITS = {
+    "signal_lock": 1,
+    "wax_pool": 16,
     "edge_rescue": 1,
     "conveyor_pick": 20,
     "magnet_lift": 24,
@@ -208,6 +210,10 @@ class Scene(Strict):
         "Pulse sectors",
         "Broken halo",
         "Crossed rails",
+        "Pulse ring",
+        "Flared ramps",
+        "Pulse wells",
+        "Swing gates",
         "Corner pins",
         "Paired ramps",
         "Spiral rails",
@@ -243,6 +249,10 @@ class Scene(Strict):
         False, description="Opposing inner and outer target orbits"
     )
     repair_shape: Literal["Gear", "Cat", "Heart"] = Field("Gear", description="Missing piece puzzle")
+    square_tracks: bool = Field(False, description="Travel along nested square perimeters")
+    leaf_boat: bool = Field(False, description="Fall from a tree and unfold a sail on landing")
+    pulse_spin: bool = Field(False, description="Rotate targets as the formation contracts")
+    tie_rows: int = Field(0, ge=0, le=7, description="Rows of five for equal squares (0 uses tiles)")
     single_rail: bool = Field(False, description="One rainbow bead per rail with consecutive frequencies")
     slow_pearl: bool = Field(False, description="Track a single gold pearl above faster rails")
     star_bounce: bool = Field(False, description="Launch a falling star from an elastic rainbow")
@@ -321,6 +331,7 @@ class Scene(Strict):
         "Ports",
         "Missing petal",
         "Clock hands",
+        "Moving gates",
         "Parking",
         "Pocket",
         "Racers",

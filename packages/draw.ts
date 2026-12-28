@@ -710,6 +710,16 @@ export function draw(canvas: HTMLCanvasElement, w: World) {
     c.alignment_mode === "Clock hands"
   )
     prompt = "Stop both hands at twelve";
+  if (
+    prompt &&
+    c.template === "alignment" &&
+    c.alignment_mode === "Moving gates"
+  )
+    prompt = "Keep the marble between the moving gates";
+  if (prompt && c.template === "tide" && c.leaf_boat)
+    prompt = "Where will the leaf land?";
+  if (prompt && c.template === "strands" && c.square_tracks)
+    prompt = "Watch the corners";
   const opposed =
     c.template === "nested_escape" && c.shell_layout === "Opposed";
   const currents =

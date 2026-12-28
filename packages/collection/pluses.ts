@@ -97,12 +97,13 @@ export class PlusArena extends System {
         distance = 136 + 72 * cos(phase),
         rate = -72 * 2.15 * this.c.speed * sin(phase);
       for (const [i, p] of this.targets.entries()) {
-        const theta = (T * (i + 0.5)) / this.targets.length;
+        const spin = this.c.pulse_spin ? this.c.speed * 0.82 : 0,
+          theta = (T * (i + 0.5)) / this.targets.length + spin * this.t;
         p.x = distance * cos(theta);
         p.y = distance * sin(theta);
         const v = (this.pairSpeeds[i] ??= { x: 0, y: 0 });
-        v.x = rate * cos(theta);
-        v.y = rate * sin(theta);
+        v.x = rate * cos(theta) - spin * p.y;
+        v.y = rate * sin(theta) + spin * p.x;
       }
       return;
     }

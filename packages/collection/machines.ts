@@ -550,6 +550,10 @@ export class Machine extends System {
           "Honeycomb",
           "Triangles",
           "Chimes",
+          "Pulse ring",
+          "Flared ramps",
+          "Pulse wells",
+          "Swing gates",
           "Paired ramps",
           "Spiral rails",
           "Flash pins",
@@ -603,7 +607,16 @@ export class Machine extends System {
           !(
             this.kind === "field_rotor" &&
             index === 2 &&
-            !(this.c.rotor_pins === "Spiral rails" && bar.r === 13)
+            !(
+              [
+                "Spiral rails",
+                "Pulse ring",
+                "Pulse wells",
+                "Swing gates",
+                "Flared ramps",
+              ].includes(this.c.rotor_pins) &&
+              (bar.r === 13 || bar.r === 12)
+            )
           ) &&
           !(this.kind === "tripod" && index === 2) &&
           !(this.kind === "split_vanes" && index === 2) &&
@@ -981,6 +994,16 @@ export class Machine extends System {
           b.vx -= b.x * f;
           b.vy -= b.y * f;
         }
+        if (c.rotor_pins === "Pulse wells" || c.rotor_pins === "Flared ramps") {
+          for (const [x, y, r] of this.wells) {
+            const d = hypot(b.x - x, b.y - y);
+            if (d < r && d > 0) {
+              const force = (dt * c.pull * 10) / d;
+              b.vx += (x - b.x) * force;
+              b.vy += (y - b.y) * force;
+            }
+          }
+        }
         if (c.mass_gravity) {
           const r = max(36, hypot(b.x, b.y)),
             mass = min(
@@ -1280,6 +1303,16 @@ export class Machine extends System {
         );
     }
   }
+  get wells() {
+    const r = 16 + 44 * (1 + cos(this.a * 1.7)) * 0.5;
+    return this.c.rotor_pins === "Pulse wells"
+      ? [
+          [-144, -85, r],
+          [144, -85, r],
+          [0, 166, r],
+        ]
+      : [[218 * cos(this.a * 0.41), 218 * sin(this.a * 0.41), r]];
+  }
   get pulseAngle() {
     return this.a * 0.65 + this.variant * T;
   }
@@ -1372,6 +1405,18 @@ export class Machine extends System {
     }
     if (this.chamber) {
       this.chamber.paint(g, p);
+      if (k === "field_rotor" && !this.chamber.released) {
+        if (
+          this.c.rotor_pins === "Pulse wells" ||
+          this.c.rotor_pins === "Flared ramps"
+        )
+          for (const [x, y, r] of this.wells) ring(g, x, y, r, "#ff8159ba", 3);
+        if (this.c.rotor_pins === "Pulse ring") {
+          const active = sin(this.a) > 0;
+          if (active) disk(g, 0, 0, 170, "#e24bff18");
+          ring(g, 0, 0, 170, active ? "#e68afa" : "#5781c4", 3);
+        }
+      }
       if (this.pulsing) {
         for (const a of [this.pulseAngle, this.pulseAngle + T / 2]) {
           g.beginPath();
@@ -1574,6 +1619,40 @@ export class Machine extends System {
       ) {
         line(g, o.x, o.y, o.u, o.v, o.r === 4 ? "#79efbd" : "#ff8dc4", 7);
         continue;
+      }
+      if (
+        k === "field_rotor" &&
+        ["Pulse ring", "Flared ramps", "Pulse wells", "Swing gates"].includes(
+          this.c.rotor_pins,
+        ) &&
+        o.index === 2
+      ) {
+        if (o.r === 12 || o.r === 13) {
+          if (this.t - (this.lastFlash.get(this.bars.indexOf(o)) ?? -1) < 0.22)
+            disk(g, o.x, o.y, o.r, "white");
+          ring(
+            g,
+            o.x,
+            o.y,
+            o.r,
+            this.c.rotor_pins === "Pulse wells" ? "#de99ff" : "#ffbd49",
+            4,
+          );
+          continue;
+        }
+        if (o.r === 5 || o.r === 6) {
+          line(
+            g,
+            o.x,
+            o.y,
+            o.u,
+            o.v,
+            o.r === 5 ? "#78d5ff" : "#ffb642",
+            o.r * 2,
+          );
+          if (o.r === 6) disk(g, o.x, o.y, 8, "white");
+          continue;
+        }
       }
       if (k === "field_rotor" && this.c.rotor_pins === "Team pins") {
         const colors = ["#ffc040", "#30da99", "#31bef8", "#ff5878"];

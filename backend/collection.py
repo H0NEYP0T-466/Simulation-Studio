@@ -821,6 +821,7 @@ add(
     count_mode="Lights",
     tile_layout="Classic",
     equal_groups=False,
+    tie_rows=0,
     tiles=8,
     rounds=2,
 )
@@ -995,6 +996,7 @@ add(
     "A147 studio",
     "A sailboat pitches with the tangent of a traveling wave between moving wave layers.",
     storm_crossing=False,
+    leaf_boat=False,
     count=38,
     speed=1.7,
     stroke=130,
@@ -2664,6 +2666,7 @@ add(
     "Follow a slow gold pearl or watch oscillating pairs align at the center.",
     slow_pearl=False,
     single_rail=False,
+    square_tracks=False,
     odd_even=False,
     vertical_rain=False,
     fold=False,
@@ -2696,6 +2699,7 @@ add(
     mirror_targets=False,
     paired_targets=False,
     pulse_targets=False,
+    pulse_spin=False,
     wave_targets=False,
     line_targets=False,
     nested_targets=False,
@@ -2987,4 +2991,26 @@ add(
     speed=1.0,
     spread=0.9,
     gravity=540,
+)
+
+add(
+    "signal_lock",
+    "Tune the Signal",
+    "Reveal",
+    "A167-4 · A167-5 · A167-7",
+    "A drifting receiver locks onto a hidden broadcast as interference decays.",
+    count=1,
+    speed=1.0,
+    spread=0.8,
+    inscription="HELLO EARTH",
+)
+add(
+    "wax_pool",
+    "Melt the Rainbow",
+    "Scenes",
+    "A169-4 · A169-5 · A169-7",
+    "Burn a row of candles and watch each drop join its matching pool.",
+    count=7,
+    speed=1.0,
+    spread=0.55,
 )

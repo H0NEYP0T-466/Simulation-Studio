@@ -161,6 +161,49 @@ export function rotorFixtures(m: Machine, bar: Segment) {
         }
       }
       break;
+    case "Pulse ring":
+      for (const x of [-120, 120])
+        for (const y of [-120, 120]) bar(x, y, x, y, 13, 2);
+      break;
+    case "Flared ramps":
+      for (const i of [-1, 1])
+        for (const j of [-1, 1]) {
+          bar(i * 82, j * 36, i * 169, j * 94, 5, 2);
+          bar(i * 82, j * 36, i * 82, j * 36, 12, 2);
+        }
+      break;
+    case "Pulse wells":
+      for (const [x, y] of [
+        [0, 99],
+        [-108, -157],
+        [108, -157],
+      ])
+        bar(x, y, x, y, 13, 2);
+      break;
+    case "Swing gates":
+      for (const i of [-1, 1]) {
+        for (const j of [-1, 1]) {
+          const x = i * 157,
+            y = j * 90,
+            phase = a * 1.2 + i + j * 0.4,
+            q = 0.66 * sin(phase),
+            omega = 0.792 * c.speed * cos(phase);
+          bar(
+            x,
+            y,
+            x - i * 83 * cos(q),
+            y - i * 83 * sin(q),
+            6,
+            2,
+            omega * y,
+            -omega * x,
+            omega,
+          );
+        }
+        bar(0, i * 197, 0, i * 197, 13, 2);
+        bar(i * 197, 0, i * 197, 0, 13, 2);
+      }
+      break;
     case "Crossed rails":
       for (const s of [-1, 1]) {
         for (const [x, y, u, v] of [

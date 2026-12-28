@@ -1,6 +1,8 @@
 """Viewer prompts for finite scenes. Keep answers out of these strings."""
 
 objectives = {
+    "signal_lock": "Which signal is hiding in the static?",
+    "wax_pool": "Watch the wax collect below each flame",
     "edge_rescue": "Will the cat save the mug?",
     "conveyor_pick": "Which parcel will the robot lift?",
     "melting_clock": "Watch the clock slide over the edge",

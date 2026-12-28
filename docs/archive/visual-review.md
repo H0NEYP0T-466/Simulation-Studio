@@ -501,3 +501,5 @@ A164/B164. Seven cuts sampled. Three CLI MP4s passed QA at 270×480 and 24 fps. 
 A165/B165. Ten files sampled. Four CLI MP4s passed QA at 270×480 and 24 fps. Confirmed four mint arcs and rupture, seventeen-pair convergence, the final pink pixel and eleven activated bars.
 
 A166/B166. Ten cuts sampled. Four 270×480, 24 fps CLI exports passed QA. Inspected crossed rails and rupture, hands meeting at twelve, the mug rescue and heart, and the fixed-distance gauge.
+
+A167–A170 and B167–B170. Inspected sixteen chronological samples each from 37 files plus selected larger frames. Checked six frames per generated pilot. All fifteen 270×480, 24 fps CLI MP4s passed technical QA. Confirmed four rotor ruptures, the six-target burst, signal reveal, 35–35 tie, square alignment, sail deployment, Nicaragua at seed 47, gate match, shrinking candles, sorted lift victory, zero and the odd arrow at row three column five. Reference prompts and differences are recorded in the individual folder notes. The field forces are interpretations. No audio comparison or continuous playback in this pass.

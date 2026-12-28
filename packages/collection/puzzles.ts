@@ -278,6 +278,12 @@ export class Puzzle extends System {
     );
   }
   get groups() {
+    if (
+      this.c.equal_groups &&
+      this.c.tile_layout === "Equal squares" &&
+      this.c.tie_rows
+    )
+      return [5 * this.c.tie_rows, 5 * this.c.tie_rows];
     if (this.c.equal_groups)
       return this.c.tile_layout === "Equal squares"
         ? [this.c.tiles, this.c.tiles]
@@ -810,8 +816,8 @@ export class Puzzle extends System {
         const square = Math.ceil(Math.sqrt(n));
         let cols, pitch;
         if (equalSquares) {
-          cols = side ? 4 : 5;
-          pitch = side ? 51 : 40;
+          cols = side ? c.tie_rows || 4 : 5;
+          pitch = c.tie_rows ? min(43, 253 / cols) : side ? 51 : 40;
         } else if (rightStrip) {
           cols = side ? 7 : 5;
           pitch = side ? 34 : 47;

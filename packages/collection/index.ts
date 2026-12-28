@@ -1,3 +1,5 @@
+import { SignalLock, WaxPool, LeafBoat } from "./scenes167";
+import { SquareTracks, MovingGates } from "./tracks168";
 import { EdgeRescue, ClockHands } from "./edgeRescue";
 import { RainTracks, HeartMeter } from "./meter";
 import { ConveyorPick, LevelBars } from "./pickup";
@@ -102,6 +104,12 @@ import { DriftingSeed } from "./driftingSeed";
 import { MeltingClock } from "./meltingClock";
 export function createSystem(w: World): Simulation | undefined {
   switch (w.c.template) {
+    case "signal_lock":
+      return new SignalLock(w);
+    case "wax_pool":
+      return new WaxPool(w);
+    case "tide":
+      return w.c.leaf_boat ? new LeafBoat(w) : new Vignette(w);
     case "edge_rescue":
       return new EdgeRescue(w);
     case "conveyor_pick":
@@ -172,6 +180,7 @@ export function createSystem(w: World): Simulation | undefined {
     case "heart_echo":
       return w.c.plug_charge ? new HeartMeter(w) : new Pattern(w);
     case "strands":
+      if (w.c.square_tracks) return new SquareTracks(w);
       if (w.c.vertical_rain) return new RainTracks(w);
       return w.c.ribbon_loop
         ? new RibbonEngine(w)
@@ -213,7 +222,6 @@ export function createSystem(w: World): Simulation | undefined {
     case "false_spiral":
     case "moire":
     case "web":
-    case "tide":
     case "doors":
     case "zero":
     case "straws":
@@ -490,6 +498,7 @@ export function createSystem(w: World): Simulation | undefined {
     case "blink":
       return w.c.feather_sneeze ? new FeatherSneeze(w) : new Challenge(w);
     case "alignment":
+      if (w.c.alignment_mode === "Moving gates") return new MovingGates(w);
       if (w.c.alignment_mode === "Clock hands") return new ClockHands(w);
       if (["Level bars", "Marble rails"].includes(w.c.alignment_mode))
         return new LevelBars(w);

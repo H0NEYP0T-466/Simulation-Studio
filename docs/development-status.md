@@ -433,3 +433,11 @@ Through A164/B164. 512 recipes, 1,253 unique cut IDs and 328 folders. Production
 Through A165/B165. 516 recipes, 1,263 unique cut IDs and 330 folders. Production build, 54 targeted tests across six files, eleven selected backend checks and four pilot exports passed. Across 161–165 there are 47 newly mapped cuts and 17 additional recipes, using existing template IDs. Source review used chronological frame samples. Full playback and sound matching remain outstanding.
 
 Through A166/B166. 519 recipes cover 1,273 cut IDs across 332 numbered folders. Added Edge Rescue, two template options and a reused gauge mapping. Production build, nine focused tests, eleven backend checks and four CLI pilots passed.
+
+Through A170/B170. The ledger has 532 recipes and 1,310 unique mapped cut IDs in 340 numbered folders. B081-3 remains unmapped. Of the 37 additional cuts, six reused two existing recipes and 31 received thirteen new recipes. Two new templates bring the catalog to 280. Production builds, changed-file lint, 72 Vitest checks in seven files, 11 selected backend checks and 15 pilot exports passed. The build still reports large chunks. No interactive editor pass or full-resolution renders for this batch.
+
+With the API and worker running, reproduce the pilot batch from the project root.
+
+```sh
+./simstudio produce --reference A167-1,A167-2,A167-4,B167-1,A168-1,A168-2,A168-4,B168-1,A169-1,A169-2,A169-4,B169-1,A170-1,A170-2,B170-1 --seed 40 --width 270 --height 480 --fps 24 --output storage/check170 --json
+```
