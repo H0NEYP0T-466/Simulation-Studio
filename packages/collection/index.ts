@@ -1,3 +1,4 @@
+import { EdgeRescue, ClockHands } from "./edgeRescue";
 import { RainTracks, HeartMeter } from "./meter";
 import { ConveyorPick, LevelBars } from "./pickup";
 import { SockEscape } from "./sockEscape";
@@ -101,6 +102,8 @@ import { DriftingSeed } from "./driftingSeed";
 import { MeltingClock } from "./meltingClock";
 export function createSystem(w: World): Simulation | undefined {
   switch (w.c.template) {
+    case "edge_rescue":
+      return new EdgeRescue(w);
     case "conveyor_pick":
       return new ConveyorPick(w);
     case "melting_clock":
@@ -487,6 +490,7 @@ export function createSystem(w: World): Simulation | undefined {
     case "blink":
       return w.c.feather_sneeze ? new FeatherSneeze(w) : new Challenge(w);
     case "alignment":
+      if (w.c.alignment_mode === "Clock hands") return new ClockHands(w);
       if (["Level bars", "Marble rails"].includes(w.c.alignment_mode))
         return new LevelBars(w);
       if (w.c.alignment_mode === "Missing petal") return new MissingPetal(w);

@@ -431,3 +431,5 @@ Through A163/B163. 510 recipes, 1,246 unique cut IDs and 326 folders. Production
 Through A164/B164. 512 recipes, 1,253 unique cut IDs and 328 folders. Production build, 52 regression tests across eight files, eleven selected backend checks and three pilot exports passed. Only B081-3 lacks a mapping through this range.
 
 Through A165/B165. 516 recipes, 1,263 unique cut IDs and 330 folders. Production build, 54 targeted tests across six files, eleven selected backend checks and four pilot exports passed. Across 161–165 there are 47 newly mapped cuts and 17 additional recipes, using existing template IDs. Source review used chronological frame samples. Full playback and sound matching remain outstanding.
+
+Through A166/B166. 519 recipes cover 1,273 cut IDs across 332 numbered folders. Added Edge Rescue, two template options and a reused gauge mapping. Production build, nine focused tests, eleven backend checks and four CLI pilots passed.

@@ -2976,3 +2976,15 @@ add(
     spread=0.7,
     radius=12,
 )
+
+add(
+    "edge_rescue",
+    "Edge Rescue",
+    "Scenes",
+    "A166-4 · A166-5 · A166-7",
+    "A paw pushes a mug across the table. Reach and speed decide whether it can catch it.",
+    count=1,
+    speed=1.0,
+    spread=0.9,
+    gravity=540,
+)

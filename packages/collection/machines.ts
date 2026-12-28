@@ -1545,9 +1545,12 @@ export class Machine extends System {
       }
       if (
         k === "field_rotor" &&
-        ["Pulse sectors", "Corner pins", "Broken halo"].includes(
-          this.c.rotor_pins,
-        ) &&
+        [
+          "Pulse sectors",
+          "Corner pins",
+          "Broken halo",
+          "Crossed rails",
+        ].includes(this.c.rotor_pins) &&
         o.index === 2 &&
         o.r === 13
       ) {
@@ -1561,6 +1564,15 @@ export class Machine extends System {
         o.index === 2
       ) {
         line(g, o.x, o.y, o.u, o.v, "#64efcf", 6);
+        continue;
+      }
+      if (
+        k === "field_rotor" &&
+        this.c.rotor_pins === "Crossed rails" &&
+        o.index === 2 &&
+        (o.r === 4 || o.r === 5)
+      ) {
+        line(g, o.x, o.y, o.u, o.v, o.r === 4 ? "#79efbd" : "#ff8dc4", 7);
         continue;
       }
       if (k === "field_rotor" && this.c.rotor_pins === "Team pins") {

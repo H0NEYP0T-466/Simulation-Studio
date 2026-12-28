@@ -499,3 +499,5 @@ A163/B163. Ten files sampled. Four CLI pilots passed QA at 270×480, 24 fps. Ver
 A164/B164. Seven cuts sampled. Three CLI MP4s passed QA at 270×480 and 24 fps. Visually verified the hub and burst, fifteen-bead alignment and green piece entering slot A.
 
 A165/B165. Ten files sampled. Four CLI MP4s passed QA at 270×480 and 24 fps. Confirmed four mint arcs and rupture, seventeen-pair convergence, the final pink pixel and eleven activated bars.
+
+A166/B166. Ten cuts sampled. Four 270×480, 24 fps CLI exports passed QA. Inspected crossed rails and rupture, hands meeting at twelve, the mug rescue and heart, and the fixed-distance gauge.

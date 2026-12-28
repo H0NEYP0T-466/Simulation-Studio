@@ -1024,6 +1024,7 @@ function coloredPins(layout: string) {
     "Pulse sectors",
     "Corner pins",
     "Broken halo",
+    "Crossed rails",
     "Paired ramps",
     "Spiral rails",
     "Checkpoint pins",

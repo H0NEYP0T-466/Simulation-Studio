@@ -704,6 +704,12 @@ export function draw(canvas: HTMLCanvasElement, w: World) {
     prompt = "Catch it in the pan";
   if (prompt && c.template === "repair" && c.repair_shape !== "Gear")
     prompt = "Find the missing pixel";
+  if (
+    prompt &&
+    c.template === "alignment" &&
+    c.alignment_mode === "Clock hands"
+  )
+    prompt = "Stop both hands at twelve";
   const opposed =
     c.template === "nested_escape" && c.shell_layout === "Opposed";
   const currents =

@@ -53,6 +53,7 @@ class Strict(BaseModel):
 
 # Larger pools require bounded contact work. Heart formation uses a spatial grid.
 BODY_LIMITS = {
+    "edge_rescue": 1,
     "conveyor_pick": 20,
     "magnet_lift": 24,
     "untie_knot": 180,
@@ -206,6 +207,7 @@ class Scene(Strict):
         "Flash pins",
         "Pulse sectors",
         "Broken halo",
+        "Crossed rails",
         "Corner pins",
         "Paired ramps",
         "Spiral rails",
@@ -318,6 +320,7 @@ class Scene(Strict):
         "Spokes",
         "Ports",
         "Missing petal",
+        "Clock hands",
         "Parking",
         "Pocket",
         "Racers",

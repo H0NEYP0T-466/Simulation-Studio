@@ -161,6 +161,29 @@ export function rotorFixtures(m: Machine, bar: Segment) {
         }
       }
       break;
+    case "Crossed rails":
+      for (const s of [-1, 1]) {
+        for (const [x, y, u, v] of [
+          [-220, -56, -155, -110],
+          [-155, -110, -78, -120],
+          [-78, -120, -6, -114],
+          [36, -108, 122, -106],
+          [122, -106, 192, -72],
+          [192, -72, 228, -8],
+        ])
+          bar(s * x, s * y, s * u, s * v, 4, 2);
+        for (const [x, y, u, v] of [
+          [60, -190, 130, -180],
+          [130, -180, 186, -134],
+          [186, -134, 200, -70],
+          [200, -70, 172, -5],
+          [-126, -40, -64, -88],
+          [-64, -88, -4, -160],
+        ])
+          bar(s * x, s * y, s * u, s * v, 5, 2);
+        for (const x of [-120, 120]) bar(x, s * 112, x, s * 112, 13, 2);
+      }
+      break;
     case "Broken halo":
       for (const x of [-154, 154])
         for (const y of [-154, 154]) bar(x, y, x, y, 13, 2);
