@@ -320,7 +320,15 @@ export function carousel(m: Machine, bar: Segment) {
     for (let j = 0; j < n; j++) {
       const t = a + (T * j) / n;
       if (c.paddle !== "Original") {
-        paddle(c, bar, t, hub, 239, 5, 0);
+        paddle(
+          c,
+          bar,
+          t,
+          hub,
+          c.rotor_pins === "Vented pins" ? 188 : 239,
+          5,
+          0,
+        );
         continue;
       }
       arc(t, t, hub, 121, 0);
@@ -985,6 +993,7 @@ function coloredPins(layout: string) {
     "Light pins",
     "Droplet pins",
     "Takeover pins",
+    "Vented pins",
     "Charge pins",
     "Molten pins",
     "Giant core",

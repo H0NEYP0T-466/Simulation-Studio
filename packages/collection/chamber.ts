@@ -22,6 +22,39 @@ import {
 // The duration tunes the recharge period. Only a machine contact can release
 // a child, and only a packed chamber can break its boundary.
 export class Chamber {
+  get vented() {
+    return (
+      this.m.kind === "field_rotor" &&
+      this.m.c.rotor_pins === "Vented pins" &&
+      !this.faces.length
+    );
+  }
+  get ventAngle() {
+    return -PI / 2 + this.m.a * 0.28;
+  }
+  exits: { angle: number; time: number; r: number; id: number }[] = [];
+  vent(b: Marble) {
+    const { m } = this;
+    if (
+      this.released ||
+      hypot(b.x, b.y) < m.wall - this.radius ||
+      b.x * b.vx + b.y * b.vy <= 0
+    )
+      return false;
+    const angle = Math.atan2(b.y, b.x);
+    if (
+      cos((angle - this.ventAngle) * m.c.ring_gaps) < cos(0.125 * m.c.ring_gaps)
+    )
+      return false;
+    this.exits.push({ angle, time: m.t, r: m.wall, id: b.id });
+    if (this.exits.length > 64) this.exits.shift();
+    // Replace the escaped marble at the opposite side of the feeder.
+    b.x = -60 * cos(angle);
+    b.y = -60 * sin(angle);
+    b.vx = -220 * cos(angle);
+    b.vy = -220 * sin(angle);
+    return true;
+  }
   burstAt: number | null = null;
   coverage = 0;
   initial: number;
@@ -1109,6 +1142,41 @@ export class Chamber {
     }
     if (this.burstAt === null && m.gates) return;
     if (this.burstAt === null) {
+      if (this.vented) {
+        const n = m.c.ring_gaps;
+        ring(g, 0, 0, 305, "#ffffff33", 2);
+        for (let i = 0; i < n; i++) {
+          const a = this.ventAngle + (T * i) / n,
+            gap = this.released ? 0 : 0.125;
+          ring(g, 0, 0, m.wall, "#ff788e", 6, a + gap, a + T / n - gap);
+          for (const t of [a - gap, a + gap])
+            disk(g, m.wall * cos(t), m.wall * sin(t), 5, "#ffcf58");
+        }
+        for (const e of this.exits) {
+          const age = m.t - e.time;
+          if (age > 0.65) continue;
+          const d = e.r + 260 * age;
+          g.save();
+          g.globalAlpha *= 1 - age / 0.65;
+          disk(
+            g,
+            d * cos(e.angle),
+            d * sin(e.angle),
+            this.radius,
+            p[e.id % p.length],
+          );
+          ring(
+            g,
+            e.r * cos(e.angle),
+            e.r * sin(e.angle),
+            6 + age * 38,
+            "#ffd079",
+            2,
+          );
+          g.restore();
+        }
+        return;
+      }
       const pulse = max(0, 1 - (m.t - this.lastHit) * 6);
       const charge = m.active / m.c.count;
       const col = charge > 0.85 ? "#ffb951" : p[0];

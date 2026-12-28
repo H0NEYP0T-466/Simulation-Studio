@@ -76,6 +76,7 @@ export class Machine extends System {
   gates?: Gates;
   bin?: { width: number; height: number };
   override contain(b: Marble, r = 305, speed = 0) {
+    if (this.chamber?.vented && this.chamber.vent(b)) return true;
     const faces = this.chamber?.faces;
     if (faces?.length) {
       const limit = r * cos(PI / faces.length) - (b.size ?? this.c.radius);
@@ -242,6 +243,15 @@ export class Machine extends System {
       t = this.t;
     this.bars = [];
     this.gates?.update();
+    if (this.chamber?.vented)
+      this.wall =
+        305 -
+        65 *
+          max(
+            0,
+            (this.active - this.c.starters) /
+              max(1, this.c.count - this.c.starters),
+          );
     const bar = (
       x: number,
       y: number,

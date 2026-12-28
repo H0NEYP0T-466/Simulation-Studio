@@ -596,6 +596,9 @@ export function Editor() {
               c.pixel_reveal) &&
             (!["bridge_row", "bridge_position"].includes(k) ||
               c.chain_mode === "Drop") &&
+            (k !== "ring_gaps" ||
+              c.template !== "field_rotor" ||
+              c.rotor_pins === "Vented pins") &&
             (k !== "growing_hub" ||
               (c.rotor_pins === "Tier pins" && c.field_mode === "Halo")) &&
             (k !== "center_dots" || c.odd_mode === "Subtle") &&

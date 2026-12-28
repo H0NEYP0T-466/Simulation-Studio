@@ -125,6 +125,21 @@ export const bridgePath = [
   [2, 3],
   [1, 3],
 ].map(([x, y]) => [(x - 1.5) * 154, (y - 1.5) * 154]);
+export const cornersPath = [
+  [2, 0],
+  [2, 1],
+  [3, 1],
+  [3, 0],
+  [2, 0],
+  [1, 0],
+  [0, 0],
+  [0, 1],
+  [0, 2],
+  [1, 2],
+  [1, 3],
+  [0, 3],
+  [0, 2],
+].map(([x, y]) => [(x - 1.5) * 154, (y - 1.5) * 154]);
 // Euler trail for the stepped outline. Only the left junction is offered
 // as an odd-degree start; the other odd vertex is the top inside corner.
 export const steppedPath = [
@@ -254,6 +269,7 @@ export class Puzzle extends System {
     if (
       this.c.stroke_layout === "Hook" ||
       this.c.stroke_layout === "Bridge" ||
+      this.c.stroke_layout === "Corners" ||
       this.c.stroke_layout === "Stepped"
     )
       return (this.c.seed + floor(this.cycle)) % 3;
@@ -342,16 +358,19 @@ export class Puzzle extends System {
           c.stroke_layout === "Ladder" ||
           c.stroke_layout === "Hook" ||
           c.stroke_layout === "Bridge" ||
+          c.stroke_layout === "Corners" ||
           c.stroke_layout === "Stepped"
         ) {
           const path =
-            c.stroke_layout === "Stepped"
-              ? steppedPath
-              : c.stroke_layout === "Bridge"
-                ? bridgePath
-                : c.stroke_layout === "Hook"
-                  ? hookPath
-                  : ladderPath;
+            c.stroke_layout === "Corners"
+              ? cornersPath
+              : c.stroke_layout === "Stepped"
+                ? steppedPath
+                : c.stroke_layout === "Bridge"
+                  ? bridgePath
+                  : c.stroke_layout === "Hook"
+                    ? hookPath
+                    : ladderPath;
           w.finish(
             "ABC"[this.startLetter] + " / " + (path.length - 1) + " EDGES",
           );
@@ -449,7 +468,8 @@ export class Puzzle extends System {
       r = c.radius;
     this.label = "ROUND " + (1 + floor(this.cycle)) + " / " + c.rounds;
     if (k === "one_line") {
-      const stepped = c.stroke_layout === "Stepped",
+      const corners = c.stroke_layout === "Corners",
+        stepped = corners || c.stroke_layout === "Stepped",
         hook = c.stroke_layout === "Hook",
         bridge = c.stroke_layout === "Bridge",
         ladder = c.stroke_layout === "Ladder",
@@ -461,19 +481,21 @@ export class Puzzle extends System {
           hook ||
           bridge ||
           stepped,
-        path = stepped
-          ? steppedPath
-          : bridge
-            ? bridgePath
-            : hook
-              ? hookPath
-              : ladder
-                ? ladderPath
-                : elbow
-                  ? elbowPath
-                  : branch
-                    ? branchPath
-                    : (paths[this.cards[floor(this.cycle)]] ?? house),
+        path = corners
+          ? cornersPath
+          : stepped
+            ? steppedPath
+            : bridge
+              ? bridgePath
+              : hook
+                ? hookPath
+                : ladder
+                  ? ladderPath
+                  : elbow
+                    ? elbowPath
+                    : branch
+                      ? branchPath
+                      : (paths[this.cards[floor(this.cycle)]] ?? house),
         edges = path.length - 1,
         v =
           edges *
@@ -488,37 +510,43 @@ export class Puzzle extends System {
           this.pick % 2
             ? 1
             : -1;
-      const ink = stepped
-        ? "#be75f7"
-        : bridge
-          ? "#51adff"
-          : hook
-            ? "#52ffa2"
-            : ladder
-              ? "#c4ff48"
-              : branch
-                ? "#ff54cb"
-                : p[0];
-      const marker = stepped
-        ? "#ffdc5b"
-        : bridge
-          ? "#ff5288"
-          : hook
-            ? "#be62ff"
-            : ladder
-              ? "#50b4ff"
-              : "#bdff46";
-      const labels = stepped
-        ? [0, 5, 4]
-        : bridge
-          ? [0, 12, 6]
-          : hook
-            ? [0, 13, 1]
-            : ladder
-              ? [0, 8, 11]
-              : elbow
-                ? [0, 13, 10]
-                : [0, 2, 13];
+      const ink = corners
+        ? "#ff5288"
+        : stepped
+          ? "#be75f7"
+          : bridge
+            ? "#51adff"
+            : hook
+              ? "#52ffa2"
+              : ladder
+                ? "#c4ff48"
+                : branch
+                  ? "#ff54cb"
+                  : p[0];
+      const marker = corners
+        ? "#88ff42"
+        : stepped
+          ? "#ffdc5b"
+          : bridge
+            ? "#ff5288"
+            : hook
+              ? "#be62ff"
+              : ladder
+                ? "#50b4ff"
+                : "#bdff46";
+      const labels = corners
+        ? [0, 1, 11]
+        : stepped
+          ? [0, 5, 4]
+          : bridge
+            ? [0, 12, 6]
+            : hook
+              ? [0, 13, 1]
+              : ladder
+                ? [0, 8, 11]
+                : elbow
+                  ? [0, 13, 10]
+                  : [0, 2, 13];
       g.save();
       g.scale(flip, 1);
       for (let i = 0; i < edges; i++) {

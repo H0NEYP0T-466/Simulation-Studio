@@ -198,6 +198,7 @@ class Scene(Strict):
         "Mercury pins",
         "Light pins",
         "Tier pins",
+        "Vented pins",
         "Cluster pins",
         "Dipole pins",
         "Compound pins",
@@ -228,6 +229,8 @@ class Scene(Strict):
     twin_orbits: bool = Field(
         False, description="Opposing inner and outer target orbits"
     )
+    paired_targets: bool = Field(False, description="Move plus signs in translating pairs")
+    bake_loaf: bool = Field(False, description="Bake scored dough instead of popping kernels")
     wave_targets: bool = Field(False, description="Oscillate targets in vertical lanes")
     petals: int = Field(0, ge=0, le=10, description="Radial petals (0 for original clock)")
     pixel_reveal: bool = Field(False, description="Rotate a cloud of colored pixels into letters")
@@ -315,7 +318,7 @@ class Scene(Strict):
     )
     flag_choices: bool = Field(False, description="Show three choices")
     stroke_layout: Literal[
-        "Deck", "Branch", "Elbow", "Skyline", "Ladder", "Hook", "Bridge", "Stepped"
+        "Deck", "Branch", "Elbow", "Skyline", "Ladder", "Hook", "Bridge", "Stepped", "Corners"
     ] = Field("Deck", description="Path puzzle")
     fit_motion: Literal[
         "Slide", "Turn", "Seven", "Eight", "Nine", "Ten", "Eleven", "Keys"

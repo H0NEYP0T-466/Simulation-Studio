@@ -1,3 +1,4 @@
+import { BakeLoaf } from "./bakeLoaf";
 import { CapsuleLanding } from "./capsuleLanding";
 import { DominoShortcut } from "./dominoShortcut";
 import { OrigamiFlight } from "./origamiFlight";
@@ -189,8 +190,9 @@ export function createSystem(w: World): Simulation | undefined {
         : new LeafRelay(w);
     case "slit_focus":
       return new SlitFocus(w);
-    case "zipper":
     case "popcorn":
+      return w.c.bake_loaf ? new BakeLoaf(w) : new Vignette(w);
+    case "zipper":
     case "false_spiral":
     case "moire":
     case "web":

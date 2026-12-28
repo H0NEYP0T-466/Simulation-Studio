@@ -122,6 +122,10 @@ export function rotorFixtures(m: Machine, bar: Segment) {
         bar(x, y, x, y, 11, 2);
       }
       break;
+    case "Vented pins":
+      for (const x of [-108, 108])
+        for (const y of [-108, 108]) bar(x, y, x, y, 12, 2);
+      break;
     case "Tier pins":
       if (c.growing_hub && c.field_mode === "Halo") {
         for (const x of [-124, 124])

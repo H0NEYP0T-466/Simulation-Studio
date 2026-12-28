@@ -154,7 +154,7 @@ objectives = {
     "eclipse": "Wait for totality",
     "snow": "Count the branches as the crystal grows",
     "zipper": "What’s behind the night sky?",
-    "popcorn": "Wait for the last kernel",
+    "popcorn": "Watch the heat transform the food",
     "rain": "Watch for lightning before the sky clears",
     "false_spiral": "Is it really a spiral?",
     "beacon": "Can the lighthouse find the sail?",
