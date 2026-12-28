@@ -1,3 +1,4 @@
+import { ConveyorPick, LevelBars } from "./pickup";
 import { SockEscape } from "./sockEscape";
 import { UmbrellaRain } from "./umbrellaRain";
 import { FutureMirror } from "./futureMirror";
@@ -99,6 +100,8 @@ import { DriftingSeed } from "./driftingSeed";
 import { MeltingClock } from "./meltingClock";
 export function createSystem(w: World): Simulation | undefined {
   switch (w.c.template) {
+    case "conveyor_pick":
+      return new ConveyorPick(w);
     case "melting_clock":
       return new MeltingClock(w);
     case "shadow_dance":
@@ -481,6 +484,7 @@ export function createSystem(w: World): Simulation | undefined {
     case "blink":
       return w.c.feather_sneeze ? new FeatherSneeze(w) : new Challenge(w);
     case "alignment":
+      if (w.c.alignment_mode === "Level bars") return new LevelBars(w);
       if (w.c.alignment_mode === "Missing petal") return new MissingPetal(w);
       if (w.c.alignment_mode === "Parking") return new ParallelParking(w);
       if (w.c.alignment_mode === "Ports") return new Ports(w);

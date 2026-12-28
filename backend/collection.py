@@ -2953,3 +2953,15 @@ add(
     spread=0.8,
     pull=75,
 )
+
+add(
+    "conveyor_pick",
+    "Selective Grab",
+    "Scenes",
+    "A158-4 · A158-5 · A158-7",
+    "Follow a target through a moving stream of parcels. The claw must close before lifting.",
+    count=8,
+    speed=1.4,
+    spread=0.7,
+    radius=12,
+)

@@ -12,11 +12,15 @@ export function checkpoints(m: Machine, bar?: Segment, g?: Pen) {
     const a = (T * i) / n - 0.32 * m.a,
       dx = cos(a),
       dy = sin(a);
-    const open = (Math.floor(m.t * 1.6) + i + m.c.seed) % n < Math.ceil(n / 2);
+    const open =
+      n === 1
+        ? Math.floor(m.t * 1.6) % 2 === 0
+        : (Math.floor(m.t * 1.6) + i + m.c.seed) % n < Math.ceil(n / 2);
     if (bar && !open)
       bar(102 * dx, 102 * dy, 301 * dx, 301 * dy, 4, 2, 0, 0, spin);
     if (g) {
-      const col = open ? "#55e5be" : "#ff6076";
+      const col =
+        n === 1 ? (open ? "#fff4c9" : "#ffb939") : open ? "#55e5be" : "#ff6076";
       g.save();
       if (open) g.setLineDash([14, 11]);
       line(g, 102 * dx, 102 * dy, 301 * dx, 301 * dy, col, open ? 4 : 8);

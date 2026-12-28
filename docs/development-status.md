@@ -415,3 +415,5 @@ Through A155/B155, 482 recipes cover 1,166 unique cut IDs. 28 focused Vitest che
 Folder 156. Production build, ten focused checks and 11 backend checks passed before the landing adjustment. Added a regression assertion for the landing margin.
 
 Through A157/B157, 489 recipes and 1,186 cut IDs. 21 focused simulation and 11 backend checks passed, plus production build. Verified six CLI videos at 270×480 and 24 fps including both corrections from 155–156.
+
+Through A158/B158. 277 templates, 492 recipes and 1,196 distinct cut IDs. Build, eight focused tests and 11 selected backend tests passed. Five MP4s verified at 270×480 and 24 fps. Use ./simstudio produce --reference B158-1 --seed 98 --json for Belgium.

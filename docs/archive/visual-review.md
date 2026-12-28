@@ -483,3 +483,5 @@ A154–B155. Twenty cuts reviewed through chronological frames. Seven recipes ad
 A156/B156. Ten cuts sampled separately. Reused the B096 illusion. Added three variations. Four CLI MP4s passed technical QA. The sock toe clipped the right edge in the initial export. Moved the landing left by 60 scene units for a second check.
 
 A157/B157. Individually sampled all ten cuts. Six QA-passing exports showed the team burst, rail alignment, mountain, correct 15–14 puzzle result, revised brick title and full sock toe. Adjusted the sky height afterwards for title contrast.
+
+A158/B158. Ten cuts sampled. Added one template for the conveyor claw and extended two mechanics. B158 shares the B098 recipe. Five CLI outputs passed QA. Last frames confirm the raised parcel, mint bars, Belgium reveal, rotor release and restored mountain title contrast.

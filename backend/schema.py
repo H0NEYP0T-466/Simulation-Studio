@@ -53,6 +53,7 @@ class Strict(BaseModel):
 
 # Larger pools require bounded contact work. Heart formation uses a spatial grid.
 BODY_LIMITS = {
+    "conveyor_pick": 20,
     "magnet_lift": 24,
     "untie_knot": 180,
     "plus_arena": 302,
@@ -240,7 +241,7 @@ class Scene(Strict):
     roller_reveal: bool = Field(False, description="Unroll a mountain panorama horizontally")
     sock_escape: bool = Field(False, description="Release a spinning sock through the washer door")
     umbrella_rain: bool = Field(False, description="Sound a chime when rain hits an umbrella")
-    gate_count: int = Field(4, ge=2, le=8, description="Number of rotating checkpoint gates")
+    gate_count: int = Field(4, ge=1, le=8, description="Number of rotating checkpoint gates")
     future_mirror: bool = Field(False, description="Let a reflected marble anticipate the next bounce")
     paired_targets: bool = Field(False, description="Move plus signs in translating pairs")
     bake_loaf: bool = Field(False, description="Bake scored dough instead of popping kernels")
@@ -291,6 +292,7 @@ class Scene(Strict):
         "Twisted ladder",
         "Square frame",
         "Diamond pause",
+        "Level bars",
         "Comets",
         "Follow gold",
         "Circle wave",

@@ -1,6 +1,7 @@
 """Viewer prompts for finite scenes. Keep answers out of these strings."""
 
 objectives = {
+    "conveyor_pick": "Which parcel will the robot lift?",
     "melting_clock": "Watch the clock slide over the edge",
     "tower_lights": "Watch the lights reveal the final scene",
     "gift_swing": "Will the gift land in the basket?",
