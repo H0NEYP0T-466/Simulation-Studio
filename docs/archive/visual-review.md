@@ -487,3 +487,5 @@ A157/B157. Individually sampled all ten cuts. Six QA-passing exports showed the 
 A158/B158. Ten cuts sampled. Added one template for the conveyor claw and extended two mechanics. B158 shares the B098 recipe. Five CLI outputs passed QA. Last frames confirm the raised parcel, mint bars, Belgium reveal, rotor release and restored mountain title contrast.
 
 A159/B159. Ten cuts sampled, three variations added, sorted lift reused. Four CLI MP4s at 270×480 and 24 fps passed QA. Output samples show both ruptures, six levels of recursive cuts and the sorted elevator winning.
+
+A160/B160. Ten cuts sampled. Four CLI exports passed QA at 270×480 and 24 fps. Inspected the flash, chamber burst, bouncing droplets, five-stage heart charge and seeded arrow answer.

@@ -550,6 +550,7 @@ export class Machine extends System {
           "Honeycomb",
           "Triangles",
           "Chimes",
+          "Flash pins",
           "Needles",
           "Stepped",
         ].includes(this.c.rotor_pins)
@@ -1434,6 +1435,20 @@ export class Machine extends System {
       ) {
         disk(g, o.x, o.y, 17, o.index === 2 ? "#fc5268" : "#ffb333");
         ring(g, o.x, o.y, 17, "#ffecdb", 3);
+        continue;
+      }
+      if (
+        k === "field_rotor" &&
+        this.c.rotor_pins === "Flash pins" &&
+        o.index === 2 &&
+        o.r === 15
+      ) {
+        const age = this.t - (this.lastFlash.get(this.bars.indexOf(o)) ?? -1);
+        if (age < 0.38) {
+          disk(g, o.x, o.y, 14, "#ffd5ec");
+          ring(g, o.x, o.y, 16 + age * 34, "#ff85bc", 2);
+        }
+        ring(g, o.x, o.y, 15, "#ffbbdd", 4);
         continue;
       }
       if (k === "field_rotor" && this.c.rotor_pins === "Team pins") {

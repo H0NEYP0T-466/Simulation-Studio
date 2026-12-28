@@ -123,7 +123,7 @@ objectives = {
     "loom": "A new chord with every point",
     "helix": "Watch two strands twist together",
     "bead_wave": "Can every ring pulse in sync?",
-    "heart_echo": "What shape will the echoes form?",
+    "heart_echo": "Watch the heart fill",
     "spiral": "How many turns before the edge?",
     "orbit_race": "First to complete three laps wins",
     "lift": "Which lane reaches the top first?",

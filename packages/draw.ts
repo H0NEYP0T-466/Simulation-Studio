@@ -469,6 +469,7 @@ export function draw(canvas: HTMLCanvasElement, w: World) {
           "Bowl pins",
           "Vented pins",
           "Orbit bumpers",
+          "Flash pins",
           "Checkpoint pins",
         ].includes(c.rotor_pins)
       ) {

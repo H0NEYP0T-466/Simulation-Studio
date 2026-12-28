@@ -1,3 +1,4 @@
+import { RainTracks, HeartMeter } from "./meter";
 import { ConveyorPick, LevelBars } from "./pickup";
 import { SockEscape } from "./sockEscape";
 import { UmbrellaRain } from "./umbrellaRain";
@@ -165,7 +166,10 @@ export function createSystem(w: World): Simulation | undefined {
     case "cloud_fish":
       if (w.c.sock_escape) return new SockEscape(w);
       return new CloudFish(w);
+    case "heart_echo":
+      return w.c.plug_charge ? new HeartMeter(w) : new Pattern(w);
     case "strands":
+      if (w.c.vertical_rain) return new RainTracks(w);
       return w.c.ribbon_loop
         ? new RibbonEngine(w)
         : w.c.radial_clock
@@ -467,7 +471,6 @@ export function createSystem(w: World): Simulation | undefined {
     case "loom":
     case "helix":
     case "bead_wave":
-    case "heart_echo":
     case "cascade":
     case "music_box":
       return new Pattern(w);

@@ -123,6 +123,15 @@ export function rotorFixtures(m: Machine, bar: Segment) {
         bar(x, y, x, y, 11, 2);
       }
       break;
+    case "Flash pins":
+      for (let i = 0; i < 8; i++) {
+        const q = (PI * i) / 4,
+          d = i % 2 ? 132 : 226,
+          x = d * cos(q),
+          y = d * sin(q);
+        bar(x, y, x, y, 15, 2);
+      }
+      break;
     case "Team pins":
       for (let i = 0; i < 4; i++) {
         const x = i % 2 ? 125 : -125,
