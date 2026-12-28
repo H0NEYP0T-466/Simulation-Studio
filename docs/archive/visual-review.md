@@ -475,3 +475,5 @@ Ten visually sampled cuts. See [A150](A150.md), [Circle Wave](A150-remake.md), [
 A151/B151. Ten cuts sampled individually, four existing templates extended. CLI seed 40 batch at 270×480 and 24 fps passed four QA reports. Output samples show early pink dominance, readable HELLO, swinging petals and a completed domino path. The takeover is faster than the source.
 
 A152/B152. Ten cuts sampled separately. Four CLI exports passed QA at 270×480, 24 fps. The output shows the vented rotor shedding marbles, paired targets filling the arena, steaming bread and a complete B-start trace. Seed 40 used a pale palette for the rotor.
+
+A153/B153. Ten cuts inspected through chronological samples. Three extensions and one reused rhythm recipe. Four exports plus the A152 vented rotor color revision passed QA. Output samples show the gold pearl leading the rails, a rebound from the net, outward packing and the right beat reveal.

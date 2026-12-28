@@ -646,6 +646,8 @@ export function drawCarousel(m: Machine, g: Pen, p: string[]) {
   ) {
     if (!m.chamber?.released) {
       disk(g, 0, 0, hubRadius(m), "#071825");
+      if (c.rotor_pins === "Bowl pins")
+        for (const r of [100, 172, 248, 285]) ring(g, 0, 0, r, "#f2a54d55", 2);
       if (c.growing_hub && c.rotor_pins === "Tier pins")
         ring(g, 0, 0, hubRadius(m), "#ffae43", 4);
     }
@@ -994,6 +996,7 @@ function coloredPins(layout: string) {
     "Droplet pins",
     "Takeover pins",
     "Vented pins",
+    "Bowl pins",
     "Charge pins",
     "Molten pins",
     "Giant core",

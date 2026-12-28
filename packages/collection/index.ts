@@ -1,3 +1,4 @@
+import { StarBounce } from "./starBounce";
 import { BakeLoaf } from "./bakeLoaf";
 import { CapsuleLanding } from "./capsuleLanding";
 import { DominoShortcut } from "./dominoShortcut";
@@ -258,6 +259,7 @@ export function createSystem(w: World): Simulation | undefined {
     case "fork_tree":
       return new ForkTree(w);
     case "star_catch":
+      if (w.c.star_bounce) return new StarBounce(w);
       return new Collector(w);
     case "cam_door":
       return new CamDoor(w);

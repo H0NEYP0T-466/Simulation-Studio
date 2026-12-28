@@ -199,6 +199,7 @@ class Scene(Strict):
         "Light pins",
         "Tier pins",
         "Vented pins",
+        "Bowl pins",
         "Cluster pins",
         "Dipole pins",
         "Compound pins",
@@ -229,6 +230,8 @@ class Scene(Strict):
     twin_orbits: bool = Field(
         False, description="Opposing inner and outer target orbits"
     )
+    slow_pearl: bool = Field(False, description="Track a single gold pearl above faster rails")
+    star_bounce: bool = Field(False, description="Launch a falling star from an elastic rainbow")
     paired_targets: bool = Field(False, description="Move plus signs in translating pairs")
     bake_loaf: bool = Field(False, description="Bake scored dough instead of popping kernels")
     wave_targets: bool = Field(False, description="Oscillate targets in vertical lanes")

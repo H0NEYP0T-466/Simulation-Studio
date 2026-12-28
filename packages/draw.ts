@@ -463,6 +463,21 @@ export function draw(canvas: HTMLCanvasElement, w: World) {
                                                                                               P.length
                                                                                         ],
         r = b.size ?? c.radius;
+      if (
+        c.template === "field_rotor" &&
+        ["Bowl pins", "Vented pins"].includes(c.rotor_pins)
+      ) {
+        const hue = (b.id * 137 + c.seed * 13) % 360;
+        circle(b.x, b.y, r, "hsl(" + hue + " 76% 39%)");
+        circle(
+          b.x - r * 0.09,
+          b.y - r * 0.12,
+          r * 0.84,
+          "hsl(" + hue + " 83% 57%)",
+        );
+        circle(b.x - r * 0.31, b.y - r * 0.32, r * 0.24, "#ffffffaa");
+        continue;
+      }
       if (c.template === "field_rotor" && c.rotor_pins === "Takeover pins") {
         circle(b.x, b.y, r, "hsl(" + 45 * (b.tint ?? 0) + " 78% 52%)");
         circle(b.x - r * 0.3, b.y - r * 0.3, r * 0.23, "#ffffff88");

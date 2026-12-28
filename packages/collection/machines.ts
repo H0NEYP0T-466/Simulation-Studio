@@ -949,7 +949,11 @@ export class Machine extends System {
           b.vx -= b.x * f;
           b.vy -= b.y * f;
         }
-        if (c.field_mode === "Coriolis") {
+        if (c.field_mode === "Halo" && c.rotor_pins === "Bowl pins") {
+          const outward = (dt * c.pull * c.speed * c.speed) / 78;
+          b.vx += b.x * outward;
+          b.vy += b.y * outward;
+        } else if (c.field_mode === "Coriolis") {
           // Rotate the velocity without adding kinetic energy, then pull toward the drain.
           const q = 2 * c.speed * dt,
             { vx, vy } = b,

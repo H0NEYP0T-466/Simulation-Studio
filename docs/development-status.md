@@ -407,3 +407,5 @@ Production build passed, along with 138 focused Vitest checks and 11 backend tes
 A151/B151 adds four recipes, bringing coverage to 468 recipes and 1,126 distinct cut IDs. 15 focused Vitest and 11 selected API tests passed. Four MP4s verified via CLI and frame samples.
 
 A152/B152. Four recipes across ten cuts. All 18 targeted Vitest checks passed and production build succeeded. See archive/A152.md for vent replacement and port closure assumptions.
+
+A153/B153. Production build passed, 11 focused Vitest checks passed. Verified five CLI outputs at 270×480 and 24 fps. B153 seed 7 selects lane 3.
