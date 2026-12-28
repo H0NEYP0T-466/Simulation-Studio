@@ -2847,6 +2847,7 @@ add(
     "Scenes",
     "A128-4 · A128-5 · A128-7",
     "Jump between platforms as the lava rises. Reach the green summit.",
+    ink_race=False,
     count=10,
     gravity=540,
     speed=1.0,

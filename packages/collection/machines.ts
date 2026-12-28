@@ -951,6 +951,15 @@ export class Machine extends System {
         b.vy += force * (0.25 * b.x - b.y);
       }
       if (k === "field_rotor" && !chamber?.released) {
+        if (
+          this.pulsing &&
+          hypot(b.x, b.y) > 76 &&
+          Math.cos(2 * (atan2(b.y, b.x) - this.pulseAngle)) > Math.cos(0.96)
+        ) {
+          const f = (dt * c.pull * 4) / hypot(b.x, b.y);
+          b.vx -= b.x * f;
+          b.vy -= b.y * f;
+        }
         if (c.mass_gravity) {
           const r = max(36, hypot(b.x, b.y)),
             mass = min(
@@ -1250,6 +1259,17 @@ export class Machine extends System {
         );
     }
   }
+  get pulseAngle() {
+    return this.a * 0.65 + this.variant * T;
+  }
+  get pulsing() {
+    return (
+      this.kind === "field_rotor" &&
+      this.c.rotor_pins === "Pulse sectors" &&
+      !this.chamber?.released &&
+      Math.cos(this.a * 2) < -0.35
+    );
+  }
   paint(g: Pen, p: string[]) {
     const k = this.kind;
     if (["ring_points", "nested_escape", "sieve", "shutter"].includes(k)) {
@@ -1331,6 +1351,16 @@ export class Machine extends System {
     }
     if (this.chamber) {
       this.chamber.paint(g, p);
+      if (this.pulsing) {
+        for (const a of [this.pulseAngle, this.pulseAngle + T / 2]) {
+          g.beginPath();
+          g.arc(0, 0, this.wall, a - 0.48, a + 0.48);
+          g.arc(0, 0, 76, a + 0.48, a - 0.48, true);
+          g.closePath();
+          g.fillStyle = "#ffab214d";
+          g.fill();
+        }
+      }
       if (k === "planetary") ring(g, 0, 0, 178, "#acd4ff30", 1.5);
     } else if (!this.bin) ring(g, 0, 0, this.wall, "#b2cae683", 3);
     if (this.finite && (k === "repulsor" || k === "gravity_clock")) {
@@ -1449,6 +1479,15 @@ export class Machine extends System {
           ring(g, o.x, o.y, 16 + age * 34, "#ff85bc", 2);
         }
         ring(g, o.x, o.y, 15, "#ffbbdd", 4);
+        continue;
+      }
+      if (
+        k === "field_rotor" &&
+        this.c.rotor_pins === "Pulse sectors" &&
+        o.index === 2 &&
+        o.r === 13
+      ) {
+        ring(g, o.x, o.y, 13, "#ffd067", 3);
         continue;
       }
       if (k === "field_rotor" && this.c.rotor_pins === "Team pins") {

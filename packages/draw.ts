@@ -665,7 +665,7 @@ export function draw(canvas: HTMLCanvasElement, w: World) {
       : "#ffbaa4"
     : "white";
   const stacked = c.template === "size_trick" && c.size_layout === "Stacked";
-  const prompt =
+  let prompt =
     w.finite && c.hud && !stacked
       ? c.template === "magnet_lift" ||
         (c.template === "contrast" && c.contrast_mode !== "Panels") ||
@@ -696,6 +696,8 @@ export function draw(canvas: HTMLCanvasElement, w: World) {
                             : catalog.find((t) => t.id === c.template)
                                 ?.objective
       : undefined;
+  if (prompt && c.template === "lava_climb" && c.ink_race)
+    prompt = "Reach the surface before the ink";
   const opposed =
     c.template === "nested_escape" && c.shell_layout === "Opposed";
   const currents =

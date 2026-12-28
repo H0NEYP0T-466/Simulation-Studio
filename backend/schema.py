@@ -204,6 +204,7 @@ class Scene(Strict):
         "Orbit bumpers",
         "Team pins",
         "Flash pins",
+        "Pulse sectors",
         "Checkpoint pins",
         "Cluster pins",
         "Dipole pins",
@@ -241,6 +242,7 @@ class Scene(Strict):
     odd_even: bool = Field(False, description="Alternate opposing red and cyan rails")
     roller_reveal: bool = Field(False, description="Unroll a mountain panorama horizontally")
     sock_escape: bool = Field(False, description="Release a spinning sock through the washer door")
+    ink_race: bool = Field(False, description="Race rising ink to the surface")
     vertical_rain: bool = Field(False, description="Bounce droplets in neighboring vertical lanes")
     plug_charge: bool = Field(False, description="Connect the plug and fill the heart in stages")
     pulse_targets: bool = Field(False, description="Move plus targets together toward and away from center")
@@ -299,6 +301,7 @@ class Scene(Strict):
         "Square frame",
         "Diamond pause",
         "Level bars",
+        "Marble rails",
         "Comets",
         "Follow gold",
         "Circle wave",

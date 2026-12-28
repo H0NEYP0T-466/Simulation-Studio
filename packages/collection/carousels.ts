@@ -333,7 +333,12 @@ export function carousel(m: Machine, bar: Segment) {
           bar,
           t,
           hub,
-          ["Team pins", "Flash pins", "Checkpoint pins"].includes(c.rotor_pins)
+          [
+            "Team pins",
+            "Flash pins",
+            "Pulse sectors",
+            "Checkpoint pins",
+          ].includes(c.rotor_pins)
             ? 158
             : c.rotor_pins === "Vented pins"
               ? 188
@@ -1014,6 +1019,7 @@ function coloredPins(layout: string) {
     "Orbit bumpers",
     "Team pins",
     "Flash pins",
+    "Pulse sectors",
     "Checkpoint pins",
     "Charge pins",
     "Molten pins",

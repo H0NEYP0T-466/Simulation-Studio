@@ -132,6 +132,7 @@ export function rotorFixtures(m: Machine, bar: Segment) {
         bar(x, y, x, y, 15, 2);
       }
       break;
+    case "Pulse sectors":
     case "Team pins":
       for (let i = 0; i < 4; i++) {
         const x = i % 2 ? 125 : -125,

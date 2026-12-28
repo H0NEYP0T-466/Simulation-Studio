@@ -421,3 +421,5 @@ Through A158/B158. 277 templates, 492 recipes and 1,196 distinct cut IDs. Build,
 Through A159/B159. 495 recipes cover 1,206 cut IDs across 318 numbered folders. 11 selected backend tests passed. Full Vitest run passed 1,491 of 1,492. Conveyor pickup lacked an early cue. After adding belt roller events, all 300 tests in core and archive 158–159 passed on rerun. Shared typed recipe imports reduced the compiler from a heap failure at 6 GiB to 516,826 KiB reported by tsc. Removed the heap override.
 
 Through A160/B160, 499 recipes cover 1,216 unique cut IDs across 320 folders. Production build, ten focused tests, 11 selected backend checks and four pilot exports passed. The four concepts use existing templates.
+
+Through A161/B161, 503 recipes cover 1,226 unique cut IDs across 322 folders. Nine focused tests and eleven backend checks passed. Four CLI pilots passed QA. Three options added, Vertical Domino reused.

@@ -33,7 +33,7 @@ import { Penguins } from "./penguins";
 import { UntieKnot } from "./untieKnot";
 import { VinylWeather } from "./vinylWeather";
 import { Racers } from "./racers";
-import { LavaClimb } from "./lavaClimb";
+import { LavaClimb, InkRace } from "./lavaClimb";
 import { IceStack } from "./iceStack";
 import { BeaconSweep } from "./beaconSweep";
 import { Corner } from "./corner";
@@ -125,7 +125,7 @@ export function createSystem(w: World): Simulation | undefined {
     case "vinyl_weather":
       return new VinylWeather(w);
     case "lava_climb":
-      return new LavaClimb(w);
+      return w.c.ink_race ? new InkRace(w) : new LavaClimb(w);
     case "ice_stack":
       return new IceStack(w);
     case "beacon":
@@ -487,7 +487,8 @@ export function createSystem(w: World): Simulation | undefined {
     case "blink":
       return w.c.feather_sneeze ? new FeatherSneeze(w) : new Challenge(w);
     case "alignment":
-      if (w.c.alignment_mode === "Level bars") return new LevelBars(w);
+      if (["Level bars", "Marble rails"].includes(w.c.alignment_mode))
+        return new LevelBars(w);
       if (w.c.alignment_mode === "Missing petal") return new MissingPetal(w);
       if (w.c.alignment_mode === "Parking") return new ParallelParking(w);
       if (w.c.alignment_mode === "Ports") return new Ports(w);

@@ -489,3 +489,5 @@ A158/B158. Ten cuts sampled. Added one template for the conveyor claw and extend
 A159/B159. Ten cuts sampled, three variations added, sorted lift reused. Four CLI MP4s at 270×480 and 24 fps passed QA. Output samples show both ruptures, six levels of recursive cuts and the sorted elevator winning.
 
 A160/B160. Ten cuts sampled. Four CLI exports passed QA at 270×480 and 24 fps. Inspected the flash, chamber burst, bouncing droplets, five-stage heart charge and seeded arrow answer.
+
+A161/B161. Ten files sampled across four recipes. The CLI produced four 270×480 MP4s at 24 fps. All passed QA. Output samples showed amber sectors, rail motion, surfacing and 95 tiles down. The submarine inherited a lava prompt, corrected in the renderer.

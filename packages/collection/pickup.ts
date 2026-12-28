@@ -119,10 +119,29 @@ export class LevelBars extends System {
       b.y = lock ? 0 : wave * 202 * cos(phase + (T * b.id) / this.c.count);
       b.vx = b.vy = 0;
     }
+    if (this.c.alignment_mode === "Marble rails") {
+      for (const b of this.balls) [b.x, b.y] = [b.y, b.x];
+    }
     this.label = lock ? "PERFECT" : "PAUSE";
     if (this.progress >= 0.94 && !this.w.result) this.w.finish("PERFECT");
   }
   paint(g: Pen) {
+    if (this.c.alignment_mode === "Marble rails") {
+      line(g, 0, -309, 0, 309, "#fffcee", 3);
+      const r = min(this.c.radius, 248 / this.c.count);
+      for (const b of this.balls) {
+        line(g, -265, b.y, 265, b.y, "#899bc855", 2);
+        disk(
+          g,
+          b.x,
+          b.y,
+          r,
+          this.perfect ? "#47ffbb" : hue(165 + (255 * b.id) / this.c.count),
+        );
+        disk(g, b.x - r * 0.27, b.y - r * 0.36, r * 0.28, "#ffffffa0");
+      }
+      return;
+    }
     const width = 470 / this.c.count;
     for (const b of this.balls) {
       g.fillStyle = this.perfect

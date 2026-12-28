@@ -1,5 +1,5 @@
 import type { World } from "../core";
-import { System, type Pen, cos, sin, disk, line } from "./system";
+import { System, type Pen, cos, sin, disk, line, ring } from "./system";
 
 const half = 30,
   base = 106,
@@ -155,6 +155,58 @@ export class LavaClimb extends System {
           "#fff7ba",
         );
       }
+    }
+  }
+}
+
+export class InkRace extends System {
+  hideBodies = true;
+  ink = 360;
+  readonly bubbles = Array.from({ length: this.c.count * 5 }, () => ({
+    x: 720 * this.w.rng() - 360,
+    y: 940 * this.w.rng(),
+    r: 2 + this.w.rng() * 6,
+  }));
+  step() {
+    const b = this.balls[0],
+      q = this.progress;
+    b.x = 112 * sin(5 * q + this.variant * 6);
+    b.y = 260 - 570 * q * (1 + 0.44 * Math.tanh(this.c.speed - 1));
+    this.ink = 365 - q * (310 + 0.38 * this.c.gravity);
+    this.label = "BEAT THE INK";
+    if (!this.w.result) {
+      if (b.y + 38 >= this.ink) this.w.finish("CAUGHT BY INK", true, b);
+      else if (b.y - 38 <= -265) this.w.finish("SURFACED", true, b);
+    }
+  }
+  paint(g: Pen) {
+    const b = this.balls[0];
+    for (const v of this.bubbles)
+      ring(
+        g,
+        v.x,
+        470 - ((v.y + this.t * (30 + v.r * 8)) % 940),
+        v.r,
+        "#cbfaff88",
+        1.6,
+      );
+    line(g, -360, -265, 360, -265, "#ffffff", 4);
+    for (let i = -10; i <= 10; i++)
+      disk(g, i * 38, this.ink + 66 + 6 * sin(this.t * 4 + i), 68, "#0e1126");
+    g.fillStyle = "#0e1126";
+    g.fillRect(-365, this.ink + 60, 730, 780);
+    const { x, y } = b;
+    line(g, x + 20, y, x + 20, y - 62, "#ffca41", 10);
+    line(g, x + 20, y - 62, x + 42, y - 62, "#ffca41", 10);
+    line(g, x - 99, y - 20, x - 70, y, "#ff9934", 18);
+    line(g, x - 99, y + 20, x - 70, y, "#ff9934", 18);
+    g.fillStyle = "#ffca41";
+    g.beginPath();
+    g.ellipse(x, y, 80, 38, 0, 0, Math.PI * 2);
+    g.fill();
+    for (const dx of [-36, 0, 36]) {
+      disk(g, x + dx, y, 14, "#184163");
+      disk(g, x + dx - 4, y - 4, 4, "#8bdafa");
     }
   }
 }
