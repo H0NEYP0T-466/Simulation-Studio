@@ -485,3 +485,5 @@ A156/B156. Ten cuts sampled separately. Reused the B096 illusion. Added three va
 A157/B157. Individually sampled all ten cuts. Six QA-passing exports showed the team burst, rail alignment, mountain, correct 15–14 puzzle result, revised brick title and full sock toe. Adjusted the sky height afterwards for title contrast.
 
 A158/B158. Ten cuts sampled. Added one template for the conveyor claw and extended two mechanics. B158 shares the B098 recipe. Five CLI outputs passed QA. Last frames confirm the raised parcel, mint bars, Belgium reveal, rotor release and restored mountain title contrast.
+
+A159/B159. Ten cuts sampled, three variations added, sorted lift reused. Four CLI MP4s at 270×480 and 24 fps passed QA. Output samples show both ruptures, six levels of recursive cuts and the sorted elevator winning.

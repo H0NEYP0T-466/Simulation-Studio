@@ -42,7 +42,10 @@ export class PlusArena extends System {
       {
         length:
           this.c.arms +
-          (this.c.paired_targets || this.c.nested_targets || this.c.line_targets
+          (this.c.paired_targets ||
+          this.c.pulse_targets ||
+          this.c.nested_targets ||
+          this.c.line_targets
             ? 0
             : this.c.twin_orbits
               ? 2
@@ -89,7 +92,21 @@ export class PlusArena extends System {
       : this.angularSpeed;
   }
   private orbit() {
-    if (this.c.paired_targets) {
+    if (this.c.pulse_targets) {
+      const phase = this.a * 2.15 + this.variant * 0.25,
+        distance = 136 + 72 * cos(phase),
+        rate = -72 * 2.15 * this.c.speed * sin(phase);
+      for (const [i, p] of this.targets.entries()) {
+        const theta = (T * (i + 0.5)) / this.targets.length;
+        p.x = distance * cos(theta);
+        p.y = distance * sin(theta);
+        const v = (this.pairSpeeds[i] ??= { x: 0, y: 0 });
+        v.x = rate * cos(theta);
+        v.y = rate * sin(theta);
+      }
+      return;
+    }
+    if (this.c.paired_targets || this.c.pulse_targets) {
       // Opposite targets translate together while their common axis rocks slightly.
       const pairs = Math.ceil(this.targets.length / 2);
       for (let k = 0; k < pairs; k++) {
@@ -206,14 +223,15 @@ export class PlusArena extends System {
       ny = y / d;
     b.x = p.x + reach * nx;
     b.y = p.y + reach * ny;
-    const speed = this.c.paired_targets
-      ? nx * this.pairSpeeds[j].x + ny * this.pairSpeeds[j].y
-      : this.waves
-        ? ny * this.waveSpeeds[j]
-        : this.turnRate(j) *
-          (this.mirrored
-            ? nx * (j ? -64 : 64) * sin(this.a) + ny * 78 * cos(this.a)
-            : ny * p.x - nx * p.y);
+    const speed =
+      this.c.paired_targets || this.c.pulse_targets
+        ? nx * this.pairSpeeds[j].x + ny * this.pairSpeeds[j].y
+        : this.waves
+          ? ny * this.waveSpeeds[j]
+          : this.turnRate(j) *
+            (this.mirrored
+              ? nx * (j ? -64 : 64) * sin(this.a) + ny * 78 * cos(this.a)
+              : ny * p.x - nx * p.y);
     if (
       !this.bounce(b, nx, ny, speed, 0.91) ||
       this.t < p.ready ||
@@ -225,7 +243,7 @@ export class PlusArena extends System {
       this.t +
       (this.c.duration / 10) *
         max(
-          this.c.paired_targets
+          this.c.paired_targets || this.c.pulse_targets
             ? 0.016 * this.targets.length
             : this.c.nested_targets
               ? (0.03 * this.targets.length) / 2
@@ -298,7 +316,7 @@ export class PlusArena extends System {
         20 + 160 * max(0, this.progress - this.active / this.balls.length);
       const j = i % this.targets.length;
       const target = this.targets[j];
-      if (this.c.paired_targets) {
+      if (this.c.paired_targets || this.c.pulse_targets) {
         const v = this.pairSpeeds[j];
         b.vx += dt * pull * (target.x - b.x + 0.06 * v.x);
         b.vy += dt * pull * (target.y - b.y + 0.06 * v.y);
@@ -360,7 +378,7 @@ export class PlusArena extends System {
         b.y,
         r,
         hue(
-          (this.c.paired_targets
+          (this.c.paired_targets || this.c.pulse_targets
             ? 108
             : this.c.nested_targets
               ? 68

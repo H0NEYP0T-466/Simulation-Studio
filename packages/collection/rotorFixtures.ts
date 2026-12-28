@@ -146,11 +146,12 @@ export function rotorFixtures(m: Machine, bar: Segment) {
       break;
     }
     case "Bowl pins":
-      if (c.bowl_pins !== 4) {
+      if (c.bowl_pins !== 4 || c.pin_distance) {
         for (let i = 0; i < c.bowl_pins; i++) {
-          const angle = (2 * PI * (i + 0.25)) / c.bowl_pins;
-          const x = 174 * cos(angle),
-            y = 174 * sin(angle);
+          const angle =
+            (2 * PI * (i + (c.bowl_pins === 4 ? 0.5 : 0.25))) / c.bowl_pins;
+          const x = (c.pin_distance || 174) * cos(angle),
+            y = (c.pin_distance || 174) * sin(angle);
           bar(x, y, x, y, 12, 2);
         }
         break;

@@ -210,7 +210,7 @@ export class Puzzle extends System {
     this.noise = Array.from({ length: Math.max(100, this.c.tiles ** 2) }, () =>
       w.rng(),
     );
-    if (this.kind === "gasket") {
+    if (this.kind === "gasket" && !this.c.cut_levels) {
       let x = 0,
         y = 0;
       for (let i = 0; i < this.c.rings * 2000; i++) {
@@ -333,6 +333,11 @@ export class Puzzle extends System {
       (this.kind === "memory" ? 0.5 : 0.24)
     );
   }
+  get cutPhase() {
+    return (
+      this.c.cut_levels * min(1, this.progress / (0.89 + 0.025 * this.variant))
+    );
+  }
   get plotted() {
     return floor(this.dust.length * unit(0.02 + this.progress * this.c.speed));
   }
@@ -342,6 +347,16 @@ export class Puzzle extends System {
       m = c.tiles,
       w = this.w;
     if (k === "gasket") {
+      if (c.cut_levels) {
+        const level = min(c.cut_levels, 1 + floor(this.cutPhase));
+        if (this.label !== "LEVEL " + level) {
+          this.label = "LEVEL " + level;
+          this.cue(this.balls[0], level * 2, true);
+        }
+        if (this.cutPhase >= c.cut_levels)
+          w.finish(3 ** c.cut_levels + " TRIANGLES");
+        return;
+      }
       if (this.plotted === this.dust.length) w.finish(this.plotted + " POINTS");
       return;
     }
@@ -1028,6 +1043,33 @@ export class Puzzle extends System {
         }
         g.restore();
       }
+    } else if (k === "gasket" && c.cut_levels) {
+      const phase = this.cutPhase;
+      function draw(x: number, y: number, h: number, depth: number) {
+        const width = h / Math.sqrt(3);
+        if (depth === 0) {
+          g.moveTo(x, y);
+          g.lineTo(x + width, y + h);
+          g.lineTo(x - width, y + h);
+          g.closePath();
+        }
+        if (depth >= phase) return;
+        const ratio = ease(min(1, (phase - depth) * (1 + c.speed * 0.3)));
+        const cy = y + (h * 2) / 3;
+        g.moveTo(x - (width * ratio) / 2, cy - (h * ratio) / 6);
+        g.lineTo(x + (width * ratio) / 2, cy - (h * ratio) / 6);
+        g.lineTo(x, cy + (h * ratio) / 3);
+        g.closePath();
+        if (depth + 1 < phase) {
+          draw(x, y, h / 2, depth + 1);
+          draw(x - width / 2, y + h / 2, h / 2, depth + 1);
+          draw(x + width / 2, y + h / 2, h / 2, depth + 1);
+        }
+      }
+      g.beginPath();
+      draw(0, -279, 540, 0);
+      g.fillStyle = hue(184 + (162 * phase) / c.cut_levels);
+      g.fill("evenodd");
     } else if (k === "gasket") {
       const n = this.plotted;
       this.label = n + " POINTS";

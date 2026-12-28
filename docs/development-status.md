@@ -417,3 +417,5 @@ Folder 156. Production build, ten focused checks and 11 backend checks passed be
 Through A157/B157, 489 recipes and 1,186 cut IDs. 21 focused simulation and 11 backend checks passed, plus production build. Verified six CLI videos at 270×480 and 24 fps including both corrections from 155–156.
 
 Through A158/B158. 277 templates, 492 recipes and 1,196 distinct cut IDs. Build, eight focused tests and 11 selected backend tests passed. Five MP4s verified at 270×480 and 24 fps. Use ./simstudio produce --reference B158-1 --seed 98 --json for Belgium.
+
+Through A159/B159. 495 recipes cover 1,206 cut IDs across 318 numbered folders. 11 selected backend tests passed. Full Vitest run passed 1,491 of 1,492. Conveyor pickup lacked an early cue. After adding belt roller events, all 300 tests in core and archive 158–159 passed on rerun. Shared typed recipe imports reduced the compiler from a heap failure at 6 GiB to 516,826 KiB reported by tsc. Removed the heap override.

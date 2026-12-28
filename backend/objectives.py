@@ -150,7 +150,7 @@ objectives = {
     "landscape": "Guess the scene as it appears",
     "mosaic": "Name the fruit before the last tile",
     "pair": "Watch every pair meet at once",
-    "gasket": "A triangle hidden in the dots",
+    "gasket": "How many triangles can you see?",
     "orrery": "Watch for the planetary alignment",
     "eclipse": "Wait for totality",
     "snow": "Count the branches as the crystal grows",

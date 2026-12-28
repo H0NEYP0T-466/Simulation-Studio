@@ -596,6 +596,8 @@ export function Editor() {
               c.pixel_reveal) &&
             (!["bridge_row", "bridge_position"].includes(k) ||
               c.chain_mode === "Drop") &&
+            (k !== "pin_distance" || c.rotor_pins === "Bowl pins") &&
+            (k !== "rings" || c.template !== "gasket" || !c.cut_levels) &&
             (k !== "bowl_pins" ||
               ["Bowl pins", "Orbit bumpers"].includes(c.rotor_pins)) &&
             (k !== "gate_count" || c.rotor_pins === "Checkpoint pins") &&

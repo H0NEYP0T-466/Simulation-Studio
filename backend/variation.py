@@ -88,7 +88,7 @@ def axes(key: str, params: dict[str, Any], fields: dict[str, Any]) -> list[list[
     result = []
     for name, value in params.items():
         if (
-            name in ("rounds", "peg_sway", "ring_gaps", "gate_count", "bowl_pins", "arena_sides", "bridge_row", "bridge_position")
+            name in ("rounds", "peg_sway", "ring_gaps", "gate_count", "bowl_pins", "pin_distance", "cut_levels", "arena_sides", "bridge_row", "bridge_position")
             or name == "count"
             and key
             in ("gate_drop", "sprint", "duel", "ring_duel", "star_maze", "paint_flood")
