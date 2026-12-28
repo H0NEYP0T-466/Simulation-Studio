@@ -45,14 +45,16 @@ export class PivotChain extends System {
       : reverse
         ? floor(rows / 2)
         : sliding
-          ? max(0, rows - 2)
+          ? this.c.bridge_row
+            ? min(rows - 1, this.c.bridge_row - 1)
+            : max(0, rows - 2)
           : 1;
     const lockFraction = gate
       ? 0.7
       : reverse
         ? 0.6
         : sliding
-          ? 0.5
+          ? this.c.bridge_position
           : 0.6 + this.variant * 0.16;
     for (let row = 0; row < rows; row++) {
       const start = floor((row * n) / rows),
@@ -178,7 +180,9 @@ export class PivotChain extends System {
         : mode === "Reverse drop"
           ? ["#ffdc43", "#c861ff", "#f5e6ff"]
           : mode === "Drop"
-            ? ["#ff4269", "#5094ff", "#e6fcd4"]
+            ? this.c.bridge_row
+              ? ["#8046ff", "#6aff58", "#e6fcd4"]
+              : ["#ff4269", "#5094ff", "#e6fcd4"]
             : this.vertical
               ? ["#bf59ff", "#41ffab", "#e6fcd4"]
               : ["#569cff", "#b5ff4c", "#e6fcd4"];

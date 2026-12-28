@@ -652,6 +652,8 @@ add(
     "A181 · A143 studio · B091",
     "A falling line of tiles races around the turns of a serpentine course.",
     chain_mode="Classic",
+    bridge_row=0,
+    bridge_position=0.5,
     path_ratio=1.24,
     pink_speed=1.0,
     count=66,
@@ -1040,10 +1042,12 @@ add(
 )
 add(
     "combination",
-    "Four Letter Lock",
+    "Word Reveal",
     "Puzzles",
     "A193 studio",
-    "Letter reels lock in sequence to reveal a hidden word and release the vault.",
+    "Reveal a hidden word with letter reels or a rotating cloud of pixels.",
+    pixel_reveal=False,
+    inscription="",
     rounds=2,
     speed=1.6,
 )
@@ -2501,6 +2505,7 @@ drive(
     pair_style="Classic",
     layered_shells=False,
     growing_hub=False,
+    arena_sides=0,
     bead_clusters=False,
     starters=1,
     retain_rotor=False,

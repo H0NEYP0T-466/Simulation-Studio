@@ -102,6 +102,16 @@ export function rotorFixtures(m: Machine, bar: Segment) {
         bar(x, y, x, y, 11, 2);
       }
       break;
+    case "Takeover pins": {
+      const n = m.chamber?.faces.length || 8;
+      for (let i = 0; i < n; i++) {
+        const a = (2 * PI * i) / n - PI / 2;
+        const x = 164 * cos(a),
+          y = 164 * sin(a);
+        bar(x, y, x, y, 11, 2);
+      }
+      break;
+    }
     case "Lattice pins":
     case "Charge pins":
     case "Droplet pins":

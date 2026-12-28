@@ -166,6 +166,6 @@ objectives = {
     "straws": "Pick the shortest straw",
     "fireflies": "Can every light flash together?",
     "sound_flower": "Watch the waves become petals",
-    "combination": "Guess the word before the lock opens",
+    "combination": "Can you guess the hidden word?",
     "wrap": "Follow the pops to the last bubble",
 }

@@ -44,6 +44,8 @@ export class Chamber {
   readonly molten: boolean;
   readonly heatCycle: boolean;
   readonly pair: boolean;
+  readonly takeover: boolean;
+  readonly faces: { x: number; y: number }[];
   readonly bonded: boolean;
   readonly links: number[] = [];
   private pairedAt = new Map<number, number>();
@@ -79,6 +81,13 @@ export class Chamber {
     this.evolution =
       kind === "field_rotor" && c.rotor_pins === "Evolution pins";
     this.tiers = kind === "field_rotor" && c.rotor_pins === "Tier pins";
+    this.takeover = kind === "field_rotor" && c.rotor_pins === "Takeover pins";
+    const sides =
+      kind === "field_rotor" && c.arena_sides >= 3 ? c.arena_sides : 0;
+    this.faces = Array.from({ length: sides }, (_, i) => ({
+      x: cos((T * i) / sides),
+      y: sin((T * i) / sides),
+    }));
     this.charge = kind === "field_rotor" && c.rotor_pins === "Charge pins";
     this.molten = kind === "field_rotor" && c.rotor_pins === "Molten pins";
     this.heatCycle =
@@ -147,6 +156,7 @@ export class Chamber {
       b.tint = kind === "chroma_shift" ? b.id % 4 : 0;
       if (kind === "blade_bloom" && c.bend === 0) b.tint = b.id % 3;
       if (this.tiers) b.tint = b.id === 0 ? 1 : 0;
+      if (this.takeover) b.tint = (b.id + c.seed) % 8;
       if (this.charge) b.tint = b.id === 0 ? 0.68 : 0;
       if (this.molten) b.tint = 0.45;
       if (this.heatCycle) b.tint = 0.08 + 0.24 * w.rng();
@@ -326,6 +336,7 @@ export class Chamber {
       other.tint =
         b.tint === 2 && other.id % 3 === 0 ? (other.id + w.c.seed) % 2 : b.tint;
     else if (
+      this.takeover ||
       m.kind === "chroma_shift" ||
       this.ink ||
       this.thermal ||
@@ -520,6 +531,8 @@ export class Chamber {
     const { m } = this;
     // Grow discs as the population rises so a bounded pool can fill the drum.
     let area = m.wall ** 2;
+    if (this.faces.length)
+      area *= (this.faces.length * sin(T / this.faces.length)) / T;
     for (const b of m.bars)
       area -=
         (m.kind === "spiral_mill" || m.kind === "wave_press" ? 0 : b.r * b.r) +
@@ -665,6 +678,12 @@ export class Chamber {
         o.x += nx * overlap;
         o.y += ny * overlap;
         const impulse = max(0, (b.vx - o.vx) * nx + (b.vy - o.vy) * ny) * 0.96;
+        if (this.takeover && !settling && impulse > 85 && b.tint !== o.tint) {
+          const a = b.tint ?? 0,
+            z = o.tint ?? 0;
+          const rank = (color: number) => (color + m.c.seed) % 8;
+          b.tint = o.tint = rank(a) > rank(z) ? a : z;
+        }
         if (this.charge && !settling && impulse > 50) {
           // Impacts add charge. Transfer some of the difference between neighbors.
           const a = b.tint ?? 0,
@@ -774,6 +793,13 @@ export class Chamber {
         let gap = m.bin
           ? min(w - Math.abs(x), h - Math.abs(y))
           : m.wall - hypot(x, y);
+        for (const face of this.faces)
+          gap = min(
+            gap,
+            m.wall * Math.cos(Math.PI / this.faces.length) -
+              x * face.x -
+              y * face.y,
+          );
         if (capsule) gap = capsuleGap(x, y);
         if (rippled(m.kind, m.c.crank_style))
           gap = contour(Math.atan2(y, x)) - hypot(x, y);
@@ -1104,6 +1130,23 @@ export class Chamber {
         g.strokeStyle = "#f6c269";
         g.lineWidth = 4;
         g.stroke();
+        return;
+      }
+      if (this.faces.length) {
+        const n = this.faces.length;
+        for (let i = 0; i < n; i++) {
+          const a = (T * (i - 0.5)) / n,
+            b = (T * (i + 0.5)) / n;
+          line(
+            g,
+            305 * cos(a),
+            305 * sin(a),
+            305 * cos(b),
+            305 * sin(b),
+            "hsl(" + (360 * i) / n + " 80% 60%)",
+            4 + pulse,
+          );
+        }
         return;
       }
       ring(g, 0, 0, 305, "#9ac1ed88", 3);

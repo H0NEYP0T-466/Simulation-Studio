@@ -471,3 +471,5 @@ See A148, A149 and their studio and remake notes, plus B148 and B149. Twenty cut
 ## Folder 150
 
 Ten visually sampled cuts. See [A150](A150.md), [Circle Wave](A150-remake.md), [the sneeze](A150-studio.md) and [B150](B150.md). CLI batch starting at seed 26 confirmed the fourth output uses seed 29 and reveals row two, column two.
+
+A151/B151. Ten cuts sampled individually, four existing templates extended. CLI seed 40 batch at 270×480 and 24 fps passed four QA reports. Output samples show early pink dominance, readable HELLO, swinging petals and a completed domino path. The takeover is faster than the source.

@@ -463,6 +463,11 @@ export function draw(canvas: HTMLCanvasElement, w: World) {
                                                                                               P.length
                                                                                         ],
         r = b.size ?? c.radius;
+      if (c.template === "field_rotor" && c.rotor_pins === "Takeover pins") {
+        circle(b.x, b.y, r, "hsl(" + 45 * (b.tint ?? 0) + " 78% 52%)");
+        circle(b.x - r * 0.3, b.y - r * 0.3, r * 0.23, "#ffffff88");
+        continue;
+      }
       if (
         c.template === "field_rotor" &&
         c.rotor_pins === "Pair pins" &&

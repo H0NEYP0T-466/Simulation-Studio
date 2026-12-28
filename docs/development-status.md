@@ -403,3 +403,5 @@ Production build passed, along with 138 focused Vitest checks and 11 backend tes
 ### Archive 150
 
 464 recipes map 1,116 cut IDs in 300 folders. Production build and 11 focused simulation tests passed. Four 270×480, 24 fps MP4 pilots passed QA. Inspected sampled frames including the puzzle answer, hub expansion, final chord alignment and departing feather.
+
+A151/B151 adds four recipes, bringing coverage to 468 recipes and 1,126 distinct cut IDs. 15 focused Vitest and 11 selected API tests passed. Four MP4s verified via CLI and frame samples.

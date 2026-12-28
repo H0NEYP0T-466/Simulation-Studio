@@ -76,6 +76,19 @@ export class Machine extends System {
   gates?: Gates;
   bin?: { width: number; height: number };
   override contain(b: Marble, r = 305, speed = 0) {
+    const faces = this.chamber?.faces;
+    if (faces?.length) {
+      const limit = r * cos(PI / faces.length) - (b.size ?? this.c.radius);
+      let hit = false;
+      for (const n of faces) {
+        const d = b.x * n.x + b.y * n.y - limit;
+        if (d <= 0) continue;
+        b.x -= d * n.x;
+        b.y -= d * n.y;
+        hit = this.bounce(b, -n.x, -n.y) || hit;
+      }
+      return hit;
+    }
     if (isCapsule(this.kind)) {
       const dy = capsuleOffset(b.y),
         d = hypot(b.x, dy),

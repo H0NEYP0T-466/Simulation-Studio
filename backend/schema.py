@@ -205,6 +205,7 @@ class Scene(Strict):
         "Tree core",
         "Droplet pins",
         "Lattice pins",
+        "Takeover pins",
         "Charge pins",
         "Molten pins",
         "Giant core",
@@ -229,6 +230,10 @@ class Scene(Strict):
     )
     wave_targets: bool = Field(False, description="Oscillate targets in vertical lanes")
     petals: int = Field(0, ge=0, le=10, description="Radial petals (0 for original clock)")
+    pixel_reveal: bool = Field(False, description="Rotate a cloud of colored pixels into letters")
+    bridge_row: int = Field(0, ge=0, le=12, description="Drop row (0 for automatic)")
+    bridge_position: float = Field(0.5, ge=0.1, le=0.9, description="Bridge position along row")
+    arena_sides: int = Field(0, ge=0, le=12, description="Arena sides (0–2 for circle)")
     feather_sneeze: bool = Field(False, description="Tickle the nose until the monster sneezes")
     center_dots: bool = Field(False, description="Show dots inside the five-by-five rings")
     growing_hub: bool = Field(False, description="Grow the central hub with the population")
@@ -275,6 +280,7 @@ class Scene(Strict):
         "Capsule landing",
         "Spokes",
         "Ports",
+        "Missing petal",
         "Parking",
         "Pocket",
         "Racers",

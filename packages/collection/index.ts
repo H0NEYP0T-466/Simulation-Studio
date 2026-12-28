@@ -16,6 +16,8 @@ import { MidnightSpark } from "./midnightSpark";
 import { RollerStripes } from "./rollerStripes";
 import { ParallelParking } from "./parallelParking";
 import { FeatherSneeze } from "./featherSneeze";
+import { MissingPetal } from "./missingPetal";
+import { PixelReveal } from "./pixelReveal";
 import { Ports } from "./ports";
 import { Pocket } from "./pocket";
 import { MagnetLift } from "./magnetLift";
@@ -198,9 +200,10 @@ export function createSystem(w: World): Simulation | undefined {
     case "straws":
     case "fireflies":
     case "sound_flower":
-    case "combination":
     case "wrap":
       return new Vignette(w);
+    case "combination":
+      return w.c.pixel_reveal ? new PixelReveal(w) : new Vignette(w);
     case "tile_count":
       return w.c.count_mode === "Eyes" ? new EyePairs(w) : new Puzzle(w);
     case "midnight_snack":
@@ -468,6 +471,7 @@ export function createSystem(w: World): Simulation | undefined {
     case "blink":
       return w.c.feather_sneeze ? new FeatherSneeze(w) : new Challenge(w);
     case "alignment":
+      if (w.c.alignment_mode === "Missing petal") return new MissingPetal(w);
       if (w.c.alignment_mode === "Parking") return new ParallelParking(w);
       if (w.c.alignment_mode === "Ports") return new Ports(w);
       if (w.c.alignment_mode === "Capsule landing")
