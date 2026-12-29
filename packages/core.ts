@@ -1,4 +1,4 @@
-import { questions } from "./variation";
+import { questions, threadTeams } from "./variation";
 import { createSystem } from "./collection";
 import type { Simulation } from "./collection/system";
 import { mechanics, obstacles, type Mechanic } from "./mechanics";
@@ -34,6 +34,7 @@ export const parse = (input: unknown) => {
   )
     throw Error("This template does not support this goal");
   questions(c);
+  threadTeams(c);
   if (c.width * c.height > 3686400) throw Error("Limit is 3.69 MP");
   return c;
 };

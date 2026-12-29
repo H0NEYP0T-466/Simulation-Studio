@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build && vite build --mode runtime",
-    "test": "vitest run packages",
+    "test": "vitest run --dir packages",
     "lint": "eslint frontend packages tests"
   },
   "dependencies": {

@@ -53,6 +53,13 @@ export function deal(pool: string[], seed: number, count: number) {
   }
   return out.slice(0, count);
 }
+export function threadTeams(c: Scene) {
+  if (c.template !== "thread" || !c.flag_teams) return [];
+  const pool = flagPool(c);
+  if (c.count < 2 || c.count > 6 || pool.length < c.count)
+    throw Error("Choose two to six teams and enough unique countries");
+  return deal(pool, c.seed, c.count);
+}
 export function questions(c: Scene) {
   if (c.variation !== "Dynamic") {
     if (c.question_order)

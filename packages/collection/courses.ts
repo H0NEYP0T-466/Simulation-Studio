@@ -342,6 +342,21 @@ export class Demolition extends System {
   get clover() {
     return this.kind === "brick" && this.c.brick_shape === "Clover";
   }
+  get badge() {
+    return (
+      this.kind === "brick" &&
+      ["Eye", "Shield", "Skull"].includes(this.c.brick_shape)
+    );
+  }
+  get shield() {
+    return this.badge && this.c.brick_shape === "Shield";
+  }
+  get crescent() {
+    return this.kind === "brick" && this.c.brick_shape === "Crescent";
+  }
+  get fork() {
+    return this.kind === "tile_rivals" && this.c.claim_shape === "Fork";
+  }
   get hourglass() {
     return this.kind === "brick" && this.c.brick_shape === "Hourglass";
   }
@@ -352,7 +367,7 @@ export class Demolition extends System {
     return this.kind === "brick" && this.c.brick_shape === "Castle";
   }
   get doubleWall() {
-    return this.castle || this.pyramid;
+    return this.castle || this.shield || this.pyramid;
   }
   get pyramid() {
     return this.kind === "brick" && this.c.brick_shape === "Pyramid";
@@ -375,16 +390,27 @@ export class Demolition extends System {
       this.doubleWall ||
       this.clover ||
       this.hourglass ||
+      this.crescent ||
+      this.badge ||
+      this.fork ||
       this.claimWall ||
       (this.kind === "brick" && this.c.wall_mode === "Convert")
     );
   }
   get gridRows() {
+    if (this.badge) return this.shield ? 15 : 13;
     if (this.castle) return this.c.tiles - 1;
     if (this.barbell) return 7;
     if (this.claimWall && this.c.claim_shape === "Checker") return this.c.tiles;
     if (this.hexagon) return this.c.tiles - 2;
-    if (this.butterfly || this.doubleWall || this.hourglass)
+    if (
+      this.butterfly ||
+      this.doubleWall ||
+      this.hourglass ||
+      this.crescent ||
+      this.badge ||
+      this.fork
+    )
       return this.c.tiles;
     if (this.rocket) return this.c.tiles + 3;
     return (
@@ -405,7 +431,13 @@ export class Demolition extends System {
     if (this.barbell) return 237 / this.c.tiles;
     if (this.clover) return 174 / this.c.tiles;
     return (
-      (this.butterfly || this.doubleWall || this.hourglass || this.hexagon
+      (this.butterfly ||
+      this.doubleWall ||
+      this.hourglass ||
+      this.crescent ||
+      this.badge ||
+      this.fork ||
+      this.hexagon
         ? 211
         : this.rocket
           ? 193
@@ -467,6 +499,77 @@ export class Demolition extends System {
           });
         }
       }
+      this.label = this.blocks.length + " LEFT";
+    } else if (this.badge) {
+      const eye = this.c.brick_shape === "Eye",
+        cols = eye ? 17 : 15;
+      for (let j = 0; j < this.gridRows; j++)
+        for (let i = 0; i < n; i++) {
+          const d = Math.abs(floor(((i + 0.5) * cols) / n) - floor(cols / 2)),
+            r = Math.abs(j - 6);
+          const visible = eye
+            ? d <= [8, 7, 5, 4, 2, 1, 0][r] &&
+              !(
+                (r === 3 && d === 0) ||
+                (r === 2 && d <= 2) ||
+                (r < 2 && d === 2)
+              )
+            : this.shield
+              ? j === 0
+                ? d % 2 === 0
+                : d <= min(7, 15 - j)
+              : d <= min(7, 11 - r) &&
+                !(
+                  (j >= 4 && j <= 6 && d >= 2 && d <= 4) ||
+                  (j >= 8 && j <= 9 && d <= 3)
+                );
+          if (visible)
+            this.blocks.push({
+              x: 570 * ((i + 0.5) / n - 0.5),
+              y: 450 * ((j + 0.5) / this.gridRows - 0.5),
+              tone:
+                (eye ? 204 : 176) + ((eye ? 185 : -131) * j) / this.gridRows,
+              hp: this.shield ? 2 : 1,
+            });
+        }
+      this.label = this.blocks.length + " LEFT";
+    } else if (this.crescent || this.fork) {
+      // Inclusive runs for the 17-by-17 moon and its detached star.
+      const moon = [
+        [5, 6],
+        [4, 5],
+        [2, 5],
+        [2, 4, 12, 12],
+        [1, 4, 11, 13],
+        [0, 4, 10, 14],
+        [0, 4, 11, 13],
+        [0, 4, 12, 12],
+        [0, 5],
+        [0, 5],
+        [0, 6, 16, 16],
+        [0, 8, 14, 16],
+        [1, 14],
+        [2, 14],
+        [2, 14],
+        [4, 12],
+        [5, 11],
+      ];
+      for (let j = 0; j < n; j++)
+        for (let i = 0; i < n; i++) {
+          const y = floor(((j + 0.5) * 17) / n),
+            x = floor(((i + 0.5) * 17) / n),
+            row = moon[y];
+          const visible = this.fork
+            ? x === 0 || (y >= 3 && y <= 13 && (y < 7 || y > 9 || x < 13))
+            : (x >= row[0] && x <= row[1]) || (x >= row[2] && x <= row[3]);
+          if (visible)
+            this.blocks.push({
+              x: 570 * ((i + 0.5) / n - 0.5),
+              y: 450 * ((j + 0.5) / n - 0.5),
+              tone: 200 + (208 * j) / (n - 1),
+              hp: 1,
+            });
+        }
       this.label = this.blocks.length + " LEFT";
     } else if (this.hourglass) {
       // Each row narrows by one cell on both sides up to the waist.
@@ -773,8 +876,15 @@ export class Demolition extends System {
       b.y = this.solar ? 273 : this.radial ? 0 : 236;
       b.vx = 145 + this.w.rng() * 120;
       b.vy = -330;
-      if (this.doubleWall || this.hourglass) b.y = 255;
-      if (this.castle) b.vx = (this.w.rng() - 0.5) * 120;
+      if (
+        this.doubleWall ||
+        this.hourglass ||
+        this.crescent ||
+        this.badge ||
+        this.fork
+      )
+        b.y = 255;
+      if (this.castle || this.shield) b.vx = (this.w.rng() - 0.5) * 120;
       if (k === "tile_rivals") {
         b.tint = b.id % 2;
         b.x = b.id % 2 ? 275 : -275;
@@ -829,7 +939,7 @@ export class Demolition extends System {
       if (
         this.finite &&
         progress >
-          (this.castle
+          (this.castle || this.shield
             ? 0.38
             : this.ice || this.freeOrbs
               ? 0.51
@@ -852,7 +962,7 @@ export class Demolition extends System {
         const steering = min(
           0.32,
           (progress -
-            (this.castle
+            (this.castle || this.shield
               ? 0.38
               : this.kind === "ice_skull" || this.ice
                 ? 0.4
@@ -865,7 +975,8 @@ export class Demolition extends System {
       const pace = this.solar
         ? ((0.058 + max(0, progress - 0.48) * 3.1) * 10) / this.c.duration
         : falling && this.finite
-          ? (((this.castle ? 0.38 : 0.22) + max(0, progress - 0.47) * 2.4) *
+          ? (((this.castle || this.shield ? 0.38 : 0.22) +
+              max(0, progress - 0.47) * 2.4) *
               10) /
             this.c.duration
           : this.finite && this.kind !== "diamond"
@@ -957,7 +1068,15 @@ export class Demolition extends System {
     this.label = this.rocket
       ? this.blocks.length + " BRICKS LEFT"
       : this.blocks.length + " / " + this.initial + " LEFT";
-    if (this.doubleWall || this.clover || this.hourglass || this.hexagon)
+    if (
+      this.doubleWall ||
+      this.clover ||
+      this.hourglass ||
+      this.crescent ||
+      this.badge ||
+      this.fork ||
+      this.hexagon
+    )
       this.label = this.blocks.length + " LEFT";
     const [left, right] = this.teams;
     if (this.kind === "tile_rivals")
@@ -988,6 +1107,9 @@ export class Demolition extends System {
           this.doubleWall ||
           this.clover ||
           this.hourglass ||
+          this.crescent ||
+          this.badge ||
+          this.fork ||
           this.hexagon
         )
           this.w.finish("ALL CLEAR");

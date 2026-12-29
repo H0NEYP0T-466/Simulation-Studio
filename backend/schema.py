@@ -154,17 +154,70 @@ class Scene(Strict):
     )
     ring_gaps: int = Field(1, ge=1, le=4, description="Openings per ring")
     pair_style: Literal["Classic", "Bonded", "Bubbles"] = Field("Classic", description="Pair interaction and appearance")
-    ring_value: Literal["Bonus", "Single", "Triple"] = Field(
+    gold_duel: bool = Field(False, description="Gold versus all blue racers, one point per ring")
+    cluster_targets: bool = Field(False, description="Swing a grouped train of plus targets")
+    shuttle_targets: bool = Field(False, description='Swing one plus opposite a sliding row')
+    pendulum_keys: bool = Field(False, description='Pluck a rainbow of swinging strings')
+    bead_layout: Literal["Classic","Cyclone","Reunion"] = Field("Classic", description="Choose projected rings, twin vortices or spiral arms")
+    ring_value: Literal[
+        "Final five",
+        "Repeat","Bonus", "Single", "Triple"] = Field(
         "Bonus", description="Ring scoring"
     )
-    claim_shape: Literal["Ring", "Wall", "Mosaic", "Checker", "Barbell"] = Field(
+    claim_shape: Literal[
+        "Fork","Ring", "Wall", "Mosaic", "Checker", "Barbell"] = Field(
         "Ring", description="Claim layout"
     )
     brick_shape: Literal[
+        "Skull",
+        "Shield",
+        "Eye",
+        "Crescent",
         "Wall", "Potion", "Rocket", "Butterfly", "Pyramid", "Clover", "Hexagon", "Hourglass", "Castle"
     ] = Field("Wall", description="Brick layout")
     race_track: Literal["Lobes", "Diamond"] = Field("Lobes", description="Track shape")
     rotor_pins: Literal[
+        "Tiers",
+        "Sweep",
+        "Sunburst",
+        "Stack",
+        "Spike gears",
+        "Solar charge",
+        "Slats",
+        "Shutters",
+        "Shock hub",
+        "Shells",
+        "Satellites",
+        "Rooms",
+        "Press jaws",
+        "Piston",
+        "Pendulums",
+        "Peg racks",
+        "Lanes",
+        "Ladders",
+        "Keys",
+        "Jet fans",
+        "Iris",
+        "Hopper",
+        "Fuse",
+        "Duet",
+        "Divider",
+        "Dipole shield",
+        "Dam",
+        "Cups",
+        "Crescent",
+        "Crank",
+        "Cradle",
+        "Cracks",
+        "Clocks",
+        "Cells",
+        "Bridge",
+        "Bricks",
+        "Breach",
+        "Bowling",
+        "Bending shelves",
+        "Beam",
+        "Armor",
         "None",
         "Rings",
         "Spiral",
@@ -252,6 +305,8 @@ class Scene(Strict):
     square_tracks: bool = Field(False, description="Travel along nested square perimeters")
     leaf_boat: bool = Field(False, description="Fall from a tree and unfold a sail on landing")
     pulse_spin: bool = Field(False, description="Rotate targets as the formation contracts")
+    left_columns: int = Field(0, ge=0, le=10, description="Initial left columns (0 uses layout)")
+    right_columns: int = Field(0, ge=0, le=10, description="Initial right columns (0 uses layout)")
     tie_rows: int = Field(0, ge=0, le=7, description="Rows of five for equal squares (0 uses tiles)")
     single_rail: bool = Field(False, description="One rainbow bead per rail with consecutive frequencies")
     slow_pearl: bool = Field(False, description="Track a single gold pearl above faster rails")
@@ -277,12 +332,20 @@ class Scene(Strict):
     wave_targets: bool = Field(False, description="Oscillate targets in vertical lanes")
     petals: int = Field(0, ge=0, le=10, description="Radial petals (0 for original clock)")
     pixel_reveal: bool = Field(False, description="Rotate a cloud of colored pixels into letters")
+    turn_steps: int = Field(0, ge=0, le=4, description="Segments between domino lanes (0 automatic)")
+    bridge_below: bool = Field(False, description="Insert bridge from the opposite side")
     bridge_row: int = Field(0, ge=0, le=12, description="Drop row (0 for automatic)")
     bridge_position: float = Field(0.5, ge=0.1, le=0.9, description="Bridge position along row")
+    flag_teams: bool = Field(False, description="Play with country flags and a scoreboard")
     arena_sides: int = Field(0, ge=0, le=12, description="Arena sides (0–2 for circle)")
     feather_sneeze: bool = Field(False, description="Tickle the nose until the monster sneezes")
+    ring_rows: bool = Field(False, description="Use rows for the ring grid dimension")
     center_dots: bool = Field(False, description="Show dots inside the five-by-five rings")
     growing_hub: bool = Field(False, description="Grow the central hub with the population")
+    sunlight: bool = Field(False, description="Follow the last open window slat")
+    clear_tiles: bool = Field(False, description="Clear diagonals to reveal text")
+    stitch: bool = Field(False, description="Sew the opening closed instead of revealing the sky")
+    tunnels: bool = Field(False, description="Choose a seeded exit through the mountain")
     storm_crossing: bool = Field(False, description="Ride out rain until sunrise")
     layered_shells: bool = Field(False, description="Impact strips a protective ring")
     drifting_seed: bool = Field(False, description="Carry a seed on the wind before sprouting")
@@ -310,6 +373,19 @@ class Scene(Strict):
     )
     web_inward: bool = Field(False, description="Build spokes first and weave inward")
     alignment_mode: Literal[
+        "Two cycles",
+        "Tilt wave",
+        "Balance",
+        "Total eclipse",
+        "Compass arms",
+        "Phase match",
+        "Slot brick",
+        "Melon cut",
+        "Cascade wave",
+        "Star reels",
+        "Chain links",
+        "Tornado wave",
+        "Hourglass wave",
         "Tracks",
         "Gold",
         "Bridge",
@@ -353,11 +429,13 @@ class Scene(Strict):
     kernel_finale: Literal["Classic", "Smile"] = Field(
         "Classic", description="Final kernel"
     )
-    sky_mode: Literal["Moons", "Choir"] = Field("Moons", description="Orbital pattern")
+    sky_mode: Literal["Moons", "Choir", "Layers"] = Field("Moons", description="Orbital pattern")
     starters: int = Field(1, ge=1, le=8, description="Starting marbles")
     dispatch_mode: Literal["Sprint", "Dispatch", "Mixed left"] = Field(
         "Sprint", description="Lift mode"
     )
+    separate_panels: bool = Field(False, description="Slide squares apart on reveal")
+    cyan_panels: bool = Field(False, description="Use cyan squares on stripes")
     contrast_mode: Literal["Panels", "Stripes", "Pink stripes"] = Field(
         "Panels", description="Contrast layout"
     )
@@ -366,7 +444,7 @@ class Scene(Strict):
     )
     flag_choices: bool = Field(False, description="Show three choices")
     stroke_layout: Literal[
-        "Deck", "Branch", "Elbow", "Skyline", "Ladder", "Hook", "Bridge", "Stepped", "Corners", "Courtyard"
+        "Deck", "Branch", "Elbow", "Skyline", "Ladder", "Hook", "Bridge", "Stepped", "Corners", "Corner loop", "Tall loop", "Right wing", "Forked tail", "Serpent", "Twin windows", "Courtyard"
     ] = Field("Deck", description="Path puzzle")
     fit_motion: Literal[
         "Slide", "Turn", "Seven", "Eight", "Nine", "Ten", "Eleven", "Keys"
@@ -426,7 +504,8 @@ class Scene(Strict):
         "Orbit", description="Infection ending"
     )
     oval_layers: int = Field(3, ge=2, le=5, description="Oval gates per side")
-    shell_layout: Literal["Independent", "Triads", "Opposed", "Reversals", "Narrowing"] = Field(
+    shell_layout: Literal[
+        "Accelerating","Independent", "Triads", "Opposed", "Reversals", "Narrowing"] = Field(
         "Independent", description="Shell grouping"
     )
     focal_length: int = Field(46, ge=28, le=66, description="Focal length")
@@ -441,7 +520,8 @@ class Scene(Strict):
     target_shape: Literal["Star", "Candy", "Meteor", "Jewel"] = Field(
         "Star", description="Capture target"
     )
-    step_path: Literal["Alternating", "Staircase", "Moons"] = Field(
+    light_path: Literal["Focus", "Swivel", "Twins", "Corners", "Petals", "Tumble", "Suns", "Hops", "Loops", "Lanes", "Heart", "Braid", "Star", "Spiral", "Square", "Waves", "Rose", "Tide", "Rings", "Knot"] = Field("Focus", description="Light path")
+    step_path: Literal["Alternating", "Staircase", "Moons", "Invisible"] = Field(
         "Alternating", description="Note path"
     )
     paint_mode: Literal["Duel", "Trio", "Quartet", "Rollers"] = Field(
@@ -578,6 +658,11 @@ class Scene(Strict):
             "goal", "Finish"
         ):
             raise ValueError("This template does not support this goal")
+        if self.template == "thread" and self.flag_teams and (
+            not 2 <= self.count <= 6
+            or len(flag_pool(self.region, self.difficulty, self.countries, self.distinct_flags)) < self.count
+        ):
+            raise ValueError("Choose two to six teams and enough unique countries")
         if self.question_order:
             questions(self.model_dump())
         if (

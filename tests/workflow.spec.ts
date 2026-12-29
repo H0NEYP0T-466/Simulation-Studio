@@ -866,3 +866,31 @@ test("A117 sand lettering and B117 layout survive editor export", async ({
     );
   }
 });
+
+for (const [cut, label, value, key] of [
+  ["A198-1", "Layout radius (0 for automatic)", "175", "pin_distance"],
+  ["A211-2", "Light path", "Knot", "light_path"],
+  ["A221-4", "Country codes", "br,de,pk,in,us,jp", "countries"],
+] as const) {
+  test("reviewed controls round-trip " + cut, async ({ page }) => {
+    await page.goto(
+      (process.env.STUDIO_URL || "http://127.0.0.1:8118") + "/#/templates",
+    );
+    await page.getByLabel("Search templates").fill(cut);
+    await page.getByText("Customize", { exact: true }).click();
+    const input =
+      key === "light_path"
+        ? page.getByRole("combobox", { name: label, exact: true })
+        : page.getByLabel(label, { exact: true });
+    if (key === "light_path") await input.selectOption(value);
+    else {
+      await input.fill(value);
+      await input.press("Tab");
+    }
+    const file = page.waitForEvent("download");
+    await page.getByTitle("Export JSON").click();
+    const saved = JSON.parse(readFileSync(await (await file).path(), "utf8"));
+    expect(saved[key]).toEqual(key === "pin_distance" ? Number(value) : value);
+    await page.screenshot({ path: "storage/controls-" + cut + ".png" });
+  });
+}

@@ -91,7 +91,39 @@ export class PlusArena extends System {
       ? -1.2 * this.angularSpeed
       : this.angularSpeed;
   }
+  get grouped() {
+    return this.c.cluster_targets || this.c.shuttle_targets;
+  }
   private orbit() {
+    if (this.c.shuttle_targets) {
+      const phase = this.a * 1.6 + this.variant;
+      for (const [i, p] of this.targets.entries()) {
+        const scale = i === 0 ? -154 : 140;
+        p.x =
+          i === 0
+            ? 0
+            : 260 * ((i - 1) / Math.max(1, this.targets.length - 2) - 0.5);
+        p.y = scale * sin(phase);
+        const v = (this.pairSpeeds[i] ??= { x: 0, y: 0 });
+        v.x = 0;
+        v.y = scale * 1.6 * this.c.speed * cos(phase);
+      }
+      return;
+    }
+    if (this.grouped) {
+      const theta = this.a * 1.31 + this.variant,
+        rate = this.c.speed * 1.31;
+      for (const [i, p] of this.targets.entries()) {
+        const a = theta * 1.57 + (T * i) / this.targets.length,
+          reach = Math.min(112, 80 + this.targets.length * 4);
+        p.x = 92 * cos(theta) + reach * cos(a);
+        p.y = 92 * sin(theta) + reach * sin(a);
+        const v = (this.pairSpeeds[i] ??= { x: 0, y: 0 });
+        v.x = -rate * (92 * sin(theta) + 1.57 * reach * sin(a));
+        v.y = rate * (92 * cos(theta) + 1.57 * reach * cos(a));
+      }
+      return;
+    }
     if (this.c.pulse_targets) {
       const phase = this.a * 2.15 + this.variant * 0.25,
         distance = 136 + 72 * cos(phase),
@@ -107,7 +139,7 @@ export class PlusArena extends System {
       }
       return;
     }
-    if (this.c.paired_targets || this.c.pulse_targets) {
+    if (this.grouped || this.c.paired_targets || this.c.pulse_targets) {
       // Opposite targets translate together while their common axis rocks slightly.
       const pairs = Math.ceil(this.targets.length / 2);
       for (let k = 0; k < pairs; k++) {
@@ -225,7 +257,7 @@ export class PlusArena extends System {
     b.x = p.x + reach * nx;
     b.y = p.y + reach * ny;
     const speed =
-      this.c.paired_targets || this.c.pulse_targets
+      this.grouped || this.c.paired_targets || this.c.pulse_targets
         ? nx * this.pairSpeeds[j].x + ny * this.pairSpeeds[j].y
         : this.waves
           ? ny * this.waveSpeeds[j]
@@ -244,7 +276,7 @@ export class PlusArena extends System {
       this.t +
       (this.c.duration / 10) *
         max(
-          this.c.paired_targets || this.c.pulse_targets
+          this.grouped || this.c.paired_targets || this.c.pulse_targets
             ? 0.016 * this.targets.length
             : this.c.nested_targets
               ? (0.03 * this.targets.length) / 2
@@ -317,7 +349,7 @@ export class PlusArena extends System {
         20 + 160 * max(0, this.progress - this.active / this.balls.length);
       const j = i % this.targets.length;
       const target = this.targets[j];
-      if (this.c.paired_targets || this.c.pulse_targets) {
+      if (this.grouped || this.c.paired_targets || this.c.pulse_targets) {
         const v = this.pairSpeeds[j];
         b.vx += dt * pull * (target.x - b.x + 0.06 * v.x);
         b.vy += dt * pull * (target.y - b.y + 0.06 * v.y);
@@ -379,7 +411,7 @@ export class PlusArena extends System {
         b.y,
         r,
         hue(
-          (this.c.paired_targets || this.c.pulse_targets
+          (this.grouped || this.c.paired_targets || this.c.pulse_targets
             ? 108
             : this.c.nested_targets
               ? 68

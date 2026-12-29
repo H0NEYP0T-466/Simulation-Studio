@@ -1,3 +1,24 @@
+import { UpSteps, LastLight, ClearTiles } from "./winter";
+import { PlanetLayers } from "./changes";
+import { JoinDrops } from "./night";
+import { FloatRoom } from "./night";
+import { CountSheep } from "./night";
+import { IslandRise } from "./shore";
+import { IceTrail } from "./shore";
+import { Stitch, Tunnels } from "./journey";
+import { Balloon } from "./changes";
+import { Noodle } from "./changes";
+import { CrabShelter } from "./changes";
+import { GlobeEscape } from "./winter";
+import { StripeKeys } from "./winter";
+import { MoonMail } from "./winter";
+import { SplitFace } from "./winter";
+import { LadderLoop } from "./winter";
+import { TreeAge } from "./winter";
+import { WishLamp } from "./winter";
+import { AntBridge } from "./winter";
+import { Theater } from "./winter";
+import { LightSequence } from "./lightSequence";
 import { SignalLock, WaxPool, LeafBoat } from "./scenes167";
 import { SquareTracks, MovingGates } from "./tracks168";
 import { EdgeRescue, ClockHands } from "./edgeRescue";
@@ -54,6 +75,9 @@ import { SandName } from "./sandName";
 import { BottleFlip } from "./bottleFlip";
 import { Notches } from "./notches";
 import { Citrus } from "./citrus";
+import { TimingPuzzle } from "./timingPuzzle";
+import { Precision } from "./precision";
+import { OrbitDance, ChromaticHarp } from "./choreography";
 import { RailWave } from "./railWave";
 import { BootGarden } from "./bootGarden";
 import { EyePairs } from "./eyes";
@@ -104,6 +128,42 @@ import { DriftingSeed } from "./driftingSeed";
 import { MeltingClock } from "./meltingClock";
 export function createSystem(w: World): Simulation | undefined {
   switch (w.c.template) {
+    case "join_drops":
+      return new JoinDrops(w);
+    case "float_room":
+      return new FloatRoom(w);
+    case "count_sheep":
+      return new CountSheep(w);
+    case "island_rise":
+      return new IslandRise(w);
+    case "ice_trail":
+      return new IceTrail(w);
+    case "balloon_release":
+      return new Balloon(w);
+    case "noodle_pull":
+      return new Noodle(w);
+    case "crab_shelter":
+      return new CrabShelter(w);
+    case "globe_escape":
+      return new GlobeEscape(w);
+    case "stripe_keys":
+      return new StripeKeys(w);
+    case "moon_mail":
+      return new MoonMail(w);
+    case "split_face":
+      return new SplitFace(w);
+    case "ladder_loop":
+      return new LadderLoop(w);
+    case "tree_age":
+      return new TreeAge(w);
+    case "wish_lamp":
+      return new WishLamp(w);
+    case "ant_bridge":
+      return new AntBridge(w);
+    case "theater":
+      return new Theater(w);
+    case "fibonacci_light":
+      return new LightSequence(w);
     case "signal_lock":
       return new SignalLock(w);
     case "wax_pool":
@@ -161,6 +221,7 @@ export function createSystem(w: World): Simulation | undefined {
     case "repair":
       return new Repair(w);
     case "train":
+      if (w.c.tunnels) return new Tunnels(w);
       return new Train(w);
     case "sand_name":
       return new SandName(w);
@@ -169,10 +230,12 @@ export function createSystem(w: World): Simulation | undefined {
     case "citrus":
       return new Citrus(w);
     case "boot_garden":
+      if (w.c.sunlight) return new LastLight(w);
       return w.c.drifting_seed ? new DriftingSeed(w) : new BootGarden(w);
     case "one_line":
       return w.c.stroke_layout === "Skyline" ? new Skyline(w) : new Puzzle(w);
     case "orrery":
+      if (w.c.sky_mode === "Layers") return new PlanetLayers(w);
       return w.c.sky_mode === "Choir" ? new SolarChoir(w) : new Puzzle(w);
     case "cloud_fish":
       if (w.c.sock_escape) return new SockEscape(w);
@@ -219,6 +282,7 @@ export function createSystem(w: World): Simulation | undefined {
     case "popcorn":
       return w.c.bake_loaf ? new BakeLoaf(w) : new Vignette(w);
     case "zipper":
+      return w.c.stitch ? new Stitch(w) : new Vignette(w);
     case "false_spiral":
     case "moire":
     case "web":
@@ -237,12 +301,13 @@ export function createSystem(w: World): Simulation | undefined {
       return new MidnightSnack(w);
     case "fit":
       return w.c.fit_motion === "Keys" ? new Keys(w) : new Puzzle(w);
+    case "mosaic":
+      return w.c.clear_tiles ? new ClearTiles(w) : new Puzzle(w);
     case "contrast":
     case "size_trick":
     case "flag":
     case "memory":
     case "landscape":
-    case "mosaic":
     case "pair":
     case "gasket":
     case "eclipse":
@@ -269,6 +334,7 @@ export function createSystem(w: World): Simulation | undefined {
     case "cone_fountain":
       return new ReturnFlow(w);
     case "bass_drop":
+      if (w.c.step_path === "Invisible") return new UpSteps(w);
       return new BassDrop(w);
     case "paint_flood":
       return w.c.paint_mode === "Rollers"
@@ -484,6 +550,10 @@ export function createSystem(w: World): Simulation | undefined {
     case "bead_wave":
     case "cascade":
     case "music_box":
+      if (w.c.template === "bead_wave" && w.c.bead_layout !== "Classic")
+        return new OrbitDance(w);
+      if (w.c.template === "cascade" && w.c.pendulum_keys)
+        return new ChromaticHarp(w);
       return new Pattern(w);
     case "orbit_race":
     case "sprint":
@@ -498,6 +568,19 @@ export function createSystem(w: World): Simulation | undefined {
     case "blink":
       return w.c.feather_sneeze ? new FeatherSneeze(w) : new Challenge(w);
     case "alignment":
+      if (
+        [
+          "Melon cut",
+          "Slot brick",
+          "Phase match",
+          "Compass arms",
+          "Total eclipse",
+          "Balance",
+        ].includes(w.c.alignment_mode)
+      )
+        return new Precision(w);
+      if (["Chain links", "Star reels"].includes(w.c.alignment_mode))
+        return new TimingPuzzle(w);
       if (w.c.alignment_mode === "Moving gates") return new MovingGates(w);
       if (w.c.alignment_mode === "Clock hands") return new ClockHands(w);
       if (["Level bars", "Marble rails"].includes(w.c.alignment_mode))
@@ -522,8 +605,13 @@ export function createSystem(w: World): Simulation | undefined {
       if (w.c.alignment_mode === "Counter") return new Counter(w);
       if (w.c.alignment_mode === "Notches") return new Notches(w);
       return [
+        "Cascade wave",
+        "Tilt wave",
+        "Two cycles",
         "Rail wave",
         "Two currents",
+        "Hourglass wave",
+        "Tornado wave",
         "Diamond wave",
         "Follow gold",
         "Circle wave",

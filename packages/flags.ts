@@ -1,5 +1,5 @@
 import type { Scene } from "./core";
-import { questions } from "./variation";
+import { questions, threadTeams } from "./variation";
 
 const images = new Map<string, HTMLImageElement>();
 const loading = new Map<string, Promise<void>>();
@@ -21,6 +21,8 @@ function prepare(code: string) {
   return loading.get(code);
 }
 export async function preload(c: Scene) {
+  if (c.template === "thread" && c.flag_teams)
+    await Promise.all(threadTeams(c).map(prepare));
   if (c.template === "flag" && c.variation === "Dynamic")
     await Promise.all(questions(c).map(prepare));
 }

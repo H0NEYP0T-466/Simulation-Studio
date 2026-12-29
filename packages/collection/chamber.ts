@@ -443,9 +443,14 @@ export class Chamber {
                 : m.kind === "planetary"
                   ? 0.34
                   : 0.24;
+    // Broken rails leave fewer contact surfaces for later generations.
+    const recharge =
+      m.kind === "field_rotor" && ["Cells", "Breach"].includes(c.rotor_pins)
+        ? 0.45
+        : 0.64;
     const delay = max(
       0.07,
-      (0.64 * c.duration) / generations - flight + 0.32 * lead,
+      (recharge * c.duration) / generations - flight + 0.32 * lead,
     );
     b.ready = t + delay * (0.68 + 0.58 * w.rng());
     other.ready = t + delay * (0.68 + 0.58 * w.rng());

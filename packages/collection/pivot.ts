@@ -36,26 +36,28 @@ export class PivotChain extends System {
     const reverse = this.c.chain_mode === "Reverse drop",
       drop = reverse || this.c.chain_mode === "Drop",
       sliding = this.vertical || drop,
-      turnSteps = sliding && !gate ? 2 : 3;
+      turnSteps = this.c.turn_steps || (sliding && !gate ? 2 : 3);
     const n = this.balls.length,
       rows = min(this.c.rows, max(1, floor(n / 2))),
       rise = 510 / max(1, rows - 1);
-    const lockRow = gate
-      ? min(1, rows - 1)
-      : reverse
-        ? floor(rows / 2)
-        : sliding
-          ? this.c.bridge_row
-            ? min(rows - 1, this.c.bridge_row - 1)
-            : max(0, rows - 2)
-          : 1;
-    const lockFraction = gate
-      ? 0.7
-      : reverse
-        ? 0.6
-        : sliding
-          ? this.c.bridge_position
-          : 0.6 + this.variant * 0.16;
+    const lockRow =
+      gate && !this.c.bridge_row
+        ? min(1, rows - 1)
+        : reverse && !this.c.bridge_row
+          ? floor(rows / 2)
+          : sliding
+            ? this.c.bridge_row
+              ? min(rows - 1, this.c.bridge_row - 1)
+              : max(0, rows - 2)
+            : 1;
+    const lockFraction =
+      gate && !this.c.bridge_row
+        ? 0.7
+        : reverse && !this.c.bridge_row
+          ? 0.6
+          : sliding
+            ? this.c.bridge_position
+            : 0.6 + this.variant * 0.16;
     for (let row = 0; row < rows; row++) {
       const start = floor((row * n) / rows),
         cols = floor(((row + 1) * n) / rows) - start,
@@ -90,19 +92,24 @@ export class PivotChain extends System {
     if (drop) {
       const index = this.pivots.findIndex((p) => p.lock);
       const b = this.pivots[index].body;
-      this.socket = { index, axis: "y", goal: b.y, offset: -rise * 0.6 };
+      this.socket = {
+        index,
+        axis: "y",
+        goal: b.y,
+        offset: (this.c.bridge_below ? 1 : -1) * rise * 0.6,
+      };
       b.y += this.socket.offset;
     }
     if (this.vertical) {
       // The gate run starts at the upper left. Vertical starts at the lower left.
       const direction = gate ? 1 : -1;
-      const offset = rise / turnSteps;
+      const offset = ((this.c.bridge_below ? -1 : 1) * rise) / turnSteps;
       for (const [index, tile] of this.pivots.entries()) {
         const b = tile.body;
         [b.x, b.y] = [b.y, direction * b.x];
         [tile.dx, tile.dy] = [tile.dy, direction * tile.dx];
         if (index === this.pivots.length - 1) {
-          tile.dx = min(51, offset);
+          tile.dx = min(51, Math.abs(offset));
           tile.dy = 0;
         }
         if (tile.lock) {

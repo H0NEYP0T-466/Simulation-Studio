@@ -17,7 +17,18 @@ export class RailWave extends System {
   hideBodies = true;
   label = "WAIT FOR THE ALIGNMENT";
   circle = this.c.alignment_mode === "Circle wave";
-  diamond = this.c.alignment_mode === "Diamond wave";
+  hourglass = this.c.alignment_mode === "Hourglass wave";
+  tornado = this.c.alignment_mode === "Tornado wave";
+  cascade = this.c.alignment_mode === "Cascade wave";
+  tilt = this.c.alignment_mode === "Tilt wave";
+  twice = this.c.alignment_mode === "Two cycles";
+  diamond =
+    this.tilt ||
+    this.twice ||
+    this.hourglass ||
+    this.tornado ||
+    this.cascade ||
+    this.c.alignment_mode === "Diamond wave";
   currents = this.c.alignment_mode === "Two currents";
   gold = this.c.alignment_mode === "Follow gold";
   half = Math.ceil(this.balls.length / 2);
@@ -35,6 +46,10 @@ export class RailWave extends System {
     if (this.circle) return this.chord(b.id, 310);
     if (!this.diamond) return this.currents ? 264 : 228;
     const u = b.id / max(1, this.balls.length - 1);
+    if (this.hourglass) return 54 + 236 * Math.abs(2 * u - 1);
+    if (this.tornado) return 290 - 212 * u;
+    if (this.tilt) return 232;
+    if (this.twice || this.cascade) return 280;
     return 290 - 224 * Math.abs(2 * u - 1);
   });
 
@@ -62,6 +77,12 @@ export class RailWave extends System {
             : -205,
   );
 
+  timeOnRail(i: number, time: number) {
+    if (this.twice) return time * 2;
+    if (!this.cascade) return time;
+    const delay = (this.lockTime * 0.46 * i) / max(1, this.balls.length - 1);
+    return (max(0, time - delay) * this.lockTime) / (this.lockTime - delay);
+  }
   constructor(w: World) {
     super(w);
     for (const b of this.balls) {
@@ -86,14 +107,18 @@ export class RailWave extends System {
       const x = locked
         ? 0
         : this.amplitudes[b.id] *
-          (this.gold ? cos(rate * this.t) : sin(rate * this.t));
+          (this.gold
+            ? cos(rate * this.timeOnRail(b.id, this.t))
+            : sin(rate * this.timeOnRail(b.id, this.t)));
       const crossed = b.x * x <= 0 && b.x !== 0;
       b.x = x;
       b.vx = locked
         ? 0
         : this.amplitudes[b.id] *
           rate *
-          (this.gold ? -sin(rate * this.t) : cos(rate * this.t));
+          (this.gold
+            ? -sin(rate * this.timeOnRail(b.id, this.t))
+            : cos(rate * this.timeOnRail(b.id, this.t)));
       if (!this.w.tick || !crossed) continue;
       this.hits[b.id] = this.t;
       if (
@@ -109,6 +134,9 @@ export class RailWave extends System {
   }
 
   paint(g: Pen) {
+    g.save();
+    if (this.tilt)
+      g.rotate(0.23 * sin(PI * 2 * min(1, this.t / this.lockTime)));
     if (this.circle) ring(g, 0, 0, 310, "#416987", 4);
     const h = min(37, this.spacing * 0.9);
     const r = this.radius;
@@ -136,8 +164,14 @@ export class RailWave extends System {
         const tail =
           this.amplitudes[b.id] *
           (this.gold
-            ? cos(this.rates[b.id] * max(0, this.t - 0.055))
-            : sin(this.rates[b.id] * max(0, this.t - 0.055)));
+            ? cos(
+                this.rates[b.id] *
+                  this.timeOnRail(b.id, max(0, this.t - 0.055)),
+              )
+            : sin(
+                this.rates[b.id] *
+                  this.timeOnRail(b.id, max(0, this.t - 0.055)),
+              ));
         g.globalAlpha = 0.35;
         line(g, tail, b.y, b.x, b.y, color, r);
         g.globalAlpha = 1;
@@ -162,5 +196,6 @@ export class RailWave extends System {
       g.arc(b.x, b.y, r, 0, PI * 2);
       g.fill();
     }
+    g.restore();
   }
 }

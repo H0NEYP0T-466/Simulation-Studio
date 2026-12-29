@@ -1,3 +1,4 @@
+import { extraRoutes } from "./extraRoutes";
 import type { World } from "../core";
 import { answers } from "../variation";
 import { paintFlag, paths, options, fruitColor } from "./quiz";
@@ -296,6 +297,7 @@ export class Puzzle extends System {
   }
   get startLetter() {
     if (
+      extraRoutes[this.c.stroke_layout] ||
       this.c.stroke_layout === "Courtyard" ||
       this.c.stroke_layout === "Hook" ||
       this.c.stroke_layout === "Bridge" ||
@@ -403,12 +405,14 @@ export class Puzzle extends System {
           c.stroke_layout === "Ladder" ||
           c.stroke_layout === "Hook" ||
           c.stroke_layout === "Bridge" ||
+          extraRoutes[c.stroke_layout] ||
           c.stroke_layout === "Courtyard" ||
           c.stroke_layout === "Corners" ||
           c.stroke_layout === "Stepped"
         ) {
           const path =
-            c.stroke_layout === "Courtyard"
+            extraRoutes[c.stroke_layout]?.path ??
+            (c.stroke_layout === "Courtyard"
               ? courtyardPath
               : c.stroke_layout === "Corners"
                 ? cornersPath
@@ -418,7 +422,7 @@ export class Puzzle extends System {
                     ? bridgePath
                     : c.stroke_layout === "Hook"
                       ? hookPath
-                      : ladderPath;
+                      : ladderPath);
           w.finish(
             "ABC"[this.startLetter] + " / " + (path.length - 1) + " EDGES",
           );
@@ -516,9 +520,11 @@ export class Puzzle extends System {
       r = c.radius;
     this.label = "ROUND " + (1 + floor(this.cycle)) + " / " + c.rounds;
     if (k === "one_line") {
-      const courtyard = c.stroke_layout === "Courtyard",
+      const custom = extraRoutes[c.stroke_layout],
+        courtyard = c.stroke_layout === "Courtyard",
         corners = c.stroke_layout === "Corners",
-        stepped = courtyard || corners || c.stroke_layout === "Stepped",
+        stepped =
+          !!custom || courtyard || corners || c.stroke_layout === "Stepped",
         hook = c.stroke_layout === "Hook",
         bridge = c.stroke_layout === "Bridge",
         ladder = c.stroke_layout === "Ladder",
@@ -530,23 +536,25 @@ export class Puzzle extends System {
           hook ||
           bridge ||
           stepped,
-        path = courtyard
-          ? courtyardPath
-          : corners
-            ? cornersPath
-            : stepped
-              ? steppedPath
-              : bridge
-                ? bridgePath
-                : hook
-                  ? hookPath
-                  : ladder
-                    ? ladderPath
-                    : elbow
-                      ? elbowPath
-                      : branch
-                        ? branchPath
-                        : (paths[this.cards[floor(this.cycle)]] ?? house),
+        path = custom
+          ? custom.path
+          : courtyard
+            ? courtyardPath
+            : corners
+              ? cornersPath
+              : stepped
+                ? steppedPath
+                : bridge
+                  ? bridgePath
+                  : hook
+                    ? hookPath
+                    : ladder
+                      ? ladderPath
+                      : elbow
+                        ? elbowPath
+                        : branch
+                          ? branchPath
+                          : (paths[this.cards[floor(this.cycle)]] ?? house),
         edges = path.length - 1,
         v =
           edges *
@@ -561,49 +569,55 @@ export class Puzzle extends System {
           this.pick % 2
             ? 1
             : -1;
-      const ink = courtyard
-        ? "#ffcd49"
-        : corners
-          ? "#ff5288"
-          : stepped
-            ? "#be75f7"
-            : bridge
-              ? "#51adff"
-              : hook
-                ? "#52ffa2"
-                : ladder
-                  ? "#c4ff48"
-                  : branch
-                    ? "#ff54cb"
-                    : p[0];
-      const marker = courtyard
-        ? "#46efd4"
-        : corners
-          ? "#88ff42"
-          : stepped
-            ? "#ffdc5b"
-            : bridge
-              ? "#ff5288"
-              : hook
-                ? "#be62ff"
-                : ladder
-                  ? "#50b4ff"
-                  : "#bdff46";
-      const labels = courtyard
-        ? [0, 6, 11]
-        : corners
-          ? [0, 1, 11]
-          : stepped
-            ? [0, 5, 4]
-            : bridge
-              ? [0, 12, 6]
-              : hook
-                ? [0, 13, 1]
-                : ladder
-                  ? [0, 8, 11]
-                  : elbow
-                    ? [0, 13, 10]
-                    : [0, 2, 13];
+      const ink = custom
+        ? custom.ink
+        : courtyard
+          ? "#ffcd49"
+          : corners
+            ? "#ff5288"
+            : stepped
+              ? "#be75f7"
+              : bridge
+                ? "#51adff"
+                : hook
+                  ? "#52ffa2"
+                  : ladder
+                    ? "#c4ff48"
+                    : branch
+                      ? "#ff54cb"
+                      : p[0];
+      const marker = custom
+        ? custom.marker
+        : courtyard
+          ? "#46efd4"
+          : corners
+            ? "#88ff42"
+            : stepped
+              ? "#ffdc5b"
+              : bridge
+                ? "#ff5288"
+                : hook
+                  ? "#be62ff"
+                  : ladder
+                    ? "#50b4ff"
+                    : "#bdff46";
+      const labels = custom
+        ? custom.labels
+        : courtyard
+          ? [0, 6, 11]
+          : corners
+            ? [0, 1, 11]
+            : stepped
+              ? [0, 5, 4]
+              : bridge
+                ? [0, 12, 6]
+                : hook
+                  ? [0, 13, 1]
+                  : ladder
+                    ? [0, 8, 11]
+                    : elbow
+                      ? [0, 13, 10]
+                      : [0, 2, 13];
       g.save();
       g.scale(flip, 1);
       for (let i = 0; i < edges; i++) {
@@ -766,7 +780,11 @@ export class Puzzle extends System {
       (c.contrast_mode === "Stripes" || c.contrast_mode === "Pink stripes")
     ) {
       const pink = c.contrast_mode === "Pink stripes";
-      const color = pink ? "#ff50cc" : hue(105 + this.variant * 64, 60);
+      const color = c.cyan_panels
+        ? "#44f3f5"
+        : pink
+          ? "#ff50cc"
+          : hue(105 + this.variant * 64, 60);
       const merge = pink ? ease((f - 0.64) / 0.11) : q;
       const stripes = pink ? 14 : 12;
       const width = 504 / stripes;
@@ -783,7 +801,12 @@ export class Puzzle extends System {
       }
       g.fillStyle = color;
       for (const side of [-1, 1])
-        g.fillRect(slide - 67, side * 154 * (1 - merge) - 67, 134, 134);
+        g.fillRect(
+          slide - 67,
+          side * (154 + (c.separate_panels ? 80 : -154) * merge) - 67,
+          134,
+          134,
+        );
       text(g, 0, -326, merge === 1 ? "RGB MATCH" : "WHICH IS DARKER?");
     } else if (
       k === "tile_count" &&
@@ -836,6 +859,11 @@ export class Puzzle extends System {
         } else {
           cols = side ? square : 5;
           pitch = side ? 226 / cols : 42;
+        }
+        const override = side ? c.right_columns : c.left_columns;
+        if (timed && override) {
+          cols = override;
+          pitch = min(252 / cols, 300 / Math.ceil(n / cols));
         }
         const centerRow = timed
           ? (Math.ceil(n / 5) - 1) / 2

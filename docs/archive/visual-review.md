@@ -503,3 +503,13 @@ A165/B165. Ten files sampled. Four CLI MP4s passed QA at 270×480 and 24 fps. Co
 A166/B166. Ten cuts sampled. Four 270×480, 24 fps CLI exports passed QA. Inspected crossed rails and rupture, hands meeting at twelve, the mug rescue and heart, and the fixed-distance gauge.
 
 A167–A170 and B167–B170. Inspected sixteen chronological samples each from 37 files plus selected larger frames. Checked six frames per generated pilot. All fifteen 270×480, 24 fps CLI MP4s passed technical QA. Confirmed four rotor ruptures, the six-target burst, signal reveal, 35–35 tie, square alignment, sail deployment, Nicaragua at seed 47, gate match, shrinking candles, sorted lift victory, zero and the odd arrow at row three column five. Reference prompts and differences are recorded in the individual folder notes. The field forces are interpretations. No audio comparison or continuous playback in this pass.
+
+## A171–A225 and B171–B225
+
+The team inspected chronological frame samples from 325 A cuts and 177 B cuts, including alternate edits and aspect ratios. The per-cut lookup and observations are in packages/review.json. See [studio scenes](studio171.md), the individual B171 through B185 notes and [B186 through B225](B186-225.md). This pass covers visual mechanics. It does not verify continuous playback, exact timing, or reference audio.
+
+All 55 A first cuts use field_rotor. Layout, gate count, reach, color, number of starters and speed select the mechanism. Breakable rails disappear on impact. Cells and Breach recharge more quickly to allow for the lost contact surfaces. Lanes, Rooms, Crank, Piston and Hopper use guided stacking slots and trigger release once the reservoir is full. This approximates granular flow. The remaining A171–200 remakes use existing families including timing puzzles, bead waves and multiplying targets. A201–220 share Fibonacci Light. A221–225 share Thread with different country pools and boundaries.
+
+The 502 new cut IDs include 391 assigned to pre-existing templates and 111 assigned to 18 new templates. Related B cuts can share an earlier recipe. A seed varies the simulation within the selected controls. It cannot guarantee a novel outcome.
+
+Final flag checks used A221-4 and A225-4 at seed 40 in one CLI batch. Both 270×480, 24 fps MP4s passed technical QA. Pakistan and Australia were visible on the respective winner cards even with the HUD disabled. All six versions within each A221–225 folder share the rounded studio duration. Override duration to reproduce the shorter or longer alternate edit. The thread contest removes the first intersected live strand on entry into the fan. The last survivor wins, or the highest remaining thread count at closing, with ties allowed.

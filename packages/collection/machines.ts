@@ -1,3 +1,5 @@
+import { Reservoir, reservoirs } from "./reservoir";
+import { DrumLayout, drumLayout } from "./drumLayouts";
 import {
   lightBand,
   lightColor,
@@ -69,6 +71,8 @@ type Bar = {
   index: number;
 };
 export class Machine extends System {
+  rig?: DrumLayout;
+  reservoir?: Reservoir;
   feedPivots: FeedPivot[] = [];
   shifts = 0;
   rotorPoints = [0, 0];
@@ -159,8 +163,11 @@ export class Machine extends System {
     return this.kind === "nested_escape" || this.rally;
   }
   private goldFlash?: { at: number; x: number; y: number };
+  get teamsRace() {
+    return this.rally && this.c.gold_duel && this.c.count >= 2;
+  }
   get triple() {
-    return this.rally && this.c.ring_value === "Triple";
+    return this.rally && !this.teamsRace && this.c.ring_value === "Triple";
   }
   private raceSpeed(i: number) {
     const sign = i % 2 ? -1 : 1;
@@ -170,7 +177,11 @@ export class Machine extends System {
       (this.triple ? 1 + 0.4 * sin(this.c.seed + i * 4.1) : 1)
     );
   }
+  previousScorer = -1;
   bonus(i: number) {
+    if (this.rally && !this.teamsRace && this.c.ring_value === "Final five")
+      return i === this.c.rings - 1;
+    if (this.teamsRace) return false;
     if (this.triple) return i % 3 === 0;
     return this.rally && this.c.ring_value === "Bonus" && i % 3 === 2;
   }
@@ -212,13 +223,16 @@ export class Machine extends System {
   multiplying: boolean;
   constructor(w: World) {
     super(w);
+    if (this.kind === "field_rotor" && drumLayout(this.c.rotor_pins))
+      this.rig = new DrumLayout(this);
     this.multiplying = ["propeller", "scissor", "vice"].includes(this.kind);
     this.active = this.multiplying ? min(5, this.c.count) : this.c.count;
     for (const b of this.balls) {
       b.hidden = b.id >= this.active;
       if (this.rally) {
         this.points.push(0);
-        if (!this.triple || this.c.count !== 2) b.mark = String(b.id + 1);
+        if (!this.teamsRace && (!this.triple || this.c.count !== 2))
+          b.mark = String(b.id + 1);
       }
       if (this.nested) {
         b.x *= 0.29;
@@ -235,6 +249,12 @@ export class Machine extends System {
       );
     }
     if (this.c.goal === "Fill & burst") this.chamber = new Chamber(this);
+    if (
+      this.chamber &&
+      this.kind === "field_rotor" &&
+      reservoirs.has(this.c.rotor_pins)
+    )
+      this.reservoir = new Reservoir(this);
   }
   geometry() {
     const { arms: n, speed, stroke, bend } = this.c,
@@ -263,6 +283,10 @@ export class Machine extends System {
       vy = 0,
       spin = 0,
     ) => this.bars.push({ x, y, u, v, r, index, vx, vy, spin });
+    if (this.rig) {
+      this.rig.build(bar);
+      return;
+    }
     if (this.gates) {
       if (k === "flipper_drum") this.bars = this.gates.flippers();
       return;
@@ -562,6 +586,7 @@ export class Machine extends System {
         ].includes(this.c.rotor_pins)
       )
         this.lastFlash.set(this.bars.indexOf(bar), this.t);
+      this.rig?.hit(index);
       if (this.kind === "feed_mill" && index >= 10)
         this.feedPivots[index - 10]?.strike(px, py, nx, ny);
       if (this.kind === "planetary") {
@@ -782,12 +807,36 @@ export class Machine extends System {
     ) {
       this.cue(b, 2 * i, true);
       if (multi) {
+        if (
+          this.kind === "nested_escape" &&
+          this.c.shell_layout === "Accelerating"
+        ) {
+          const target =
+            (230 + ((i + 1) * 420) / this.c.rings) *
+            Math.min(1.4, this.c.speed / 1.6);
+          const gain = target / max(1, hypot(b.vx, b.vy));
+          b.vx *= gain;
+          b.vy *= gain;
+        }
         if (this.rally) {
-          const value = this.bonus(i) ? (this.triple ? 3 : 2) : 1;
-          this.points[b.id] += value;
+          const value =
+            !this.teamsRace &&
+            this.c.ring_value === "Repeat" &&
+            this.previousScorer === b.id
+              ? 2
+              : this.bonus(i)
+                ? this.triple
+                  ? 3
+                  : this.c.ring_value === "Final five"
+                    ? 5
+                    : 2
+                : 1;
+          this.previousScorer = b.id;
+          this.points[this.teamsRace ? min(1, b.id) : b.id] += value;
           if (
             this.finite &&
             !this.c.last_ring &&
+            !this.teamsRace &&
             this.c.first_to > 0 &&
             this.points[b.id] >= this.c.first_to
           ) {
@@ -804,6 +853,13 @@ export class Machine extends System {
         }
         if (++this.openings === this.c.rings) {
           if (this.rally && this.finite) {
+            if (this.teamsRace) {
+              const [gold, blue] = this.points;
+              const winner =
+                gold === blue ? "TIE" : gold > blue ? "GOLD WINS" : "BLUE WINS";
+              this.w.finish(winner + "  " + gold + " / " + blue, true, b);
+              return;
+            }
             if (this.c.last_ring) {
               this.w.winner = b.id;
               this.w.finish("#" + (b.id + 1) + " WINS  •  FIRST OUT", true, b);
@@ -867,6 +923,7 @@ export class Machine extends System {
     } else if (this.contain(b, radius)) this.cue(b);
   }
   step() {
+    if (this.reservoir) return this.reservoir.step();
     const k = this.kind,
       c = this.c;
     if (k === "springboard") {
@@ -984,6 +1041,12 @@ export class Machine extends System {
         b.vx -= force * (b.x + 0.25 * b.y);
         b.vy += force * (0.25 * b.x - b.y);
       }
+      if (
+        this.rig &&
+        c.rotor_pins === "Jet fans" &&
+        Math.abs(b.x - Math.round(b.x / 99) * 99) < 21
+      )
+        b.vy -= dt * c.pull * 5;
       if (k === "field_rotor" && !chamber?.released) {
         if (
           this.pulsing &&
@@ -1272,6 +1335,15 @@ export class Machine extends System {
           w.score > 0,
         );
       if (w.score === n) w.finish("ALL " + n + " ESCAPED");
+    } else if (this.teamsRace) {
+      this.label =
+        "GOLD " +
+        this.points[0] +
+        "   BLUE " +
+        this.points[1] +
+        "   " +
+        (this.c.rings - this.openings) +
+        " LEFT";
     } else if (this.triple && this.c.count === 2) {
       const left = this.c.rings - this.openings;
       this.label = left + (left === 1 ? " RING LEFT" : " RINGS LEFT");
@@ -1325,6 +1397,7 @@ export class Machine extends System {
     );
   }
   paint(g: Pen, p: string[]) {
+    if (this.reservoir) return this.reservoir.paint(g);
     const k = this.kind;
     if (["ring_points", "nested_escape", "sieve", "shutter"].includes(k)) {
       if (this.triple && this.c.count === 2 && this.w.result?.success) {
@@ -1513,6 +1586,10 @@ export class Machine extends System {
         g.fillText(String(points), 60 * (i - 3), 266 - 7 * (i - 3) ** 2),
       );
       g.restore();
+    }
+    if (this.rig) {
+      this.rig.paint(g);
+      return;
     }
     for (const o of this.bars) {
       if (

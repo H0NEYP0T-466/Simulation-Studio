@@ -312,6 +312,7 @@ add(
     count=13,
     speed=1.2,
     spread=0.72,
+    pendulum_keys=False,
 )
 add(
     "music_box",
@@ -572,6 +573,7 @@ add(
     "Geometry",
     "A281–300 remake-v2",
     "Projected rings of beads oscillate at successively higher frequencies.",
+    bead_layout="Classic",
     count=100,
     rings=7,
     speed=1.4,
@@ -641,6 +643,9 @@ add(
     "Competition",
     "A221–240 remake-v2 and remake-v3",
     "Rivals sever each other’s tethers. A new round starts with the last survivor.",
+    flag_teams=False,
+    countries="",
+    arena_sides=0,
     count=6,
     speed=1.2,
     arms=3,
@@ -653,6 +658,8 @@ add(
     "A181 · A143 studio · B091",
     "A falling line of tiles races around the turns of a serpentine course.",
     chain_mode="Classic",
+    turn_steps=0,
+    bridge_below=False,
     bridge_row=0,
     bridge_position=0.5,
     path_ratio=1.24,
@@ -690,6 +697,7 @@ add(
     "B100 · B110 · A131 studio · A308 remake-v2",
     "Find the symbol pointing the wrong way before time runs out.",
     odd_mode="Original",
+    ring_rows=False,
     center_dots=False,
     rows=7,
     tiles=9,
@@ -787,6 +795,8 @@ add(
     "Illusions",
     "B096 · B106",
     "Compare identical colors against different surrounds and watch them converge.",
+    separate_panels=False,
+    cyan_panels=False,
     contrast_mode="Panels",
     rounds=2,
     stroke=160,
@@ -821,6 +831,8 @@ add(
     count_mode="Lights",
     tile_layout="Classic",
     equal_groups=False,
+    left_columns=0,
+    right_columns=0,
     tie_rows=0,
     tiles=8,
     rounds=2,
@@ -859,6 +871,8 @@ add(
     "Reveal",
     "B311–340 · A200 studio",
     "Reassemble an original fruit illustration from sliding mosaic tiles and guess the fruit.",
+    clear_tiles=False,
+    inscription="COOL",
     tiles=14,
     rounds=2,
 )
@@ -923,6 +937,7 @@ add(
     "A101 studio",
     "Reveal a mountain sunrise with a zipper or horizontal roller.",
     roller_reveal=False,
+    stitch=False,
     rounds=2,
     tiles=22,
 )
@@ -1746,6 +1761,7 @@ add(
     "A042-2 · A042-3 · B072-1 · B072-2",
     "Race through shared spinning gaps. The first marble through claims the ring. Bonus mode doubles every third ring.",
     ring_value="Bonus",
+    gold_duel=False,
     last_ring=False,
     first_to=0,
     ring_gaps=1,
@@ -2699,6 +2715,8 @@ add(
     mirror_targets=False,
     paired_targets=False,
     pulse_targets=False,
+    cluster_targets=False,
+    shuttle_targets=False,
     pulse_spin=False,
     wave_targets=False,
     line_targets=False,
@@ -2717,6 +2735,7 @@ add(
     "Scenes",
     "A106-4 · A106-5 · A106-7",
     "The bridge rises section by section ahead of the locomotive. Watch the rear car clear the river.",
+    tunnels=False,
     count=3,
     rows=7,
     speed=1.2,
@@ -2758,6 +2777,7 @@ add(
     "A114-4 · A114-5 · A114-7",
     "Grow a flower in a rain boot or follow a drifting seed until it sprouts.",
     drifting_seed=False,
+    sunlight=False,
     spread=0.8,
     count=1,
     tiles=12,
@@ -3013,4 +3033,206 @@ add(
     count=7,
     speed=1.0,
     spread=0.55,
+)
+
+add(
+    "ice_trail",
+    "Under the Ice",
+    "Scenes",
+    "A171-4 · A171-5 · A171-7",
+    "A winding skate trail reveals a sleeping animal beneath the ice.",
+    count=1,
+    speed=1,
+    rounds=2,
+    spread=0.92,
+)
+
+add(
+    "island_rise",
+    "Volcanic Island",
+    "Scenes",
+    "A173-4 · A173-5 · A173-7",
+    "Raise a volcano and erupt into a plume of drifting ash.",
+    count=56,
+    speed=1,
+    spread=1,
+)
+
+add(
+    "count_sheep",
+    "Counting Sheep",
+    "Scenes",
+    "A175-4 · A175-5 · A175-7",
+    "Jump the fence and trade places with the sleeper on the final pass.",
+    count=1,
+    speed=1,
+    rounds=5,
+    spread=0.87,
+)
+
+add(
+    "float_room",
+    "Weightless Room",
+    "Scenes",
+    "A176-4 · A176-5 · A176-7",
+    "Float a stack of books and furniture past a window.",
+    count=4,
+    speed=1,
+    spread=1,
+)
+
+add(
+    "join_drops",
+    "Two Drops Meet",
+    "Scenes",
+    "A177-4 · A177-5 · A177-7",
+    "Combine two drops into a larger falling drop.",
+    count=2,
+    radius=14,
+    spread=0.9,
+    speed=1,
+)
+
+add(
+    "balloon_release",
+    "One Breath Too Many",
+    "Scenes",
+    "A182-4 · A182-5 · A182-7",
+    "A balloon inflates and then shoots across the room while losing air.",
+    count=1,
+    spread=1,
+    speed=1,
+)
+
+add(
+    "noodle_pull",
+    "Tiny Chef, Giant Noodle",
+    "Scenes",
+    "A183-4 · A183-5 · A183-7",
+    "Chopsticks lift a coil of noodles from a bowl while a tiny chef watches.",
+    count=1,
+    speed=1,
+    rounds=6,
+)
+
+add(
+    "crab_shelter",
+    "Can the Crab Hide?",
+    "Scenes",
+    "A184-4 · A184-5 · A184-7",
+    "A crab runs between shells and hides under one just before the tide arrives.",
+    count=1,
+    arms=3,
+    speed=1.2,
+)
+
+add(
+    "globe_escape",
+    "Snow Globe Jailbreak",
+    "Scenes",
+    "A186-4 · A186-5 · A186-7",
+    "Snow falls inside a globe until a door opens and the snowman walks out.",
+    count=65,
+    speed=1,
+    spread=0.9,
+)
+
+add(
+    "stripe_keys",
+    "Who Stole the Stripes?",
+    "Scenes",
+    "A189-4 · A189-5 · A189-7",
+    "A zebra loses its stripes in sequence as they drop onto a keyboard.",
+    count=9,
+    speed=1,
+)
+
+add(
+    "moon_mail",
+    "The Moon Has Mail",
+    "Scenes",
+    "A190-4 · A190-5 · A190-7",
+    "An envelope departs a blue planet and loops around the moon before arriving.",
+    count=1,
+    speed=1,
+    rounds=1,
+)
+
+add(
+    "split_face",
+    "Two Halves of a Face",
+    "Scenes",
+    "A191-4 · A191-5 · A191-7",
+    "The expressions on either side of a split face change independently.",
+    count=1,
+    rounds=4,
+    speed=1,
+)
+
+add(
+    "ladder_loop",
+    "The Impossible Ladder",
+    "Scenes",
+    "A192-4 · A192-5 · A192-7",
+    "A smiley climbs a closed square ladder and the step counter rises around four sides.",
+    count=1,
+    tiles=9,
+    speed=1,
+)
+
+add(
+    "tree_age",
+    "Rings in the Wood",
+    "Scenes",
+    "A194-4 · A194-5 · A194-7",
+    "A cross section of timber grows an irregular ring for each passing year.",
+    count=44,
+    speed=1,
+    spread=0.65,
+)
+
+add(
+    "wish_lamp",
+    "One Last Wish",
+    "Scenes",
+    "A195-4 · A195-5 · A195-7",
+    "A purple genie spirals out of a lamp and grants a heart.",
+    count=1,
+    speed=1,
+    rounds=2,
+)
+
+add(
+    "ant_bridge",
+    "A Bridge of Ants",
+    "Scenes",
+    "A197-4 · A197-5 · A197-7",
+    "Ants form a living bridge and carry a leaf over a sequence of gaps.",
+    count=18,
+    speed=1,
+    rounds=4,
+)
+
+add(
+    "theater",
+    "The Theater Is Empty",
+    "Scenes",
+    "A199-4 · A199-5 · A199-7",
+    "The lights reveal an audience in rows of red seats from front to back.",
+    count=1,
+    tiles=8,
+    speed=1,
+)
+
+add(
+    "fibonacci_light",
+    "Fibonacci Light · Focus",
+    "Scenes",
+    "A201-2 · A201-3 · A201-4",
+    "Fixed ellipse reflects a growing fan between two foci.",
+    count=1,
+    speed=1,
+    spread=1,
+    rounds=14,
+    light_path='Focus',
 )

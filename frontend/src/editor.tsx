@@ -1,3 +1,4 @@
+import { drumLayout } from "../../packages/collection/drumLayouts";
 import { families, familyFor, switchDesign } from "../../packages/families";
 import fieldNames from "../../packages/control-labels.json";
 import { useState, useEffect, useRef, useMemo } from "react";
@@ -66,17 +67,28 @@ export function Control({
         ? {
             ...fields[k],
             minimum:
-              c.template === "magnet_lift"
-                ? 8
-                : c.template === "paint_flood" && c.paint_mode === "Quartet"
-                  ? 4
-                  : c.template === "paint_flood" && c.paint_mode === "Trio"
-                    ? 3
-                    : fields[k].minimum,
-            maximum: catalog.find((t) => t.id === c.template)!.body_limit,
+              c.template === "thread" && c.flag_teams
+                ? 2
+                : c.template === "magnet_lift"
+                  ? 8
+                  : c.template === "paint_flood" && c.paint_mode === "Quartet"
+                    ? 4
+                    : c.template === "paint_flood" && c.paint_mode === "Trio"
+                      ? 3
+                      : fields[k].minimum,
+            maximum:
+              c.template === "thread" && c.flag_teams
+                ? Math.min(6, flagPool(c).length)
+                : catalog.find((t) => t.id === c.template)!.body_limit,
           }
-        : fields[k];
+        : k === "rounds" && c.template === "fibonacci_light"
+          ? { ...fields[k], maximum: 14 }
+          : fields[k];
   const change = (val: unknown) => {
+    if (k === "flag_teams" && val === true) {
+      edit({ flag_teams: true, count: Math.max(2, Math.min(6, c.count)) });
+      return;
+    }
     if (k === "paint_mode") {
       edit({
         paint_mode: String(val),
@@ -106,7 +118,19 @@ export function Control({
         : c.template === "flat_focus" && c.mirror_mode === "Bent"
           ? { count: "Final rays", spread: "Fan spread" }
           : (controlLabels[c.template] ?? controlLabels[c.goal] ?? {});
-  const title = labels[k] || p.description || k[0].toUpperCase() + k.slice(1);
+  const title =
+    (c.template === "field_rotor" &&
+      drumLayout(c.rotor_pins) &&
+      (
+        {
+          gate_count: "Layout repeats",
+          bowl_pins: "Secondary elements",
+          pin_distance: "Layout radius (0 for automatic)",
+        } as Partial<Record<Key, string>>
+      )[k]) ||
+    labels[k] ||
+    p.description ||
+    k[0].toUpperCase() + k.slice(1);
   const numeric = typeof v === "number";
   const step = ["width", "height"].includes(k)
     ? 2
@@ -132,6 +156,21 @@ export function Control({
               <option key={String(a)}>{String(a)}</option>
             ))}
         </select>
+      ) : k === "countries" && c.template === "thread" ? (
+        <input
+          key={String(v)}
+          defaultValue={String(v)}
+          placeholder="All countries or pk,in,au…"
+          maxLength={p.maxLength}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") e.currentTarget.blur();
+          }}
+          onBlur={(e) => {
+            if (e.target.value !== v)
+              change(e.target.value.trim().toLowerCase());
+            e.target.value = useStudio.getState().c.countries;
+          }}
+        />
       ) : typeof v === "boolean" ? (
         <input type="checkbox" checked={v} onChange={() => change(!v)} />
       ) : numeric ? (
@@ -596,11 +635,41 @@ export function Editor() {
               c.pixel_reveal) &&
             (!["bridge_row", "bridge_position"].includes(k) ||
               c.chain_mode === "Drop") &&
-            (k !== "pin_distance" || c.rotor_pins === "Bowl pins") &&
+            (k !== "countries" || c.template !== "thread" || c.flag_teams) &&
+            (k !== "count" || c.template !== "fibonacci_light") &&
+            (k !== "pin_distance" ||
+              [
+                "Bowl pins",
+                "Spike gears",
+                "Breach",
+                "Armor",
+                "Dipole shield",
+                "Keys",
+                "Shutters",
+                "Satellites",
+              ].includes(c.rotor_pins)) &&
             (k !== "rings" || c.template !== "gasket" || !c.cut_levels) &&
             (k !== "bowl_pins" ||
-              ["Bowl pins", "Orbit bumpers"].includes(c.rotor_pins)) &&
-            (k !== "gate_count" || c.rotor_pins === "Checkpoint pins") &&
+              [
+                "Bowl pins",
+                "Orbit bumpers",
+                "Peg racks",
+                "Bowling",
+                "Armor",
+                "Shutters",
+                "Beam",
+                "Bricks",
+              ].includes(c.rotor_pins)) &&
+            (k !== "gate_count" ||
+              ["Checkpoint pins", "Rooms", "Lanes"].includes(c.rotor_pins) ||
+              (drumLayout(c.rotor_pins) &&
+                ![
+                  "Duet",
+                  "Jet fans",
+                  "Press jaws",
+                  "Beam",
+                  "Dipole shield",
+                ].includes(c.rotor_pins))) &&
             (k !== "ring_gaps" ||
               c.template !== "field_rotor" ||
               c.rotor_pins === "Vented pins") &&
@@ -633,6 +702,7 @@ export function Editor() {
               c.race_track !== "Diamond") &&
             (k !== "rows" ||
               c.template !== "odd" ||
+              c.ring_rows ||
               ["Arrows", "Swing", "Penguins"].includes(c.odd_mode)) &&
             (k !== "tiles" ||
               c.template !== "odd" ||

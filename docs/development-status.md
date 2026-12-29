@@ -441,3 +441,13 @@ With the API and worker running, reproduce the pilot batch from the project root
 ```sh
 ./simstudio produce --reference A167-1,A167-2,A167-4,B167-1,A168-1,A168-2,A168-4,B168-1,A169-1,A169-2,A169-4,B169-1,A170-1,A170-2,B170-1 --seed 40 --width 270 --height 480 --fps 24 --output storage/check170 --json
 ```
+
+## A225 and B225 checkpoint
+
+450 of 720 numbered folders have visual sample coverage. The ledger contains 696 recipes, 1,812 distinct cut IDs and no duplicate IDs. B081-3 is still unmapped because the file was empty. Next up are A226 and B226, with 270 numbered folders and separate unnumbered extras remaining. The registry now has 298 templates. This stretch adds 164 recipes and 18 templates. See [visual review](archive/visual-review.md) for methodology.
+
+The focused suite passed 212 tests across the studio, rotor, remake and B archive files. The studio rerun passed 66 including six more country tests. Eleven selected Python tests passed. Vitest discovery now starts in packages to avoid collecting scratch copies in storage. The production build passed with a bundle size warning.
+
+Inspected three runtime frames for each A171–220 studio scene and six samples from each of 21 CLI pilots plus eight follow-ups. All 29 MP4s passed technical QA at 270×480 and 24 fps. Four impact-driven layouts originally ruptured too late at seed 40. The revised CLI batch showed A189-1, A198-1, A199-1 and A220-1 rupturing with 1.525, 1.625, 1.875 and 1.525 seconds remaining respectively. Geometry and outcome can vary by seed. No exhaustive seed sweep or full-resolution export pass.
+
+Two final winner-card exports passed QA and visual inspection, bringing the pilot total to 31 including repeated cuts. Three Playwright tests passed for gallery search, customization and exported JSON with A198-1, A211-2 and A221-4. Changing the path keeps the original project name until renamed. Ruff and changed-file ESLint checks passed.

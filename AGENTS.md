@@ -180,3 +180,15 @@ Use `./simstudio produce --folder A132,B132 --seed 128 --duration 9 --width 270 
 ### Archive recipes through 144
 
 Run `./simstudio templates reviewed --folder A144 --json` to discover settings. Merge template defaults, recipe settings, then presentation. Explicit duration wins. Use `./simstudio produce --reference A143-4,A143-4 --seed 1 --width 270 --height 480 --fps 24 --json` to render two different winners. The Shortcut recipe matches pink_speed to path_ratio for a close race. Use light_scene on tower_lights for Windows, Midnight or Neon. The former midnight_spark and neon_sign scene IDs migrate on configuration import.
+
+### Reference recipes through A225 and B225
+
+With the API and worker running, use a cut ID to apply its settings and submit a video. Multiple references can share a single recipe. Inspect the files array and settings before planning a batch.
+
+```sh
+./simstudio templates reviewed --json
+./simstudio templates schema fibonacci_light --json
+./simstudio produce --reference A201-2,A211-2,A221-4 --seed 40 --width 270 --height 480 --fps 24 --output storage/pilots --json
+```
+
+Use light_path for the 20 paths in fibonacci_light. Its first 14 rounds grow from one ray to 610 per mirror. Additional rounds are capped at 14. For thread, enable flag_teams and choose two to six competitors. Leave countries empty for a seeded draw or provide a comma-separated pool of country codes. Six codes with six competitors keep the roster fixed. Use arena_sides for the boundary. For field_rotor, choose rotor_pins and tune gate_count and pin_distance. Check the QA result for a burst before reusing a seed.

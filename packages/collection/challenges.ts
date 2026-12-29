@@ -17,6 +17,8 @@ import {
   text,
 } from "./system";
 import type { World } from "../core";
+import { threadTeams, byCode } from "../variation";
+import { endpoint, rebound, paintTeams } from "./threadArena";
 const months = "JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split(" ");
 export class Challenge extends System {
   trackRadius(angle: number, lane: number) {
@@ -30,6 +32,8 @@ export class Challenge extends System {
     }
     return base + 23 * cos(angle * this.c.arms);
   }
+  teams: string[] = [];
+  anchors: number[][] = [];
   slots: number[] = [];
   laps: number[] = [];
   swaps: number[][] = [];
@@ -40,7 +44,9 @@ export class Challenge extends System {
   constructor(w: World) {
     super(w);
     this.marked = floor(this.w.rng() * this.c.count);
+    this.teams = threadTeams(this.c);
     this.hideBodies =
+      this.teams.length > 0 ||
       (this.kind === "rhythm" && this.c.beat_shape === "Square") ||
       [
         "odd",
@@ -57,6 +63,7 @@ export class Challenge extends System {
       b.vy = 0;
       b.lane = this.w.rng();
       this.lives.push(this.c.arms);
+      if (this.teams.length) this.anchors.push(this.fan(b.id));
       if (this.kind === "thread") this.launch(b, this.finite ? 125 : 250);
     }
     for (let j = 0; j < this.c.rounds; j++) {
@@ -89,7 +96,7 @@ export class Challenge extends System {
     );
   }
   get grid() {
-    if (this.arrowGrid) return this.c.rows;
+    if (this.arrowGrid || this.c.ring_rows) return this.c.rows;
     return this.c.odd_mode === "Dotted"
       ? 6
       : this.c.odd_mode === "Subtle"
@@ -195,7 +202,12 @@ export class Challenge extends System {
         if (b.hidden) continue;
         b.x += b.vx * dt * c.speed;
         b.y += b.vy * dt * c.speed;
-        if (this.contain(b)) this.cue(b);
+        if (
+          this.teams.length || c.arena_sides >= 3
+            ? rebound(this, b)
+            : this.contain(b)
+        )
+          this.cue(b);
       } else if (k === "domino") {
         const cols = Math.ceil(n / c.rows),
           row = floor(i / cols);
@@ -297,8 +309,9 @@ export class Challenge extends System {
         if (best.length === 1) w.winner = best[0].id;
         w.finish(
           best.length === 1
-            ? "#" +
-                (best[0].id + 1) +
+            ? (this.teams.length
+                ? byCode.get(this.teams[best[0].id])!.name.toUpperCase()
+                : "#" + (best[0].id + 1)) +
                 " WINS  •  " +
                 high +
                 (high === 1 ? " THREAD" : " THREADS")
@@ -358,6 +371,12 @@ export class Challenge extends System {
       }
     }
   }
+  fan(id: number) {
+    return Array.from(
+      { length: this.c.arms },
+      (_, j) => (T * id) / this.c.count + (j - (this.c.arms - 1) / 2) * 0.043,
+    );
+  }
   cut() {
     if (this.w.result) return;
     const alive = this.balls.filter((b) => !b.hidden);
@@ -368,29 +387,34 @@ export class Challenge extends System {
         this.balls.forEach((b) => {
           b.hidden = false;
           this.lives[b.id] = this.c.arms;
+          if (this.teams.length) this.anchors[b.id] = this.fan(b.id);
           this.launch(b, 250);
         });
       return;
     }
     const next = new Set<number>();
     for (const b of alive) {
-      const u = (T * b.id) / this.c.count,
-        dx = 300 * cos(u) - b.x,
-        dy = 300 * sin(u) - b.y;
+      const anchors = this.anchors[b.id] ?? [(T * b.id) / this.c.count];
       for (const o of alive) {
         if (b === o || (this.finite && o.hidden)) continue;
-        const f = max(
-          0,
-          min(
-            1,
-            ((o.x - b.x) * dx + (o.y - b.y) * dy) / (dx * dx + dy * dy || 1),
-          ),
-        );
-        if (hypot(o.x - b.x - f * dx, o.y - b.y - f * dy) > this.c.radius)
-          continue;
+        const strand = anchors.findIndex((angle) => {
+          const [ax, ay] = endpoint(this.c.arena_sides, angle),
+            dx = ax - b.x,
+            dy = ay - b.y;
+          const f = max(
+            0,
+            min(
+              1,
+              ((o.x - b.x) * dx + (o.y - b.y) * dy) / (dx * dx + dy * dy || 1),
+            ),
+          );
+          return hypot(o.x - b.x - f * dx, o.y - b.y - f * dy) <= this.c.radius;
+        });
+        if (strand < 0) continue;
         const id = b.id * 100 + o.id;
         next.add(id);
         if (this.crossing.has(id)) continue;
+        if (this.teams.length) anchors.splice(strand, 1);
         this.cue(o, 10, true);
         if (--this.lives[b.id] <= 0) {
           b.hidden = true;
@@ -411,6 +435,8 @@ export class Challenge extends System {
       q = this.progress,
       n = c.count,
       a = this.a;
+    if (this.teams.length)
+      return paintTeams(g, this, this.teams, this.lives, this.anchors);
     if (k === "odd" && this.arrowGrid) {
       const swing = c.odd_mode === "Swing";
       const angle = swing ? -PI / 4 + 0.33 * sin(a * 1.75) : 0;
@@ -554,8 +580,21 @@ export class Challenge extends System {
       }
       ring(g, 0, 85, 49, "#191831", 10, 0.25, PI - 0.25);
       text(g, 0, 280, "BEAT  " + min(j + 1, c.rounds) + " / " + c.rounds);
-    } else if (k === "thread") ring(g, 0, 0, 303, "#ffffff77");
-    else if (k === "orbit_race") {
+    } else if (k === "thread") {
+      if (c.arena_sides < 3) ring(g, 0, 0, 303, "#ffffff77");
+      else
+        for (let j = 0; j < c.arena_sides; j++) {
+          const [x, y] = endpoint(
+              c.arena_sides,
+              (T * j) / c.arena_sides - PI / 2,
+            ),
+            [u, v] = endpoint(
+              c.arena_sides,
+              (T * (j + 1)) / c.arena_sides - PI / 2,
+            );
+          line(g, x, y, u, v, "#ffffff77", 3);
+        }
+    } else if (k === "orbit_race") {
       const lanes = n === 3 || n === 4;
       for (let i = 0; i < (lanes ? n : n + 1); i++) {
         g.beginPath();
@@ -652,12 +691,18 @@ export class Challenge extends System {
             g,
             x,
             y,
-            300 * cos(u + j * 0.046),
-            300 * sin(u + j * 0.046),
+            endpoint(c.arena_sides, u + j * 0.046)[0],
+            endpoint(c.arena_sides, u + j * 0.046)[1],
             col,
             2,
           );
-        disk(g, 300 * cos(u), 300 * sin(u), 6, col);
+        disk(
+          g,
+          endpoint(c.arena_sides, u)[0],
+          endpoint(c.arena_sides, u)[1],
+          6,
+          col,
+        );
       } else if (k === "shell_game") {
         if (c.shell_style === "Cards") {
           const r = min(82, 232 / n);
