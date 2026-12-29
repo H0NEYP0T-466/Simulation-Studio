@@ -652,14 +652,21 @@ export function Editor() {
               c.template !== "combination" ||
               c.pixel_reveal) &&
             (!["bridge_row", "bridge_position"].includes(k) ||
-              c.chain_mode === "Drop") &&
-            (k !== "arena_turn" || c.arena_sides >= 3) &&
+              ["Drop", "Reverse drop", "Vertical", "Vertical gate"].includes(
+                c.chain_mode,
+              )) &&
+            (c.template === "square_escape"
+              ? !["arms", "arena_turn", "pin_distance", "peg_radius"].includes(
+                  k,
+                ) || c.drain_layout === "Pin ring"
+              : k !== "arena_turn" || c.arena_sides >= 3) &&
             (k !== "flag_teams" || c.team_set === "Classic") &&
             (k !== "countries" ||
               c.template !== "thread" ||
               (c.flag_teams && c.team_set === "Classic")) &&
             (k !== "count" || c.template !== "fibonacci_light") &&
             (k !== "pin_distance" ||
+              c.template === "square_escape" ||
               c.rotor_pins.startsWith("Wake ") ||
               [
                 "Bowl pins",

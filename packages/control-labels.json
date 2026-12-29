@@ -1,5 +1,11 @@
 {
-  "square_escape": { "count": "Burst capacity", "gap": "Opening width" },
+  "square_escape": {
+    "count": "Burst capacity",
+    "gap": "Opening width",
+    "arms": "Pin count",
+    "pin_distance": "Ring radius",
+    "arena_turn": "Pin rotation in degrees"
+  },
   "tower_lights": {
     "tower_symbol": "Window pattern",
     "count": "Columns",

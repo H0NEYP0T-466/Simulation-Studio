@@ -179,12 +179,14 @@ class Scene(Strict):
     race_track: Literal["Lobes", "Diamond"] = Field("Lobes", description="Track shape")
     drain_layout: Literal[
         "Sliding door", "Twin drains", "Peg storm", "Triple trap", "Pinwheel",
-        "Hourglass", "Orbit", "Diagonal", "Zigzag", "Split lanes",
+        "Hourglass", "Orbit", "Diagonal", "Zigzag", "Split lanes", "Funnel", "Snake", "Pin ring",
     ] = Field("Sliding door", description="Drain layout")
+    drain_count: int = Field(0, ge=0, le=4, description="Exits (0 uses layout)")
+    peg_radius: int = Field(52, ge=12, le=96, description="Pin radius")
     escape_yield: int = Field(3, ge=2, le=8, description="New balls per escape")
     wake_style: Literal[
         "Classic", "Phosphor", "Arcs", "Smoke", "Prism", "Ripples",
-        "Sparks", "Stardust", "Flux", "Plankton", "Plasma",
+        "Sparks", "Stardust", "Flux", "Plankton", "Plasma", "Pixels", "Laser", "Aurora", "Splash",
     ] = Field("Classic", description="Wake style")
     rotor_pins: Literal[
         "Wake spokes", "Wake rim", "Wake poles", "Wake polygon",
@@ -460,7 +462,7 @@ class Scene(Strict):
     )
     flag_choices: bool = Field(False, description="Show three choices")
     stroke_layout: Literal[
-        "Deck", "Branch", "Elbow", "Skyline", "Ladder", "Hook", "Bridge", "Stepped", "Corners", "Corner loop", "Tall loop", "Right wing", "Forked tail", "Serpent", "Twin windows", "Diagonal steps", "Double arch", "Courtyard"
+        "Deck", "Branch", "Elbow", "Skyline", "Ladder", "Hook", "Bridge", "Stepped", "Corners", "Corner loop", "Tall loop", "Right wing", "Forked tail", "Serpent", "Twin windows", "Diagonal steps", "Double arch", "Flagpole", "Courtyard"
     ] = Field("Deck", description="Path puzzle")
     fit_motion: Literal[
         "Slide", "Turn", "Seven", "Eight", "Nine", "Ten", "Eleven", "Keys"

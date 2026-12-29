@@ -53,6 +53,7 @@ test.each([
   ["B221-1", 71],
   ["B231-1", 83],
   ["B241-1", 95],
+  ["B251-1", 63],
 ] as const)("bridge on %s locks before finish", (id, count) => {
   const w = new World(scene(id)),
     m = w.system as PivotChain;
@@ -75,7 +76,7 @@ test.each(
   ledger
     .filter((r) =>
       r.files.some((f) =>
-        /^B(17\d|18\d|19\d|20\d|21\d|22[0-5]|24\d|250)-/.test(f),
+        /^B(17\d|18\d|19\d|20\d|21\d|22[0-5]|24\d|25[0-5])-/.test(f),
       ),
     )
     .map((r) => r.files.at(-1)!),

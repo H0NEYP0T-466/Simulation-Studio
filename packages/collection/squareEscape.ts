@@ -34,6 +34,27 @@ export class SquareEscape extends System {
     super(w);
     const { drain_layout: layout, starters, count } = this.c;
     switch (layout) {
+      case "Funnel":
+        for (const side of [-1, 1])
+          for (let j = 0; j < 5; j++)
+            this.pegs.push([side * (246 - 36 * j), -66 + 41 * j, 25]);
+        break;
+      case "Snake":
+        for (let j = 0; j < 9; j++)
+          this.pegs.push([132 * sin((j * T) / 8), -176 + 44 * j, 19]);
+        break;
+      case "Pin ring": {
+        const { arms, arena_turn, pin_distance, peg_radius } = this.c;
+        const distance = max(40, pin_distance);
+        const size = min(peg_radius, distance * sin(T / (2 * arms)) - 1);
+        for (let j = 0; j < arms; j++) {
+          const a = T * (j / arms + arena_turn / 360);
+          const x = distance * cos(a),
+            y = distance * sin(a);
+          this.pegs.push([x, y, min(size, wall - max(abs(x), abs(y)) - 3)]);
+        }
+        break;
+      }
       case "Twin drains":
         this.pegs.push([0, 0, 83]);
         break;
@@ -78,13 +99,14 @@ export class SquareEscape extends System {
     this.slots = Array.from(
       {
         length:
-          layout === "Triple trap"
+          this.c.drain_count ||
+          (layout === "Triple trap"
             ? 3
             : ["Twin drains", "Hourglass", "Diagonal", "Split lanes"].includes(
                   layout,
                 )
               ? 2
-              : 1,
+              : 1),
       },
       () => [0, 0],
     );

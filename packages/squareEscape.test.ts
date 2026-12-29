@@ -4,10 +4,10 @@ import type { SquareEscape } from "./collection/squareEscape";
 import ledger from "./review";
 
 const defaults = catalog.find((t) => t.id === "square_escape")!.defaults;
-const cases = Array.from({ length: 10 }, (_, i) => [
+const cases = Array.from({ length: 15 }, (_, i) => [
   241 + i,
-  [1, 2, 1, 3, 1, 2, 1, 2, 1, 2][i],
-  [0, 1, 11, 2, 5, 2, 7, 2, 5, 8][i],
+  [1, 2, 1, 3, 1, 2, 1, 2, 1, 2, 1, 1, 3, 2, 1][i],
+  [0, 1, 11, 2, 5, 2, 7, 2, 5, 8, 10, 4, 9, 2, 4][i],
 ]);
 test.each(cases)(
   "A%i reproduces its drains, pegs and replacement tally",

@@ -211,3 +211,9 @@ A241–250 use cut 1 for Field Rotor and cut 2 for Escape Multiplier. Cuts 3 and
 ./simstudio templates schema square_escape --json
 ./simstudio produce --reference A241-2,A244-1,B247-3 --seed 40 --width 270 --height 480 --fps 24 --output storage/pilots250 --json
 ```
+
+For A251–255 use cut 1 for the round rotor and cut 2 for Escape Multiplier. In square_escape set drain_count to 0 for the layout default or 1–4 to override it. Pin ring uses arms, pin_distance, peg_radius and arena_turn in degrees. The engine limits pin size to fit spacing and walls. Compare A252-2, A254-2 and A255-2 for corners, a diagonal pair and a diamond. B252-1 selects the Flagpole route.
+
+```sh
+./simstudio produce --reference A252-2,A253-1,B252-1 --seed 40 --width 270 --height 480 --fps 24 --output storage/pilots255 --json
+```

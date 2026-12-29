@@ -565,3 +565,17 @@ Inspected eight chronological frames per MP4 plus enlarged detail views. Checked
 | 250 | Four bright tips with blue trails | Eight pins divide two lanes, 3 | Five by five, arrow at row five column one |
 
 Six B folders reuse recipes unchanged. The seed can change answers, countries, timings and winners. The nine-cell fit reuses a family of silhouettes. The new square game measures actual floor crossings, adjusts tempo to population, and resolves walls and obstacles without ball-to-ball contact. A245 uses a slowly rotating array as a variation. The round chambers use 96 marbles with contact cooldowns. They approximate the original packing density and luminous effects. Frame samples do not establish exact timing or audio equivalence.
+
+## A251–255 and B251–255
+
+Inspected eight chronological frames per MP4 and enlarged views of cuts A1, A2 and B1 in each folder. The ledger matches all 20 A and 15 B files. Each A family has a round fill in cut 1 and three framings of a square escape multiplier in cuts 2–4.
+
+| Folder | A round chamber | A square chamber | B puzzle |
+| --- | --- | --- | --- |
+| 251 | Three points and pixel streaks | Two sloping runs of five pins funnel escapes for four drops | Top-left start, bridge in column four, 63 tiles fall |
+| 252 | A hot bar scatters sparks | Four corner discs, one exit pays three | A starts the 16-edge route through the raised loop |
+| 253 | Crossing beams between rim contacts | Nine pins in an S, three drains pay four | The middle square drifts off beat |
+| 254 | Pink and green curtains around two poles | Two diagonal discs over two exits paying three | A ten-cell piece rotates into C |
+| 255 | Three nodes and expanding ripples | Four discs in a diamond, one opening pays five | A needle scans twelve notes |
+
+B253–255 reuse earlier recipes. The three radial square layouts share Pin ring. The source framing, particle density, laser paths and puzzle artwork are approximate. Reflected rays are visual and do not collide with balls. The sampled sources do not establish audio or frame-level parity.

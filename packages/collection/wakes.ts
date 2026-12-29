@@ -87,6 +87,43 @@ export function drawWakeRotor(m: Machine, g: Pen) {
         line(g, x - u, y - v, x + u, y + v, "#87edff95", 2);
       }
   }
+  if (style === "Laser") {
+    // Equal angular steps between wall contacts preserve the incident angle.
+    for (let i = 0; i < 3; i++) {
+      const step = 2.25 + 0.55 * sin(t * 0.72 + i * 2),
+        start = (i * T) / 3 + a * 0.13;
+      for (let j = 0; j < 8; j++) {
+        const q = start + j * step;
+        line(
+          g,
+          284 * cos(q),
+          284 * sin(q),
+          284 * cos(q + step),
+          284 * sin(q + step),
+          ["#ff537999", "#59ffd599", "#e6faff99"][i],
+          2,
+        );
+      }
+    }
+  }
+  if (style === "Aurora") {
+    for (let i = -34; i <= 34; i++) {
+      const x = i * 8,
+        h = Math.sqrt(280 ** 2 - x * x);
+      for (let j = -1; j <= 1; j++) {
+        const y = h * (0.45 * j + 0.23 * sin(x * 0.022 + t + j));
+        line(
+          g,
+          x,
+          y - 0.22 * h,
+          x,
+          y + 0.22 * h,
+          j ? "#64ffdc29" : "#ff7ec73b",
+          9,
+        );
+      }
+    }
+  }
   if (style === "Ripples")
     for (let j = -10; j <= 10; j++) {
       const d = j * 26,
@@ -150,11 +187,13 @@ export function drawWake(
   const r = b.size ?? c.radius,
     style = c.wake_style,
     colors =
-      style === "Sparks"
-        ? ["#ff8b29", "#ff4a61", "#ffe850", "#ffdca1"]
-        : style === "Prism" || style === "Phosphor"
-          ? ["#ff496f", "#ffc83c", "#30eb93", "#33ceff", "#dc51ff"]
-          : p;
+      style === "Splash"
+        ? ["#81cfff", "#52edec", "#d0ecff", "#6781e9"]
+        : style === "Sparks"
+          ? ["#ff8b29", "#ff4a61", "#ffe850", "#ffdca1"]
+          : style === "Prism" || style === "Phosphor"
+            ? ["#ff496f", "#ffc83c", "#30eb93", "#33ceff", "#dc51ff"]
+            : p;
   const hue = colors[b.id % colors.length],
     tail = b.trail,
     limit = min(tail.length, 10);
@@ -165,6 +204,30 @@ export function drawWake(
     const q = 4 * b.id + j * 2.4 + Math.floor(time * 25);
     g.globalAlpha = 0.72 * f;
     switch (style) {
+      case "Pixels":
+        g.fillStyle = hue;
+        g.fillRect(
+          Math.round(pt.x / 7) * 7,
+          Math.round(pt.y / 7) * 7,
+          7 * f,
+          7 * f,
+        );
+        break;
+      case "Aurora":
+        line(
+          g,
+          pt.x,
+          pt.y,
+          prev.x,
+          prev.y,
+          j % 2 ? "#71ffde" : "#fc7acd",
+          r * f,
+        );
+        break;
+      case "Splash":
+        if (j % 4 === 0 && b.id % 3 === 0)
+          ring(g, pt.x, pt.y, 5 + 4 * j, "#80dfff", 2);
+        break;
       case "Arcs":
         if (j < 4 && b.id % 3 === 0) {
           const x = (pt.x + prev.x) * 0.5 + 7 * sin(q),

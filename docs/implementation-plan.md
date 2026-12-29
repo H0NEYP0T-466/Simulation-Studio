@@ -25,4 +25,4 @@ The original 100 templates have [documented ending rules](endings.md). Nine mach
 
 Work through each root in numbered order, including every cut, then the unnumbered extras. Compare motion, causal contacts and endings to existing mechanisms. Maintain packages/review.json and docs/archive/visual-review.md. Verify new drives with simulation tests, real exports and visual comparisons. Keep full-playback coverage distinct from frame sampling.
 
-759 reviewed recipes cover visual samples through A250 and B250, including feed cuts. Continue at A251 and B251. Track the unnumbered clips separately and compare sound and full playback in a follow-up pass.
+771 reviewed recipes cover visual samples through A255 and B255, including feed cuts. Continue at A256 and B256. Track the unnumbered clips separately and compare sound and full playback in a follow-up pass.
