@@ -12,7 +12,7 @@ function scene(id: string, seed = 40) {
 }
 import type { Machine } from "./collection/machines";
 import { threadTeams } from "./variation";
-const folders = [226, 227, 228, 229, 230];
+const folders = Array.from({ length: 15 }, (_, i) => 226 + i);
 test.each(folders)("A%i seats every marble before release", (i) => {
   const c = scene("A" + i + "-1"),
     w = new World(c),
@@ -54,4 +54,28 @@ test("the longer Game Night edit keeps the contest moving", () => {
     w = new World(c);
   w.advance(c.duration);
   expect(w.result!.at).toBeGreaterThan(c.duration * 0.5);
+});
+test("diamond vertices and side centers share the square collision geometry", async () => {
+  const { endpoint } = await import("./collection/threadArena");
+  expect(endpoint(4, 0, 45)[0]).toBeCloseTo(300);
+  expect(endpoint(4, 0, 0)[0]).toBeCloseTo(300 / Math.sqrt(2));
+  expect(() => parse({ ...scene("A237-4"), arena_turn: 181 })).toThrow();
+});
+test.each([
+  ["B237-1", 14, 15],
+  ["B237-3", 15, 16],
+] as const)("comparison %s preserves both group sizes", (id, a, b) => {
+  const w = new World(scene(id, 41));
+  expect((w.system as import("./collection/puzzles").Puzzle).groups).toEqual([
+    a,
+    b,
+  ]);
+});
+
+test("the old rotating shelves keep their collision system", () => {
+  const old = new World(scene("A109-1")).system as Machine;
+  expect(old.reservoir).toBeUndefined();
+  expect((new World(scene("A232-1")).system as Machine).reservoir?.mode).toBe(
+    "Spill shelves",
+  );
 });

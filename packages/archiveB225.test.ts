@@ -51,6 +51,7 @@ test.each([
   ["B201-1", 95],
   ["B211-1", 63],
   ["B221-1", 71],
+  ["B231-1", 83],
 ] as const)("bridge on %s locks before finish", (id, count) => {
   const w = new World(scene(id)),
     m = w.system as PivotChain;
@@ -61,7 +62,7 @@ test.each([
   w.advance(w.c.duration);
   expect(m.locked).toBe(true);
   expect(Math.sign(p.body[axis] - start)).toBe(
-    ["B171-1", "B191-1"].includes(id) ? 1 : -1,
+    ["B171-1", "B191-1", "B231-1"].includes(id) ? 1 : -1,
   );
   expect(w.result?.label).toBe(count + " TILES DOWN");
 });

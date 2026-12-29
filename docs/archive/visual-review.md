@@ -527,3 +527,22 @@ Inspected ten chronological samples per cut across 50 files, plus larger roster,
 | 230 | Five staggered peg rows above a growing pile | Decagonal street food contest, Pizza faces Wrap or Taco | The turned opening is at row five column five in an eight by eight grid |
 
 Thread presets use the rounded duration of cut 4. Cuts 2, 3 and 6 share the same mechanism but can have different timing. Theme badges use the local emoji font. Use a mixed pool or fewer than six teams for changing membership. The same six participants change positions when reseeded. Flag answers, odd cells and winners are seeded. The reservoir uses guided paths and assigned slots, so individual trajectories, packing and release times differ from the references. Release requires every marble to arrive.
+
+## A231–240 and B231–240
+
+Visually inspected eight chronological samples for each of 103 MP4s, with larger views for rosters, puzzles and selected chamber details. Checked all 70 A and 33 B paths against the local inventory. Each A folder has a vessel in cut 1 and two thread contests in cuts 2/3/6 and 4/5/7. The contests share one preset per folder with the rounded duration of cut 4. The observations in the table describe the references. Winners, puzzle answers, artwork and colors can differ on replay.
+
+| Number | A chamber | A contest | B cuts |
+|---|---|---|---|
+| 231 | Two necks above paired bottles | Pentagon, Hoops and Rugby | Yellow tile drops into row six, 83 fall |
+| 232 | Three alternating spill shelves | Octagon, Satellite and Chute | A starts a 13-edge path through three diagonal squares |
+| 233 | Top layer thickens downwards | Circle, Earth and Volt | Left square slips out of time |
+| 234 | A lower crescent grows around the hollow core | Nine sides, Cupcake and Cone | Eight-cell piece turns into slot C |
+| 235 | Funnel gate opens into the tank | Hexagon, Dragon survives | A needle reads 15 bars |
+| 236 | A porous divider feeds the second chamber | Ten sides, Sax and Guitar | Two pink discs match after their neighbors disappear |
+| 237 | Bottle fills from its narrow neck | Diamond, Scorpion and Spider | Cuts 1/2/5 show 14 vs 15. Cuts 3/4/6 show 15 vs 16 |
+| 238 | Two angled inlets feed a collector | Transit, Rescue and Tractor | India emerges under a tile mask |
+| 239 | Alternating middle and side openings | Octagon, Kiwi and Berry | Sorted lift wins with twelve riders |
+| 240 | Cross turns in an octagonal shell | Circle, Skull and Alien | Turned arrow at row eight, column five of nine by nine |
+
+The vessels use guided trajectories and bounded seating slots. They approximate packing, leakage and deflection. In particular the bottle bases fill independently, the collector omits piston actuation, and the moving cross uses a local clearance projection. The burst waits for every marble. B234 reuses the eight-cell puzzle family, without matching the exact silhouette. Frame samples do not establish full playback or audio equivalence.

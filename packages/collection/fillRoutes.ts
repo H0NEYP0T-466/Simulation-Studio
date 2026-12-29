@@ -1,6 +1,8 @@
+import { vessels, vesselFeed, paintVessel } from "./vessels";
 import { cos, sin, T, min, max, line, ring, type Pen } from "./system";
 import type { Reservoir } from "./reservoir";
 export const routes = new Set([
+  ...vessels,
   "Terraces",
   "Trapdoor",
   "U bend",
@@ -29,6 +31,7 @@ export function feed(r: Reservoir, i: number) {
   const x = 440 * (((i % cols) + 0.5) / cols - 0.5),
     y = 260 - (525 * (Math.floor(i / cols) + 0.5)) / rows;
   b.hidden = false;
+  if (vessels.has(mode)) return vesselFeed(r, i, u);
   b.size = min(205 / cols, 238 / rows);
   if (mode === "Terraces") {
     const per = Math.ceil(n / g),
@@ -109,6 +112,7 @@ export function drawRoute(r: Reservoir, g: Pen) {
     k = m.c.gate_count,
     color = "#9ed4eb",
     gold = "#ffbf69";
+  if (vessels.has(mode)) return paintVessel(r, g);
   const bar = (x: number, y: number, a: number, b: number) =>
     line(g, x, y, a, b, color, 4);
   if (mode === "Spiral chute") {

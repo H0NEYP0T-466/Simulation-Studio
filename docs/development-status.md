@@ -457,3 +457,9 @@ Two final winner-card exports passed QA and visual inspection, bringing the pilo
 460 numbered folders sampled, 260 remaining. Matched all 50 new IDs to the frozen inventory. There are 1,862 distinct mapped cuts in 708 recipes across the existing 298 templates. No new template IDs. Next folders are A231 and B231. See the [visual review](archive/visual-review.md) for the cut comparisons and limitations.
 
 84 focused Vitest tests, 11 Python tests and two Playwright editor export tests passed. TypeScript, Ruff, frontend and runtime builds passed. Vite warned about large chunks. Twelve CLI exports and three follow-ups passed QA at 270×480 and 24 fps. Checked six frames per output. The revised Game Night match at seed 42 lasted 15.4 seconds of 22 before Darts won. The rerenders also verified lower-bin seating and peg clearance. The local server wrapper returned 143 during teardown after all three follow-up MP4s and their passing QA reports had been saved. No full-resolution or continuous playback checks in this batch.
+
+## A240 and B240 checkpoint
+
+480 numbered folders sampled, 240 remaining. Next up are A241 and B241. The 103 additional cuts bring the total to 1,965 mapped cuts in 733 recipes across 298 templates. Added 25 recipes, ten vessel layouts, ten team sets and arena rotation. See the [visual review](archive/visual-review.md) for per-folder observations and guided motion limitations.
+
+179 focused Vitest tests, 11 Python tests and two Playwright editor round trips passed. TypeScript and both production builds passed with a Vite chunk size warning. All 17 CLI pilots and seven follow-ups passed QA at 270×480 and 24 fps. Inspected six frames per output and eight per source. Continuous playback, audio matching and full-resolution exports remain unverified for this batch.

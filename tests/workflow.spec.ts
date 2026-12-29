@@ -870,6 +870,8 @@ test("A117 sand lettering and B117 layout survive editor export", async ({
 for (const [cut, label, value, key] of [
   ["A198-1", "Layout radius (0 for automatic)", "175", "pin_distance"],
   ["A226-1", "Tray count", "4", "gate_count"],
+  ["A237-4", "Arena rotation in degrees", "30", "arena_turn"],
+  ["A232-1", "Shelf count", "5", "gate_count"],
   [
     "A228-4",
     "Team badges (Classic uses numbers or flags)",
@@ -899,7 +901,9 @@ for (const [cut, label, value, key] of [
     await page.getByTitle("Export JSON").click();
     const saved = JSON.parse(readFileSync(await (await file).path(), "utf8"));
     expect(saved[key]).toEqual(
-      key === "pin_distance" || key === "gate_count" ? Number(value) : value,
+      key === "pin_distance" || key === "gate_count" || key === "arena_turn"
+        ? Number(value)
+        : value,
     );
     await page.screenshot({ path: "storage/controls-" + cut + ".png" });
   });

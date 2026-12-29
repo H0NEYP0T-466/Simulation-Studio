@@ -198,6 +198,8 @@ class Scene(Strict):
         "Keys",
         "Jet fans",
         "Iris",
+        "Twin bottles", "Spill shelves", "Ceiling", "Annulus", "Funnel gate",
+        "Split bin", "Bottle", "Twin feeds", "Baffles", "Octagon rotor",
         "Hopper",
         "Terraces", "Trapdoor", "U bend", "Spiral chute", "Peg bin",
         "Fuse",
@@ -337,7 +339,8 @@ class Scene(Strict):
     bridge_below: bool = Field(False, description="Insert bridge from the opposite side")
     bridge_row: int = Field(0, ge=0, le=12, description="Drop row (0 for automatic)")
     bridge_position: float = Field(0.5, ge=0.1, le=0.9, description="Bridge position along row")
-    team_set: Literal["Classic","Garage","Games","Ocean","Jungle","Food","Mixed"] = Field("Classic",description="Team badges (Classic uses numbers or flags)")
+    arena_turn: float = Field(0,ge=-180,le=180,description="Arena rotation in degrees")
+    team_set: Literal["Classic","Garage","Games","Ocean","Jungle","Food","Sports","Flight","Elements","Snacks","Reptiles","Instruments","Bugs","Transit","Fruit","Spooky","Mixed"] = Field("Classic",description="Team badges (Classic uses numbers or flags)")
     flag_teams: bool = Field(False, description="Play with country flags and a scoreboard")
     arena_sides: int = Field(0, ge=0, le=12, description="Arena sides (0–2 for circle)")
     feather_sneeze: bool = Field(False, description="Tickle the nose until the monster sneezes")
@@ -446,7 +449,7 @@ class Scene(Strict):
     )
     flag_choices: bool = Field(False, description="Show three choices")
     stroke_layout: Literal[
-        "Deck", "Branch", "Elbow", "Skyline", "Ladder", "Hook", "Bridge", "Stepped", "Corners", "Corner loop", "Tall loop", "Right wing", "Forked tail", "Serpent", "Twin windows", "Courtyard"
+        "Deck", "Branch", "Elbow", "Skyline", "Ladder", "Hook", "Bridge", "Stepped", "Corners", "Corner loop", "Tall loop", "Right wing", "Forked tail", "Serpent", "Twin windows", "Diagonal steps", "Courtyard"
     ] = Field("Deck", description="Path puzzle")
     fit_motion: Literal[
         "Slide", "Turn", "Seven", "Eight", "Nine", "Ten", "Eleven", "Keys"

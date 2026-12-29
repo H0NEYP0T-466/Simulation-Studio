@@ -130,6 +130,8 @@ export function Control({
     (k === "gate_count" &&
       (
         {
+          "Spill shelves": "Shelf count",
+          Baffles: "Baffle count",
           Terraces: "Tray count",
           "Spiral chute": "Extra quarter turns",
           "Peg bin": "Peg rows",
@@ -651,6 +653,7 @@ export function Editor() {
               c.pixel_reveal) &&
             (!["bridge_row", "bridge_position"].includes(k) ||
               c.chain_mode === "Drop") &&
+            (k !== "arena_turn" || c.arena_sides >= 3) &&
             (k !== "flag_teams" || c.team_set === "Classic") &&
             (k !== "countries" ||
               c.template !== "thread" ||
@@ -684,6 +687,8 @@ export function Editor() {
                 "Checkpoint pins",
                 "Rooms",
                 "Lanes",
+                "Spill shelves",
+                "Baffles",
                 "Terraces",
                 "Spiral chute",
                 "Peg bin",

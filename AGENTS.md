@@ -198,3 +198,9 @@ For A226–230, cut 1 uses field_rotor. Choose Terraces, Trapdoor, U bend, Spira
 ```sh
 ./simstudio produce --reference A226-1,A228-4,B227-1 --seed 40 --width 270 --height 480 --fps 24 --output storage/pilots230 --json
 ```
+
+For A231–240 use cut 1 for vessel fills and cut 4 for team matches. The new team_set choices are Sports, Flight, Elements, Snacks, Reptiles, Instruments, Bugs, Transit, Fruit and Spooky. Mixed draws from all 15 sets. Set arena_turn in degrees for a polygon. Four sides and 45 degrees give a diamond. For A232 use Spill shelves. Shelves still means the older A109 rotor. B237 has two distinct comparisons, selectable with B237-1 and B237-3.
+
+```sh
+./simstudio produce --reference A232-1,A237-4,B237-1,B237-3 --seed 40 --width 270 --height 480 --fps 24 --output storage/pilots240 --json
+```

@@ -13,10 +13,13 @@ import {
 } from "./system";
 import { flagImage } from "../flags";
 import { teamName } from "../variation";
-export function endpoint(n: number, angle: number) {
+export function orientation(n: number, degrees: number) {
+  return (n === 4 ? PI / 4 : PI / 2) - (degrees * PI) / 180;
+}
+export function endpoint(n: number, angle: number, degrees = 0) {
   const step = T / Math.max(n, 3);
   const off =
-    ((((angle + (n === 4 ? PI / 4 : PI / 2)) % step) + step) % step) - step / 2;
+    ((((angle + orientation(n, degrees)) % step) + step) % step) - step / 2;
   const r = n < 3 ? 300 : (300 * cos(step / 2)) / cos(off);
   return [r * cos(angle), r * sin(angle)];
 }
@@ -26,7 +29,7 @@ export function rebound(s: System, b: Marble) {
   const apothem = 300 * cos(PI / n) - s.c.radius;
   let hit = false;
   for (let j = 0; j < n; j++) {
-    const a = ((j + 0.5) * T) / n - (n === 4 ? PI / 4 : PI / 2),
+    const a = ((j + 0.5) * T) / n - orientation(n, s.c.arena_turn),
       x = cos(a),
       y = sin(a);
     const excess = b.x * x + b.y * y - apothem;
@@ -76,7 +79,7 @@ export function paintTeams(
   if (n < 3) ring(g, 0, 0, 300, "#effaff", 4);
   else
     for (let i = 0; i < n; i++) {
-      const a = (T * i) / n - (n === 4 ? PI / 4 : PI / 2),
+      const a = (T * i) / n - orientation(n, s.c.arena_turn),
         b = a + T / n;
       line(
         g,
@@ -92,7 +95,7 @@ export function paintTeams(
   for (const b of s.balls) {
     if (b.hidden) continue;
     for (const angle of anchors[b.id]) {
-      const [x, y] = endpoint(n, angle);
+      const [x, y] = endpoint(n, angle, s.c.arena_turn);
       line(g, b.x, b.y, x, y, color(b.id), 2);
       disk(g, x, y, 3, color(b.id));
     }

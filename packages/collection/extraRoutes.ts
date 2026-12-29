@@ -20,6 +20,27 @@ function route(
   };
 }
 export const extraRoutes: Readonly<Partial<Record<string, PuzzleRoute>>> = {
+  "Diagonal steps": route(
+    [
+      [2, 3],
+      [1, 3],
+      [0, 3],
+      [0, 2],
+      [1, 2],
+      [1, 1],
+      [2, 1],
+      [2, 0],
+      [3, 0],
+      [3, 1],
+      [2, 1],
+      [2, 2],
+      [1, 2],
+      [1, 3],
+    ],
+    [9, 6],
+    "#49fb86",
+    "#a456ff",
+  ),
   "Corner loop": route(
     [
       [0, 1],

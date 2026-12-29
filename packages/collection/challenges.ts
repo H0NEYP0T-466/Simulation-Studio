@@ -18,7 +18,7 @@ import {
 } from "./system";
 import type { World } from "../core";
 import { threadTeams, teamName } from "../variation";
-import { endpoint, rebound, paintTeams } from "./threadArena";
+import { orientation, endpoint, rebound, paintTeams } from "./threadArena";
 const months = "JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split(" ");
 export class Challenge extends System {
   trackRadius(angle: number, lane: number) {
@@ -398,7 +398,11 @@ export class Challenge extends System {
       for (const o of alive) {
         if (b === o || (this.finite && o.hidden)) continue;
         const strand = anchors.findIndex((angle) => {
-          const [ax, ay] = endpoint(this.c.arena_sides, angle),
+          const [ax, ay] = endpoint(
+              this.c.arena_sides,
+              angle,
+              this.c.arena_turn,
+            ),
             dx = ax - b.x,
             dy = ay - b.y;
           const f = max(
@@ -586,11 +590,15 @@ export class Challenge extends System {
         for (let j = 0; j < c.arena_sides; j++) {
           const [x, y] = endpoint(
               c.arena_sides,
-              (T * j) / c.arena_sides - PI / 2,
+              (T * j) / c.arena_sides -
+                orientation(c.arena_sides, c.arena_turn),
+              c.arena_turn,
             ),
             [u, v] = endpoint(
               c.arena_sides,
-              (T * (j + 1)) / c.arena_sides - PI / 2,
+              (T * (j + 1)) / c.arena_sides -
+                orientation(c.arena_sides, c.arena_turn),
+              c.arena_turn,
             );
           line(g, x, y, u, v, "#ffffff77", 3);
         }
@@ -691,15 +699,15 @@ export class Challenge extends System {
             g,
             x,
             y,
-            endpoint(c.arena_sides, u + j * 0.046)[0],
-            endpoint(c.arena_sides, u + j * 0.046)[1],
+            endpoint(c.arena_sides, u + j * 0.046, c.arena_turn)[0],
+            endpoint(c.arena_sides, u + j * 0.046, c.arena_turn)[1],
             col,
             2,
           );
         disk(
           g,
-          endpoint(c.arena_sides, u)[0],
-          endpoint(c.arena_sides, u)[1],
+          endpoint(c.arena_sides, u, c.arena_turn)[0],
+          endpoint(c.arena_sides, u, c.arena_turn)[1],
           6,
           col,
         );
