@@ -546,3 +546,22 @@ Visually inspected eight chronological samples for each of 103 MP4s, with larger
 | 240 | Cross turns in an octagonal shell | Circle, Skull and Alien | Turned arrow at row eight, column five of nine by nine |
 
 The vessels use guided trajectories and bounded seating slots. They approximate packing, leakage and deflection. In particular the bottle bases fill independently, the collector omits piston actuation, and the moving cross uses a local clearance projection. The burst waits for every marble. B234 reuses the eight-cell puzzle family, without matching the exact silhouette. Frame samples do not establish full playback or audio equivalence.
+
+## A241–250 and B241–250
+
+Inspected eight chronological frames per MP4 plus enlarged detail views. Checked all 40 A and 36 B cuts against the source directories, including six each in B246 and B247. Each A cut 1 shows a circular chamber building to release. Cuts 2, 3 and 4 show the same square game in different framing. The number in the square column is the quantity entering for one exit, so the net gain is one less. The last drop stops at capacity.
+
+| Folder | A round chamber | A square exits | B puzzle |
+| --- | --- | --- | --- |
+| 241 | Six moving points, tapered trails | Sliding bottom opening, 3 | Starts at top right. Bridge rises into row two, 95 down |
+| 242 | Two bright poles with electrical arcs | Twin openings and center disc, 3 | C starts a 17-edge route over two arches |
+| 243 | Three spokes and vapor rings | Eleven staggered pins, 4 | A drifts out of rhythm |
+| 244 | Shrinking triangle with spectrum trails | Two discs over three openings, 3 | Nine squares rotate into A |
+| 245 | Intersecting ripples from moving lights | Five pins, 4 | Needle scans 15 notes |
+| 246 | Five arms throw orange sparks | Sides pinch inward, 3 | Coral squares separate in 1/2/5 and merge in 3/4/6 |
+| 247 | Three bright nodes among star specks | Six pins around a central disc, 3 | Cuts 1/2/5 compare 15 and 14. Cuts 3/4/6 compare 21 and 20 |
+| 248 | Two-tone rotating bar with aligned dashes | Two diagonal obstacles, 4 | Tile mask reveals Pakistan |
+| 249 | Bent three-arm rotor and aqua glow | Five staggered pins, 5 | Sorted elevator finishes first with twelve riders |
+| 250 | Four bright tips with blue trails | Eight pins divide two lanes, 3 | Five by five, arrow at row five column one |
+
+Six B folders reuse recipes unchanged. The seed can change answers, countries, timings and winners. The nine-cell fit reuses a family of silhouettes. The new square game measures actual floor crossings, adjusts tempo to population, and resolves walls and obstacles without ball-to-ball contact. A245 uses a slowly rotating array as a variation. The round chambers use 96 marbles with contact cooldowns. They approximate the original packing density and luminous effects. Frame samples do not establish exact timing or audio equivalence.

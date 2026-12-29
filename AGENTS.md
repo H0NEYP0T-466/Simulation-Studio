@@ -204,3 +204,10 @@ For A231–240 use cut 1 for vessel fills and cut 4 for team matches. The new te
 ```sh
 ./simstudio produce --reference A232-1,A237-4,B237-1,B237-3 --seed 40 --width 270 --height 480 --fps 24 --output storage/pilots240 --json
 ```
+
+A241–250 use cut 1 for Field Rotor and cut 2 for Escape Multiplier. Cuts 3 and 4 reuse cut 2. Set trails=true for wake_style effects. Use rotor_pins with Wake rim, Wake polygon, Wake spokes or Wake poles. For square_escape choose drain_layout, gap, escape_yield (2–8 new balls per exit) and count (burst capacity). Keep starters below capacity. Use Finish for the burst. B246-1 and B246-3 separate or merge the squares. B247-1 and B247-3 choose small or large comparisons.
+
+```sh
+./simstudio templates schema square_escape --json
+./simstudio produce --reference A241-2,A244-1,B247-3 --seed 40 --width 270 --height 480 --fps 24 --output storage/pilots250 --json
+```

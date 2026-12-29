@@ -274,7 +274,8 @@ export class Puzzle extends System {
   get timedComparison() {
     return (
       this.regroupTiles ||
-      (this.kind === "contrast" && this.c.contrast_mode === "Pink stripes") ||
+      (this.kind === "contrast" &&
+        ["Pink stripes", "Coral stripes"].includes(this.c.contrast_mode)) ||
       (this.kind === "size_trick" && this.c.size_layout === "Stacked")
     );
   }
@@ -289,7 +290,12 @@ export class Puzzle extends System {
       return this.c.tile_layout === "Equal squares"
         ? [this.c.tiles, this.c.tiles]
         : [28, 28];
-    const base = min(19, this.c.tiles + 1);
+    const base = min(
+      this.regroupTiles && this.c.left_columns && this.c.right_columns
+        ? 23
+        : 19,
+      this.c.tiles + 1,
+    );
     const leftWins = this.regroupTiles
       ? (this.c.seed + floor(this.cycle)) % 2 === 0
       : this.pick % 2 === 1;
@@ -440,7 +446,9 @@ export class Puzzle extends System {
         break;
       case "contrast":
         w.finish(
-          c.contrast_mode === "Pink stripes" ? "SAME COLOUR" : "SAME SHADE",
+          ["Pink stripes", "Coral stripes"].includes(c.contrast_mode)
+            ? "SAME COLOUR"
+            : "SAME SHADE",
         );
         break;
       case "parallel":
@@ -777,14 +785,18 @@ export class Puzzle extends System {
       text(g, 0, -263, f > 0.9 ? "FIT   " + "ABC"[target] : "WHICH SLOT?");
     } else if (
       k === "contrast" &&
-      (c.contrast_mode === "Stripes" || c.contrast_mode === "Pink stripes")
+      (c.contrast_mode === "Stripes" ||
+        ["Pink stripes", "Coral stripes"].includes(c.contrast_mode))
     ) {
-      const pink = c.contrast_mode === "Pink stripes";
-      const color = c.cyan_panels
-        ? "#44f3f5"
-        : pink
-          ? "#ff50cc"
-          : hue(105 + this.variant * 64, 60);
+      const pink = ["Pink stripes", "Coral stripes"].includes(c.contrast_mode);
+      const color =
+        c.contrast_mode === "Coral stripes"
+          ? "#ff754d"
+          : c.cyan_panels
+            ? "#44f3f5"
+            : pink
+              ? "#ff50cc"
+              : hue(105 + this.variant * 64, 60);
       const merge = pink ? ease((f - 0.64) / 0.11) : q;
       const stripes = pink ? 14 : 12;
       const width = 504 / stripes;

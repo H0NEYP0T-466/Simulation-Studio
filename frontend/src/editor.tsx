@@ -660,6 +660,7 @@ export function Editor() {
               (c.flag_teams && c.team_set === "Classic")) &&
             (k !== "count" || c.template !== "fibonacci_light") &&
             (k !== "pin_distance" ||
+              c.rotor_pins.startsWith("Wake ") ||
               [
                 "Bowl pins",
                 "Spike gears",

@@ -2522,11 +2522,27 @@ add(
     radius=13,
     gravity=420,
 )
+add(
+    "square_escape",
+    "Escape Multiplier",
+    "Machines",
+    "A241–250",
+    "Each ball through a floor opening drops in a new group. Fill the box to burst it.",
+    goal="Finish",
+    drain_layout="Sliding door",
+    escape_yield=3,
+    count=280,
+    starters=1,
+    speed=1.4,
+    radius=7,
+    gap=64,
+)
 drive(
     "field_rotor",
     "Field Rotor",
     "A069-3 · A070-3 · A071-3 · A072-3 · A073-3 · A075-3 · A076-3 · A077-3 · A078-3 · A079-3 · A080-3 · A081-3 · A082-3 · A083-3 · A084-3 · A085-3 · A086-3 · A087-3 · A088-3 · A089-3 · A090-3 · A091-3 · A092-3 · A093-3 · A094-3 · A095-3 · A096-3 · A097-3 · A098-3 · A099-3 · A100-3 · A101-1 · A102-1 · A103-1 · A104-1 · A105-1",
     "A bent rotor splits marbles in a selectable force field. Watch the flow change as the chamber fills.",
+    wake_style="Classic",
     field_mode="Dipole",
     rotor_pins="None",
     mass_gravity=False,

@@ -106,6 +106,7 @@ import { CausticBloom, CuspTriplets } from "./cusps";
 import { PrismRain, Hourglass } from "./conics";
 import { FocalRelay, GravityReactor } from "./orbits";
 import { DrainDrum } from "./drain";
+import { SquareEscape } from "./squareEscape";
 import { Harvest, PressureColumn } from "./harvest";
 import { ShearTower, CupVote } from "./tower";
 import { SilkLoop, SunReel, MergeGrid } from "./folds";
@@ -369,6 +370,8 @@ export function createSystem(w: World): Simulation | undefined {
       return new CausticBloom(w);
     case "cusp_triplets":
       return new CuspTriplets(w);
+    case "square_escape":
+      return new SquareEscape(w);
     case "drain_drum":
       return new DrainDrum(w);
     case "orbit_harvest":

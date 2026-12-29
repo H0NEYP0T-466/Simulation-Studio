@@ -1,3 +1,4 @@
+import { wakeForce, drawWakeRotor } from "./wakes";
 import { Reservoir, reservoirs } from "./reservoir";
 import { DrumLayout, drumLayout } from "./drumLayouts";
 import {
@@ -1048,6 +1049,7 @@ export class Machine extends System {
       )
         b.vy -= dt * c.pull * 5;
       if (k === "field_rotor" && !chamber?.released) {
+        if (c.rotor_pins.startsWith("Wake ")) wakeForce(this, b);
         if (
           this.pulsing &&
           hypot(b.x, b.y) > 76 &&
@@ -1246,6 +1248,14 @@ export class Machine extends System {
       ) {
         if (k === "anvil_rocker" || k === "chroma_shift") anvilHit(this, b);
         if (k === "wobble_piston") arcImpact(this, b);
+        if (
+          k === "field_rotor" &&
+          c.rotor_pins.startsWith("Wake ") &&
+          chamber
+        ) {
+          const d = hypot(b.x, b.y) || 1;
+          chamber.split(b, -b.x / d, -b.y / d);
+        }
         if (
           (k === "pulse_die" || k === "pulse_ring" || k === "annulus") &&
           chamber &&
@@ -1569,6 +1579,8 @@ export class Machine extends System {
       g.restore();
       return;
     }
+    if (k === "field_rotor" && this.c.rotor_pins.startsWith("Wake "))
+      return drawWakeRotor(this, g);
     fixtures(this, g, p);
     if (k === "clover_cam" || k === "twin_cams") return;
     if (k === "field_rotor" && this.c.retain_rotor && this.chamber?.released)

@@ -1,4 +1,5 @@
 {
+  "square_escape": { "count": "Burst capacity", "gap": "Opening width" },
   "tower_lights": {
     "tower_symbol": "Window pattern",
     "count": "Columns",

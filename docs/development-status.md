@@ -463,3 +463,9 @@ Two final winner-card exports passed QA and visual inspection, bringing the pilo
 480 numbered folders sampled, 240 remaining. Next up are A241 and B241. The 103 additional cuts bring the total to 1,965 mapped cuts in 733 recipes across 298 templates. Added 25 recipes, ten vessel layouts, ten team sets and arena rotation. See the [visual review](archive/visual-review.md) for per-folder observations and guided motion limitations.
 
 179 focused Vitest tests, 11 Python tests and two Playwright editor round trips passed. TypeScript and both production builds passed with a Vite chunk size warning. All 17 CLI pilots and seven follow-ups passed QA at 270×480 and 24 fps. Inspected six frames per output and eight per source. Continuous playback, audio matching and full-resolution exports remain unverified for this batch.
+
+## A250 and B250 checkpoint
+
+500 numbered folders sampled, 220 remaining. Next are A251 and B251. The 76 additional source files bring the ledger to 2,041 unique cuts in 759 recipes and the catalog to 299 templates. Escape Multiplier adds ten layouts under one ID. Field Rotor gains four wake geometries and ten effects. Six B folders reuse existing recipes. See the [review](archive/visual-review.md) for sample scope and mechanical differences.
+
+408 Vitest cases across 29 files, 11 Python tests and two Playwright editor export checks passed. TypeScript, Ruff, ESLint and both builds passed with a Vite chunk size warning. Two local render sessions exited with status 143. Repeating the same produce command with the existing manifest recovered the batch and exited successfully. All 26 six-second 270×480, 24 fps MP4 pilots passed QA. Inspected six frames per pilot. Full-duration MP4, full-resolution and audio matching checks remain open. After browser checks the square control labels moved to the shared label file and were verified via TypeScript and backend control summary.

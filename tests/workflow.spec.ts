@@ -870,6 +870,8 @@ test("A117 sand lettering and B117 layout survive editor export", async ({
 for (const [cut, label, value, key] of [
   ["A198-1", "Layout radius (0 for automatic)", "175", "pin_distance"],
   ["A226-1", "Tray count", "4", "gate_count"],
+  ["A241-2", "Drain layout", "Hourglass", "drain_layout"],
+  ["A241-1", "Wake style", "Sparks", "wake_style"],
   ["A237-4", "Arena rotation in degrees", "30", "arena_turn"],
   ["A232-1", "Shelf count", "5", "gate_count"],
   [
@@ -887,11 +889,15 @@ for (const [cut, label, value, key] of [
     );
     await page.getByLabel("Search templates").fill(cut);
     await page.getByText("Customize", { exact: true }).click();
-    const input =
-      key === "light_path" || key === "team_set"
-        ? page.getByRole("combobox", { name: label, exact: true })
-        : page.getByLabel(label, { exact: true });
-    if (key === "light_path" || key === "team_set")
+    const input = [
+      "light_path",
+      "team_set",
+      "drain_layout",
+      "wake_style",
+    ].includes(key)
+      ? page.getByRole("combobox", { name: label, exact: true })
+      : page.getByLabel(label, { exact: true });
+    if (["light_path", "team_set", "drain_layout", "wake_style"].includes(key))
       await input.selectOption(value);
     else {
       await input.fill(value);

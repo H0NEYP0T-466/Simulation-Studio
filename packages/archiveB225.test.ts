@@ -52,6 +52,7 @@ test.each([
   ["B211-1", 63],
   ["B221-1", 71],
   ["B231-1", 83],
+  ["B241-1", 95],
 ] as const)("bridge on %s locks before finish", (id, count) => {
   const w = new World(scene(id)),
     m = w.system as PivotChain;
@@ -73,7 +74,9 @@ test("wide grid count scales to sixteen", () => {
 test.each(
   ledger
     .filter((r) =>
-      r.files.some((f) => /^B(17\d|18\d|19\d|20\d|21\d|22[0-5])-/.test(f)),
+      r.files.some((f) =>
+        /^B(17\d|18\d|19\d|20\d|21\d|22[0-5]|24\d|250)-/.test(f),
+      ),
     )
     .map((r) => r.files.at(-1)!),
 )("B archive preflight %s", (id) => {
@@ -84,6 +87,9 @@ test.each([
   ["B197-3", 0, 24, 24],
   ["B207-1", 1, 15, 16],
   ["B217-3", 0, 16, 15],
+  ["B247-1", 0, 15, 14],
+  ["B247-3", 0, 21, 20],
+  ["B247-3", 1, 20, 21],
 ] as const)("group comparison for %s", (id, seed, left, right) => {
   expect((new World(scene(id, seed)).system as Puzzle).groups).toEqual([
     left,

@@ -1,3 +1,4 @@
+import { wakeRotor } from "./wakes";
 import { checkpoints } from "./checkpoints";
 import { drawLattice, latticeRadius } from "./lattice";
 import { rotorFixtures } from "./rotorFixtures";
@@ -240,6 +241,10 @@ export function carousel(m: Machine, bar: Segment) {
       }
     }
   } else if (k === "field_rotor") {
+    if (c.rotor_pins.startsWith("Wake ")) {
+      wakeRotor(m, bar);
+      return true;
+    }
     const hub = hubRadius(m);
     rotorFixtures(m, bar);
     if (c.rotor_pins === "Tree core") {

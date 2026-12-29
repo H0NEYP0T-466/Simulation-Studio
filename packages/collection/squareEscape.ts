@@ -1,0 +1,267 @@
+import type { World } from "../core";
+import {
+  System,
+  type Marble,
+  type Pen,
+  T,
+  dt,
+  cos,
+  sin,
+  min,
+  max,
+  abs,
+  hypot,
+  disk,
+  ring,
+  line,
+  text,
+} from "./system";
+
+const wall = 282;
+type Peg = [number, number, number];
+type Slot = [number, number];
+
+// Each pair of gates traverses separate halves. Normalize widths to the
+// available floor span so adjacent drains never cross.
+export class SquareEscape extends System {
+  pegs: Peg[] = [];
+  slots: Slot[] = [];
+  active = 0;
+  clock = 0;
+  fullAt?: number;
+  falling: { x: number; y: number; color: number }[] = [];
+  constructor(w: World) {
+    super(w);
+    const { drain_layout: layout, starters, count } = this.c;
+    switch (layout) {
+      case "Twin drains":
+        this.pegs.push([0, 0, 83]);
+        break;
+      case "Peg storm":
+        for (let r = 0; r < 3; r++)
+          for (let i = 0; i < 4 - (r % 2); i++)
+            this.pegs.push([
+              (i - 1.5 + (r % 2) / 2) * 120,
+              (r - 1) * 110 - 20,
+              19,
+            ]);
+        break;
+      case "Triple trap":
+        this.pegs.push([-112, -10, 52], [112, -10, 52]);
+        break;
+      case "Pinwheel":
+      case "Orbit": {
+        const orbit = layout === "Orbit";
+        const n = orbit ? 6 : 5;
+        if (orbit) this.pegs.push([0, 0, 44]);
+        for (let i = 0; i < n; i++) {
+          const a = (i * T) / n,
+            r = orbit ? 165 : 132;
+          this.pegs.push([cos(a) * r, sin(a) * r, orbit ? 26 : 33]);
+        }
+        break;
+      }
+      case "Hourglass":
+        this.pegs.push([-wall, 0, 155], [wall, 0, 155]);
+        break;
+      case "Diagonal":
+        this.pegs.push([-168, -110, 102], [168, 80, 102]);
+        break;
+      case "Zigzag":
+        for (let i = 0; i < 5; i++)
+          this.pegs.push([(i - 2) * 94, (i % 2) * 74, 32]);
+        break;
+      case "Split lanes":
+        for (let i = 0; i < 8; i++) this.pegs.push([0, -198 + i * 47, 23.5]);
+        break;
+    }
+    this.slots = Array.from(
+      {
+        length:
+          layout === "Triple trap"
+            ? 3
+            : ["Twin drains", "Hourglass", "Diagonal", "Split lanes"].includes(
+                  layout,
+                )
+              ? 2
+              : 1,
+      },
+      () => [0, 0],
+    );
+    this.updateSlots();
+    for (const b of this.balls) b.hidden = true;
+    while (this.active < min(starters, count))
+      this.drop(this.balls[this.active++]);
+    this.label = this.active + " INSIDE";
+  }
+  updateSlots() {
+    const span = (wall * 2) / this.slots.length;
+    const width = min(
+      span * 0.86,
+      max(
+        2 * this.c.radius + 14,
+        ([0, 195, 135, 94][this.slots.length] * this.c.gap) / 64,
+      ),
+    );
+    for (let i = 0; i < this.slots.length; i++) {
+      const x =
+        -wall +
+        span * (i + 0.5) +
+        0.5 *
+          (span - width) *
+          sin(this.clock * 1.65 + i * Math.PI + this.variant * T);
+      this.slots[i][0] = x - width / 2;
+      this.slots[i][1] = x + width / 2;
+    }
+  }
+  drop(b: Marble) {
+    const rand = this.w.rng;
+    b.hidden = false;
+    b.trail = [];
+    b.x = (rand() - 0.5) * 510;
+    b.y = -wall + this.c.radius;
+    b.vx = (rand() - 0.5) * 1100;
+    b.vy = 465 + rand() * 310;
+  }
+  advanceBall(b: Marble, h: number) {
+    const r = this.c.radius,
+      limit = wall - r;
+    b.vy += h * 780;
+    const speed = hypot(b.vx, b.vy);
+    const scale = min(1, 1300 / max(speed, 1));
+    b.vx *= scale;
+    b.vy *= scale;
+    b.x += h * b.vx;
+    b.y += h * b.vy;
+    for (const [x, y, size] of this.pegs) {
+      const dx = b.x - x,
+        dy = b.y - y;
+      if (dx * dx + dy * dy >= (size + r) ** 2) continue;
+      const d = hypot(dx, dy) || 1,
+        nx = dx / d,
+        ny = dy / d;
+      b.x = x + nx * (size + r);
+      b.y = y + ny * (size + r);
+      const normalSpeed =
+        this.c.drain_layout === "Pinwheel" ? 0.35 * (-y * nx + x * ny) : 0;
+      if (this.bounce(b, nx, ny, normalSpeed, 1)) this.cue(b);
+    }
+    if (abs(b.x) > limit) {
+      b.x = Math.sign(b.x) * limit;
+      b.vx = -Math.sign(b.x) * abs(b.vx);
+    }
+    if (b.y < -limit) {
+      b.y = -limit;
+      b.vy = abs(b.vy);
+    }
+    if (b.y < limit || b.vy <= 0) return;
+    if (!this.slots.some(([l, u]) => b.x > l + r && b.x < u - r)) {
+      b.y = limit;
+      b.vy = -max(640, b.vy * 0.99);
+      this.cue(b);
+      return;
+    }
+    this.cue(b, b.id % 12, true);
+    this.falling.push({ x: b.x, y: b.y, color: b.id });
+    // Reuse the escapee's slot for one replacement. The net population
+    // increase per crossing is the advertised drop count minus one.
+    this.drop(b);
+    for (let j = 1; j < this.c.escape_yield && this.active < this.c.count; j++)
+      this.drop(this.balls[this.active++]);
+    this.label = this.active + " INSIDE";
+  }
+  step() {
+    const { c } = this;
+    for (let i = this.falling.length - 1; i >= 0; i--) {
+      this.falling[i].y += dt * 940;
+      if (this.falling[i].y > 470) this.falling.splice(i, 1);
+    }
+    if (this.fullAt !== undefined) {
+      for (const b of this.balls) {
+        if (b.hidden) continue;
+        this.move(b, 840);
+        if (hypot(b.x, b.y) > 540) b.hidden = true;
+      }
+      return;
+    }
+    // Adapt playback tempo to population, keeping late growth visible.
+    // Every new body still requires an actual crossing.
+    const fraction =
+      Math.log(this.active / c.starters) /
+      Math.log(max(2, c.count / c.starters));
+    const rate = min(
+      10,
+      (((18 / c.duration) * c.speed) / 1.4) *
+        max(0.35, min(4, 1.6 + 10 * (this.progress * 1.08 - fraction))),
+    );
+    const steps = Math.ceil(rate);
+    const h = (dt * rate) / steps;
+    for (let k = 0; k < steps; k++) {
+      this.clock += h;
+      if (c.drain_layout === "Pinwheel") {
+        for (let i = 0; i < this.pegs.length; i++) {
+          const angle = (T * i) / 5 + this.clock * 0.35;
+          this.pegs[i][0] = 132 * cos(angle);
+          this.pegs[i][1] = 132 * sin(angle);
+        }
+      }
+      this.updateSlots();
+      const n = this.active;
+      for (let i = 0; i < n; i++) {
+        this.advanceBall(this.balls[i], h);
+        if (this.active === c.count && this.finite) {
+          this.fullAt = this.t;
+          this.w.finish("FULL! " + this.active + " INSIDE");
+          for (const b of this.balls) {
+            b.vx = b.x * 1.7;
+            b.vy = b.y * 1.7 - 160;
+          }
+          return;
+        }
+      }
+    }
+  }
+  paint(g: Pen, p: string[]) {
+    const accent = p[0],
+      ink = "#e6f6ff";
+    if (this.fullAt !== undefined) {
+      text(g, 0, -32, "FULL!", accent, 74);
+      text(g, 0, 35, this.active + " INSIDE", ink, 28);
+      return;
+    }
+    g.save();
+    g.beginPath();
+    g.rect(-wall, -wall, 2 * wall, 2 * wall);
+    g.clip();
+    for (const [x, y, r] of this.pegs) {
+      disk(g, x, y, r, "#080913");
+      ring(g, x, y, r, accent, 3);
+      ring(g, x, y, r * 0.78, accent + "44", 1);
+      disk(g, x, y, 3, accent);
+    }
+    g.restore();
+    line(g, -wall, wall, -wall, -wall, ink, 5);
+    line(g, wall, wall, wall, -wall, ink, 5);
+    line(g, -wall, -wall, wall, -wall, ink, 5);
+    let last = -wall;
+    for (const [l, u] of this.slots) {
+      line(g, last, wall, l, wall, ink, 5);
+      disk(g, l, wall, 7, accent);
+      disk(g, u, wall, 7, accent);
+      last = u;
+    }
+    line(g, last, wall, wall, wall, ink, 5);
+    for (const b of this.falling)
+      disk(g, b.x, b.y, this.c.radius, p[b.color % p.length]);
+    const tall = g.canvas.height / g.canvas.width > 1.42;
+    text(
+      g,
+      0,
+      tall ? -370 : -315,
+      "1 ESCAPES   /   " + this.c.escape_yield + " DROP IN",
+      accent,
+      tall ? 27 : 21,
+    );
+    text(g, 0, tall ? -313 : 317, String(this.active), ink, tall ? 33 : 24);
+  }
+}

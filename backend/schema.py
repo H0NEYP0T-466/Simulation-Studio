@@ -59,6 +59,7 @@ BODY_LIMITS = {
     "conveyor_pick": 20,
     "magnet_lift": 24,
     "untie_knot": 180,
+    "square_escape": 400,
     "plus_arena": 302,
     "corner_twins": 420,
     "ripple_gates": 760,
@@ -176,7 +177,17 @@ class Scene(Strict):
         "Wall", "Potion", "Rocket", "Butterfly", "Pyramid", "Clover", "Hexagon", "Hourglass", "Castle"
     ] = Field("Wall", description="Brick layout")
     race_track: Literal["Lobes", "Diamond"] = Field("Lobes", description="Track shape")
+    drain_layout: Literal[
+        "Sliding door", "Twin drains", "Peg storm", "Triple trap", "Pinwheel",
+        "Hourglass", "Orbit", "Diagonal", "Zigzag", "Split lanes",
+    ] = Field("Sliding door", description="Drain layout")
+    escape_yield: int = Field(3, ge=2, le=8, description="New balls per escape")
+    wake_style: Literal[
+        "Classic", "Phosphor", "Arcs", "Smoke", "Prism", "Ripples",
+        "Sparks", "Stardust", "Flux", "Plankton", "Plasma",
+    ] = Field("Classic", description="Wake style")
     rotor_pins: Literal[
+        "Wake spokes", "Wake rim", "Wake poles", "Wake polygon",
         "Tiers",
         "Sweep",
         "Sunburst",
@@ -441,7 +452,7 @@ class Scene(Strict):
     )
     separate_panels: bool = Field(False, description="Slide squares apart on reveal")
     cyan_panels: bool = Field(False, description="Use cyan squares on stripes")
-    contrast_mode: Literal["Panels", "Stripes", "Pink stripes"] = Field(
+    contrast_mode: Literal["Panels", "Stripes", "Pink stripes", "Coral stripes"] = Field(
         "Panels", description="Contrast layout"
     )
     count_mode: Literal["Lights", "Compare", "Eyes"] = Field(
@@ -449,7 +460,7 @@ class Scene(Strict):
     )
     flag_choices: bool = Field(False, description="Show three choices")
     stroke_layout: Literal[
-        "Deck", "Branch", "Elbow", "Skyline", "Ladder", "Hook", "Bridge", "Stepped", "Corners", "Corner loop", "Tall loop", "Right wing", "Forked tail", "Serpent", "Twin windows", "Diagonal steps", "Courtyard"
+        "Deck", "Branch", "Elbow", "Skyline", "Ladder", "Hook", "Bridge", "Stepped", "Corners", "Corner loop", "Tall loop", "Right wing", "Forked tail", "Serpent", "Twin windows", "Diagonal steps", "Double arch", "Courtyard"
     ] = Field("Deck", description="Path puzzle")
     fit_motion: Literal[
         "Slide", "Turn", "Seven", "Eight", "Nine", "Ten", "Eleven", "Keys"

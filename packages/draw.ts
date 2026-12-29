@@ -1,3 +1,4 @@
+import { drawWake } from "./collection/wakes";
 import {
   lightColor,
   shellColors,
@@ -154,6 +155,10 @@ export function draw(canvas: HTMLCanvasElement, w: World) {
   if (!w.system?.hideBodies)
     for (const b of w.bodies as Marble[]) {
       if (b.hidden) continue;
+      if (c.template === "field_rotor" && c.wake_style !== "Classic") {
+        drawWake(g, b, c, P, w.time);
+        continue;
+      }
       if (fan) {
         const hue = 480 - (215 * b.id) / Math.max(1, c.count - 1);
         const r = Math.min(c.radius, 202 / Math.max(1, c.count - 1));
