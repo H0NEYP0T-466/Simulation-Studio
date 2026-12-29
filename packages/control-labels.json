@@ -1,5 +1,6 @@
 {
   "square_escape": {
+    "gate_count": "Staggered rows",
     "count": "Burst capacity",
     "gap": "Opening width",
     "arms": "Pin count",

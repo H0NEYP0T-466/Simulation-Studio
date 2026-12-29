@@ -76,7 +76,7 @@ test.each(
   ledger
     .filter((r) =>
       r.files.some((f) =>
-        /^B(17\d|18\d|19\d|20\d|21\d|22[0-5]|24\d|25[0-5])-/.test(f),
+        /^B(17\d|18\d|19\d|20\d|21\d|22[0-5]|24\d|25\d|260)-/.test(f),
       ),
     )
     .map((r) => r.files.at(-1)!),

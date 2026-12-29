@@ -579,3 +579,17 @@ Inspected eight chronological frames per MP4 and enlarged views of cuts A1, A2 a
 | 255 | Three nodes and expanding ripples | Four discs in a diamond, one opening pays five | A needle scans twelve notes |
 
 B253–255 reuse earlier recipes. The three radial square layouts share Pin ring. The source framing, particle density, laser paths and puzzle artwork are approximate. Reflected rays are visual and do not collide with balls. The sampled sources do not establish audio or frame-level parity.
+
+## A256–260 and B256–260
+
+The ten directories contain 36 MP4 paths. Reviewed eight chronological frames for each of the 35 playable cuts and enlarged selected frames. B260-3 (original-16/work-2.mp4) is a 48-byte container with an empty mdat and no moov atom. It is excluded from the recipe ledger. Keep the original untouched and review a replacement if one becomes available.
+
+| Folder | A cut 1 | A cuts 2–4 | B cuts |
+| --- | --- | --- | --- |
+| 256 | Three rotating lights and orange arches | Two staggered rows, three exits, three drops | Rays fade and a sliding gauge measures parallel lines |
+| 257 | Pale particle tracks on a dotted rim | Spiral pins, one exit, four drops | Three by six versus six by three, tied at 18 |
+| 258 | Blue plumes behind two poles | Four side pockets and one central disc, two exits, three drops | Tile mask reveals Sweden |
+| 259 | Three arms with flashes around marbles | Five alternating rows, three exits, four drops | Sorted elevator wins with twelve riders |
+| 260 | Hot bar with rising sparks | Two openings without pegs, five drops | Cuts 1, 2 and 4 show a turned gap at row two column four among 36 rings |
+
+B256, B258 and B259 reuse earlier recipes. The seed can change answers and palette. Wake effects are stylized. Cosmic flashes use animation phase, not impact sensing. The square games retain adaptive tempo and independent ball paths. Sampling does not verify continuous playback or audio equivalence.

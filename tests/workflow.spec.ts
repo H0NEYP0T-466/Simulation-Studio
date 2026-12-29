@@ -870,6 +870,8 @@ test("A117 sand lettering and B117 layout survive editor export", async ({
 for (const [cut, label, value, key] of [
   ["A198-1", "Layout radius (0 for automatic)", "175", "pin_distance"],
   ["A226-1", "Tray count", "4", "gate_count"],
+  ["A256-2", "Staggered rows", "4", "gate_count"],
+  ["A258-1", "Wake style", "Vapor", "wake_style"],
   ["A252-2", "Drain layout", "Funnel", "drain_layout"],
   ["A253-1", "Wake style", "Aurora", "wake_style"],
   ["A241-2", "Drain layout", "Hourglass", "drain_layout"],

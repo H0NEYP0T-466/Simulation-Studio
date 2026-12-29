@@ -881,7 +881,10 @@
           "Split lanes",
           "Funnel",
           "Snake",
-          "Pin ring"
+          "Pin ring",
+          "Staggered",
+          "Spiral",
+          "Side pockets"
         ],
         "title": "Drain Layout",
         "type": "string"
@@ -928,7 +931,12 @@
           "Pixels",
           "Laser",
           "Aurora",
-          "Splash"
+          "Splash",
+          "Corona",
+          "Vapor",
+          "Ink",
+          "Cosmic",
+          "Embers"
         ],
         "title": "Wake Style",
         "type": "string"
@@ -60852,6 +60860,7 @@
         "goal",
         "drain_layout",
         "drain_count",
+        "gate_count",
         "peg_radius",
         "arms",
         "pin_distance",
@@ -60982,7 +60991,7 @@
         "cut_levels": 0,
         "pin_distance": 150,
         "umbrella_rain": false,
-        "gate_count": 4,
+        "gate_count": 3,
         "future_mirror": false,
         "paired_targets": false,
         "bake_loaf": false,

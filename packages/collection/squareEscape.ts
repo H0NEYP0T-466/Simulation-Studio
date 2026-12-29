@@ -34,6 +34,47 @@ export class SquareEscape extends System {
     super(w);
     const { drain_layout: layout, starters, count } = this.c;
     switch (layout) {
+      case "Staggered": {
+        // Two rows spread all the way to the side walls. Deeper arrays
+        // alternate between four and three pins, leaving side channels.
+        const rows = this.c.gate_count;
+        const wide = rows === 2;
+        const pitch = wide ? 141 : 98;
+        const dy = wide ? 112 : min(86, 432 / max(1, rows - 1));
+        const radius = min(
+          this.c.peg_radius,
+          0.42 * min(pitch, hypot(dy, pitch / 2)),
+        );
+        for (let j = 0; j < rows; j++) {
+          const n = 4 + (j % 2) * (wide ? 1 : -1);
+          for (let i = 0; i < n; i++)
+            this.pegs.push([
+              (i - (n - 1) / 2) * pitch,
+              (j - (rows - 1) / 2) * dy,
+              radius,
+            ]);
+        }
+        break;
+      }
+      case "Spiral": {
+        for (let j = 0; j < 17; j++) {
+          const angle = (this.c.arena_turn * T) / 360 + 0.57 * j;
+          const distance = 42 + 10.3 * j;
+          this.pegs.push([
+            distance * cos(angle),
+            distance * sin(angle),
+            min(18, this.c.peg_radius),
+          ]);
+        }
+        break;
+      }
+      case "Side pockets": {
+        const radius = this.c.peg_radius;
+        for (const side of [-1, 1])
+          for (const y of [-165, 135]) this.pegs.push([wall * side, y, radius]);
+        this.pegs.push([0, -15, radius * 0.66]);
+        break;
+      }
       case "Funnel":
         for (const side of [-1, 1])
           for (let j = 0; j < 5; j++)
@@ -122,7 +163,7 @@ export class SquareEscape extends System {
       span * 0.86,
       max(
         2 * this.c.radius + 14,
-        ([0, 195, 135, 94][this.slots.length] * this.c.gap) / 64,
+        ([0, 195, 135, 94, 72][this.slots.length] * this.c.gap) / 64,
       ),
     );
     for (let i = 0; i < this.slots.length; i++) {

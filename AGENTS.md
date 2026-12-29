@@ -217,3 +217,9 @@ For A251–255 use cut 1 for the round rotor and cut 2 for Escape Multiplier. In
 ```sh
 ./simstudio produce --reference A252-2,A253-1,B252-1 --seed 40 --width 270 --height 480 --fps 24 --output storage/pilots255 --json
 ```
+
+A256–260 cut 1 selects Corona, Vapor, Ink, Cosmic or Embers in wake_style. Keep trails enabled. For square_escape cut 2, Staggered uses gate_count for rows (1–8), Spiral uses arena_turn for rotation and Side pockets uses peg_radius for the four wall discs. B260-3 has no video data. Use B260-1 for the playable turned-ring puzzle.
+
+```sh
+./simstudio produce --reference A256-2,A258-1,B260-1 --seed 40 --width 270 --height 480 --fps 24 --output storage/pilots260 --json
+```

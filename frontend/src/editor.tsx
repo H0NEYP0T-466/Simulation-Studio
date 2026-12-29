@@ -656,9 +656,14 @@ export function Editor() {
                 c.chain_mode,
               )) &&
             (c.template === "square_escape"
-              ? !["arms", "arena_turn", "pin_distance", "peg_radius"].includes(
-                  k,
-                ) || c.drain_layout === "Pin ring"
+              ? (!["arms", "pin_distance"].includes(k) ||
+                  c.drain_layout === "Pin ring") &&
+                (k !== "arena_turn" ||
+                  ["Pin ring", "Spiral"].includes(c.drain_layout)) &&
+                (k !== "peg_radius" ||
+                  ["Pin ring", "Staggered", "Spiral", "Side pockets"].includes(
+                    c.drain_layout,
+                  ))
               : k !== "arena_turn" || c.arena_sides >= 3) &&
             (k !== "flag_teams" || c.team_set === "Classic") &&
             (k !== "countries" ||
@@ -691,6 +696,8 @@ export function Editor() {
                 "Bricks",
               ].includes(c.rotor_pins)) &&
             (k !== "gate_count" ||
+              (c.template === "square_escape" &&
+                c.drain_layout === "Staggered") ||
               [
                 "Checkpoint pins",
                 "Rooms",

@@ -180,6 +180,7 @@ class Scene(Strict):
     drain_layout: Literal[
         "Sliding door", "Twin drains", "Peg storm", "Triple trap", "Pinwheel",
         "Hourglass", "Orbit", "Diagonal", "Zigzag", "Split lanes", "Funnel", "Snake", "Pin ring",
+        "Staggered", "Spiral", "Side pockets",
     ] = Field("Sliding door", description="Drain layout")
     drain_count: int = Field(0, ge=0, le=4, description="Exits (0 uses layout)")
     peg_radius: int = Field(52, ge=12, le=96, description="Pin radius")
@@ -187,6 +188,7 @@ class Scene(Strict):
     wake_style: Literal[
         "Classic", "Phosphor", "Arcs", "Smoke", "Prism", "Ripples",
         "Sparks", "Stardust", "Flux", "Plankton", "Plasma", "Pixels", "Laser", "Aurora", "Splash",
+        "Corona", "Vapor", "Ink", "Cosmic", "Embers",
     ] = Field("Classic", description="Wake style")
     rotor_pins: Literal[
         "Wake spokes", "Wake rim", "Wake poles", "Wake polygon",

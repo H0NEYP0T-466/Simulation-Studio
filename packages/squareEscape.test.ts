@@ -4,10 +4,10 @@ import type { SquareEscape } from "./collection/squareEscape";
 import ledger from "./review";
 
 const defaults = catalog.find((t) => t.id === "square_escape")!.defaults;
-const cases = Array.from({ length: 15 }, (_, i) => [
+const cases = Array.from({ length: 20 }, (_, i) => [
   241 + i,
-  [1, 2, 1, 3, 1, 2, 1, 2, 1, 2, 1, 1, 3, 2, 1][i],
-  [0, 1, 11, 2, 5, 2, 7, 2, 5, 8, 10, 4, 9, 2, 4][i],
+  [1, 2, 1, 3, 1, 2, 1, 2, 1, 2, 1, 1, 3, 2, 1, 3, 1, 2, 3, 2][i],
+  [0, 1, 11, 2, 5, 2, 7, 2, 5, 8, 10, 4, 9, 2, 4, 9, 17, 5, 18, 0][i],
 ]);
 test.each(cases)(
   "A%i reproduces its drains, pegs and replacement tally",
@@ -64,4 +64,23 @@ test("escape controls validate and replay", () => {
   expect(new World({ ...c, seed: 41 }).bodies[0].x).not.toBe(
     new World(c).bodies[0].x,
   );
+});
+
+test("each of four sliding exits is finite, disjoint and pays out", () => {
+  const w = new World(
+    parse({ ...defaults, drain_count: 4, escape_yield: 3, starters: 1 }),
+  );
+  const system = w.system as SquareEscape;
+  expect(system.slots).toHaveLength(4);
+  let last = -282;
+  for (const [l, u] of system.slots) {
+    expect(l).toBeGreaterThanOrEqual(last);
+    expect(u).toBeLessThanOrEqual(282);
+    expect(u - l).toBeGreaterThan(2 * w.c.radius);
+    last = u;
+    const b = w.bodies[0];
+    Object.assign(b, { x: (l + u) / 2, y: 275, vy: 300, vx: 0 });
+    system.advanceBall(b, 1 / 240);
+  }
+  expect(system.active).toBe(9);
 });

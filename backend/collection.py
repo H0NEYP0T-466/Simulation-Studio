@@ -2531,6 +2531,7 @@ add(
     goal="Finish",
     drain_layout="Sliding door",
     drain_count=0,
+    gate_count=3,
     peg_radius=52,
     arms=4,
     pin_distance=150,
