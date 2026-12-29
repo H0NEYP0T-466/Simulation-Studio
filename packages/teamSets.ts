@@ -1,0 +1,42 @@
+export const teamSets: Record<string, string[]> = {
+  Garage: [
+    "Formula 🏎️",
+    "SUV 🚙",
+    "Taxi 🚕",
+    "Pickup 🛻",
+    "Patrol 🚓",
+    "Sedan 🚗",
+  ],
+  Games: [
+    "Console 🎮",
+    "Dice 🎲",
+    "Chess ♟️",
+    "Puzzle 🧩",
+    "Darts 🎯",
+    "Pool 🎱",
+  ],
+  Ocean: [
+    "Shark 🦈",
+    "Dolphin 🐬",
+    "Octopus 🐙",
+    "Whale 🐋",
+    "Crab 🦀",
+    "Puffer 🐡",
+  ],
+  Jungle: [
+    "Tiger 🐯",
+    "Lion 🦁",
+    "Gorilla 🦍",
+    "Snake 🐍",
+    "Leopard 🐆",
+    "Elephant 🐘",
+  ],
+  Food: [
+    "Pizza 🍕",
+    "Burger 🍔",
+    "Taco 🌮",
+    "Fries 🍟",
+    "Hotdog 🌭",
+    "Wrap 🌯",
+  ],
+};

@@ -643,6 +643,7 @@ add(
     "Competition",
     "A221–240 remake-v2 and remake-v3",
     "Rivals sever each other’s tethers. A new round starts with the last survivor.",
+    team_set="Classic",
     flag_teams=False,
     countries="",
     arena_sides=0,

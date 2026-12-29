@@ -67,7 +67,8 @@ export function Control({
         ? {
             ...fields[k],
             minimum:
-              c.template === "thread" && c.flag_teams
+              c.template === "thread" &&
+              (c.flag_teams || c.team_set !== "Classic")
                 ? 2
                 : c.template === "magnet_lift"
                   ? 8
@@ -77,14 +78,21 @@ export function Control({
                       ? 3
                       : fields[k].minimum,
             maximum:
-              c.template === "thread" && c.flag_teams
-                ? Math.min(6, flagPool(c).length)
+              c.template === "thread" &&
+              (c.flag_teams || c.team_set !== "Classic")
+                ? c.team_set === "Classic"
+                  ? Math.min(6, flagPool(c).length)
+                  : 6
                 : catalog.find((t) => t.id === c.template)!.body_limit,
           }
         : k === "rounds" && c.template === "fibonacci_light"
           ? { ...fields[k], maximum: 14 }
           : fields[k];
   const change = (val: unknown) => {
+    if (k === "team_set" && val !== "Classic") {
+      edit({ team_set: String(val), count: Math.max(2, Math.min(6, c.count)) });
+      return;
+    }
     if (k === "flag_teams" && val === true) {
       edit({ flag_teams: true, count: Math.max(2, Math.min(6, c.count)) });
       return;
@@ -119,6 +127,14 @@ export function Control({
           ? { count: "Final rays", spread: "Fan spread" }
           : (controlLabels[c.template] ?? controlLabels[c.goal] ?? {});
   const title =
+    (k === "gate_count" &&
+      (
+        {
+          Terraces: "Tray count",
+          "Spiral chute": "Extra quarter turns",
+          "Peg bin": "Peg rows",
+        } as Record<string, string>
+      )[c.rotor_pins]) ||
     (c.template === "field_rotor" &&
       drumLayout(c.rotor_pins) &&
       (
@@ -635,7 +651,10 @@ export function Editor() {
               c.pixel_reveal) &&
             (!["bridge_row", "bridge_position"].includes(k) ||
               c.chain_mode === "Drop") &&
-            (k !== "countries" || c.template !== "thread" || c.flag_teams) &&
+            (k !== "flag_teams" || c.team_set === "Classic") &&
+            (k !== "countries" ||
+              c.template !== "thread" ||
+              (c.flag_teams && c.team_set === "Classic")) &&
             (k !== "count" || c.template !== "fibonacci_light") &&
             (k !== "pin_distance" ||
               [
@@ -661,7 +680,14 @@ export function Editor() {
                 "Bricks",
               ].includes(c.rotor_pins)) &&
             (k !== "gate_count" ||
-              ["Checkpoint pins", "Rooms", "Lanes"].includes(c.rotor_pins) ||
+              [
+                "Checkpoint pins",
+                "Rooms",
+                "Lanes",
+                "Terraces",
+                "Spiral chute",
+                "Peg bin",
+              ].includes(c.rotor_pins) ||
               (drumLayout(c.rotor_pins) &&
                 ![
                   "Duet",

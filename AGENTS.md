@@ -192,3 +192,9 @@ With the API and worker running, use a cut ID to apply its settings and submit a
 ```
 
 Use light_path for the 20 paths in fibonacci_light. Its first 14 rounds grow from one ray to 610 per mirror. Additional rounds are capped at 14. For thread, enable flag_teams and choose two to six competitors. Leave countries empty for a seeded draw or provide a comma-separated pool of country codes. Six codes with six competitors keep the roster fixed. Use arena_sides for the boundary. For field_rotor, choose rotor_pins and tune gate_count and pin_distance. Check the QA result for a burst before reusing a seed.
+
+For A226–230, cut 1 uses field_rotor. Choose Terraces, Trapdoor, U bend, Spiral chute or Peg bin via rotor_pins. Set gate_count for trays, extra spiral quarter turns or peg rows. Themed Last Thread recipes use team_set with Garage, Games, Ocean, Jungle or Food. Mixed deals from all five using the seed. Classic restores numbered or flag play. Use a host with an emoji font such as Noto Color Emoji for the themed badges.
+
+```sh
+./simstudio produce --reference A226-1,A228-4,B227-1 --seed 40 --width 270 --height 480 --fps 24 --output storage/pilots230 --json
+```

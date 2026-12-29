@@ -21,7 +21,7 @@ function prepare(code: string) {
   return loading.get(code);
 }
 export async function preload(c: Scene) {
-  if (c.template === "thread" && c.flag_teams)
+  if (c.template === "thread" && c.team_set === "Classic" && c.flag_teams)
     await Promise.all(threadTeams(c).map(prepare));
   if (c.template === "flag" && c.variation === "Dynamic")
     await Promise.all(questions(c).map(prepare));

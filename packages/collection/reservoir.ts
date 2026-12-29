@@ -1,7 +1,9 @@
+import { routes, feed, drawRoute } from "./fillRoutes";
 import type { Machine } from "./machines";
 import { dt, cos, sin, min, max, line, ring, disk, type Pen } from "./system";
 
 export const reservoirs = new Set([
+  ...routes,
   "Lanes",
   "Rooms",
   "Crank",
@@ -70,6 +72,14 @@ export class Reservoir {
     );
     m.active = n;
     for (let i = 0; i < n; i++) {
+      if (routes.has(mode)) {
+        if (feed(this, i) && !this.landed.has(i)) {
+          this.landed.add(i);
+          m.w.emit("impact", m.balls[i]);
+          m.w.score++;
+        }
+        continue;
+      }
       const b = m.balls[i],
         room = mode === "Rooms" ? Math.floor(i / perRoom) : i % lanes;
       const col = room % lanes,
@@ -111,6 +121,7 @@ export class Reservoir {
   paint(g: Pen) {
     const { m, mode, lanes, side, floor, ceiling } = this;
     if (m.chamber?.released) return;
+    if (routes.has(mode)) return drawRoute(this, g);
     const edge = mode === "Hopper" ? 66 : 235;
     for (let i = 0; i <= lanes; i++) {
       const d = (2 * i) / lanes - 1;

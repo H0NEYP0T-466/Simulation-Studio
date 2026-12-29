@@ -1,3 +1,4 @@
+import { teamSets } from "./teamSets";
 import type { Scene, catalog } from "./core";
 import countries from "./countries.json";
 import decks from "./decks.json";
@@ -53,8 +54,22 @@ export function deal(pool: string[], seed: number, count: number) {
   }
   return out.slice(0, count);
 }
+export function teamName(code: string) {
+  return byCode.get(code)?.name ?? code.split(" ")[0];
+}
 export function threadTeams(c: Scene) {
-  if (c.template !== "thread" || !c.flag_teams) return [];
+  if (c.template !== "thread") return [];
+  if (c.team_set !== "Classic") {
+    if (c.count < 2 || c.count > 6) throw Error("Choose two to six teams");
+    return deal(
+      c.team_set === "Mixed"
+        ? Object.values(teamSets).flat()
+        : teamSets[c.team_set],
+      c.seed,
+      c.count,
+    );
+  }
+  if (!c.flag_teams) return [];
   const pool = flagPool(c);
   if (c.count < 2 || c.count > 6 || pool.length < c.count)
     throw Error("Choose two to six teams and enough unique countries");

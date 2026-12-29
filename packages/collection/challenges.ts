@@ -17,7 +17,7 @@ import {
   text,
 } from "./system";
 import type { World } from "../core";
-import { threadTeams, byCode } from "../variation";
+import { threadTeams, teamName } from "../variation";
 import { endpoint, rebound, paintTeams } from "./threadArena";
 const months = "JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split(" ");
 export class Challenge extends System {
@@ -310,7 +310,7 @@ export class Challenge extends System {
         w.finish(
           best.length === 1
             ? (this.teams.length
-                ? byCode.get(this.teams[best[0].id])!.name.toUpperCase()
+                ? teamName(this.teams[best[0].id]).toUpperCase()
                 : "#" + (best[0].id + 1)) +
                 " WINS  •  " +
                 high +

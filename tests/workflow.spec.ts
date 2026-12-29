@@ -869,6 +869,13 @@ test("A117 sand lettering and B117 layout survive editor export", async ({
 
 for (const [cut, label, value, key] of [
   ["A198-1", "Layout radius (0 for automatic)", "175", "pin_distance"],
+  ["A226-1", "Tray count", "4", "gate_count"],
+  [
+    "A228-4",
+    "Team badges (Classic uses numbers or flags)",
+    "Mixed",
+    "team_set",
+  ],
   ["A211-2", "Light path", "Knot", "light_path"],
   ["A221-4", "Country codes", "br,de,pk,in,us,jp", "countries"],
 ] as const) {
@@ -879,10 +886,11 @@ for (const [cut, label, value, key] of [
     await page.getByLabel("Search templates").fill(cut);
     await page.getByText("Customize", { exact: true }).click();
     const input =
-      key === "light_path"
+      key === "light_path" || key === "team_set"
         ? page.getByRole("combobox", { name: label, exact: true })
         : page.getByLabel(label, { exact: true });
-    if (key === "light_path") await input.selectOption(value);
+    if (key === "light_path" || key === "team_set")
+      await input.selectOption(value);
     else {
       await input.fill(value);
       await input.press("Tab");
@@ -890,7 +898,9 @@ for (const [cut, label, value, key] of [
     const file = page.waitForEvent("download");
     await page.getByTitle("Export JSON").click();
     const saved = JSON.parse(readFileSync(await (await file).path(), "utf8"));
-    expect(saved[key]).toEqual(key === "pin_distance" ? Number(value) : value);
+    expect(saved[key]).toEqual(
+      key === "pin_distance" || key === "gate_count" ? Number(value) : value,
+    );
     await page.screenshot({ path: "storage/controls-" + cut + ".png" });
   });
 }

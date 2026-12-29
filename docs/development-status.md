@@ -451,3 +451,9 @@ The focused suite passed 212 tests across the studio, rotor, remake and B archiv
 Inspected three runtime frames for each A171–220 studio scene and six samples from each of 21 CLI pilots plus eight follow-ups. All 29 MP4s passed technical QA at 270×480 and 24 fps. Four impact-driven layouts originally ruptured too late at seed 40. The revised CLI batch showed A189-1, A198-1, A199-1 and A220-1 rupturing with 1.525, 1.625, 1.875 and 1.525 seconds remaining respectively. Geometry and outcome can vary by seed. No exhaustive seed sweep or full-resolution export pass.
 
 Two final winner-card exports passed QA and visual inspection, bringing the pilot total to 31 including repeated cuts. Three Playwright tests passed for gallery search, customization and exported JSON with A198-1, A211-2 and A221-4. Changing the path keeps the original project name until renamed. Ruff and changed-file ESLint checks passed.
+
+## A230 and B230 checkpoint
+
+460 numbered folders sampled, 260 remaining. Matched all 50 new IDs to the frozen inventory. There are 1,862 distinct mapped cuts in 708 recipes across the existing 298 templates. No new template IDs. Next folders are A231 and B231. See the [visual review](archive/visual-review.md) for the cut comparisons and limitations.
+
+84 focused Vitest tests, 11 Python tests and two Playwright editor export tests passed. TypeScript, Ruff, frontend and runtime builds passed. Vite warned about large chunks. Twelve CLI exports and three follow-ups passed QA at 270×480 and 24 fps. Checked six frames per output. The revised Game Night match at seed 42 lasted 15.4 seconds of 22 before Darts won. The rerenders also verified lower-bin seating and peg clearance. The local server wrapper returned 143 during teardown after all three follow-up MP4s and their passing QA reports had been saved. No full-resolution or continuous playback checks in this batch.

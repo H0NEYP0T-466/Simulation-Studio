@@ -12,10 +12,11 @@ import {
   text,
 } from "./system";
 import { flagImage } from "../flags";
-import { byCode } from "../variation";
+import { teamName } from "../variation";
 export function endpoint(n: number, angle: number) {
   const step = T / Math.max(n, 3);
-  const off = ((((angle + PI / 2) % step) + step) % step) - step / 2;
+  const off =
+    ((((angle + (n === 4 ? PI / 4 : PI / 2)) % step) + step) % step) - step / 2;
   const r = n < 3 ? 300 : (300 * cos(step / 2)) / cos(off);
   return [r * cos(angle), r * sin(angle)];
 }
@@ -25,7 +26,7 @@ export function rebound(s: System, b: Marble) {
   const apothem = 300 * cos(PI / n) - s.c.radius;
   let hit = false;
   for (let j = 0; j < n; j++) {
-    const a = ((j + 0.5) * T) / n - PI / 2,
+    const a = ((j + 0.5) * T) / n - (n === 4 ? PI / 4 : PI / 2),
       x = cos(a),
       y = sin(a);
     const excess = b.x * x + b.y * y - apothem;
@@ -46,6 +47,11 @@ function badge(
   color: string,
 ) {
   disk(g, x, y, r + 2, color);
+  if (code.includes(" ")) {
+    disk(g, x, y, r, "#141932");
+    text(g, x, y, code.split(" ")[1], "white", r * 1.4);
+    return;
+  }
   const img = flagImage(code);
   if (img) {
     g.save();
@@ -70,7 +76,7 @@ export function paintTeams(
   if (n < 3) ring(g, 0, 0, 300, "#effaff", 4);
   else
     for (let i = 0; i < n; i++) {
-      const a = (T * i) / n - PI / 2,
+      const a = (T * i) / n - (n === 4 ? PI / 4 : PI / 2),
         b = a + T / n;
       line(
         g,
@@ -99,7 +105,7 @@ export function paintTeams(
       y = 336 + Math.floor(i / 3) * 43;
     g.globalAlpha = b.hidden ? 0.28 : 1;
     badge(g, x - 75, y, code, 15, color(i));
-    const name = byCode.get(code)!.name;
+    const name = teamName(code);
     text(
       g,
       x + 12,
@@ -132,9 +138,9 @@ export function paintTeams(
         g,
         0,
         85,
-        byCode.get(code)!.name.toUpperCase(),
+        teamName(code).toUpperCase(),
         "white",
-        Math.min(36, 640 / byCode.get(code)!.name.length),
+        Math.min(36, 640 / teamName(code).length),
       );
       text(g, 0, 132, "WINNER", color(winner), 28);
       for (let j = 0; j < 64; j++) {

@@ -199,6 +199,7 @@ class Scene(Strict):
         "Jet fans",
         "Iris",
         "Hopper",
+        "Terraces", "Trapdoor", "U bend", "Spiral chute", "Peg bin",
         "Fuse",
         "Duet",
         "Divider",
@@ -336,6 +337,7 @@ class Scene(Strict):
     bridge_below: bool = Field(False, description="Insert bridge from the opposite side")
     bridge_row: int = Field(0, ge=0, le=12, description="Drop row (0 for automatic)")
     bridge_position: float = Field(0.5, ge=0.1, le=0.9, description="Bridge position along row")
+    team_set: Literal["Classic","Garage","Games","Ocean","Jungle","Food","Mixed"] = Field("Classic",description="Team badges (Classic uses numbers or flags)")
     flag_teams: bool = Field(False, description="Play with country flags and a scoreboard")
     arena_sides: int = Field(0, ge=0, le=12, description="Arena sides (0–2 for circle)")
     feather_sneeze: bool = Field(False, description="Tickle the nose until the monster sneezes")
@@ -658,7 +660,9 @@ class Scene(Strict):
             "goal", "Finish"
         ):
             raise ValueError("This template does not support this goal")
-        if self.template == "thread" and self.flag_teams and (
+        if self.template == "thread" and self.team_set != "Classic" and not 2 <= self.count <= 6:
+            raise ValueError("Choose two to six teams")
+        if self.template == "thread" and self.team_set == "Classic" and self.flag_teams and (
             not 2 <= self.count <= 6
             or len(flag_pool(self.region, self.difficulty, self.countries, self.distinct_flags)) < self.count
         ):

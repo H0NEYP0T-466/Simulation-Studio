@@ -513,3 +513,17 @@ All 55 A first cuts use field_rotor. Layout, gate count, reach, color, number of
 The 502 new cut IDs include 391 assigned to pre-existing templates and 111 assigned to 18 new templates. Related B cuts can share an earlier recipe. A seed varies the simulation within the selected controls. It cannot guarantee a novel outcome.
 
 Final flag checks used A221-4 and A225-4 at seed 40 in one CLI batch. Both 270×480, 24 fps MP4s passed technical QA. Pakistan and Australia were visible on the respective winner cards even with the HUD disabled. All six versions within each A221–225 folder share the rounded studio duration. Override duration to reproduce the shorter or longer alternate edit. The thread contest removes the first intersected live strand on entry into the fan. The last survivor wins, or the highest remaining thread count at closing, with ties allowed.
+
+## A226–230 and B226–230
+
+Inspected ten chronological samples per cut across 50 files, plus larger roster, arena and answer frames. These are visual samples without continuous playback or audio comparison.
+
+| Folder | First A cut | A cuts 2 through 7 | All three B cuts |
+| --- | --- | --- | --- |
+| 226 | Five trays fill downward and release | Garage vehicles in a heptagon, Formula and Patrol win separate edits | Radial spokes fade and a gauge checks the two parallel lines |
+| 227 | A rising plug drains an upper chamber into a lower bin | Square game arena, Puzzle and Darts win separate edits | Two arrangements regroup to reveal 18 against 18 |
+| 228 | A stream travels beneath a divider and rises in both arms | Circular ocean contest, Whale and Octopus take different finals | Tiles uncover Hungary with three choices |
+| 229 | Marbles accumulate along a coil and burst | Hexagonal animal contest, Lion faces Elephant or Leopard | Sorted passengers beat mixed dispatch with twelve riders |
+| 230 | Five staggered peg rows above a growing pile | Decagonal street food contest, Pizza faces Wrap or Taco | The turned opening is at row five column five in an eight by eight grid |
+
+Thread presets use the rounded duration of cut 4. Cuts 2, 3 and 6 share the same mechanism but can have different timing. Theme badges use the local emoji font. Use a mixed pool or fewer than six teams for changing membership. The same six participants change positions when reseeded. Flag answers, odd cells and winners are seeded. The reservoir uses guided paths and assigned slots, so individual trajectories, packing and release times differ from the references. Release requires every marble to arrive.
