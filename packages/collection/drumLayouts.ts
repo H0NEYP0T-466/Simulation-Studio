@@ -1,3 +1,4 @@
+import { isWorkshop, workshop, paintTool } from "./workshop";
 import type { Machine } from "./machines";
 import type { Segment } from "./drives";
 import { paddle } from "./paddles";
@@ -69,7 +70,7 @@ const modes = new Set([
   "Divider",
 ]);
 export function drumLayout(name: string) {
-  return modes.has(name);
+  return modes.has(name) || isWorkshop(name);
 }
 // Capsules carry both the translational velocity of their pivot and angular
 // velocity about it. The same segments supply collisions and painted geometry.
@@ -222,6 +223,7 @@ export class DrumLayout {
       }
     };
     const squarePins = (r: number) => circle(4, r, blue, PI / 4);
+    if (isWorkshop(layout)) return workshop(m, bar, shade);
     const load = m.active / c.count;
     switch (layout) {
       case "Peg racks":
@@ -712,6 +714,11 @@ export class DrumLayout {
       const st = this.styles[o.index - 20];
       if (!st) continue;
       const lit = m.t - (this.flashes.get(st.key) ?? -1) < 0.16;
+      if (
+        isWorkshop(m.c.rotor_pins) &&
+        paintTool(m, g, st.kind, o, st.color, lit)
+      )
+        continue;
       if (st.kind === "hub" || st.kind === "pin") {
         disk(g, o.x, o.y, o.r, lit ? white : "#0e1623");
         ring(g, o.x, o.y, o.r, st.color, 3);

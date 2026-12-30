@@ -1,3 +1,4 @@
+import { isWorkshop } from "../../packages/collection/workshop";
 import { drumLayout } from "../../packages/collection/drumLayouts";
 import { families, familyFor, switchDesign } from "../../packages/families";
 import fieldNames from "../../packages/control-labels.json";
@@ -62,30 +63,34 @@ export function Control({
 }) {
   const { c, edit } = useStudio(),
     v = c[k],
-    splitCups = c.template === "shell_game" && c.shell_style === "Split cups",
+    splitCups =
+      c.template === "shell_game" &&
+      ["Split cups", "Orbs"].includes(c.shell_style),
     p =
       k === "count"
         ? {
             ...fields[k],
             minimum:
-              c.template === "fusion" && c.fusion_vessel === "Circuit"
+              c.template === "rps" && c.rps_arena !== "Classic"
                 ? 3
-                : c.template === "gold_star" && c.star_pattern !== "Classic"
-                  ? 6
-                  : splitCups
-                    ? 2
-                    : c.template === "thread" &&
-                        (c.flag_teams || c.team_set !== "Classic")
+                : c.template === "fusion" && c.fusion_vessel === "Circuit"
+                  ? 3
+                  : c.template === "gold_star" && c.star_pattern !== "Classic"
+                    ? 6
+                    : splitCups
                       ? 2
-                      : c.template === "magnet_lift"
-                        ? 8
-                        : c.template === "paint_flood" &&
-                            c.paint_mode === "Quartet"
-                          ? 4
+                      : c.template === "thread" &&
+                          (c.flag_teams || c.team_set !== "Classic")
+                        ? 2
+                        : c.template === "magnet_lift"
+                          ? 8
                           : c.template === "paint_flood" &&
-                              c.paint_mode === "Trio"
-                            ? 3
-                            : fields[k].minimum,
+                              c.paint_mode === "Quartet"
+                            ? 4
+                            : c.template === "paint_flood" &&
+                                c.paint_mode === "Trio"
+                              ? 3
+                              : fields[k].minimum,
             maximum: splitCups
               ? 6
               : c.template === "thread" &&
@@ -99,6 +104,10 @@ export function Control({
           ? { ...fields[k], maximum: 14 }
           : fields[k];
   const change = (val: unknown) => {
+    if (k === "rps_arena" && val !== "Classic") {
+      edit({ rps_arena: String(val), count: Math.max(3, c.count) });
+      return;
+    }
     if (k === "fusion_vessel" && val === "Circuit") {
       edit({ fusion_vessel: val, count: Math.max(3, c.count) });
       return;
@@ -107,7 +116,7 @@ export function Control({
       edit({ star_pattern: String(val), count: Math.max(6, c.count) });
       return;
     }
-    if (k === "shell_style" && val === "Split cups") {
+    if (k === "shell_style" && (val === "Split cups" || val === "Orbs")) {
       edit({ shell_style: val, count: Math.min(6, Math.max(2, c.count)) });
       return;
     }
@@ -149,8 +158,14 @@ export function Control({
           ? { count: "Final rays", spread: "Fan spread" }
           : (controlLabels[c.template] ?? controlLabels[c.goal] ?? {});
   const title =
+    (c.template === "rhythm" &&
+      c.rhythm_task !== "Classic" &&
+      k === "spread" &&
+      "Difficulty") ||
     (c.template === "bead_wave" && k === "spread" && "Wave height (0.2 off)") ||
-    (splitCups && k === "count" && "Cups per row") ||
+    (splitCups &&
+      k === "count" &&
+      (c.shell_style === "Orbs" ? "Orbs" : "Cups per row")) ||
     (k === "gate_count" &&
       (
         {
@@ -361,7 +376,14 @@ function Monitor() {
       const w = world.current,
         prev = w.events.length;
       seek(Math.min(c.duration, clock.current + dt * speed));
-      if (w.events.length > prev) sound(c, w.events.at(-1)!);
+      if (w.events.length > prev) {
+        if (c.template === "rhythm" && c.rhythm_task !== "Classic") {
+          // A slow display frame may span several scheduled notes.
+          const first = w.events[prev].time;
+          for (const e of w.events.slice(prev))
+            sound(c, e, (e.time - first) / speed);
+        } else sound(c, w.events.at(-1)!);
+      }
       frames++;
       if (now - since > 500) {
         meter(Math.round((frames * 1000) / (now - since)));
@@ -718,6 +740,33 @@ export function Editor() {
             (c.template !== "bead_wave" ||
               !["arms", "spread"].includes(k) ||
               !["Classic", "Cyclone", "Reunion"].includes(c.bead_layout)) &&
+            (c.template !== "landscape" ||
+              c.scene_subject !== "Classic" ||
+              !["ink_style", "radius"].includes(k)) &&
+            (k !== "spread" ||
+              c.template !== "rhythm" ||
+              [
+                "Classic",
+                "Pitch",
+                "Softest",
+                "Echo",
+                "Bend",
+                "Freeze",
+                "Bells",
+              ].includes(c.rhythm_task)) &&
+            (c.rotor_pins !== "Twin vent" ||
+              !["arena_sides", "arena_turn"].includes(k)) &&
+            (k !== "split_speed" || c.rotor_pins === "Speed filter") &&
+            (k !== "lone_team" || c.rps_arena !== "Classic") &&
+            (k !== "attention_size" ||
+              !["Classic", "Tunnel", "Peripheral"].includes(c.memory_mode)) &&
+            (c.template !== "memory" ||
+              k !== "tiles" ||
+              c.memory_mode === "Classic") &&
+            (c.template !== "rhythm" ||
+              (c.rhythm_task === "Classic"
+                ? k !== "rounds"
+                : !["count", "beat_shape", "speed", "radius"].includes(k))) &&
             (k !== "star_lanes" || c.star_pattern !== "Classic") &&
             (k !== "shuffle_pattern" || c.shell_style === "Split cups") &&
             (c.template !== "heart_echo" ||
@@ -747,6 +796,7 @@ export function Editor() {
             (k !== "pin_distance" ||
               c.template === "square_escape" ||
               c.rotor_pins.startsWith("Wake ") ||
+              isWorkshop(c.rotor_pins) ||
               [
                 "Bowl pins",
                 "Spike gears",
@@ -759,6 +809,7 @@ export function Editor() {
               ].includes(c.rotor_pins)) &&
             (k !== "rings" || c.template !== "gasket" || !c.cut_levels) &&
             (k !== "bowl_pins" ||
+              c.rotor_pins === "Laser fan" ||
               [
                 "Bowl pins",
                 "Orbit bumpers",
@@ -792,7 +843,7 @@ export function Editor() {
                 ].includes(c.rotor_pins))) &&
             (k !== "ring_gaps" ||
               c.template !== "field_rotor" ||
-              c.rotor_pins === "Vented pins") &&
+              ["Vented pins", "Twin vent"].includes(c.rotor_pins)) &&
             (k !== "growing_hub" ||
               (c.rotor_pins === "Tier pins" && c.field_mode === "Halo")) &&
             (k !== "center_dots" || c.odd_mode === "Subtle") &&
@@ -833,6 +884,7 @@ export function Editor() {
               c.template !== "cherry_fuse" ||
               c.fuse_shape !== "Moon") &&
             (k !== "bend" ||
+              ["Mill twins", "Shears", "Swing blades"].includes(c.rotor_pins) ||
               c.paddle !== "Straight" ||
               !t.parameters.includes("paddle") ||
               c.template === "blade_bloom") &&

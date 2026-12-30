@@ -731,3 +731,107 @@ B276–300. Inspected eight chronological frames on each of 75 MP4s, with closer
 | B300 | Aurora Core | An oval wave bends the initial ring of thirty-two. The reveal shows peach ahead of ice 17 to 15. |
 
 The flask uses fixed bumpers and optional grouped releases. The constellation uses seeded ring shifts and paired transfers before a numbered reveal. Color circuits tally the initial colors in successive pairs, with an unpaired remainder advancing for odd counts. Team margins specify the lead above half. The winning color, light position, simulated paths and merge results can differ from the source. No audio comparison or continuous playback verification.
+
+## A301–325 and B301–325
+
+100 A files and 77 B files were checked against the source directories. The alternate A framings in cuts 2–4 share one rule per folder. Each file received eight chronological samples. Two truncated B files have partial coverage only.
+
+### A301–325 first cuts
+
+Inspected eight chronological samples plus enlarged early frames for every cut. The drum uses an adjustable body budget, hit cooldowns and measured packing. The shrinking enclosure and vented drum use outward steering, while the vent shows an escape trail and recycles twins into the inner feeder. Gear teeth, ram and belt motion are capsule approximations. The speed filter measures incoming center speed. No comparison of audio or continuous playback.
+
+| Cut | Layout | Observed motion |
+|---|---|---|
+| A301-1 | Shears | A bright long knife and a shorter counterweight sweep out twins. The red rim fills and opens into streaks. |
+| A302-1 | Laser fan | Three evenly spaced red rays divide the load into moving sectors. Blue and lilac marbles multiply until the drum vanishes. |
+| A303-1 | Mill twins | Two offset toothed wheels flash independently on hits and fill the surrounding space before release. |
+| A304-1 | Closing cell | A twelve-sided enclosure contracts around an increasingly dense violet load and disappears. |
+| A305-1 | Drop hammer | A hanging ram drops against the horizontal anvil in a repeating four-second cycle. The lower bed fills first. |
+| A306-1 | Mill twins | Two close toothed rollers counterrotate on fixed, almost touching shafts. Strikes flare in the narrow nip. |
+| A307-1 | Swing blades | Two bare scythes swing inward from separate ceiling pivots. The V closes, crosses and reopens. |
+| A308-1 | Petal iris | Eight moving pink radial blades slide toward the hub while the assembly turns. |
+| A309-1 | Radial rams | Four diagonal wall pistons punch inward in alternating opposite pairs. |
+| A310-1 | Mill twins | Two meshing disks orbit a common axle. Their alternating impacts light up the wheels. |
+| A311-1 | Acid bath | A bright green pool covers the lower arc. Falling marbles return from its surface as twins. |
+| A312-1 | Laser fan | Three pale arc beams sweep at different rates past six fixed perimeter contacts. |
+| A313-1 | Speed filter | An amber chord slides from side to side. Slow marbles split on crossing while fast ones pass through. |
+| A314-1 | Swing blades | A pair of weighted chains sweep across the disk at offset phases, lighting their heavy ends. |
+| A315-1 | Drop gates | Three ceiling blades fall and retract in sequence before a dense red and silver burst. |
+| A316-1 | Screw press | An offset three-hook rotor presses marbles toward slits in the right-hand metal wall. |
+| A317-1 | Twin vent | A single right opening feeds twins outside a contracting circle. The outer stream thickens as the inner ring contracts. |
+| A318-1 | Conveyor | A moving lower grate catches incoming marbles. Yellow and white stripes pass under the growing pile. |
+| A319-1 | Mill twins | Separated saws rotate around one another, alternating between horizontal and vertical positions. |
+| A320-1 | Laser fan | Three red laser spokes begin almost together, diverge and cross beside six yellow rim contacts. |
+| A321-1 | Steel jaws | Two serrated jaws pivot inward on bottom hinges. Each bite throws twins above and below the teeth. |
+| A322-1 | Needle bed | Nine steel points rise from the lower arc as a traveling wave. A multicolor load fills above them. |
+| A323-1 | Shears | A straight luminous green bar whirls around its midpoint and builds a bright ring of marbles from the outside in. |
+| A324-1 | Rim flails | Six short chains swing weighted tips from moving points near the rim. A dense outer band grows inward. |
+| A325-1 | Laser sieve | Two parallel bars in each of two opposing colors cut a moving diamond lattice. Marbles fall through the grid before bursting. |
+
+
+### A301–325 alternate cuts
+
+| Folder | Recipe | Observed motion |
+|---|---|---|
+| A301 | Breathe With Me | A luminous ring and a sliding marker rise and fall together through two eight-count breaths. |
+| A302 | Ocean Breathing | A yellow sun follows a blue wave through two rising and falling tides. |
+| A303 | Drop the Tension | A rippling pink ring relaxes to a circle for the jaw, shoulders and hands in sequence. |
+| A304 | Chase the Red Dot | Red hops among sixteen squares. The reveal tallies each corner and the total, six in the source. |
+| A305 | Lost in the Tunnel | A yellow ball passes behind a central screen. Predict its exit from three lanes before it reappears. |
+| A306 | Keep Your Eye on It | Three purple orbs hide one gold center, shuffle in arcs, then return to labeled slots. The source reveals B. |
+| A307 | Side Vision | Fixate on the white center while pairs of mint shapes flash at the edges. Each pair reveals match or different. |
+| A308 | Find the Gap | Each of four five-by-five grids hides one reversed opening. A circle marks the answer. |
+| A309 | Blink Grid | Memorize a four-by-four arrangement before blackout. The row with most illuminated tiles turns yellow. |
+| A310 | Spot the Switch | A curtain covers nine outlined icons. One changes while hidden and a ring reveals its position. |
+| A311 | Higher or Lower | Two numbered lights pulse in sequence and move apart vertically to reveal whether note two rose or fell. |
+| A312 | Softest Sound | Three numbered circles pulse one by one. The reveal singles out the quietest note. |
+| A313 | Echo Check | A and B pulse above an animated waveform before a same or different verdict. |
+| A314 | Count the Bells | Concentric rings invite a count of high bells among low beats. The source reveals nine. |
+| A315 | Pitch Bend | A question disc pulses. A traced slope reveals whether the tone rose, fell or turned. |
+| A316 | Thumb Dance | Two panels light independently or together to cue left, right or both thumbs. |
+| A317 | Go or Freeze | A gold circle signals tap, a red cross signals skip. The source reveals eleven taps. |
+| A318 | Missing Beat | A ball travels between two targets, disappears for the middle beats and returns on the same tempo. |
+| A319 | Reverse Reflex | Each mint arrow asks for the opposite direction, then a gold arrow demonstrates the answer. |
+| A320 | Eyes vs Ears | Count simultaneous flashes and beeps, ignoring single cues. The source reveals six matches. |
+| A321 | Lone Scissors | One scissors starts between two swarms in a narrow waist. The walls close before scissors takes all. |
+| A322 | Last Rock | A lone rock enters the passage around a central island. Two groups convert on contact and rock survives. |
+| A323 | Paper Uprising | A lone paper starts at a break in a vertical fence. The opposing clusters stream through before paper wins. |
+| A324 | Three Kingdoms | Three even clusters of 36 scatter into an open square. The enclosure contracts before paper takes over. |
+| A325 | Corner Siege | Diagonal corner clusters face a central crowd among four pillars. Scissors overtakes the arena. |
+
+
+The rhythm challenges use original synthesized cues. Source audio was not compared. The competition adapts the enclosure geometry and declares a leader or draw at the time limit if no team converts every opponent.
+
+### B301–325
+
+Inspected eight chronological samples per file. Each alternate framing showed the same action. B322-3 and B325-2 were missing container indexes. Verified that every payload byte matched the beginning of the indexed first cut, attached only the matching header in temporary copies and sampled through the last whole video packet (32 frames and 129 frames respectively). The two fragments cover only the opening cuts.
+
+| Folder | Observation |
+| --- | --- |
+| B301 | A splash left of center opens onto a teal moon, peaked mountains and a dark pine line. |
+| B302 | An orange sky and low sun appear between two branching cacti. |
+| B303 | A large pink planet is crossed diagonally by a narrow ring above dark peaks. |
+| B304 | Splatters expose lit high rises and an orange reflection broken into ripples. |
+| B305 | Blue mountains with white triangular caps emerge above a dense tree line. |
+| B306 | A central orange sun and scattered glowing lanterns appear over a dusky ridge. |
+| B307 | A red-striped lighthouse rises beside a yellow sun with its reflection below. |
+| B308 | Leafy bamboo stalks frame the pink moon on both sides. |
+| B309 | A purple ringed planet appears before a row of lights on a saucer. |
+| B310 | A palm tree silhouette stands against a golden sunset and vertical sea reflection. |
+| B311 | Horizontal first cut. Rose arches and pale domes resolve into Lahore, Pakistan. |
+| B312 | Vertical first cut. White domes and garden paths resolve into Agra, India. |
+| B313 | Horizontal first cut. A pale triumphal arch against blue sky reveals Paris, France. |
+| B314 | Vertical first cut. Snow-capped Mount Fuji above water reveals Honshu, Japan. |
+| B315 | Horizontal first cut. An outstretched stone figure emerges above Rio de Janeiro, Brazil. |
+| B316 | Vertical first cut. Sail-like white roofs at the waterfront identify Sydney, Australia. |
+| B317 | Horizontal first cut. A low red wedge resolves into a Lamborghini Aventador. |
+| B318 | Vertical first cut. Red racing coupe with a raised wing reveals Ferrari F40. |
+| B319 | Horizontal first cut. A pale rounded coupe reveals Porsche 911. |
+| B320 | Vertical first cut. A blue sports car with a tall grille reveals Bugatti Chiron. |
+| B321 | Horizontal first cut. A white coupe faces left and reveals Toyota Supra. |
+| B322 | Vertical first cut. An orange face over a tree branch reveals a red panda. |
+| B323 | Horizontal first cut. Black stripes appear across the orange body of a tiger. |
+| B324 | Vertical first cut. Scarlet, yellow and blue plumage resolves into a macaw. |
+| B325 | Horizontal first cut. A long neck and spotted coat reveal a giraffe. |
+
+In the first ten puzzles the ink expands until the remaining paper clears, then the answer appears. In the last fifteen the accelerating blade passes refine one sample to 128 by 128 pixels in 254 cuts. Original vector illustrations replace reference photography. Grid refinement and sound cues are approximations. No source audio or uninterrupted playback comparison.

@@ -497,6 +497,15 @@ export class Machine extends System {
       size = max(size, r + 5 + Math.sqrt(max(0, tip * tip - edge * edge)));
     }
     if (d >= size || !d) return;
+    if (this.rig && this.c.rotor_pins === "Speed filter") {
+      // A fast marble crosses the scanner unchanged. A slow one splits on entry.
+      if (
+        hypot(b.vx, b.vy) < this.c.split_speed &&
+        this.chamber?.split(b, ox / d, oy / d)
+      )
+        this.rig.hit(index);
+      return;
+    }
     const nx = ox / d,
       ny = oy / d;
     b.x = px + size * nx;
@@ -593,6 +602,10 @@ export class Machine extends System {
       if (this.kind === "field_rotor" && this.c.rotor_pins.startsWith("Wake "))
         recordWakeHit(this, b, index);
       this.rig?.hit(index);
+      if (this.rig && this.c.rotor_pins === "Acid bath")
+        b.vy = -max(470, Math.abs(b.vy));
+      if (this.rig && this.c.rotor_pins === "Conveyor")
+        b.vx += 120 * this.c.speed;
       if (this.kind === "feed_mill" && index >= 10)
         this.feedPivots[index - 10]?.strike(px, py, nx, ny);
       if (this.kind === "planetary") {
@@ -1219,6 +1232,11 @@ export class Machine extends System {
           }
         }
       }
+      if (this.rig && c.rotor_pins === "Speed filter" && !chamber?.released) {
+        const drag = 1 - 1.7 * dt;
+        b.vx *= drag;
+        b.vy *= drag;
+      }
       if (k === "pole_motor") magnet(this, b);
       const oldX = b.x,
         oldY = b.y;
@@ -1257,7 +1275,8 @@ export class Machine extends System {
         if (k === "wobble_piston") arcImpact(this, b);
         if (
           k === "field_rotor" &&
-          c.rotor_pins.startsWith("Wake ") &&
+          (c.rotor_pins.startsWith("Wake ") ||
+            c.rotor_pins === "Closing cell") &&
           chamber
         ) {
           const d = hypot(b.x, b.y) || 1;

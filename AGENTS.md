@@ -250,3 +250,18 @@ Use `produce --params` with one JSON object to pin controls for every selected r
 ```
 
 Remove `--preflight-only` to queue and download. The full range selects 75 recipes. A cut 1 selects an instrument on Field Rotor. Keep a straight paddle on Wake spokes for instrument geometry. A276–280 cut 2 uses nested contours. A281–300 cut 2 selects bead_layout with rings, speed, arms and spread (0.2 keeps each tier intact). B276–280 uses Beaker with bumper_count and feed_pattern. B281–290 uses star_pattern, star_lanes and rounds. B291–300 uses Circuit with circuit_path, circuit_teams and team_margin. Margin sets the number above half for the leading side, capped to leave an opponent. Zero samples the margin. Use at least three participants for a majority.
+
+## Reference recipes through A325 and B325
+
+For an interrupted production, use the same runtime and service profile. Run `./simstudio resume storage/productions/produce-<key>/manifest.json --json` with the actual manifest path. This checks the runtime, job IDs, scenes and QA, then collects the original jobs without submitting another batch. Use `jobs status` and `jobs retry` for a failed job before resuming. Use only your own trusted output directory.
+
+- A301–325 cut 1 uses Field Rotor. Select rotor_pins for equipment. Speed filter splits below split_speed. Twin vent uses a round chamber and ring_gaps. Keep a verified recipe as the starting point and run preflight after changing the seed or duration.
+- A301–303 cut 2 uses breath_mode. A304–310 cut 2 uses memory_mode or the Orbs shuffle. A311–320 cut 2 uses rhythm_task. Leave audio enabled for listening questions. A321–325 cut 2 uses rps_arena and lone_team. A match can end with a leader at the time limit.
+- B301–310 uses scene_subject and ink_style. Select Seeded to change the scene with the seed.
+- B311–325 uses pixel_cuts. Use cut_subject of Seeded for the full pool or Landmarks, Cars or Animals for a category. A specific subject pins the first answer. Additional rounds draw from that group, repeating after exhaustion. Set cut_grid to a string such as "128". A seed can change the sequence, but it cannot expand the finite pool.
+
+```sh
+./simstudio templates schema pixel_cuts --brief --json
+./simstudio produce --reference B322-1 --params '{"cut_subject":"Animals","cut_grid":"64","rounds":3}' --seed 412 --preflight-only --json
+./simstudio produce --reference A311-2,A321-2,B301-1,B311-1 --seed 40 --json
+```

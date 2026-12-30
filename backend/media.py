@@ -58,6 +58,8 @@ def mix(path, c, cues):
         ]
     prev = -1
     for e in cues:
+        if e.get("gain") == 0:
+            continue
         if e["kind"] not in ("burst", "finish") and e["time"] - prev < 0.04:
             continue
         prev = e["time"]
@@ -68,6 +70,27 @@ def mix(path, c, cues):
             for ratio, envelope in envelopes:
                 if e["hz"] * ratio < 20000:
                     part += np.sin(phase * ratio) * envelope[: len(part)]
+            continue
+        if "sweep" in e:
+            # Two linear frequency ramps match the preview's 0.15 s segments.
+            middle, end = e["sweep"]
+            slope = (middle - e["hz"]) / 0.15
+            delta = (end - middle) / 0.15 - slope
+            phase = (
+                2
+                * np.pi
+                * (
+                    e["hz"] * t
+                    + slope * t**2 / 2
+                    + delta * np.maximum(0, t - 0.15) ** 2 / 2
+                    - (delta + slope) * np.maximum(0, t - 0.3) ** 2 / 2
+                )
+            )
+            tone = (
+                np.sin(phase) * np.minimum(t * 500, 1) * np.clip((1 / 3 - t) * 30, 0, 1)
+            )
+            part = signal[start : start + len(t)]
+            part += tone[: len(part)] * e.get("gain", 1)
             continue
         phase = 2 * np.pi * e["hz"] * t
         tone = (
@@ -85,7 +108,7 @@ def mix(path, c, cues):
                 * np.exp(-24 * t)
             )
         part = signal[start : start + len(t)]
-        part += tone[: len(part)]
+        part += tone[: len(part)] * e.get("gain", 1)
     with wave.open(str(path), "wb") as f:
         f.setparams((1, 2, rate, 0, "NONE", ""))
         f.writeframes(

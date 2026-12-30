@@ -503,3 +503,15 @@ The 180 MP4s across A276–300 and B276–300 received eight chronological sampl
 146 focused Vitest cases, eight Python tests, six Playwright control/export tests, Ruff, ESLint, TypeScript and Vite builds passed. Vite warns about bundle size. Two terminal interruptions required resuming from the existing queue and manifest. Verified all 75 distinct six-second 270×480 H.264 files at 24 fps, with nonzero audio peaks, 25 chamber bursts, 50 successful finishes and no QA warnings. Inspected six frames per MP4. Adjusted bead size and scatter timing after visual review, then reran 14 bead tests and inspected six Chromium frames for each of the 20 bead recipes. Full-length video playback, full-resolution export and source audio matching remain unverified for this batch.
 
 Two additional exports from the revised production build, A286-2 and A292-2, passed QA. Six samples per export showed the moving loops, central scatter and final alignment.
+
+## 650 numbered folders through A325 and B325
+
+Reviewed chronological frame samples from 177 more MP4 paths across 50 folders, including alternate cuts. Two damaged files only yielded opening footage. See [visual review](archive/visual-review.md) for the evidence and [known issues](known-issues.md) for recovery limits. Resume at A326 and B326.
+
+75 additional recipes bring the ledger to 978. 60 reuse existing mechanisms including 18 new machine layouts. The remaining 15 use Cut to Reveal with configurable subjects and grid refinement. The illustrations are original approximations. All 75 passed Chromium preflight at recipe duration with seed 42 after conveyor and rotor adjustments.
+
+The CLI produced 75 distinct six-second 270×480 H.264 pilots at 24 fps. Two interruptions exercised manifest recovery via `./simstudio resume path/to/manifest.json --json`. One job completed on its second attempt. All passed technical QA with audio, 25 burst outcomes and 50 successful finishes. Inspected six samples per pilot. Decoded audio was present within 30 ms of scheduled cues in ten rhythm pilots. Full-resolution exports, uninterrupted playback and source audio comparison remain unverified for this group.
+
+Ten pilots triggered repeated-frame warnings. Added visible timing indicators, animated blade travel and revised vehicle silhouettes. QA thresholds stayed unchanged.
+
+Re-rendered 20 affected recipes with a seed sequence starting at 72. All passed without warnings. Reviewed six frames per revised export. Some seeds differ from the first run. Passed 136 focused Vitest cases, 11 Python tests, 11 Playwright tests, Ruff, ESLint and production builds. Vite still warns about bundle size.

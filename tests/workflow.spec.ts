@@ -870,6 +870,14 @@ test("A117 sand lettering and B117 layout survive editor export", async ({
 for (const [cut, label, value, key] of [
   ["A198-1", "Layout radius (0 for automatic)", "175", "pin_distance"],
   ["A226-1", "Tray count", "4", "gate_count"],
+  ["A313-1", "Split below speed", "580", "split_speed"],
+  ["A301-2", "Breath guide", "Ocean", "breath_mode"],
+  ["A304-2", "Attention task", "Rows", "memory_mode"],
+  ["A311-2", "Rhythm task", "Bend", "rhythm_task"],
+  ["A321-2", "Battle arena", "Pillars", "rps_arena"],
+  ["B301-1", "Scene subject", "Ocean Beacon", "scene_subject"],
+  ["B311-1", "Picture subject", "Animals", "cut_subject"],
+  ["B322-1", "Final grid width", "64", "cut_grid"],
   ["A276-1", "Wake style", "Music box", "wake_style"],
   ["B291-1", "Fusion routes", "Wave", "circuit_path"],
   ["A281-2", "Bead layout", "Heart", "bead_layout"],
@@ -904,35 +912,17 @@ for (const [cut, label, value, key] of [
     );
     await page.getByLabel("Search templates").fill(cut);
     await page.getByText("Customize", { exact: true }).click();
-    const input = [
-      "feed_pattern",
-      "star_pattern",
-      "circuit_path",
-      "bead_layout",
-      "contour_shape",
-      "shuffle_pattern",
-      "light_path",
-      "team_set",
-      "drain_layout",
-      "wake_style",
-    ].includes(key)
+    const select = ![
+      "gate_count",
+      "pin_distance",
+      "arena_turn",
+      "countries",
+      "split_speed",
+    ].includes(key);
+    const input = select
       ? page.getByRole("combobox", { name: label, exact: true })
       : page.getByLabel(label, { exact: true });
-    if (
-      [
-        "feed_pattern",
-        "star_pattern",
-        "circuit_path",
-        "bead_layout",
-        "contour_shape",
-        "shuffle_pattern",
-        "light_path",
-        "team_set",
-        "drain_layout",
-        "wake_style",
-      ].includes(key)
-    )
-      await input.selectOption(value);
+    if (select) await input.selectOption(value);
     else {
       await input.fill(value);
       await input.press("Tab");
@@ -941,10 +931,28 @@ for (const [cut, label, value, key] of [
     await page.getByTitle("Export JSON").click();
     const saved = JSON.parse(readFileSync(await (await file).path(), "utf8"));
     expect(saved[key]).toEqual(
-      key === "pin_distance" || key === "gate_count" || key === "arena_turn"
-        ? Number(value)
-        : value,
+      !select && key !== "countries" ? Number(value) : value,
     );
     await page.screenshot({ path: "storage/controls-" + cut + ".png" });
   });
 }
+
+test("large recipe lists keep the selected folder and authored timing", async ({
+  page,
+}) => {
+  await page.goto(
+    (process.env.STUDIO_URL || "http://127.0.0.1:8118") + "/#/templates",
+  );
+  const search = page.getByLabel("Search templates");
+  await search.fill("A301-1");
+  await expect(
+    page.getByRole("button", { name: "A301-1", exact: true }),
+  ).toBeVisible();
+  await page.getByText(/More cuts/).click();
+  await expect(
+    page.getByRole("button", { name: "A313-1", exact: true }),
+  ).toBeVisible();
+  await search.fill("A301-2");
+  await page.getByText("Customize", { exact: true }).click();
+  await expect(page.getByLabel("Duration", { exact: true })).toHaveValue("16");
+});

@@ -63,6 +63,8 @@ export type Cue = Point & {
   kind: "start" | "impact" | "escape" | "split" | "burst" | "finish";
   time: number;
   hz: number;
+  gain?: number;
+  sweep?: [number, number];
   id: number;
 };
 export function reflect(b: Body, nx: number, ny: number, e: number) {
@@ -216,6 +218,11 @@ export class World {
       return;
     const note = [0, 3, 5, 7, 10, 12, 15, 17][b.id % 8] + this.c.pitch;
     this.events.push({
+      ...(this.c.template === "rhythm" &&
+      this.c.rhythm_task !== "Classic" &&
+      (kind === "start" || kind === "finish")
+        ? { gain: 0 }
+        : {}),
       kind,
       id: b.id,
       time: this.time,

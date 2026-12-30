@@ -169,6 +169,7 @@ objectives = {
     "flag": "Name the flag before the reveal",
     "memory": "Remember the tiles. Which one changes?",
     "landscape": "Guess the scene as it appears",
+    "pixel_cuts": "Guess the hidden picture before the last cut",
     "mosaic": "Name the fruit before the last tile",
     "pair": "Watch every pair meet at once",
     "gasket": "How many triangles can you see?",

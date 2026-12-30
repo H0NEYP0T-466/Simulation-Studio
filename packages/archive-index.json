@@ -728,6 +728,8 @@
     "B260-3": "Empty 48-byte MP4 container with no media payload."
   },
   "partial": {
+    "B322-3": "Missing index. Verified matching payload prefix against B322-1 and sampled eight of 32 complete frames through 1.333 seconds using its index.",
+    "B325-2": "Missing index. Verified matching payload prefix against B325-1 and sampled eight of 129 complete frames (5.375 seconds) using its index.",
     "B085-3": "Truncated recording. Sampled through the last complete packet at 21.116667 seconds using the matching B085-1 container index.",
     "B083-3": "Truncated recording. Sampled through the last complete video packet at 18.9 seconds using the matching B083-1 container index."
   }

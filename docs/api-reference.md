@@ -72,3 +72,21 @@ Use `GET /api/v1/templates/{id}/schema?brief=true` for enum values, bounds and d
 | gold_star | Nonclassic star_pattern | Use at least six lights. star_lanes fits up to five rings with at least three lights per ring. rounds controls the shuffle length. |
 
 The seed can change the winner, the landing slot or the timing. Record the returned scene for replay. A new seed alone does not establish originality.
+
+## Controls for A301–325 and B301–325
+
+The schema endpoint and editor use the same named controls. Choose an exact cut through the CLI or the gallery to load its full settings. The gallery preserves the authored duration when opening a reviewed cut.
+
+| Existing template | Controls |
+| --- | --- |
+| field_rotor | rotor_pins selects the device. Speed filter checks incoming center speed against split_speed. Twin vent uses ring_gaps on a circular boundary. |
+| breath | breath_mode selects Meter, Ocean or Release. rounds sets repetitions. |
+| memory | memory_mode chooses the task. attention_size sets grid size where applicable. |
+| shell_game | Orbs uses two to six participants and a tracked gold identity. |
+| rhythm | rhythm_task selects a listening or movement challenge. Short clips cap the number of questions to keep cues apart. |
+| rps | rps_arena selects the obstacles. lone_team selects the initial distribution. Nonclassic modes require 3–108 competitors. |
+| landscape | scene_subject selects a scene or Seeded. ink_style changes how the mask opens. |
+
+The new `pixel_cuts` template exposes cut_subject, cut_pattern, cut_grid and rounds. The four grid widths are strings. The pool has six landmarks, five car models and four animals. Each step adds one row or column. The final frame shows the original illustration. To vary a reviewed cut automatically, override the subject with a group or Seeded.
+
+The CLI command `simstudio resume PATH/manifest.json --json` polls existing IDs and downloads verified files. It requires the runtime fingerprint recorded by produce and does not resubmit a batch. A failed job still requires an explicit retry.

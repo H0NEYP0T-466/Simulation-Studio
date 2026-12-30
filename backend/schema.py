@@ -53,6 +53,7 @@ class Strict(BaseModel):
 
 # Larger pools require bounded contact work. Heart formation uses a spatial grid.
 BODY_LIMITS = {
+    "rps": 108,
     "signal_lock": 1,
     "wax_pool": 16,
     "edge_rescue": 1,
@@ -104,6 +105,7 @@ def pool_rules():
     ]
     for template, control, condition, minimum in (
         ("fusion", "fusion_vessel", {"const": "Circuit"}, 3),
+        ("rps", "rps_arena", {"not": {"const": "Classic"}}, 3),
         ("gold_star", "star_pattern", {"not": {"const": "Classic"}}, 6),
     ):
         rules.append({
@@ -119,7 +121,7 @@ def pool_rules():
                 "required": ["shell_style"],
                 "properties": {
                     "template": {"const": "shell_game"},
-                    "shell_style": {"const": "Split cups"},
+                    "shell_style": {"enum": ["Split cups", "Orbs"]},
                 },
             },
             "then": {"properties": {"count": {"minimum": 2, "maximum": 6}}},
@@ -184,6 +186,17 @@ class Scene(Strict):
     pendulum_keys: bool = Field(False, description='Pluck a rainbow of swinging strings')
     star_pattern: Literal["Classic", "Counterturn", "Spiral", "Ripple", "Switch"] = Field("Classic", description="Light shuffle")
     star_lanes: int = Field(2, ge=2, le=5, description="Constellation rings")
+    attention_size: int = Field(4,ge=3,le=7,description="Board size")
+    rps_arena: Literal["Classic","Hourglass","Island","Gate","Open","Pillars"] = Field("Classic",description="Battle arena")
+    lone_team: Literal["Balanced","Rock","Paper","Scissors","Corner"] = Field("Balanced",description="Starting teams")
+    cut_subject: Literal["Seeded","Landmarks","Cars","Lahore","Agra","Paris","Honshu","Rio de Janeiro","Sydney","Aventador","F40","911","Chiron","Supra","Animals","Red Panda","Tiger","Macaw","Giraffe"] = Field("Seeded",description="Picture subject")
+    cut_grid: Literal["32","64","128","256"] = Field("128",description="Final grid width")
+    cut_pattern: Literal["Alternating","Vertical first","Seeded"] = Field("Alternating",description="Cut order")
+    memory_mode: Literal["Classic","Corners","Tunnel","Peripheral","Rows","Switch","Gap"] = Field("Classic",description="Attention task")
+    rhythm_task: Literal["Classic","Pitch","Softest","Echo","Bells","Bend","Thumbs","Freeze","Missing","Reverse","Coincide"] = Field("Classic",description="Rhythm task")
+    breath_mode: Literal["Classic","Meter","Ocean","Release"] = Field("Classic",description="Breath guide")
+    scene_subject: Literal["Classic","Seeded","Midnight Pines","Desert Caravan","Beyond Saturn","City After Rain","Snow Summit","Lantern Flight","Ocean Beacon","Bamboo Moon","Deep Orbit","Island Dusk"] = Field("Classic",description="Scene subject")
+    ink_style: Literal["Splashes","Drops","Brush"] = Field("Splashes",description="Ink brush")
     bead_layout: Literal["Classic","Cyclone","Reunion","Disk","Heart","Saturn","Square","Twin helix","Petals","Infinity","Crown","Silk","Fountains","Polygon","Lantern"] = Field("Classic", description="Bead layout")
     ring_value: Literal[
         "Final five",
@@ -223,7 +236,11 @@ class Scene(Strict):
         "Crotales", "Wind chimes", "Xylophone", "Rainstick", "Pipe organ",
         "Lithophone", "Goblets", "Bass marimba", "Music box", "Symphony",
     ] = Field("Classic", description="Wake style")
+    split_speed: int = Field(300, ge=100, le=900, description="Split below speed")
     rotor_pins: Literal[
+        "Shears", "Laser fan", "Mill twins", "Closing cell", "Swing blades", "Radial rams",
+        "Acid bath", "Speed filter", "Drop gates", "Screw press", "Twin vent", "Conveyor",
+        "Steel jaws", "Needle bed", "Rim flails", "Laser sieve", "Petal iris", "Drop hammer",
         "Wake spokes", "Wake rim", "Wake poles", "Wake polygon",
         "Tiers",
         "Sweep",
@@ -485,7 +502,7 @@ class Scene(Strict):
     shuffle_pattern: Literal["Independent", "Cross", "Mirror", "Alternating", "Rush", "Bluff", "Relay", "Reversal"] = Field(
         "Independent", description="Shuffle pattern"
     )
-    shell_style: Literal["Cups", "Cards", "Split cups"] = Field("Cups", description="Shuffle objects")
+    shell_style: Literal["Cups", "Cards", "Split cups", "Orbs"] = Field("Cups", description="Shuffle objects")
     odd_mode: Literal[
         "Original", "Subtle", "Dotted", "Arrows", "Swing", "Penguins", "Turned"
     ] = Field("Original", description="Ring difference")
@@ -722,8 +739,10 @@ class Scene(Strict):
             raise ValueError("A majority circuit needs at least three participants")
         if self.template == "gold_star" and self.star_pattern != "Classic" and self.count < 6:
             raise ValueError("Two constellation lanes need at least six lights")
-        if self.template == "shell_game" and self.shell_style == "Split cups" and not 2 <= self.count <= 6:
-            raise ValueError("Choose two to six cups per row")
+        if self.template == "rps" and self.rps_arena != "Classic" and self.count < 3:
+            raise ValueError("Choose at least three competitors")
+        if self.template == "shell_game" and self.shell_style in ("Split cups","Orbs") and not 2 <= self.count <= 6:
+            raise ValueError("Choose two to six objects per row")
         if self.template == "magnet_lift" and self.count < 8:
             raise ValueError("Magnet lift needs at least eight links")
         limit = BODY_LIMITS.get(self.template, 100)

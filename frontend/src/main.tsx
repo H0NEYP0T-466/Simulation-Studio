@@ -220,6 +220,54 @@ function matches(t: (typeof catalog)[number], search: string) {
 const reviewedCuts = new Map(
   review.flatMap((row) => row.files.map((id) => [id, row] as const)),
 );
+function CutChoices({
+  template,
+  selected,
+  onPick,
+}: {
+  template: string;
+  selected: string;
+  onPick: (id: string) => void;
+}) {
+  const cuts = review
+    .filter((row) => row.template === template)
+    .flatMap((row) => row.files);
+  if (!cuts.length) return null;
+  const folder = selected.split("-")[0];
+  const focus = cuts.filter((id) => id.startsWith(folder + "-"));
+  const visible =
+    cuts.length <= 12 ? cuts : focus.length ? focus : cuts.slice(0, 6);
+  const buttons = (keys: string[]) => (
+    <div className="row flex-wrap mt-2">
+      {keys.map((id) => (
+        <button
+          key={id}
+          title={reviewedCuts.get(id)?.observation}
+          aria-pressed={selected === id}
+          onClick={() => onPick(id === selected ? template : id)}
+        >
+          {id}
+        </button>
+      ))}
+    </div>
+  );
+  return (
+    <>
+      {buttons(visible)}
+      {visible.length < cuts.length && (
+        <details className="mt-2">
+          <summary className="cursor-pointer">
+            More cuts ({cuts.length - visible.length})
+          </summary>
+          <div className="max-h-48 overflow-auto">
+            {buttons(cuts.filter((id) => !visible.includes(id)))}
+          </div>
+        </details>
+      )}
+    </>
+  );
+}
+
 function Gallery({ compact = false }: { compact?: boolean } = {}) {
   const [search, set] = useState(""),
     [category, group] = useState(""),
@@ -396,27 +444,14 @@ function Gallery({ compact = false }: { compact?: boolean } = {}) {
                       {t.defaults.duration}s · All ratios
                     </p>
                     {t.reference && <small>Archive · {t.reference}</small>}
-                    {review.some((r) => r.template === t.id) && (
-                      <div className="row flex-wrap mt-2">
-                        {review
-                          .filter((r) => r.template === t.id)
-                          .flatMap((r) =>
-                            r.files.map((id) => (
-                              <button
-                                key={id}
-                                title={r.observation}
-                                aria-pressed={id === cutId}
-                                onClick={() => {
-                                  set(id === cutId ? t.id : id);
-                                  turn(0);
-                                }}
-                              >
-                                {id}
-                              </button>
-                            )),
-                          )}
-                      </div>
-                    )}
+                    <CutChoices
+                      template={t.id}
+                      selected={cutId}
+                      onPick={(id) => {
+                        set(id);
+                        turn(0);
+                      }}
+                    />
                   </>
                 )}
                 <div className="row">
@@ -424,7 +459,13 @@ function Gallery({ compact = false }: { compact?: boolean } = {}) {
                     className="primary grow"
                     onClick={() => {
                       const { workers, ...rest } = prefs.data ?? {};
-                      open({ ...t.defaults, ...rest });
+                      open({
+                        ...t.defaults,
+                        ...rest,
+                        ...(cut?.presentation?.duration
+                          ? { duration: cut.presentation.duration }
+                          : {}),
+                      });
                       nav("/editor");
                     }}
                   >

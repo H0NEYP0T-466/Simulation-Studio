@@ -25,12 +25,20 @@ export class Chamber {
   get vented() {
     return (
       this.m.kind === "field_rotor" &&
-      this.m.c.rotor_pins === "Vented pins" &&
+      (this.m.c.rotor_pins === "Vented pins" ||
+        this.m.c.rotor_pins === "Twin vent") &&
       !this.faces.length
     );
   }
+  get ventHalfWidth() {
+    return this.m.c.rotor_pins === "Twin vent"
+      ? (this.m.c.pin_distance || 126) / 520
+      : 0.125;
+  }
   get ventAngle() {
-    return -PI / 2 + this.m.a * 0.28;
+    return this.m.c.rotor_pins === "Twin vent"
+      ? this.m.a * 0.42
+      : -PI / 2 + this.m.a * 0.28;
   }
   exits: { angle: number; time: number; r: number; id: number }[] = [];
   vent(b: Marble) {
@@ -43,7 +51,8 @@ export class Chamber {
       return false;
     const angle = Math.atan2(b.y, b.x);
     if (
-      cos((angle - this.ventAngle) * m.c.ring_gaps) < cos(0.125 * m.c.ring_gaps)
+      cos((angle - this.ventAngle) * m.c.ring_gaps) <
+      cos(this.ventHalfWidth * m.c.ring_gaps)
     )
       return false;
     this.exits.push({ angle, time: m.t, r: m.wall, id: b.id });
@@ -53,6 +62,7 @@ export class Chamber {
     b.y = -60 * sin(angle);
     b.vx = -220 * cos(angle);
     b.vy = -220 * sin(angle);
+    if (m.c.rotor_pins === "Twin vent") this.split(b, -cos(angle), -sin(angle));
     return true;
   }
   burstAt: number | null = null;
@@ -116,7 +126,11 @@ export class Chamber {
     this.tiers = kind === "field_rotor" && c.rotor_pins === "Tier pins";
     this.takeover = kind === "field_rotor" && c.rotor_pins === "Takeover pins";
     const sides =
-      kind === "field_rotor" && c.arena_sides >= 3 ? c.arena_sides : 0;
+      kind === "field_rotor" &&
+      c.rotor_pins !== "Twin vent" &&
+      c.arena_sides >= 3
+        ? c.arena_sides
+        : 0;
     this.faces = Array.from({ length: sides }, (_, i) => ({
       x: cos((T * i) / sides),
       y: sin((T * i) / sides),
@@ -686,6 +700,29 @@ export class Chamber {
         b.vx -= dt * 5 * b.x;
         b.vy -= dt * 5 * b.y;
       }
+      if (m.rig && !this.released) {
+        if (m.c.rotor_pins === "Speed filter") continue;
+        if (m.c.rotor_pins === "Twin vent") {
+          // Steer a circulating feeder toward the next aperture. Only an
+          // outward crossing there may produce a twin.
+          const q =
+            this.ventAngle +
+            (T * (i % m.c.ring_gaps)) / m.c.ring_gaps +
+            0.09 * m.c.speed;
+          const x = 1.25 * m.wall * cos(q) - b.x,
+            y = 1.25 * m.wall * sin(q) - b.y;
+          const gain = 810 / (hypot(x, y) || 1);
+          b.vx += dt * 14 * (gain * x - b.vx);
+          b.vy += dt * 14 * (gain * y - b.vy);
+          continue;
+        }
+        if (m.c.rotor_pins === "Closing cell") {
+          const d = hypot(b.x, b.y) || 1;
+          const theta = Math.atan2(b.y, b.x);
+          b.vx += dt * (2000 * cos(theta) + (850 * b.x) / d);
+          b.vy += dt * (2000 * sin(theta) + (850 * b.y) / d);
+        }
+      }
       if (speed < 225) {
         const a = Math.atan2(-b.y, -b.x) + (i % 2 ? 0.38 : -0.38);
         b.vx = 350 * cos(a);
@@ -1156,7 +1193,7 @@ export class Chamber {
         ring(g, 0, 0, 305, "#ffffff33", 2);
         for (let i = 0; i < n; i++) {
           const a = this.ventAngle + (T * i) / n,
-            gap = this.released ? 0 : 0.125;
+            gap = this.released ? 0 : this.ventHalfWidth;
           ring(g, 0, 0, m.wall, "#ff788e", 6, a + gap, a + T / n - gap);
           for (const t of [a - gap, a + gap])
             disk(g, m.wall * cos(t), m.wall * sin(t), 5, "#ffcf58");
@@ -1216,14 +1253,18 @@ export class Chamber {
             b = (T * (i + 0.5)) / n;
           line(
             g,
-            305 * cos(a),
-            305 * sin(a),
-            305 * cos(b),
-            305 * sin(b),
+            m.wall * cos(a),
+            m.wall * sin(a),
+            m.wall * cos(b),
+            m.wall * sin(b),
             "hsl(" + (360 * i) / n + " 80% 60%)",
             4 + pulse,
           );
         }
+        return;
+      }
+      if (m.rig && m.c.rotor_pins === "Closing cell") {
+        ring(g, 0, 0, m.wall, col, 5);
         return;
       }
       ring(g, 0, 0, 305, "#9ac1ed88", 3);

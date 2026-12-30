@@ -271,6 +271,14 @@ def collect(job_id: str, folder: Path, scene: dict) -> dict:
         raise ValueError(f"Configuration mismatch or failed QA for {job_id}")
     target = folder / (job_id + ".mp4")
     part = target.with_suffix(".part")
+    for output in (
+        target,
+        part,
+        target.with_suffix(".json"),
+        target.with_suffix(".qa.json"),
+    ):
+        if output.is_symlink():
+            raise ValueError("Refusing symlinked production output")
     if not target.exists():
         with client.stream("GET", f"content/{job_id}/download") as r:
             if r.is_error:
@@ -547,13 +555,44 @@ def produce(
             indent=2,
         )
     )
+    wait_for_exports(manifest, ids, rows, timeout)
+
+
+@app.command()
+def resume(manifest: Path, timeout: Annotated[int, typer.Option(min=1)] = 3600):
+    """Collect existing MP4 jobs without generating scenes or submitting a new batch."""
+    data = json.loads(manifest.read_text())
+    if not isinstance(data, dict) or not data:
+        raise ValueError("Expected a production manifest")
+    ids, rows = data.get("ids"), data.get("scenes")
+    if (
+        not isinstance(ids, list)
+        or not 1 <= len(ids) <= 200
+        or any(
+            not isinstance(i, str) or not re.fullmatch("[a-f0-9]{32}", i) for i in ids
+        )
+        or len(set(ids)) != len(ids)
+        or not isinstance(rows, list)
+        or len(rows) != len(ids)
+        or not all(isinstance(row, dict) for row in rows)
+    ):
+        raise ValueError("Invalid production manifest")
+    if not data.get("runtime") or data["runtime"] != call("health").get("runtime"):
+        raise ValueError(
+            "Runtime differs from the manifest. Use the original service build."
+        )
+    wait_for_exports(manifest, ids, rows, timeout)
+
+
+def wait_for_exports(manifest: Path, ids: list[str], rows: list[dict], timeout: int):
+    destination = manifest.parent
     pending = dict(zip(ids, rows, strict=True))
     results = {}
     deadline = time.monotonic() + timeout
     while pending:
         if time.monotonic() >= deadline:
             raise ValueError(
-                f"Timed out. Jobs remain in queue. Repeat this command to resume. See {manifest}"
+                f"Timed out. Jobs remain in queue. Use simstudio resume with {manifest}"
             )
         for job_id, scene in list(pending.items()):
             result = collect(job_id, destination, scene)

@@ -1,3 +1,9 @@
+import { Kingdoms } from "./kingdoms";
+import { PixelCuts } from "./pixelCuts";
+import { Attention, OrbShuffle } from "./attention";
+import { RhythmTask } from "./rhythmTask";
+import { BreathGuide } from "./breathGuide";
+import { InkScene } from "./inkScene";
 import { FusionCircuit } from "./fusionCircuit";
 import { StarTrack } from "./starTrack";
 import { BeadSync } from "./beadSync";
@@ -141,7 +147,21 @@ export function createSystem(w: World): Simulation | undefined {
     !["Classic", "Cyclone", "Reunion"].includes(w.c.bead_layout)
   )
     return new BeadSync(w);
+  if (w.c.template === "breath" && w.c.breath_mode !== "Classic")
+    return new BreathGuide(w);
+  if (w.c.template === "landscape" && w.c.scene_subject !== "Classic")
+    return new InkScene(w);
+  if (w.c.template === "memory" && w.c.memory_mode !== "Classic")
+    return new Attention(w);
+  if (w.c.template === "shell_game" && w.c.shell_style === "Orbs")
+    return new OrbShuffle(w);
+  if (w.c.template === "rhythm" && w.c.rhythm_task !== "Classic")
+    return new RhythmTask(w);
+  if (w.c.template === "rps" && w.c.rps_arena !== "Classic")
+    return new Kingdoms(w);
   switch (w.c.template) {
+    case "pixel_cuts":
+      return new PixelCuts(w);
     case "join_drops":
       return new JoinDrops(w);
     case "float_room":
