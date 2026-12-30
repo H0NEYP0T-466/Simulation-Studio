@@ -104,6 +104,18 @@ def pool_rules():
     ]
     rules.append(
         {
+            "if": {
+                "required": ["shell_style"],
+                "properties": {
+                    "template": {"const": "shell_game"},
+                    "shell_style": {"const": "Split cups"},
+                },
+            },
+            "then": {"properties": {"count": {"minimum": 2, "maximum": 6}}},
+        }
+    )
+    rules.append(
+        {
             "if": {"properties": {"template": {"const": "magnet_lift"}}},
             "then": {"properties": {"count": {"minimum": 8}}},
         }
@@ -189,6 +201,7 @@ class Scene(Strict):
         "Classic", "Phosphor", "Arcs", "Smoke", "Prism", "Ripples",
         "Sparks", "Stardust", "Flux", "Plankton", "Plasma", "Pixels", "Laser", "Aurora", "Splash",
         "Corona", "Vapor", "Ink", "Cosmic", "Embers",
+        "Spectrum", "Cavitation", "Lattice", "Afterglow",
     ] = Field("Classic", description="Wake style")
     rotor_pins: Literal[
         "Wake spokes", "Wake rim", "Wake poles", "Wake polygon",
@@ -338,6 +351,10 @@ class Scene(Strict):
     door_eyes: bool = Field(False, description="Reveal eyes behind the final door")
     ink_race: bool = Field(False, description="Race rising ink to the surface")
     vertical_rain: bool = Field(False, description="Bounce droplets in neighboring vertical lanes")
+    contour_shape: Literal["Classic", "Circle", "Heart", "Soft square", "Twins", "Bloom"] = Field(
+        "Classic", description="Contour shape"
+    )
+    layer_count: int = Field(18, ge=5, le=36, description="Fill layers")
     plug_charge: bool = Field(False, description="Connect the plug and fill the heart in stages")
     pulse_targets: bool = Field(False, description="Move plus targets together toward and away from center")
     cut_levels: int = Field(0, ge=0, le=7, description="Recursive triangle cuts (0 for point construction)")
@@ -436,7 +453,10 @@ class Scene(Strict):
         "Notches",
         "Counter",
     ] = Field("Tracks", description="Alignment layout")
-    shell_style: Literal["Cups", "Cards"] = Field("Cups", description="Shuffle objects")
+    shuffle_pattern: Literal["Independent", "Cross", "Mirror", "Alternating", "Rush"] = Field(
+        "Independent", description="Shuffle pattern"
+    )
+    shell_style: Literal["Cups", "Cards", "Split cups"] = Field("Cups", description="Shuffle objects")
     odd_mode: Literal[
         "Original", "Subtle", "Dotted", "Arrows", "Swing", "Penguins", "Turned"
     ] = Field("Original", description="Ring difference")
@@ -669,6 +689,8 @@ class Scene(Strict):
             and self.count < 4
         ):
             raise ValueError("Quartet needs at least four brushes")
+        if self.template == "shell_game" and self.shell_style == "Split cups" and not 2 <= self.count <= 6:
+            raise ValueError("Choose two to six cups per row")
         if self.template == "magnet_lift" and self.count < 8:
             raise ValueError("Magnet lift needs at least eight links")
         limit = BODY_LIMITS.get(self.template, 100)

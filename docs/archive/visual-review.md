@@ -593,3 +593,17 @@ The ten directories contain 36 MP4 paths. Reviewed eight chronological frames fo
 | 260 | Hot bar with rising sparks | Two openings without pegs, five drops | Cuts 1, 2 and 4 show a turned gap at row two column four among 36 rings |
 
 B256, B258 and B259 reuse earlier recipes. The seed can change answers and palette. Wake effects are stylized. Cosmic flashes use animation phase, not impact sensing. The square games retain adaptive tempo and independent ball paths. Sampling does not verify continuous playback or audio equivalence.
+
+## A261–265 and B261–265
+
+Compared eight chronological frames for each of 40 MP4s with enlarged samples for detail. Checked all 25 A and 15 B paths against the directories. A cuts 2–5 share the same outline sequence per folder. All three B edits in each folder share a two-row shuffle. The last column records the original answer in top and bottom order.
+
+| Folder | A cut 1 | A cuts 2–5 | B cups |
+| --- | --- | --- | --- |
+| 261 | Three tips cast rainbow fans | 18 circular layers | Independent rows of three, 2 and 3 |
+| 262 | Four arms with long streaks | 19 heart outlines | Long crossings, 2 and 1 |
+| 263 | Flashes and bubbles at two poles | 20 rounded square layers | Mirrored exchanges, 2 and 1 |
+| 264 | Two-ended bar behind a bright grid | 21 layers in two offset wells | Alternating lanes, 2 and 2 |
+| 265 | Fading green arcs and radial release | 22 five-lobed layers | Four cups per row, 4 and 4 |
+
+The contour engine guides each moving outline into a timed lock. It approximates the bouncing motion. Cup answers follow seeded swaps and can differ from the source. The rotor simulations retain the 96-marble budget and stylized effects. Sampling does not establish continuous playback or audio equivalence.

@@ -223,3 +223,9 @@ A256–260 cut 1 selects Corona, Vapor, Ink, Cosmic or Embers in wake_style. Kee
 ```sh
 ./simstudio produce --reference A256-2,A258-1,B260-1 --seed 40 --width 270 --height 480 --fps 24 --output storage/pilots260 --json
 ```
+
+A261–265 cut 1 uses field_rotor. Cuts 2–5 use heart_echo with plug_charge=false. Set contour_shape to Circle, Heart, Soft square, Twins or Bloom and layer_count to 5–36. Bloom uses arms for lobes. Classic retains the original heart. For B261–265 set shell_game shell_style to Split cups, count to 2–6 per row and shuffle_pattern to Independent, Cross, Mirror, Alternating or Rush. Use rounds to control swaps and the seed to reproduce both answers.
+
+```sh
+./simstudio produce --reference A261-1,A264-2,B265-1 --seed 40 --width 270 --height 480 --fps 24 --output storage/pilots265 --json
+```

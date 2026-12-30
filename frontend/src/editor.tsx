@@ -62,13 +62,15 @@ export function Control({
 }) {
   const { c, edit } = useStudio(),
     v = c[k],
+    splitCups = c.template === "shell_game" && c.shell_style === "Split cups",
     p =
       k === "count"
         ? {
             ...fields[k],
-            minimum:
-              c.template === "thread" &&
-              (c.flag_teams || c.team_set !== "Classic")
+            minimum: splitCups
+              ? 2
+              : c.template === "thread" &&
+                  (c.flag_teams || c.team_set !== "Classic")
                 ? 2
                 : c.template === "magnet_lift"
                   ? 8
@@ -77,9 +79,10 @@ export function Control({
                     : c.template === "paint_flood" && c.paint_mode === "Trio"
                       ? 3
                       : fields[k].minimum,
-            maximum:
-              c.template === "thread" &&
-              (c.flag_teams || c.team_set !== "Classic")
+            maximum: splitCups
+              ? 6
+              : c.template === "thread" &&
+                  (c.flag_teams || c.team_set !== "Classic")
                 ? c.team_set === "Classic"
                   ? Math.min(6, flagPool(c).length)
                   : 6
@@ -89,6 +92,10 @@ export function Control({
           ? { ...fields[k], maximum: 14 }
           : fields[k];
   const change = (val: unknown) => {
+    if (k === "shell_style" && val === "Split cups") {
+      edit({ shell_style: val, count: Math.min(6, Math.max(2, c.count)) });
+      return;
+    }
     if (k === "team_set" && val !== "Classic") {
       edit({ team_set: String(val), count: Math.max(2, Math.min(6, c.count)) });
       return;
@@ -127,6 +134,7 @@ export function Control({
           ? { count: "Final rays", spread: "Fan spread" }
           : (controlLabels[c.template] ?? controlLabels[c.goal] ?? {});
   const title =
+    (splitCups && k === "count" && "Cups per row") ||
     (k === "gate_count" &&
       (
         {
@@ -665,6 +673,16 @@ export function Editor() {
                     c.drain_layout,
                   ))
               : k !== "arena_turn" || c.arena_sides >= 3) &&
+            (k !== "shuffle_pattern" || c.shell_style === "Split cups") &&
+            (c.template !== "heart_echo" ||
+              ((k !== "contour_shape" || !c.plug_charge) &&
+                (k !== "arms" ||
+                  (!c.plug_charge && c.contour_shape === "Bloom")) &&
+                (k !== "layer_count" ||
+                  (!c.plug_charge && c.contour_shape !== "Classic")) &&
+                (k !== "rings" ||
+                  c.plug_charge ||
+                  c.contour_shape === "Classic"))) &&
             (k !== "flag_teams" || c.team_set === "Classic") &&
             (k !== "countries" ||
               c.template !== "thread" ||

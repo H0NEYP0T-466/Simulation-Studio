@@ -75,7 +75,88 @@ export function wakeForce(m: Machine, b: Marble) {
 export function drawWakeRotor(m: Machine, g: Pen) {
   const { c, t, a } = m,
     style = c.wake_style;
+  if (style === "Afterglow" && m.chamber?.burstAt != null) {
+    const phase = min(
+      1,
+      max(0, (t - m.chamber.burstAt) / max(dt, c.duration - m.chamber.burstAt)),
+    );
+    const reach = 130 + 150 * phase;
+    for (let j = 0; j < 20; j++) {
+      const q = (T * j) / 20;
+      line(g, 0, 0, reach * cos(q), reach * sin(q), "#81eea250", 1.8);
+    }
+    for (let j = 1; j <= 6; j++) ring(g, 0, 0, (reach * j) / 6, "#a3ffbf7a", 2);
+    return;
+  }
   if (!m.bars.length) return;
+  if (style === "Spectrum" || style === "Afterglow") {
+    const tips = m.bars.filter((o) => o.x === o.u && o.y === o.v);
+    tips.forEach(({ x, y }, i) => {
+      const tip = tips[(i + 1) % tips.length];
+      line(g, x, y, tip.x, tip.y, "#cfecff92", 2);
+      const angle = Math.atan2(y, x);
+      if (style === "Spectrum") {
+        // Clip each color to the actual radius where its ray hits the rim.
+        const colors = [
+          "#ff5267",
+          "#ff942a",
+          "#ffea58",
+          "#4de484",
+          "#50ddff",
+          "#986fff",
+          "#fc68ff",
+        ];
+        for (const [j, ink] of colors.entries()) {
+          const q = angle + (j - 3) * 0.076 + 0.16 * sin(t * 2),
+            dx = cos(q),
+            dy = sin(q);
+          const dot = x * dx + y * dy;
+          const reach = Math.sqrt(dot * dot + 284 ** 2 - x * x - y * y) - dot;
+          const u = x + reach * dx,
+            v = y + reach * dy;
+          line(g, x, y, u, v, ink + "3c", 11);
+          line(g, x, y, u, v, ink, 2.5);
+        }
+      } else {
+        const radius = hypot(x, y);
+        for (let j = 0; j < 18; j++) {
+          const f = 1 - j / 18,
+            q = angle - j * 0.054;
+          disk(g, radius * cos(q), radius * sin(q), 15 * f, "#c5ffff23");
+        }
+      }
+    });
+  }
+  if (style === "Lattice") {
+    for (let j = -6; j <= 6; j++) {
+      const x = j * 44,
+        h = Math.sqrt(282 ** 2 - x * x);
+      const u = 0.5 + 0.5 * sin(j * 0.69 - 4 * t);
+      for (const side of [-1, 1]) {
+        const vertical = side === 1;
+        const glow = vertical ? u : 1 - u;
+        const ink = vertical ? "#45ddff" : "#ff81c8";
+        for (const [color, width] of [
+          [ink + "56", 6 + glow * 6],
+          ["#ffffff", 1 + 3 * glow],
+        ] as const) {
+          if (vertical) line(g, x, -h, x, h, color, width);
+          else line(g, -h, x, h, x, color, width);
+        }
+      }
+      for (let k = -6; k <= 6; k++) {
+        const y = k * 44;
+        if (hypot(x, y) < 276)
+          disk(
+            g,
+            x,
+            y,
+            2 + 4 * max(0, cos(k * 0.71 + j * 0.53 - 5 * t)),
+            "#fff8d4",
+          );
+      }
+    }
+  }
   if (style === "Flux") {
     for (let x = -260; x <= 260; x += 20)
       for (let y = -260; y <= 260; y += 20) {
@@ -224,25 +305,37 @@ export function drawWake(
   const r = b.size ?? c.radius,
     style = c.wake_style,
     colors =
-      style === "Corona" || style === "Embers"
-        ? [
-            "#ffb52b",
-            "#ff6531",
-            "#fff391",
-            style === "Corona" ? "#4ac8ff" : "#ff3836",
-          ]
-        : style === "Ink" || style === "Cosmic"
-          ? ["#85fffd", "#7265ff", "#27baff", "#dafaff"]
-          : style === "Splash"
-            ? ["#81cfff", "#52edec", "#d0ecff", "#6781e9"]
-            : style === "Sparks"
-              ? ["#ff8b29", "#ff4a61", "#ffe850", "#ffdca1"]
-              : style === "Prism" || style === "Phosphor"
-                ? ["#ff496f", "#ffc83c", "#30eb93", "#33ceff", "#dc51ff"]
-                : p;
+      style === "Afterglow"
+        ? ["#baec70", "#7effbc", "#71d2a5", "#ab8cec"]
+        : style === "Cavitation"
+          ? ["#34daff", "#b7efee", "#8853db", "#36dbbe"]
+          : style === "Corona" || style === "Embers"
+            ? [
+                "#ffb52b",
+                "#ff6531",
+                "#fff391",
+                style === "Corona" ? "#4ac8ff" : "#ff3836",
+              ]
+            : style === "Ink" || style === "Cosmic"
+              ? ["#85fffd", "#7265ff", "#27baff", "#dafaff"]
+              : style === "Splash"
+                ? ["#81cfff", "#52edec", "#d0ecff", "#6781e9"]
+                : style === "Sparks"
+                  ? ["#ff8b29", "#ff4a61", "#ffe850", "#ffdca1"]
+                  : ["Prism", "Phosphor", "Spectrum", "Lattice"].includes(style)
+                    ? ["#ff496f", "#ffc83c", "#30eb93", "#33ceff", "#dc51ff"]
+                    : p;
   const hue = colors[b.id % colors.length],
     tail = b.trail,
     limit = min(tail.length, 10);
+  if (style === "Cavitation" && b.ready && b.ready > time && !b.hidden) {
+    const phase = min(1, (b.ready - time) * 1.5);
+    ring(g, b.x, b.y, r * (1.6 + 0.6 * phase), "#a2ffffca", 2);
+    if (phase > 0.85) {
+      disk(g, b.x, b.y, 2 * r, "#deffff35");
+      disk(g, b.x, b.y, 1.5 * r, "#ffffffaa");
+    }
+  }
   for (let j = 0; j < limit; j++) {
     const pt = tail[tail.length - 1 - j],
       prev = tail[tail.length - j] || b,
@@ -250,6 +343,10 @@ export function drawWake(
     const q = 4 * b.id + j * 2.4 + Math.floor(time * 25);
     g.globalAlpha = 0.72 * f;
     switch (style) {
+      case "Afterglow":
+        line(g, pt.x, pt.y, prev.x, prev.y, hue + "51", 1.8 * r * f);
+        disk(g, pt.x, pt.y, r * f, "#afffcc33");
+        break;
       case "Vapor":
         line(g, pt.x, pt.y, prev.x, prev.y, "#deefff", f * 5);
         if (j % 3 === 0)

@@ -1,3 +1,5 @@
+import { DualCups } from "./dualCups";
+import { ContourFill } from "./contourFill";
 import { UpSteps, LastLight, ClearTiles } from "./winter";
 import { PlanetLayers } from "./changes";
 import { JoinDrops } from "./night";
@@ -242,6 +244,8 @@ export function createSystem(w: World): Simulation | undefined {
       if (w.c.sock_escape) return new SockEscape(w);
       return new CloudFish(w);
     case "heart_echo":
+      if (!w.c.plug_charge && w.c.contour_shape !== "Classic")
+        return new ContourFill(w);
       return w.c.plug_charge ? new HeartMeter(w) : new Pattern(w);
     case "strands":
       if (w.c.square_tracks) return new SquareTracks(w);
@@ -558,10 +562,13 @@ export function createSystem(w: World): Simulation | undefined {
       if (w.c.template === "cascade" && w.c.pendulum_keys)
         return new ChromaticHarp(w);
       return new Pattern(w);
+    case "shell_game":
+      return w.c.shell_style === "Split cups"
+        ? new DualCups(w)
+        : new Challenge(w);
     case "orbit_race":
     case "sprint":
     case "thread":
-    case "shell_game":
     case "gold_star":
     case "rhythm":
     case "barcode":

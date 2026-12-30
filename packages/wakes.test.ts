@@ -2,7 +2,7 @@ import { expect, test } from "vitest";
 import { catalog, parse, World } from "./core";
 import type { Machine } from "./collection/machines";
 import ledger from "./review";
-const setups = Array.from({ length: 20 }, (_, i) => 241 + i);
+const setups = Array.from({ length: 25 }, (_, i) => 241 + i);
 test.each(setups)(
   "A%i wake rotor uses contacts and fills before bursting",
   (i) => {

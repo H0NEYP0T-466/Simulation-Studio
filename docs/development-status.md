@@ -481,3 +481,9 @@ Two final winner-card exports passed QA and visual inspection, bringing the pilo
 520 numbered folders inspected, 200 remaining. Continue at A261 and B261. Added 35 playable cuts in 12 new recipes and three reused recipes, for 2,111 mapped cuts, 783 recipes and 299 templates. B260-3 contains no video payload. See the [review](archive/visual-review.md) for details. Fixed invalid opening widths when selecting four drains and added a regression test for payouts across all four openings.
 
 183 focused Vitest cases, three backend checks and two Playwright editor export checks passed. Both builds passed with the Vite chunk warning. Despite interrupted shell sessions all 12 CLI pilots completed and passed QA at 270×480, 24 fps and six seconds. Inspected six frames per pilot. Full-length playback, full resolution and audio equivalence remain unverified.
+
+## A265 and B265 checkpoint
+
+530 numbered folders inspected, 190 left. Continue at A266 and B266. All 40 MP4s in these ten folders were sampled and mapped to 15 additional recipes. The ledger now contains 2,151 distinct playable cuts in 798 recipes across 299 templates. B260-3 remains excluded. See the [visual review](archive/visual-review.md) for details.
+
+177 focused Vitest cases, three Python checks, two Playwright editor export tests, Ruff, ESLint and both production builds passed. Vite warned about chunk size. The CLI session stopped after 11 downloads and resumed with the same manifest. All 15 six-second MP4s passed QA at 270×480 and 24 fps. Inspected six samples per pilot. Full-length playback, full resolution and audio matching were not verified.
