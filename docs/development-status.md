@@ -487,3 +487,9 @@ Two final winner-card exports passed QA and visual inspection, bringing the pilo
 530 numbered folders inspected, 190 left. Continue at A266 and B266. All 40 MP4s in these ten folders were sampled and mapped to 15 additional recipes. The ledger now contains 2,151 distinct playable cuts in 798 recipes across 299 templates. B260-3 remains excluded. See the [visual review](archive/visual-review.md) for details.
 
 177 focused Vitest cases, three Python checks, two Playwright editor export tests, Ruff, ESLint and both production builds passed. Vite warned about chunk size. The CLI session stopped after 11 downloads and resumed with the same manifest. All 15 six-second MP4s passed QA at 270×480 and 24 fps. Inspected six samples per pilot. Full-length playback, full resolution and audio matching were not verified.
+
+## A275 and B275 checkpoint
+
+550 numbered folders inspected, 170 left. Continue at A276 and B276. Eight chronological samples per source across 80 MP4s informed 30 additional recipes using field_rotor, heart_echo, shell_game and fusion. The ledger has 2,231 distinct playable cuts in 828 recipes. B260-3 remains unreadable. See the [visual review](archive/visual-review.md) for individual observations.
+
+69 focused Vitest cases, four Python checks, three Playwright editor export tests, Ruff, ESLint and production builds passed. Vite warned about chunk size. All 30 CLI pilots passed QA at 270×480, 24 fps and six seconds. Inspected six frames per pilot. FFprobe confirmed six-second AAC streams on all five instrument variations. Full playback, full resolution and source audio matching remain unverified.

@@ -229,3 +229,11 @@ A261–265 cut 1 uses field_rotor. Cuts 2–5 use heart_echo with plug_charge=fa
 ```sh
 ./simstudio produce --reference A261-1,A264-2,B265-1 --seed 40 --width 270 --height 480 --fps 24 --output storage/pilots265 --json
 ```
+
+For A266–275 use cut 1 for rotor effects and cut 2 for outlines. Polygon uses arms for side count. Petals and Ripple use arms for repeats. Set arena_turn in degrees on Polygon, Petals, Ripple and Ellipse. With audio enabled, the Bells, Marimba, Singing bowl, Glass and Kalimba wake styles use distinct synthesized impact tones.
+
+B266–270 use Split cups. B271–275 use fusion with fusion_vessel=Beaker. Choose Center, Twin or Scatter for feed_pattern. The two rank bounds specify powers of two from 1 to 5. Set both to 2 for a stream of fours. Use `tilt_force` to control oscillating lateral gravity. The largest merged number is measured during playback.
+
+```sh
+./simstudio produce --reference A271-1,A275-2,B268-1,B273-1 --seed 40 --width 270 --height 480 --fps 24 --output storage/pilots275 --json
+```

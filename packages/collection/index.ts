@@ -1,3 +1,4 @@
+import { MergeLab } from "./mergeLab";
 import { DualCups } from "./dualCups";
 import { ContourFill } from "./contourFill";
 import { UpSteps, LastLight, ClearTiles } from "./winter";
@@ -533,6 +534,7 @@ export function createSystem(w: World): Simulation | undefined {
     case "brick_orbit":
       return new Demolition(w);
     case "fusion":
+      return w.c.fusion_vessel === "Beaker" ? new MergeLab(w) : new Swarm(w);
     case "infection":
     case "rps":
     case "absorb":

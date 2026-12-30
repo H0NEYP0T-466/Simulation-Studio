@@ -1,3 +1,4 @@
+import { impactRotor, impactHue } from "./impactWakes";
 import { paddle } from "./paddles";
 import type { Machine } from "./machines";
 import type { Segment } from "./drives";
@@ -75,6 +76,7 @@ export function wakeForce(m: Machine, b: Marble) {
 export function drawWakeRotor(m: Machine, g: Pen) {
   const { c, t, a } = m,
     style = c.wake_style;
+  if (impactRotor(m, g)) return;
   if (style === "Afterglow" && m.chamber?.burstAt != null) {
     const phase = min(
       1,
@@ -325,7 +327,7 @@ export function drawWake(
                   : ["Prism", "Phosphor", "Spectrum", "Lattice"].includes(style)
                     ? ["#ff496f", "#ffc83c", "#30eb93", "#33ceff", "#dc51ff"]
                     : p;
-  const hue = colors[b.id % colors.length],
+  const hue = impactHue(style, b) ?? colors[b.id % colors.length],
     tail = b.trail,
     limit = min(tail.length, 10);
   if (style === "Cavitation" && b.ready && b.ready > time && !b.hidden) {
@@ -343,6 +345,15 @@ export function drawWake(
     const q = 4 * b.id + j * 2.4 + Math.floor(time * 25);
     g.globalAlpha = 0.72 * f;
     switch (style) {
+      case "Thermal":
+      case "Glow leak":
+        disk(g, pt.x, pt.y, r * (1.6 - f * 0.4), hue + "66");
+        break;
+      case "Supernova":
+      case "Glass":
+      case "Frost":
+        line(g, pt.x, pt.y, prev.x, prev.y, hue, f * 3);
+        break;
       case "Afterglow":
         line(g, pt.x, pt.y, prev.x, prev.y, hue + "51", 1.8 * r * f);
         disk(g, pt.x, pt.y, r * f, "#afffcc33");

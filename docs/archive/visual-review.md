@@ -607,3 +607,22 @@ Compared eight chronological frames for each of 40 MP4s with enlarged samples fo
 | 265 | Fading green arcs and radial release | 22 five-lobed layers | Four cups per row, 4 and 4 |
 
 The contour engine guides each moving outline into a timed lock. It approximates the bouncing motion. Cup answers follow seeded swaps and can differ from the source. The rotor simulations retain the 96-marble budget and stylized effects. Sampling does not establish continuous playback or audio equivalence.
+
+## A266–275 and B266–275
+
+Inspected eight chronological frames from every one of the 80 MP4s. Compared larger details and checked the 50 A and 30 B paths against the source directories. Each A cut 1 fills a rotating chamber and releases the marbles. Cuts 2–5 show the same outline game at different scales. Each B folder has three framings. The B column gives the source answers in top and bottom order or the largest visible value.
+
+| Folder | A cut 1 | A cuts 2–5 | B puzzle |
+| --- | --- | --- | --- |
+| 266 | Elliptical smoke rings | Hexagon, 18 layers | Four cups, bluff, 1 and 2 |
+| 267 | Green luminous leakage | Infinity pair, 19 | Four cups, relay, 2 and 3 |
+| 268 | Hot moving balls cool toward blue | Diamond, 20 | Four cups, reversal, 2 and 1 |
+| 269 | Radial starburst | Four diagonal petals, 21 | Five cups, 3 and 5 |
+| 270 | Ice branches | Three vertically stacked wells, 22 | Fast five-cup shuffle, 3 and 3 |
+| 271 | Five bright bell tips | Nine petals, 18 | Twos and fours combine to 32 |
+| 272 | Six wooden keys | Four oval wings, 19 | Sideways drift, 64 |
+| 273 | Three glowing points and circular waves | Tilted ellipse, 20 | Alternating feeds, two 32s |
+| 274 | Four luminous rims | Seven ripples, 21 | Lateral tilt and larger drops, 128 |
+| 275 | Nine radial tines | Three circular wells in a triangle, 22 | Fours rain down, 64 |
+
+Outline motion uses guided paths and timed locks. The beaker uses discrete contact resolution and a finite drop budget. The seed and contacts determine the result. Cup paths approximate the observed swaps. Instrument effects are original synthesized impact tones. The review did not compare source audio or establish continuous playback parity.

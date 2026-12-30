@@ -3,7 +3,7 @@ import { catalog, parse, World, preflight } from "./core";
 import { DualCups } from "./collection/dualCups";
 import ledger from "./review";
 const defaults = catalog.find((t) => t.id === "shell_game")!.defaults;
-test.each([261, 262, 263, 264, 265])(
+test.each([261, 262, 263, 264, 265, 266, 267, 268, 269, 270])(
   "B%i both tokens follow actual swaps",
   (i) => {
     const row = ledger.find((r) => r.files.includes("B" + i + "-1"))!;

@@ -26,12 +26,35 @@ export class ContourFill extends System {
     super(w);
     const { count, contour_shape, arms } = this.c;
     this.phase = T * w.rng();
-    const samples = max(96, count * 3);
+    const sides = max(3, arms);
+    const samples =
+      contour_shape === "Polygon"
+        ? sides * Math.ceil(max(96, count * 3) / sides)
+        : max(96, count * 3);
     for (let i = 0; i < samples; i++) {
       const a = (i * T) / samples;
       let x = sin(a),
         y = -cos(a);
-      if (contour_shape === "Heart") {
+      if (contour_shape === "Polygon") {
+        // Sample each edge separately so every vertex survives resolution changes.
+        const edge = (i * sides) / samples;
+        const q = (floor(edge) * T) / sides,
+          next = q + T / sides,
+          f = edge - floor(edge);
+        x = cos(q) * (1 - f) + cos(next) * f;
+        y = sin(q) * (1 - f) + sin(next) * f;
+      } else if (contour_shape === "Infinity") {
+        // Right Bernoulli-like lobe centered around its own aperture.
+        x = 2 * sin(a / 2) - 1;
+        y = sin(a);
+      } else if (contour_shape === "Petals" || contour_shape === "Ripple") {
+        const r =
+          contour_shape === "Ripple"
+            ? 0.84 + 0.09 * cos(3 * a) + 0.07 * sin(arms * a)
+            : 1 - (0.13 + 0.14 * min(1, 4 / arms)) * (1 - cos(arms * a));
+        x *= r;
+        y *= r;
+      } else if (contour_shape === "Heart") {
         x = x ** 3;
         y =
           -(13 * cos(a) - 5 * cos(2 * a) - 2 * cos(3 * a) - cos(4 * a) + 2.5) /
@@ -114,7 +137,14 @@ export class ContourFill extends System {
     this.trace(
       g,
       aperture * scale,
-      ["Circle", "Twins"].includes(this.c.contour_shape)
+      [
+        "Circle",
+        "Twins",
+        "Triangle pack",
+        "Stack",
+        "Butterfly",
+        "Ellipse",
+      ].includes(this.c.contour_shape)
         ? 0
         : 0.12 * sin((u * T) / 2),
     );
@@ -126,7 +156,40 @@ export class ContourFill extends System {
   }
 
   paint(g: Pen) {
-    if (this.c.contour_shape === "Twins") {
+    const shape = this.c.contour_shape;
+    const place = (
+      x: number,
+      y: number,
+      size: number,
+      side: number,
+      sx = 1,
+      sy = 1,
+    ) => {
+      g.save();
+      g.translate(x, y);
+      g.scale(sx, sy);
+      this.well(g, size, side);
+      g.restore();
+    };
+    g.save();
+    if (["Polygon", "Petals", "Ripple", "Ellipse"].includes(shape))
+      g.rotate((this.c.arena_turn * T) / 360);
+    if (shape === "Infinity") {
+      for (const side of [-1, 1]) place(144 * side, 0, 144, side, side, 1);
+    } else if (shape === "Stack") {
+      place(0, -202, 82, -1);
+      place(0, 0, 116, 0);
+      place(0, 202, 82, 1);
+    } else if (shape === "Butterfly") {
+      for (const side of [-1, 1]) {
+        place(132 * side, -121, 134, side, 0.78);
+        place(104 * side, 137, 103, side * 2, 0.78);
+      }
+    } else if (shape === "Triangle pack") {
+      place(0, -151, 139, 0);
+      for (const side of [-1, 1]) place(144 * side, 99, 139, side);
+    } else if (shape === "Ellipse") place(0, 0, 286, 0, 0.6);
+    else if (shape === "Twins") {
       for (const side of [-1, 1]) {
         g.save();
         g.translate(side * 144, side * 113);
@@ -134,6 +197,7 @@ export class ContourFill extends System {
         g.restore();
       }
     } else this.well(g, 278, 0);
+    g.restore();
     const tall = g.canvas.height / g.canvas.width > 1.4;
     text(
       g,

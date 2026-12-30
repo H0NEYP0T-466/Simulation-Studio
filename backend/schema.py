@@ -202,6 +202,8 @@ class Scene(Strict):
         "Sparks", "Stardust", "Flux", "Plankton", "Plasma", "Pixels", "Laser", "Aurora", "Splash",
         "Corona", "Vapor", "Ink", "Cosmic", "Embers",
         "Spectrum", "Cavitation", "Lattice", "Afterglow",
+        "Smoke rings", "Glow leak", "Thermal", "Supernova", "Frost",
+        "Bells", "Marimba", "Singing bowl", "Glass", "Kalimba",
     ] = Field("Classic", description="Wake style")
     rotor_pins: Literal[
         "Wake spokes", "Wake rim", "Wake poles", "Wake polygon",
@@ -351,7 +353,7 @@ class Scene(Strict):
     door_eyes: bool = Field(False, description="Reveal eyes behind the final door")
     ink_race: bool = Field(False, description="Race rising ink to the surface")
     vertical_rain: bool = Field(False, description="Bounce droplets in neighboring vertical lanes")
-    contour_shape: Literal["Classic", "Circle", "Heart", "Soft square", "Twins", "Bloom"] = Field(
+    contour_shape: Literal["Classic", "Circle", "Heart", "Soft square", "Twins", "Bloom", "Polygon", "Infinity", "Petals", "Stack", "Butterfly", "Ellipse", "Ripple", "Triangle pack"] = Field(
         "Classic", description="Contour shape"
     )
     layer_count: int = Field(18, ge=5, le=36, description="Fill layers")
@@ -453,7 +455,12 @@ class Scene(Strict):
         "Notches",
         "Counter",
     ] = Field("Tracks", description="Alignment layout")
-    shuffle_pattern: Literal["Independent", "Cross", "Mirror", "Alternating", "Rush"] = Field(
+    fusion_vessel: Literal["Classic", "Beaker"] = Field("Classic", description="Merge vessel")
+    feed_pattern: Literal["Center", "Twin", "Scatter"] = Field("Center", description="Feed pattern")
+    min_rank: int = Field(1, ge=1, le=5, description="Lower drop rank (1 gives 2)")
+    max_rank: int = Field(2, ge=1, le=5, description="Upper drop rank (5 gives 32)")
+    tilt_force: int = Field(0, ge=0, le=500, description="Sideways gravity")
+    shuffle_pattern: Literal["Independent", "Cross", "Mirror", "Alternating", "Rush", "Bluff", "Relay", "Reversal"] = Field(
         "Independent", description="Shuffle pattern"
     )
     shell_style: Literal["Cups", "Cards", "Split cups"] = Field("Cups", description="Shuffle objects")

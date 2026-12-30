@@ -41,16 +41,34 @@ def runtime():
             browser.close()
 
 
+# Each partial specifies frequency ratio, relative gain and decay per second.
+IMPACT_TONES = json.loads((ROOT / "packages/impact-tones.json").read_text())
+
+
 def mix(path, c, cues):
     rate = 48000
     signal = np.zeros(rate * c.duration, dtype=np.float32)
     t = np.arange(rate // 3) / rate
+    profile = IMPACT_TONES.get(c.wake_style) if c.template == "field_rotor" else None
+    if profile:
+        sustain = np.arange(rate) / rate
+        envelopes = [
+            (ratio, gain * np.exp(-decay * sustain) * np.minimum(sustain * 500, 1))
+            for ratio, gain, decay in profile
+        ]
     prev = -1
     for e in cues:
         if e["kind"] not in ("burst", "finish") and e["time"] - prev < 0.04:
             continue
         prev = e["time"]
         start = round(prev * rate)
+        if profile and e["kind"] == "impact":
+            part = signal[start : start + rate]
+            phase = 2 * np.pi * e["hz"] * sustain[: len(part)]
+            for ratio, envelope in envelopes:
+                if e["hz"] * ratio < 20000:
+                    part += np.sin(phase * ratio) * envelope[: len(part)]
+            continue
         phase = 2 * np.pi * e["hz"] * t
         tone = (
             (np.sin(phase) + 0.26 * np.sin(4.01 * phase) * np.exp(-42 * t))

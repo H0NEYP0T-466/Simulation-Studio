@@ -1,8 +1,9 @@
+import { impactHue } from "./collection/impactWakes";
 import { expect, test } from "vitest";
 import { catalog, parse, World } from "./core";
 import type { Machine } from "./collection/machines";
 import ledger from "./review";
-const setups = Array.from({ length: 25 }, (_, i) => 241 + i);
+const setups = Array.from({ length: 35 }, (_, i) => 241 + i);
 test.each(setups)(
   "A%i wake rotor uses contacts and fills before bursting",
   (i) => {
@@ -21,6 +22,17 @@ test.each(setups)(
     expect(m.bars.length).toBeGreaterThanOrEqual(c.arms);
     expect(m.balls[0].trail.length).toBeGreaterThan(0);
     w.advance(c.duration);
+    if (i >= 266) {
+      expect(m.wakeHits.length).toBeGreaterThan(0);
+      expect(m.wakeHits.length).toBeLessThanOrEqual(32);
+      expect(m.wakeHits.every((h) => h.tip >= 0 && h.tip < c.arms)).toBe(true);
+      if (i === 268) {
+        const b = m.balls[0];
+        expect(impactHue("Thermal", { ...b, vx: 0, vy: 0 })).not.toBe(
+          impactHue("Thermal", { ...b, vx: 990, vy: 0 }),
+        );
+      }
+    }
     expect(m.active).toBe(c.count);
     expect(m.chamber?.burstAt).toBeTypeOf("number");
     expect(m.balls.every((b) => Number.isFinite(b.x + b.y))).toBe(true);

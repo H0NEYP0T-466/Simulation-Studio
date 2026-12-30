@@ -68,3 +68,59 @@ test("contour parameter limits and legacy charge routing", () => {
       .system,
   ).not.toBeInstanceOf(ContourFill);
 });
+
+test.each([
+  [266, "Polygon", 6],
+  [267, "Infinity", 5],
+  [268, "Polygon", 4],
+  [269, "Petals", 4],
+  [270, "Stack", 5],
+  [271, "Petals", 9],
+  [272, "Butterfly", 5],
+  [273, "Ellipse", 5],
+  [274, "Ripple", 7],
+  [275, "Triangle pack", 5],
+] as const)(
+  "A%i runs all four crops through one %s configuration",
+  (i, shape, arms) => {
+    const row = ledger.find((r) => r.files.includes("A" + i + "-2"))!;
+    expect(row.files).toEqual([2, 3, 4, 5].map((k) => "A" + i + "-" + k));
+    const c = parse({
+      ...defaults,
+      ...row.settings,
+      ...row.presentation,
+      seed: 40,
+    });
+    expect(c.arms).toBe(arms);
+    expect(c.contour_shape).toBe(shape);
+    expect(c.layer_count).toBe(18 + ((i - 266) % 5));
+    const w = new World(c);
+    const fill = w.system as ContourFill;
+    expect(
+      fill.curve.every(
+        ([x, y]) => Math.abs(x) <= 1.0001 && Math.abs(y) <= 1.0001,
+      ),
+    ).toBe(true);
+    if (shape === "Polygon") {
+      expect(
+        fill.curve.filter(([x, y]) => Math.hypot(x, y) > 0.999999),
+      ).toHaveLength(arms);
+    }
+    if (shape === "Petals") {
+      const radii = fill.curve.map(([x, y]) => Math.hypot(x, y));
+      expect(
+        radii.filter(
+          (r, i) =>
+            r > radii[(i + radii.length - 1) % radii.length] &&
+            r > radii[(i + 1) % radii.length],
+        ),
+      ).toHaveLength(arms);
+    }
+    w.advance(c.duration * 0.45);
+    expect(fill.locked).toBeGreaterThan(0);
+    expect(fill.locked).toBeLessThan(c.layer_count);
+    w.advance(c.duration);
+    expect(w.score).toBe(c.layer_count);
+    expect(w.result?.success).toBe(true);
+  },
+);

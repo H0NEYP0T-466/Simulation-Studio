@@ -1,3 +1,4 @@
+import { recordWakeHit, type StrikeBloom } from "./impactWakes";
 import { wakeForce, drawWakeRotor } from "./wakes";
 import { Reservoir, reservoirs } from "./reservoir";
 import { DrumLayout, drumLayout } from "./drumLayouts";
@@ -200,6 +201,7 @@ export class Machine extends System {
 
   lit = new Set<number>();
   hits = new Map<number, number>();
+  wakeHits: StrikeBloom[] = [];
   lastFlash = new Map<number, number>();
   pinLights = new Set<number>();
   get strength() {
@@ -587,6 +589,8 @@ export class Machine extends System {
         ].includes(this.c.rotor_pins)
       )
         this.lastFlash.set(this.bars.indexOf(bar), this.t);
+      if (this.kind === "field_rotor" && this.c.rotor_pins.startsWith("Wake "))
+        recordWakeHit(this, b);
       this.rig?.hit(index);
       if (this.kind === "feed_mill" && index >= 10)
         this.feedPivots[index - 10]?.strike(px, py, nx, ny);

@@ -1,4 +1,5 @@
 import type { Cue, Scene } from "../../packages/core";
+import profiles from "../../packages/impact-tones.json";
 let ctx: AudioContext | undefined;
 export function unlock() {
   ctx ??= new AudioContext();
@@ -7,6 +8,22 @@ export function unlock() {
 export function sound(c: Scene, e: Cue) {
   if (!ctx || !c.audio) return;
   const t = ctx.currentTime;
+  const profile = profiles[c.wake_style as keyof typeof profiles];
+  if (c.template === "field_rotor" && e.kind === "impact" && profile) {
+    for (const [ratio, gain, decay] of profile) {
+      if (e.hz * ratio >= 20000) continue;
+      const o = ctx.createOscillator(),
+        g = ctx.createGain();
+      o.frequency.value = e.hz * ratio;
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(c.volume * 0.18 * gain, t + 0.002);
+      g.gain.setTargetAtTime(0, t + 0.002, 1 / decay);
+      o.connect(g).connect(ctx.destination);
+      o.start(t);
+      o.stop(t + 1);
+    }
+    return;
+  }
   const burst = e.kind === "burst";
   for (const n of burst ? [145, 1200, 1800] : [1, 4.01]) {
     const o = ctx.createOscillator(),

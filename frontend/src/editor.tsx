@@ -672,12 +672,25 @@ export function Editor() {
                   ["Pin ring", "Staggered", "Spiral", "Side pockets"].includes(
                     c.drain_layout,
                   ))
-              : k !== "arena_turn" || c.arena_sides >= 3) &&
+              : k !== "arena_turn" ||
+                (c.template === "heart_echo"
+                  ? !c.plug_charge &&
+                    ["Ellipse", "Polygon", "Petals", "Ripple"].includes(
+                      c.contour_shape,
+                    )
+                  : c.arena_sides >= 3)) &&
+            (!["feed_pattern", "min_rank", "max_rank", "tilt_force"].includes(
+              k,
+            ) ||
+              c.fusion_vessel === "Beaker") &&
             (k !== "shuffle_pattern" || c.shell_style === "Split cups") &&
             (c.template !== "heart_echo" ||
               ((k !== "contour_shape" || !c.plug_charge) &&
                 (k !== "arms" ||
-                  (!c.plug_charge && c.contour_shape === "Bloom")) &&
+                  (!c.plug_charge &&
+                    ["Bloom", "Polygon", "Petals", "Ripple"].includes(
+                      c.contour_shape,
+                    ))) &&
                 (k !== "layer_count" ||
                   (!c.plug_charge && c.contour_shape !== "Classic")) &&
                 (k !== "rings" ||

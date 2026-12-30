@@ -43,6 +43,12 @@ export class DualCups extends System {
     for (let j = 0; j < rounds; j++) {
       let top = any(),
         bottom = any();
+      // Replaying the same slot exchange twice returns both identities to
+      // their previous positions, even when other cups have moved earlier.
+      if (pattern === "Reversal" && j % 3 === 1) {
+        for (const path of this.paths) path.push(path[j - 1].slice());
+        continue;
+      }
       if (pattern === "Independent") {
         top = adjacent();
         bottom = adjacent();
@@ -84,11 +90,23 @@ export class DualCups extends System {
     );
   }
   position(row: number, id: number) {
-    const turn = min(this.c.rounds - 1, floor(this.beat));
+    const { shuffle_pattern: pattern, rounds } = this.c;
+    const beat =
+      pattern === "Relay"
+        ? max(0, min(rounds, this.beat * (1 + 0.45 / rounds) - row * 0.45))
+        : this.beat;
+    const turn = min(rounds - 1, floor(beat));
     const path = this.paths[row],
       start = path[turn][id],
       end = path[turn + 1][id];
-    const f = ease(this.beat - turn);
+    const progress = beat - turn;
+    // A short approach followed by a retreat before the real exchange.
+    const f =
+      pattern === "Bluff" && turn % 2 === 0
+        ? progress < 0.42
+          ? 0.3 * sin((PI * progress) / 0.42) ** 2
+          : ease((progress - 0.42) / 0.58)
+        : ease(progress);
     const slot = start + (end - start) * f;
     const x = 546 * ((slot + 0.5) / this.c.count - 0.5);
     const y = (row ? 135 : -135) + Math.sign(end - start) * 74 * sin(PI * f);
