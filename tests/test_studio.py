@@ -520,6 +520,7 @@ def test_offline_coverage_separates_cuts_templates_and_unreadable_files(monkeypa
         == 2906
     )
     assert "B081-3" in report["unreadable"]
+    assert "B260-3" in report["unreadable"]
     assert "B083-3" in report["partial_among_sampled"]
     assert "B085-3" in report["partial_among_sampled"]
     monkeypatch.setattr(
@@ -646,8 +647,19 @@ def test_review_presentation_and_lighting_migration():
     templates = {t["id"]: t for t in registry()}
     for row in cli.reviewed():
         presentation = row.get("presentation", {})
-        assert set(presentation) <= {"duration", "name", "background", "palette", "trails", "hud"}
-        Scene.model_validate(templates[row["template"]]["defaults"] | row.get("settings", {}) | presentation)
+        assert set(presentation) <= {
+            "duration",
+            "name",
+            "background",
+            "palette",
+            "trails",
+            "hud",
+        }
+        Scene.model_validate(
+            templates[row["template"]]["defaults"]
+            | row.get("settings", {})
+            | presentation
+        )
     for old, mode in [("neon_sign", "Neon"), ("midnight_spark", "Midnight")]:
         scene = Scene.model_validate({"template": old})
         assert (scene.template, scene.light_scene) == ("tower_lights", mode)
@@ -670,3 +682,50 @@ def test_review_duration_precedence(monkeypatch, capsys, duration, expected):
     scene = json.loads(capsys.readouterr().out)["scenes"][0]
     assert scene["duration"] == expected
     assert scene["alignment_mode"] == "Capsule landing"
+
+
+def test_recipe_controls_apply_atomically_and_preserve_seed(monkeypatch):
+    import cli
+    from backend.schema import control_summary
+
+    specs = {t["id"]: t for t in registry()}
+
+    def fetch(path):
+        return control_summary(specs[path.split("/")[1]])
+
+    monkeypatch.setattr(cli, "call", fetch)
+    rows = [{"template": "fusion", "seed": 12}, {"template": "gold_star", "seed": 14}]
+    for raw in (
+        '{"seed":42}',
+        '{"bumper_count":2}',
+        '{"count":true}',
+        '{"count":999999}',
+        '{"radius":NaN}',
+        "[]",
+        '{"fusion_vessel":"Missing"}',
+    ):
+        with pytest.raises(ValueError):
+            cli.apply_parameters(rows, raw)
+        assert rows == [
+            {"template": "fusion", "seed": 12},
+            {"template": "gold_star", "seed": 14},
+        ]
+    cli.apply_parameters(rows, '{"count":16}')
+    assert [r["count"] for r in rows] == [16, 16]
+    cli.apply_parameters(rows[:1], '{"fusion_vessel":"Circuit","team_margin":3}')
+    assert rows[0]["team_margin"] == 3
+    assert rows[0]["seed"] == 12
+
+
+@pytest.mark.parametrize(
+    "template,mode,minimum",
+    [
+        ("fusion", {"fusion_vessel": "Circuit"}, 3),
+        ("gold_star", {"star_pattern": "Switch"}, 6),
+    ],
+)
+def test_contest_minimum(template, mode, minimum):
+    base = next(t["defaults"] for t in registry() if t["id"] == template)
+    with pytest.raises(ValueError, match="at least"):
+        Scene.model_validate(base | mode | {"count": minimum - 1})
+    assert Scene.model_validate(base | mode | {"count": minimum}).count == minimum

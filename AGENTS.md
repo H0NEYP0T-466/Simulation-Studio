@@ -237,3 +237,16 @@ B266–270 use Split cups. B271–275 use fusion with fusion_vessel=Beaker. Choo
 ```sh
 ./simstudio produce --reference A271-1,A275-2,B268-1,B273-1 --seed 40 --width 270 --height 480 --fps 24 --output storage/pilots275 --json
 ```
+
+## Reference recipes through A300 and B300
+
+Use `produce --params` with one JSON object to pin controls for every selected recipe. The CLI checks each template's exposed controls before applying the overrides. The API validates and simulates the resulting scene. Keep the same seed, selection order and runtime to replay it. Use separate calls for disjoint controls. Put paddle and arms inside the object when using this option.
+
+```sh
+./simstudio templates schema fusion --brief --json
+./simstudio produce --reference B291-1 --params '{"circuit_path":"Wave","count":24,"team_margin":3}' --seed 40 --duration 6 --preflight-only --json
+./simstudio produce --reference A276-1 --params '{"wake_style":"Handpan","arms":7}' --seed 40 --json
+./simstudio produce --folder A276-A300,B276-B300 --seed 40 --json
+```
+
+Remove `--preflight-only` to queue and download. The full range selects 75 recipes. A cut 1 selects an instrument on Field Rotor. Keep a straight paddle on Wake spokes for instrument geometry. A276–280 cut 2 uses nested contours. A281–300 cut 2 selects bead_layout with rings, speed, arms and spread (0.2 keeps each tier intact). B276–280 uses Beaker with bumper_count and feed_pattern. B281–290 uses star_pattern, star_lanes and rounds. B291–300 uses Circuit with circuit_path, circuit_teams and team_margin. Margin sets the number above half for the leading side, capped to leave an opponent. Zero samples the margin. Use at least three participants for a majority.

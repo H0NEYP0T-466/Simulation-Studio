@@ -102,6 +102,17 @@ def pool_rules():
         }
         for key, maximum in BODY_LIMITS.items()
     ]
+    for template, control, condition, minimum in (
+        ("fusion", "fusion_vessel", {"const": "Circuit"}, 3),
+        ("gold_star", "star_pattern", {"not": {"const": "Classic"}}, 6),
+    ):
+        rules.append({
+            "if": {
+                "required": [control, "template"],
+                "properties": {"template": {"const": template}, control: condition},
+            },
+            "then": {"properties": {"count": {"minimum": minimum}}},
+        })
     rules.append(
         {
             "if": {
@@ -171,7 +182,9 @@ class Scene(Strict):
     cluster_targets: bool = Field(False, description="Swing a grouped train of plus targets")
     shuttle_targets: bool = Field(False, description='Swing one plus opposite a sliding row')
     pendulum_keys: bool = Field(False, description='Pluck a rainbow of swinging strings')
-    bead_layout: Literal["Classic","Cyclone","Reunion"] = Field("Classic", description="Choose projected rings, twin vortices or spiral arms")
+    star_pattern: Literal["Classic", "Counterturn", "Spiral", "Ripple", "Switch"] = Field("Classic", description="Light shuffle")
+    star_lanes: int = Field(2, ge=2, le=5, description="Constellation rings")
+    bead_layout: Literal["Classic","Cyclone","Reunion","Disk","Heart","Saturn","Square","Twin helix","Petals","Infinity","Crown","Silk","Fountains","Polygon","Lantern"] = Field("Classic", description="Bead layout")
     ring_value: Literal[
         "Final five",
         "Repeat","Bonus", "Single", "Triple"] = Field(
@@ -204,6 +217,11 @@ class Scene(Strict):
         "Spectrum", "Cavitation", "Lattice", "Afterglow",
         "Smoke rings", "Glow leak", "Thermal", "Supernova", "Frost",
         "Bells", "Marimba", "Singing bowl", "Glass", "Kalimba",
+        "Steelpan", "Chime tubes", "Glockenspiel", "Vibraphone", "Ceramic",
+        "Bamboo", "Laser harp", "Carillon", "Granite", "Guitar",
+        "Handpan", "Celesta", "Tuning fork", "Tongue drum", "Forge",
+        "Crotales", "Wind chimes", "Xylophone", "Rainstick", "Pipe organ",
+        "Lithophone", "Goblets", "Bass marimba", "Music box", "Symphony",
     ] = Field("Classic", description="Wake style")
     rotor_pins: Literal[
         "Wake spokes", "Wake rim", "Wake poles", "Wake polygon",
@@ -353,7 +371,7 @@ class Scene(Strict):
     door_eyes: bool = Field(False, description="Reveal eyes behind the final door")
     ink_race: bool = Field(False, description="Race rising ink to the surface")
     vertical_rain: bool = Field(False, description="Bounce droplets in neighboring vertical lanes")
-    contour_shape: Literal["Classic", "Circle", "Heart", "Soft square", "Twins", "Bloom", "Polygon", "Infinity", "Petals", "Stack", "Butterfly", "Ellipse", "Ripple", "Triangle pack"] = Field(
+    contour_shape: Literal["Classic", "Circle", "Heart", "Soft square", "Twins", "Bloom", "Polygon", "Infinity", "Petals", "Stack", "Butterfly", "Ellipse", "Ripple", "Triangle pack", "Sunburst", "Crystal pair", "Pinwheel", "Solar system"] = Field(
         "Classic", description="Contour shape"
     )
     layer_count: int = Field(18, ge=5, le=36, description="Fill layers")
@@ -455,8 +473,12 @@ class Scene(Strict):
         "Notches",
         "Counter",
     ] = Field("Tracks", description="Alignment layout")
-    fusion_vessel: Literal["Classic", "Beaker"] = Field("Classic", description="Merge vessel")
-    feed_pattern: Literal["Center", "Twin", "Scatter"] = Field("Center", description="Feed pattern")
+    fusion_vessel: Literal["Classic", "Beaker", "Circuit"] = Field("Classic", description="Merge vessel")
+    circuit_path: Literal["Braid", "Orbit", "Rush", "Knot", "Wave"] = Field("Braid", description="Fusion routes")
+    circuit_teams: Literal["Mint Pink", "Sky Peach", "Coral Sky", "Gold Aqua", "Lilac Lime", "Ice Rose", "Violet Mint", "Pink Cyan", "Aqua Lilac", "Ice Peach", "Cyan Rose"] = Field("Mint Pink", description="Tally colors")
+    team_margin: int = Field(1, ge=0, le=12, description="Extra leaders above half (0 random)")
+    feed_pattern: Literal["Center", "Twin", "Scatter", "Pulse"] = Field("Center", description="Feed pattern")
+    bumper_count: int = Field(0, ge=0, le=5, description="Beaker bumpers")
     min_rank: int = Field(1, ge=1, le=5, description="Lower drop rank (1 gives 2)")
     max_rank: int = Field(2, ge=1, le=5, description="Upper drop rank (5 gives 32)")
     tilt_force: int = Field(0, ge=0, le=500, description="Sideways gravity")
@@ -696,6 +718,10 @@ class Scene(Strict):
             and self.count < 4
         ):
             raise ValueError("Quartet needs at least four brushes")
+        if self.template == "fusion" and self.fusion_vessel == "Circuit" and self.count < 3:
+            raise ValueError("A majority circuit needs at least three participants")
+        if self.template == "gold_star" and self.star_pattern != "Classic" and self.count < 6:
+            raise ValueError("Two constellation lanes need at least six lights")
         if self.template == "shell_game" and self.shell_style == "Split cups" and not 2 <= self.count <= 6:
             raise ValueError("Choose two to six cups per row")
         if self.template == "magnet_lift" and self.count < 8:

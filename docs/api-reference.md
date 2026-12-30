@@ -57,3 +57,18 @@ Templates expose `body_limit` for the maximum allowed `count`. A configuration f
 ## Compact template controls
 
 `GET /api/v1/templates/flat_focus/schema?brief=true` returns the template ID, name, objective and a controls object keyed by parameter name. Each control includes its label, type, authored default and any static bounds or options. For example, count means Final mirrors and ranges from 1 to 400 with a default of 322. The compact response omits unrelated scene fields and conditional rules. Use the full schema for validation and run preflight on the generated scene.
+
+## Controls for A276–300 and B276–300
+
+Use `GET /api/v1/templates/{id}/schema?brief=true` for enum values, bounds and defaults. Apply the selected fields to a complete scene before calling preflight. The CLI accepts these fields as a JSON object via `produce --params` and rejects keys outside the selected template's controls.
+
+| Template | Mode | Related settings |
+| --- | --- | --- |
+| field_rotor | Wake spokes or Wake rim in rotor_pins | wake_style selects a synthesized instrument. Use Straight for the instrument geometry on spokes. |
+| heart_echo | plug_charge false and a nonclassic contour_shape | layer_count, arms and arena_turn. Sunburst has twice as many rays as arms. |
+| bead_wave | Disk, Heart, Silk and other synchronized bead_layout values | rings, speed, arms and spread. Use 0.2 for intact layers. |
+| fusion | Beaker | bumper_count, feed_pattern, min_rank, max_rank and tilt_force |
+| fusion | Circuit | At least three participants. Choose circuit_path, circuit_teams and team_margin. |
+| gold_star | Nonclassic star_pattern | Use at least six lights. star_lanes fits up to five rings with at least three lights per ring. rounds controls the shuffle length. |
+
+The seed can change the winner, the landing slot or the timing. Record the returned scene for replay. A new seed alone does not establish originality.

@@ -67,18 +67,25 @@ export function Control({
       k === "count"
         ? {
             ...fields[k],
-            minimum: splitCups
-              ? 2
-              : c.template === "thread" &&
-                  (c.flag_teams || c.team_set !== "Classic")
-                ? 2
-                : c.template === "magnet_lift"
-                  ? 8
-                  : c.template === "paint_flood" && c.paint_mode === "Quartet"
-                    ? 4
-                    : c.template === "paint_flood" && c.paint_mode === "Trio"
-                      ? 3
-                      : fields[k].minimum,
+            minimum:
+              c.template === "fusion" && c.fusion_vessel === "Circuit"
+                ? 3
+                : c.template === "gold_star" && c.star_pattern !== "Classic"
+                  ? 6
+                  : splitCups
+                    ? 2
+                    : c.template === "thread" &&
+                        (c.flag_teams || c.team_set !== "Classic")
+                      ? 2
+                      : c.template === "magnet_lift"
+                        ? 8
+                        : c.template === "paint_flood" &&
+                            c.paint_mode === "Quartet"
+                          ? 4
+                          : c.template === "paint_flood" &&
+                              c.paint_mode === "Trio"
+                            ? 3
+                            : fields[k].minimum,
             maximum: splitCups
               ? 6
               : c.template === "thread" &&
@@ -92,6 +99,14 @@ export function Control({
           ? { ...fields[k], maximum: 14 }
           : fields[k];
   const change = (val: unknown) => {
+    if (k === "fusion_vessel" && val === "Circuit") {
+      edit({ fusion_vessel: val, count: Math.max(3, c.count) });
+      return;
+    }
+    if (k === "star_pattern" && val !== "Classic") {
+      edit({ star_pattern: String(val), count: Math.max(6, c.count) });
+      return;
+    }
     if (k === "shell_style" && val === "Split cups") {
       edit({ shell_style: val, count: Math.min(6, Math.max(2, c.count)) });
       return;
@@ -134,6 +149,7 @@ export function Control({
           ? { count: "Final rays", spread: "Fan spread" }
           : (controlLabels[c.template] ?? controlLabels[c.goal] ?? {});
   const title =
+    (c.template === "bead_wave" && k === "spread" && "Wave height (0.2 off)") ||
     (splitCups && k === "count" && "Cups per row") ||
     (k === "gate_count" &&
       (
@@ -675,22 +691,49 @@ export function Editor() {
               : k !== "arena_turn" ||
                 (c.template === "heart_echo"
                   ? !c.plug_charge &&
-                    ["Ellipse", "Polygon", "Petals", "Ripple"].includes(
-                      c.contour_shape,
-                    )
+                    [
+                      "Ellipse",
+                      "Polygon",
+                      "Petals",
+                      "Ripple",
+                      "Sunburst",
+                      "Crystal pair",
+                      "Pinwheel",
+                      "Solar system",
+                    ].includes(c.contour_shape)
                   : c.arena_sides >= 3)) &&
-            (!["feed_pattern", "min_rank", "max_rank", "tilt_force"].includes(
-              k,
-            ) ||
+            (![
+              "feed_pattern",
+              "bumper_count",
+              "min_rank",
+              "max_rank",
+              "tilt_force",
+            ].includes(k) ||
               c.fusion_vessel === "Beaker") &&
+            (!["circuit_path", "circuit_teams", "team_margin"].includes(k) ||
+              c.fusion_vessel === "Circuit") &&
+            (c.template !== "fusion" ||
+              c.fusion_vessel !== "Circuit" ||
+              !["bounce", "gravity"].includes(k)) &&
+            (c.template !== "bead_wave" ||
+              !["arms", "spread"].includes(k) ||
+              !["Classic", "Cyclone", "Reunion"].includes(c.bead_layout)) &&
+            (k !== "star_lanes" || c.star_pattern !== "Classic") &&
             (k !== "shuffle_pattern" || c.shell_style === "Split cups") &&
             (c.template !== "heart_echo" ||
               ((k !== "contour_shape" || !c.plug_charge) &&
                 (k !== "arms" ||
                   (!c.plug_charge &&
-                    ["Bloom", "Polygon", "Petals", "Ripple"].includes(
-                      c.contour_shape,
-                    ))) &&
+                    [
+                      "Bloom",
+                      "Polygon",
+                      "Petals",
+                      "Ripple",
+                      "Sunburst",
+                      "Crystal pair",
+                      "Pinwheel",
+                      "Solar system",
+                    ].includes(c.contour_shape))) &&
                 (k !== "layer_count" ||
                   (!c.plug_charge && c.contour_shape !== "Classic")) &&
                 (k !== "rings" ||

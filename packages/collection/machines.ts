@@ -1,3 +1,4 @@
+import { pluck } from "./orchestra";
 import { recordWakeHit, type StrikeBloom } from "./impactWakes";
 import { wakeForce, drawWakeRotor } from "./wakes";
 import { Reservoir, reservoirs } from "./reservoir";
@@ -590,7 +591,7 @@ export class Machine extends System {
       )
         this.lastFlash.set(this.bars.indexOf(bar), this.t);
       if (this.kind === "field_rotor" && this.c.rotor_pins.startsWith("Wake "))
-        recordWakeHit(this, b);
+        recordWakeHit(this, b, index);
       this.rig?.hit(index);
       if (this.kind === "feed_mill" && index >= 10)
         this.feedPivots[index - 10]?.strike(px, py, nx, ny);
@@ -1235,6 +1236,8 @@ export class Machine extends System {
         this.escape(b);
         continue;
       }
+      if (k === "field_rotor" && c.rotor_pins.startsWith("Wake "))
+        pluck(this, b, oldX, oldY);
       if (k === "air_curtain") stream(this, b, oldX, oldY);
       if (k === "portal_iris") portal(this, b, oldX, oldY);
       if (k === "laser_drum") sweepLaser(this, b, oldX, oldY);

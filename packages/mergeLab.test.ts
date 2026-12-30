@@ -3,7 +3,7 @@ import { catalog, parse, World, preflight } from "./core";
 import { MergeLab } from "./collection/mergeLab";
 import ledger from "./review";
 const base = catalog.find((t) => t.id === "fusion")!.defaults;
-test.each([271, 272, 273, 274, 275])(
+test.each([271, 272, 273, 274, 275, 276, 277, 278, 279, 280])(
   "B%i conserves drop value and reveals the actual best",
   (id) => {
     const row = ledger.find((r) => r.files.includes("B" + id + "-1"))!;

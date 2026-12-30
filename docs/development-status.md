@@ -493,3 +493,13 @@ Two final winner-card exports passed QA and visual inspection, bringing the pilo
 550 numbered folders inspected, 170 left. Continue at A276 and B276. Eight chronological samples per source across 80 MP4s informed 30 additional recipes using field_rotor, heart_echo, shell_game and fusion. The ledger has 2,231 distinct playable cuts in 828 recipes. B260-3 remains unreadable. See the [visual review](archive/visual-review.md) for individual observations.
 
 69 focused Vitest cases, four Python checks, three Playwright editor export tests, Ruff, ESLint and production builds passed. Vite warned about chunk size. All 30 CLI pilots passed QA at 270×480, 24 fps and six seconds. Inspected six frames per pilot. FFprobe confirmed six-second AAC streams on all five instrument variations. Full playback, full resolution and source audio matching remain unverified.
+
+## A300 and B300 checkpoint
+
+600 of 720 numbered folders accounted for. Continue at A301 and B301. The inventory now excludes both empty 48-byte containers, B081-3 and B260-3, from the pending queue. Two earlier truncated cuts retain partial status. The CLI counts 2,411 sampled files in 903 recipes, 260 templates used out of 299 installed, and 493 pending files including 66 unnumbered extras.
+
+The 180 MP4s across A276–300 and B276–300 received eight chronological samples each. The 75 recipes reuse field_rotor, heart_echo, bead_wave, fusion and gold_star. See the [review notes](archive/visual-review.md) and [agent examples](../AGENTS.md). The new produce --params option accepts validated JSON control overrides. Tested a Wave circuit with 24 participants and margin 3 using the CLI, and six alternate-seed preflights at recipe duration.
+
+146 focused Vitest cases, eight Python tests, six Playwright control/export tests, Ruff, ESLint, TypeScript and Vite builds passed. Vite warns about bundle size. Two terminal interruptions required resuming from the existing queue and manifest. Verified all 75 distinct six-second 270×480 H.264 files at 24 fps, with nonzero audio peaks, 25 chamber bursts, 50 successful finishes and no QA warnings. Inspected six frames per MP4. Adjusted bead size and scatter timing after visual review, then reran 14 bead tests and inspected six Chromium frames for each of the 20 bead recipes. Full-length video playback, full-resolution export and source audio matching remain unverified for this batch.
+
+Two additional exports from the revised production build, A286-2 and A292-2, passed QA. Six samples per export showed the moving loops, central scatter and final alignment.

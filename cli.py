@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import math
 import os
 import re
 import sys
@@ -361,6 +362,42 @@ def batches(
     emit(planned_batches(folder, size, reviewed()))
 
 
+def apply_parameters(rows: list[dict], raw: str) -> None:
+    """Pin shared template controls after applying a recipe, before hashing and QA."""
+    pins = json.loads(raw)
+    if not isinstance(pins, dict) or not pins:
+        raise ValueError("--params expects a nonempty JSON object")
+    for name in sorted({row["template"] for row in rows}):
+        controls = call(f"templates/{name}/schema?brief=true")["controls"]
+        for key, value in pins.items():
+            if key not in controls:
+                raise ValueError(
+                    f"{name} does not expose {key}. See templates schema {name}"
+                )
+            kind = controls[key]["type"]
+            types = {
+                "integer": (int,),
+                "number": (float, int),
+                "boolean": (bool,),
+                "string": (str,),
+            }
+            if type(value) not in types.get(kind, ()) or (
+                isinstance(value, float) and not math.isfinite(value)
+            ):
+                raise ValueError(f"{name}.{key} expects {kind}")
+            spec = controls[key]
+            if "enum" in spec and value not in spec["enum"]:
+                raise ValueError(
+                    f"Unsupported {name}.{key}. See templates schema {name}"
+                )
+            if kind in ("number", "integer") and not (
+                spec.get("minimum", -math.inf) <= value <= spec.get("maximum", math.inf)
+            ):
+                raise ValueError(f"{name}.{key} out of range")
+    for row in rows:
+        row.update(pins)
+
+
 @app.command()
 def produce(
     variant: str = "",
@@ -390,6 +427,12 @@ def produce(
     fps: int = 30,
     output: Path = Path("storage/productions"),
     timeout: Annotated[int, typer.Option(min=1)] = 3600,
+    params: Annotated[
+        str,
+        typer.Option(
+            help="JSON object of shared template controls, applied after recipe settings."
+        ),
+    ] = "",
 ):
     """Generate, check, queue, wait and save MP4s. Repeat the same command to resume."""
     if sum(map(bool, (template, reference, folder))) != 1:
@@ -441,6 +484,10 @@ def produce(
             c.update(recipe.get("presentation", {}))
             if duration is not None:
                 c["duration"] = duration
+    if params:
+        if paddle or arms is not None:
+            raise ValueError("Put paddle and arms inside --params when using it")
+        apply_parameters(rows, params)
     if paddle or arms is not None:
         # Explicit operator choices take precedence over reviewed preset settings.
         names = [row["template"] for row in rows]

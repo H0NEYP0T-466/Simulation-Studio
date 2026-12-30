@@ -124,3 +124,39 @@ test.each([
     expect(w.result?.success).toBe(true);
   },
 );
+
+test.each([
+  ["Sunburst", 8, 16],
+  ["Petals", 3, 3],
+  ["Crystal pair", 8, 8],
+  ["Pinwheel", 6, 6],
+  ["Solar system", 9, 0],
+] as const)(
+  "%s supports contour repeats and reaches the final lock",
+  (contour_shape, arms, peaks) => {
+    const c = parse({
+      ...defaults,
+      contour_shape,
+      arms,
+      count: 64,
+      layer_count: 20,
+      duration: 6,
+    });
+    const w = new World(c);
+    const fill = w.system as ContourFill;
+    const radii = fill.curve.map(([x, y]) => Math.hypot(x, y));
+    expect(
+      radii.filter(
+        (r, i) =>
+          r > radii[(i + radii.length - 1) % radii.length] + 1e-6 &&
+          r > radii[(i + 1) % radii.length] + 1e-6,
+      ),
+    ).toHaveLength(peaks);
+    w.advance(3);
+    expect(fill.locked).toBeGreaterThan(0);
+    expect(w.result).toBeUndefined();
+    w.advance(6);
+    expect(w.result?.success).toBe(true);
+    expect(w.score).toBe(20);
+  },
+);

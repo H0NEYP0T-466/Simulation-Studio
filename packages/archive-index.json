@@ -724,7 +724,8 @@
     "Bext": 25
   },
   "unreadable": {
-    "B081-3": "Empty 48-byte MP4 container with no media payload."
+    "B081-3": "Empty 48-byte MP4 container with no media payload.",
+    "B260-3": "Empty 48-byte MP4 container with no media payload."
   },
   "partial": {
     "B085-3": "Truncated recording. Sampled through the last complete packet at 21.116667 seconds using the matching B085-1 container index.",

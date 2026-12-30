@@ -1,3 +1,6 @@
+import { FusionCircuit } from "./fusionCircuit";
+import { StarTrack } from "./starTrack";
+import { BeadSync } from "./beadSync";
 import { MergeLab } from "./mergeLab";
 import { DualCups } from "./dualCups";
 import { ContourFill } from "./contourFill";
@@ -131,6 +134,13 @@ import type { Simulation } from "./system";
 import { DriftingSeed } from "./driftingSeed";
 import { MeltingClock } from "./meltingClock";
 export function createSystem(w: World): Simulation | undefined {
+  if (w.c.template === "gold_star" && w.c.star_pattern !== "Classic")
+    return new StarTrack(w);
+  if (
+    w.c.template === "bead_wave" &&
+    !["Classic", "Cyclone", "Reunion"].includes(w.c.bead_layout)
+  )
+    return new BeadSync(w);
   switch (w.c.template) {
     case "join_drops":
       return new JoinDrops(w);
@@ -534,6 +544,7 @@ export function createSystem(w: World): Simulation | undefined {
     case "brick_orbit":
       return new Demolition(w);
     case "fusion":
+      if (w.c.fusion_vessel === "Circuit") return new FusionCircuit(w);
       return w.c.fusion_vessel === "Beaker" ? new MergeLab(w) : new Swarm(w);
     case "infection":
     case "rps":

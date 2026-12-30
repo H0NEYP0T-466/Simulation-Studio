@@ -870,6 +870,12 @@ test("A117 sand lettering and B117 layout survive editor export", async ({
 for (const [cut, label, value, key] of [
   ["A198-1", "Layout radius (0 for automatic)", "175", "pin_distance"],
   ["A226-1", "Tray count", "4", "gate_count"],
+  ["A276-1", "Wake style", "Music box", "wake_style"],
+  ["B291-1", "Fusion routes", "Wave", "circuit_path"],
+  ["A281-2", "Bead layout", "Heart", "bead_layout"],
+  ["B281-1", "Light shuffle", "Ripple", "star_pattern"],
+  ["A276-2", "Contour shape", "Pinwheel", "contour_shape"],
+  ["B276-1", "Feed pattern", "Pulse", "feed_pattern"],
   ["A266-2", "Contour shape", "Infinity", "contour_shape"],
   ["B271-1", "Feed pattern", "Twin", "feed_pattern"],
   ["B266-1", "Shuffle pattern", "Relay", "shuffle_pattern"],
@@ -900,6 +906,9 @@ for (const [cut, label, value, key] of [
     await page.getByText("Customize", { exact: true }).click();
     const input = [
       "feed_pattern",
+      "star_pattern",
+      "circuit_path",
+      "bead_layout",
       "contour_shape",
       "shuffle_pattern",
       "light_path",
@@ -912,6 +921,9 @@ for (const [cut, label, value, key] of [
     if (
       [
         "feed_pattern",
+        "star_pattern",
+        "circuit_path",
+        "bead_layout",
         "contour_shape",
         "shuffle_pattern",
         "light_path",

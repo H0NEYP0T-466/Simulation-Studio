@@ -1,3 +1,4 @@
+import { noteAt, orchestral, orchestraPalette } from "./orchestra";
 import type { Machine } from "./machines";
 import {
   T,
@@ -41,22 +42,25 @@ export type StrikeBloom = {
   angle: number;
   at: number;
   tip: number;
+  string?: boolean;
 };
-export function recordWakeHit(m: Machine, b: Marble) {
+export function recordWakeHit(m: Machine, b: Marble, index = 0) {
   const { wake_style: style, arms } = m.c;
-  if (!palettes[style]) return;
+  if (!palettes[style] && !orchestral(style)) return;
   const angle = Math.atan2(b.y, b.x);
-  const tip = ((Math.round(((angle - m.a) * arms) / T) % arms) + arms) % arms;
+  const tip =
+    index >= 10
+      ? (index - 10) % arms
+      : ((Math.round(((angle - m.a) * arms) / T) % arms) + arms) % arms;
   const hits = m.wakeHits;
   if (m.t - (hits.at(-1)?.at ?? -1) < 0.018) return;
   hits.push({ x: b.x, y: b.y, angle, at: m.t, tip });
   if (hits.length > 32) hits.shift();
-  if (tuned.has(style))
-    m.cue(b, [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24, 26][tip]);
+  if (tuned.has(style) || orchestral(style)) m.cue(b, noteAt(style, tip, arms));
 }
 
 export function impactHue(style: string, b: Marble) {
-  const colors = palettes[style];
+  const colors = palettes[style] ?? orchestraPalette(style);
   if (!colors) return;
   const i =
     style === "Thermal"

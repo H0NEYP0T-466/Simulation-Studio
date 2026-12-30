@@ -39,11 +39,21 @@ export class MergeLab extends System {
   best = 0;
   total = 0;
   merges = 0;
+  bumpers: { x: number; y: number; flash: number }[] = [];
   constructor(w: World) {
     super(w);
     for (const b of this.balls) {
       b.hidden = true;
       b.x = b.y = b.vx = b.vy = 0;
+    }
+    for (let i = 0; i < this.c.bumper_count; i++) {
+      const side = i % 2 ? 1 : -1;
+      const single = i === this.c.bumper_count - 1 && i % 2 === 0;
+      this.bumpers.push({
+        x: single ? 0 : side * (i < 2 ? 112 : 156),
+        y: i < 2 ? -84 : i < 4 ? 18 : 60,
+        flash: -1,
+      });
     }
     this.release();
   }
@@ -63,6 +73,12 @@ export class MergeLab extends System {
     b.x = span * side;
     b.y = -319 + radius;
     b.vx = 60 * (this.w.rng() - 0.5);
+    // A center feeder aims alternating shots through the mouth toward each pin.
+    if (feed_pattern === "Center" && this.bumpers.length >= 2) {
+      const direction = this.emitted % 2 === 0 ? -1 : 1;
+      b.x *= 0.2;
+      b.vx = direction * 154 + b.vx * 0.25;
+    }
     b.vy = 105;
     b.hidden = false;
     this.best = max(this.best, 2 ** rank);
@@ -97,6 +113,21 @@ export class MergeLab extends System {
         hit = this.bounce(b, dx / dist, dy / dist);
       }
     } else hit = this.contain(b, bowl);
+    for (const pin of this.bumpers) {
+      const dx = b.x - pin.x,
+        dy = b.y - pin.y,
+        d = hypot(dx, dy),
+        limit = r + 19;
+      if (d >= limit) continue;
+      const nx = d ? dx / d : 1,
+        ny = d ? dy / d : 0;
+      b.x = pin.x + nx * limit;
+      b.y = pin.y + ny * limit;
+      if (this.bounce(b, nx, ny, 0, 1.02)) {
+        pin.flash = this.t;
+        this.cue(b, 8);
+      }
+    }
     if (hit && hypot(b.vx, b.vy) > 190) this.cue(b);
   }
   contact(b: Marble, o: Marble) {
@@ -138,7 +169,12 @@ export class MergeLab extends System {
     if (this.w.result) return;
     if (
       this.emitted < this.c.count &&
-      this.progress >= (0.77 * this.emitted) / this.c.count
+      this.progress >=
+        (0.77 *
+          (this.c.feed_pattern === "Pulse"
+            ? this.emitted - 0.55 * (this.emitted % 3)
+            : this.emitted)) /
+          this.c.count
     )
       this.release();
     const wind = sin(this.t * 2.1 + this.variant) * this.c.tilt_force;
@@ -179,6 +215,14 @@ export class MergeLab extends System {
     }
     for (const side of [-1, 1])
       line(g, side * neck, -332, side * neck, lip, hue(this.t * 38), 4);
+    for (const pin of this.bumpers) {
+      disk(g, pin.x, pin.y, 19, "#597fff");
+      ring(g, pin.x, pin.y, 17, "#ccf6ff", 4);
+      disk(g, pin.x, pin.y, 8, "#f0faff");
+      const age = (this.t - pin.flash) / 0.3;
+      if (age < 1)
+        ring(g, pin.x, pin.y, 20 + age * 22, "#92e5ff", 4 * (1 - age));
+    }
     for (const b of this.balls) {
       if (b.hidden) continue;
       const color = colors[(b.level! - 1) % colors.length],

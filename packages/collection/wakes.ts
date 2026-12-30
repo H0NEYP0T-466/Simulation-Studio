@@ -1,3 +1,4 @@
+import { drawOrchestra, instrumentBars } from "./orchestra";
 import { impactRotor, impactHue } from "./impactWakes";
 import { paddle } from "./paddles";
 import type { Machine } from "./machines";
@@ -19,6 +20,7 @@ import {
 } from "./system";
 
 export function wakeRotor(m: Machine, bar: Segment) {
+  if (instrumentBars(m, bar)) return;
   const { c, a } = m,
     s = c.speed,
     polygon = c.rotor_pins === "Wake polygon",
@@ -76,7 +78,7 @@ export function wakeForce(m: Machine, b: Marble) {
 export function drawWakeRotor(m: Machine, g: Pen) {
   const { c, t, a } = m,
     style = c.wake_style;
-  if (impactRotor(m, g)) return;
+  if (drawOrchestra(m, g) || impactRotor(m, g)) return;
   if (style === "Afterglow" && m.chamber?.burstAt != null) {
     const phase = min(
       1,

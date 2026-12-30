@@ -19,4 +19,4 @@ def test_impact_profiles_have_distinct_tails_and_preserve_cue_time(tmp_path):
         assert pcm[12001:12100].any()
         assert np.abs(pcm).max() <= 24576
         signatures.add(pcm[12000:16000].tobytes())
-    assert len(signatures) == 5
+    assert len(signatures) == len(IMPACT_TONES) >= 30

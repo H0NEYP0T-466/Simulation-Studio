@@ -27,15 +27,16 @@ export class ContourFill extends System {
     const { count, contour_shape, arms } = this.c;
     this.phase = T * w.rng();
     const sides = max(3, arms);
-    const samples =
-      contour_shape === "Polygon"
-        ? sides * Math.ceil(max(96, count * 3) / sides)
-        : max(96, count * 3);
+    const polygon =
+      contour_shape === "Polygon" || contour_shape === "Crystal pair";
+    const samples = polygon
+      ? sides * Math.ceil(max(96, count * 3) / sides)
+      : max(96, count * 3);
     for (let i = 0; i < samples; i++) {
       const a = (i * T) / samples;
       let x = sin(a),
         y = -cos(a);
-      if (contour_shape === "Polygon") {
+      if (polygon) {
         // Sample each edge separately so every vertex survives resolution changes.
         const edge = (i * sides) / samples;
         const q = (floor(edge) * T) / sides,
@@ -47,6 +48,13 @@ export class ContourFill extends System {
         // Right Bernoulli-like lobe centered around its own aperture.
         x = 2 * sin(a / 2) - 1;
         y = sin(a);
+      } else if (contour_shape === "Sunburst" || contour_shape === "Pinwheel") {
+        const r =
+          contour_shape === "Sunburst"
+            ? 0.84 + 0.16 * cos(2 * arms * a)
+            : 0.8 + 0.2 * cos(arms * a);
+        x *= r;
+        y *= r;
       } else if (contour_shape === "Petals" || contour_shape === "Ripple") {
         const r =
           contour_shape === "Ripple"
@@ -107,18 +115,25 @@ export class ContourFill extends System {
   private well(g: Pen, radius: number, side: number) {
     const n = this.c.layer_count;
     const phase = this.phase + side * 2.4;
+    // Turn the boundary, aperture and its clipped traveler together at each lock.
+    const turn = (j: number) =>
+      this.c.contour_shape === "Pinwheel" ? (j * T) / (n * this.c.arms) : 0;
     const color = (j: number) => hue((phase * 360) / T + (420 * j) / n, 61);
     for (let j = 0; j < this.locked; j++) {
       const r = radius * (1 - j / n);
+      g.save();
+      g.rotate(turn(j));
       this.trace(g, r);
       g.fillStyle = color(j);
       g.fill();
       g.strokeStyle = "#ffffff42";
       g.lineWidth = (radius / n) * 0.24;
       g.stroke();
+      g.restore();
     }
     if (this.locked === n) return;
     const aperture = radius * (1 - this.locked / n);
+    g.rotate(turn(this.locked));
     this.trace(g, aperture);
     g.fillStyle = this.c.background;
     g.fill();
@@ -139,6 +154,7 @@ export class ContourFill extends System {
       aperture * scale,
       [
         "Circle",
+        "Solar system",
         "Twins",
         "Triangle pack",
         "Stack",
@@ -172,9 +188,35 @@ export class ContourFill extends System {
       g.restore();
     };
     g.save();
-    if (["Polygon", "Petals", "Ripple", "Ellipse"].includes(shape))
+    if (
+      [
+        "Polygon",
+        "Petals",
+        "Ripple",
+        "Ellipse",
+        "Solar system",
+        "Sunburst",
+        "Pinwheel",
+        "Crystal pair",
+      ].includes(shape)
+    )
       g.rotate((this.c.arena_turn * T) / 360);
-    if (shape === "Infinity") {
+    if (shape === "Solar system") {
+      const planets = this.c.arms;
+      // Keep both the central well and every adjacent pair separated.
+      const r = min(
+        78,
+        (284 * sin(T / (2 * planets))) / (1 + sin(T / (2 * planets))) - 2,
+      );
+      const orbit = 284 - r;
+      place(0, 0, orbit - r - 5, 0);
+      for (let j = 0; j < planets; j++) {
+        const a = (j * T) / planets;
+        place(orbit * cos(a), orbit * sin(a), r, j + 1);
+      }
+    } else if (shape === "Crystal pair") {
+      for (const side of [-1, 1]) place(0, 143 * side, 226, side, 1, 0.6);
+    } else if (shape === "Infinity") {
       for (const side of [-1, 1]) place(144 * side, 0, 144, side, side, 1);
     } else if (shape === "Stack") {
       place(0, -202, 82, -1);

@@ -626,3 +626,108 @@ Inspected eight chronological frames from every one of the 80 MP4s. Compared lar
 | 275 | Nine radial tines | Three circular wells in a triangle, 22 | Fours rain down, 64 |
 
 Outline motion uses guided paths and timed locks. The beaker uses discrete contact resolution and a finite drop budget. The seed and contacts determine the result. Cup paths approximate the observed swaps. Instrument effects are original synthesized impact tones. The review did not compare source audio or establish continuous playback parity.
+
+## A276–300 and B276–300
+
+Compared the inventory against both directories. All 105 A files and 75 B files were inspected with eight chronological samples each. Alternate framings remain selectable by exact cut ID. The 180 cuts map to 75 recipes on five existing templates. These observations describe visible motion. Timing, material properties and instrument timbres are interpretations.
+
+### First cuts in A276–300
+
+Each row uses field_rotor. Twenty-five instrument profiles share the contact-driven fill and burst. Arms, pin distance, spin rate, starting count and seed remain adjustable. Select Wake rim or Wake spokes with a straight paddle for the instrument mounts. A custom paddle on Wake spokes takes precedence over the instrument geometry.
+
+| Cut | Instrument | Visual observation |
+|---|---|---|
+| A276-1 | Steelpan | Six bright nodes joined as a hexagon flash inside a ring of twelve recessed petals. A packed pan opens radially. |
+| A277-1 | Chime tubes | Seven small brass rings spiral out from a common hub. Struck rings flare as the red and gold chamber fills. |
+| A278-1 | Glockenspiel | Eight pale blue and violet bars rotate tangentially around the hub before the bright circular release. |
+| A279-1 | Vibraphone | Six warm and purple plates alternate around a moving frame. White blooms accompany hits before the rim fills. |
+| A280-1 | Ceramic | Five square tiles form a rotating linked pentagon. Small colored balls collect below the tiles, then fill the disk. |
+| A281-1 | Bamboo | Long green hollow ends and shorter grey ends form a turning cross that lights under impact and disperses the crowd. |
+| A282-1 | Laser harp | A turning square crosses a bank of vertical strings. Individual strings flash as marbles pass through them. |
+| A283-1 | Carillon | Four jewel tips rotate around a large central bell that flashes bright white as the chamber fills. |
+| A284-1 | Granite | Grey inset squares form a rotating five-sided rack that lights at struck nodes before a radial release. |
+| A285-1 | Guitar | Six horizontal strings brighten at changing heights over a six-point circular fret assembly. |
+| A286-1 | Handpan | Eight elliptical pads orbit a large central boss. Both the boss and pads flash before an outward spray. |
+| A287-1 | Celesta | A ring of six outer crystals and four inner hammers sweep in opposing directions as the chamber packs and releases. |
+| A288-1 | Tuning fork | Six paired prongs turn around a hub and flare on impact. The packed marbles radiate past two concentric ripples. |
+| A289-1 | Tongue drum | Eight pointed metal petals orbit a small hub, flashing white wherever struck. Green and pink marbles pack the drum. |
+| A290-1 | Forge | Six iron hammers circle a larger anvil that lights at the center before a dense orange release. |
+| A291-1 | Crotales | Seven graduated cymbals curve outward on an open spiral. The largest sits closest to the center. |
+| A292-1 | Wind chimes | A six-arm rack of hollow rectangular chimes turns around a central disk while cool marbles fill the chamber. |
+| A293-1 | Xylophone | Seven horizontal keys bob in a wave above vertical resonators. Falling balls strike the keys, fill the lower half and spread upward. |
+| A294-1 | Rainstick | Twelve small triangular baffles alternate between two radii. Individual triangles flash as falling beads collide and spread. |
+| A295-1 | Pipe organ | A moving seven-point rotor lights graduated vertical pipes. The full disk throws the marbles outward in a radial spray. |
+| A296-1 | Lithophone | Six flat grey slabs point away from the hub. A direct hit makes the struck slab glow. |
+| A297-1 | Goblets | Seven upright stemmed glasses at graduated water levels ride a turning rack. Each flashes when struck. |
+| A298-1 | Bass marimba | Five wide bars rock above small resonator tubes. Marbles collect across the top row, pass through the gaps and pack the lower half. |
+| A299-1 | Music box | A gold barrel spins short pins inside a separate halo of glowing comb tines. |
+| A300-1 | Symphony | Blue, teal and amber segmented rings light on contact. Marbles pack the outer annulus before the radial release. |
+
+Examined eight chronological samples and one larger early view for each cut. Impact sounds use original synthetic partials. No source audio comparison. Chamber capacity, layouts, tuning and release timing are adaptations. The instrument models use simplified colliders. Harp and guitar strings are crossing sensors, while the organ lights on rotor contact.
+
+### A276–300 alternate cuts
+
+Cuts 2–5 through A280 and cuts 2–4 thereafter show the same actions at varying sizes. Five nesting puzzles use heart_echo. The next twenty synchronize projected bead paths in bead_wave. The locks and phases are guided, with the seed changing placement or oscillation.
+
+| Folder | Motion |
+|---|---|
+| 276 | A sixteen-ray outline nests in successively smaller bursts through eighteen locks. |
+| 277 | A wandering three-lobe outline seats itself inside a rounded knot, leaving a shrinking opening. |
+| 278 | Two flattened octagons lock colored outlines in sync, each with a separate traveler. |
+| 279 | Six petals shift their angle between layers to build a pinwheel inward. |
+| 280 | Nine small circular wells surround a larger ring. All ten apertures shrink together. |
+| 281 | Nested horizontal rings leave the top disk, dip toward the floor at different rates and reunite. |
+| 282 | Dense circular tiers move between the ceiling and the floor, then align into one disk. |
+| 283 | Concentric beaded hearts separate vertically and return to one filled heart. |
+| 284 | Stacked rings tilt at different angles in flight before leveling together. |
+| 285 | Projected squares rise and fall in staggered tiers, then recombine into a tiled square. |
+| 286 | Two neighboring disks ripple into intertwined waves, scatter down and split back into disks. |
+| 287 | A single disk breaks into wavy bands and then a shower of beads before returning. |
+| 288 | Four rounded lobes move vertically as intact tiers and settle back together. |
+| 289 | Five-pointed rounded stars form a staircase of nested contours and synchronize. |
+| 290 | A figure eight loosens into crossed loops and falling beads, then reforms. |
+| 291 | A rippled crown separates into corrugated rings and bead rain before realigning. |
+| 292 | Thin loops cross at different angles, flutter into falling strands and recover the woven disk. |
+| 293 | Two offset columns of horizontal rings bounce to a common floor and return to different heights. |
+| 294 | A six-lobed flower dissolves into a vertical cloud and regains its petals. |
+| 295 | Ten-sided nested rings split vertically into crystalline tiers and return to one plane. |
+| 296 | A compact disk opens into wider floating hoops, then contracts back into the ceiling disk. |
+| 297 | Twin lobes shear into interlaced swinging paths before meeting again at the center. |
+| 298 | A many-pointed star scatters into a dense shower before all twelve rays reappear. |
+| 299 | Tight rings expand into falling ripples and a cloud, then recover their compact disk. |
+| 300 | A broad disk unravels into large traveling waves and scattered beads before the final alignment. |
+
+
+### B276–300
+
+B276–300. Inspected eight chronological frames on each of 75 MP4s, with closer samples for transitions and round counts. The smaller presentations show the same actions and use the same recipes.
+
+| Folder | Recipe | Visual observations |
+|---|---|---|
+| B276 | Pinball Flask | A pair of fixed blue pegs deflects incoming twos and fours. Three sixteens remain along the bottom. |
+| B277 | Sidewinder | Lateral drift sweeps the falling numbers toward each wall. A 64 settles at the base. |
+| B278 | Pulse Well | Closely spaced drops include sixteens and a late 32. A pair of 64s fuse to 128. |
+| B279 | Double Bounce | Repeated fours rebound high and combine to make a central 64 flanked by sixteens. |
+| B280 | Last Drop | Mixed ranks fall through the neck and leave a crowded base of two 64s and a 32. |
+| B281 | Binary Star | The top inner light hides among two six-point rings. The outer ring reveals number 8. |
+| B282 | Pinwheel | A lower-right outer light travels between two seven-dot rings. Numbered positions appear before the inner reveal. |
+| B283 | Tidal Bloom | The gold point begins high on the inner octagon and ends at the upper left of the outer octagon. |
+| B284 | Sun Compass | An upper inner light crosses the two rotating nine-spoke arrays and finishes near the bottom of the outer circle. |
+| B285 | Spiral Lock | A left-hand middle light weaves through three ten-point rings and ends at the very top. |
+| B286 | Petal Storm | A high outer light blends with expanding and contracting petal rows. Its answer appears on the middle ring. |
+| B287 | Polar Shift | An upper-left beacon hides among three rotating dials. The high outer position is gold at reveal. |
+| B288 | Halo Switch | The lit lower-right point swaps between rows of thirteen before the upper-left reveal. |
+| B289 | Nova Crown | Four dense layers stretch into radial spokes and bunch again. Gold finishes at lower right. |
+| B290 | Eclipse | A right-hand light disappears among sixty shifting points. The bottom outer light shines at reveal. |
+| B291 | Solar Braid | Adjacent pairs fold inward. Fractional arcs combine to reveal mint over pink, 9 to 7. |
+| B292 | Binary Orbit | A circulating chain halves repeatedly. Peach wins over sky, 10 to 6. |
+| B293 | Comet Rush | A three-lobed ring of pairs closes into a single sky majority, 9 to 7. |
+| B294 | Spin Cycle | Paired corners gather into four arcs, then two. Lime beats lilac 11 to 5. |
+| B295 | Ion Bridge | Linked pairs converge in a ring and fraction disks join. Mint wins 9 to 7 against violet. |
+| B296 | Gravity Knot | Opposite sides flatten inward before each pair folds together. Gold wins 10 to 6. |
+| B297 | Twin Vortex | Thirty-two lights form a three-lobed outline. Five reductions leave rose ahead of cyan, 19 to 13. |
+| B298 | Pulse Drive | A rotating four-point wave carries thirty-two dots into successive merges. Pink leads cyan 18 to 14. |
+| B299 | Star Forge | A round train shrinks around the center in five stages. Aqua wins a narrow 17 to 15. |
+| B300 | Aurora Core | An oval wave bends the initial ring of thirty-two. The reveal shows peach ahead of ice 17 to 15. |
+
+The flask uses fixed bumpers and optional grouped releases. The constellation uses seeded ring shifts and paired transfers before a numbered reveal. Color circuits tally the initial colors in successive pairs, with an unpaired remainder advancing for odd counts. Team margins specify the lead above half. The winning color, light position, simulated paths and merge results can differ from the source. No audio comparison or continuous playback verification.
