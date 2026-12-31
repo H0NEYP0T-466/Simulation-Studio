@@ -1,6 +1,6 @@
 <h1 align="center"><img src="docs/assets/banner.svg" width="100%" alt="Simulation Studio — seeded physics videos"></h1>
 
-<p align="center"><a href="packages/contract.json"><img src="docs/assets/studio-0.svg" alt="300 templates"></a> <a href="packages/review.json"><img src="docs/assets/studio-1.svg" alt="1091 recipes"></a> <a href="AGENTS.md"><img src="docs/assets/studio-2.svg" alt="Local CLI"></a> <a href="docs/licensing.md"><img src="docs/assets/studio-3.svg" alt="Private"></a> </p>
+<p align="center"><a href="packages/contract.json"><img src="docs/assets/studio-0.svg" alt="300 templates"></a> <a href="packages/review.json"><img src="docs/assets/studio-1.svg" alt="1091 recipes"></a> <a href="AGENTS.md"><img src="docs/assets/studio-2.svg" alt="Local CLI"></a> <a href="docs/licensing.md"><img src="docs/assets/studio-3.svg" alt="License"></a> </p>
 
 Local physics video production in a browser. Edit a seeded scene, play or scrub it, save a project, and submit a job to a separate Python worker. The studio runs without a model or cloud account.
 
@@ -21,12 +21,12 @@ New scenes also include an ending. Use **Check ending** in the inspector to simu
 <p align="center"><a href="Makefile"><img src="docs/assets/tools-0.svg" alt="Linux"></a> <a href="package.json"><img src="docs/assets/tools-1.svg" alt="Node 22.12+"></a> <a href="requirements.txt"><img src="docs/assets/tools-2.svg" alt="Python 3.12"></a> <a href="backend/media.py"><img src="docs/assets/tools-3.svg" alt="FFmpeg"></a> </p>
 
 
-Clone with an authenticated GitHub CLI. Use Node 22.12+ with npm, uv, Python 3.12, GNU Make, Bash, and FFmpeg with ffprobe, libx264, AAC, libvpx-vp9 and libopus. Chromium also requires its normal Linux shared libraries. The first installation needs network access or populated package caches. No system changes are made by Make.
+Clone with Git. Use Node 22.12+ with npm, uv, Python 3.12, GNU Make, Bash, and FFmpeg with ffprobe, libx264, AAC, libvpx-vp9 and libopus. Chromium also requires its normal Linux shared libraries. The first installation needs network access or populated package caches. No system changes are made by Make.
 
 ## Start on Linux
 
 ```sh
-gh repo clone H0NEYP0T-466/Simulation-Studio
+git clone https://github.com/H0NEYP0T-466/Simulation-Studio.git
 cd Simulation-Studio
 make install
 make start

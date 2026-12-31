@@ -1,6 +1,6 @@
 # Dependencies and asset provenance
 
-The repository is private. No open-source license has been selected for the studio itself. The copyright holder should decide product licensing before external distribution. Dependency licenses remain their own.
+No open-source license has been selected for the studio itself. The copyright holder should decide product licensing before external distribution. Dependency licenses remain their own.
 
 The inventory in dependency-inventory.json comes from the npm lock and installed Python distribution metadata. Regenerate with `.venv/bin/python -m scripts.licenses`. The review covers metadata, including optional native build packages. It does not clear redistribution of third-party binaries.
 
