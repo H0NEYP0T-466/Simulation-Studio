@@ -207,5 +207,65 @@
     "name": "Overflow Mills",
     "label": "Return path",
     "variants": ["ferris_lift", "cam_door", "hydro_loop"]
+  },
+  "capture_fields": {
+    "name": "Gravity Well Duel",
+    "label": "Field layout",
+    "variants": ["binary", "quadrupole"]
+  },
+  "escape_gates": {
+    "name": "Rotating Gate Escape",
+    "label": "Opening pattern",
+    "variants": ["sieve", "shutter"]
+  },
+  "descent_race": {
+    "name": "Downhill Race",
+    "label": "Obstacle layout",
+    "variants": ["slalom", "duel", "switchback", "pinball"]
+  },
+  "contact_teams": {
+    "name": "Team Conversion",
+    "label": "Contact rule",
+    "variants": ["infection", "rps"]
+  },
+  "light_paths": {
+    "name": "Light Paths",
+    "label": "Optical element",
+    "variants": ["ellipse", "parabola", "prism"]
+  },
+  "curve_tracer": {
+    "name": "Curve Tracer",
+    "label": "Curve equation",
+    "variants": ["lissajous", "bloom", "helix", "spiral", "heart_echo"]
+  },
+  "track_race": {
+    "name": "Track Race",
+    "label": "Track layout",
+    "variants": ["orbit_race", "lift", "sprint"]
+  },
+  "follow_gold": {
+    "name": "Follow the Gold",
+    "label": "Tracking challenge",
+    "variants": ["shell_game", "gold_star"]
+  },
+  "visual_comparison": {
+    "name": "Visual Comparison",
+    "label": "Comparison type",
+    "variants": ["contrast", "parallel", "size_trick"]
+  },
+  "pattern_illusion": {
+    "name": "Pattern Illusions",
+    "label": "Line layout",
+    "variants": ["false_spiral", "moire"]
+  },
+  "particle_resonance": {
+    "name": "Particle Resonance",
+    "label": "Orbit layout",
+    "variants": ["spiral_resonator", "binary_resonator"]
+  },
+  "machine_return": {
+    "name": "Recirculating Splitters",
+    "label": "Return mechanism",
+    "variants": ["screw_return", "cone_fountain"]
   }
 }

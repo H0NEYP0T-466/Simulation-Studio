@@ -26,3 +26,17 @@ test("every design remains reachable once and switches with valid defaults", () 
   }
   expect(() => switchDesign(catalog[0].defaults, "heart")).toThrow();
 });
+
+test("switching gravity layouts preserves edited controls, not untouched defaults", () => {
+  const start = catalog.find((t) => t.id === "binary")!.defaults;
+  const edited = { ...start, pull: start.pull + 1, seed: 17, count: 37 };
+  const next = switchDesign(edited, "quadrupole");
+  expect(next).toMatchObject({
+    template: "quadrupole",
+    count: 37,
+    pull: edited.pull,
+    seed: 17,
+  });
+  expect(switchDesign(next, "binary")).toMatchObject(edited);
+  expect(switchDesign(edited, "binary")).toBe(edited);
+});

@@ -219,6 +219,10 @@ export class Machine extends System {
     this.hits.set(i, count);
     if (count >= this.strength) this.lit.add(i);
   }
+  // The opposing collector is halfway around the ring. Other poles repel.
+  readonly collectorB =
+    this.kind === "binary" ? 1 : this.kind === "quadrupole" ? 2 : 0;
+  readonly poleCount = this.kind === "repulsor" ? 1 : this.collectorB * 2;
   captures = [0, 0, 0, 0];
   get core() {
     return this.finite ? 32 + min(95, this.w.score * 0.24) : 32;
@@ -445,8 +449,8 @@ export class Machine extends System {
     } else if (k === "shrink")
       this.wall = 305 - stroke * 0.5 * (1 - cos(2 * a));
     else if (k === "gravity_clock" || k === "accretion") return;
-    else if (k === "binary" || k === "quadrupole" || k === "repulsor") {
-      const count = k === "binary" ? 2 : k === "quadrupole" ? 4 : 1;
+    else if (this.poleCount > 0) {
+      const count = this.poleCount;
       for (let i = 0; i < count; i++) {
         const u = a + (i * T) / count,
           x = 151 * cos(u),
@@ -716,8 +720,8 @@ export class Machine extends System {
         this.cue(b, [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24, 26][index], true);
       } else if (
         this.finite &&
-        (this.kind === "binary" || this.kind === "quadrupole") &&
-        (this.kind === "binary" || index % 2 === 0)
+        this.collectorB > 0 &&
+        (index === 0 || index === this.collectorB)
       ) {
         b.tint = index;
         if (!this.w.result) {
@@ -1074,7 +1078,7 @@ export class Machine extends System {
         b.vx = b.vx * 0.998 - b.x * f;
         b.vy = b.vy * 0.998 - b.y * f;
       }
-      if (["binary", "quadrupole", "repulsor"].includes(k))
+      if (this.poleCount > 0)
         for (const o of this.bars) {
           const dx = o.x - b.x,
             dy = o.y - b.y,
@@ -1082,7 +1086,7 @@ export class Machine extends System {
           const polarity =
             k === "repulsor"
               ? -1.5 - sin(4 * this.a)
-              : k === "quadrupole" && o.index % 2
+              : o.index !== 0 && o.index !== this.collectorB
                 ? -1
                 : 1;
           const f = (polarity * c.pull * dt * 1250) / (d * d + 1200);
@@ -1374,8 +1378,8 @@ export class Machine extends System {
         w.winner = this.balls.find((b) => !b.hidden)!.id;
         w.finish("LAST MARBLE  #" + (w.winner + 1));
       }
-    } else if (k === "binary" || k === "quadrupole") {
-      const [a, b] = [this.captures[0], this.captures[k === "binary" ? 1 : 2]];
+    } else if (this.collectorB > 0) {
+      const [a, b] = [this.captures[0], this.captures[this.collectorB]];
       this.label = "WELL A  " + a + "    " + b + "  WELL B";
       if (w.closing)
         w.finish(
@@ -2280,17 +2284,17 @@ export class Machine extends System {
         ring(g, x, y, r, col, 4);
         disk(g, x, y, r * 0.42, col + "73");
         disk(g, x, y, 5, col);
-        if (this.finite && (k === "binary" || k === "quadrupole")) {
+        if (this.finite && this.collectorB > 0) {
           g.fillStyle = "white";
           g.textAlign = "center";
           g.font = "bold 18px monospace";
           g.fillText(
-            index === 0 ? "A" : k === "binary" || index === 2 ? "B" : "−",
+            index === 0 ? "A" : index === this.collectorB ? "B" : "−",
             x,
             y + 6,
           );
         }
-        if (["binary", "quadrupole", "repulsor"].includes(k))
+        if (this.poleCount > 0)
           for (let i = 1; i < 4; i++)
             ring(g, x, y, 22 + i * 14 + 8 * sin(this.a * 4), col + "52", 2);
       } else {

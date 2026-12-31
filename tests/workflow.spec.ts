@@ -812,9 +812,13 @@ test("family selection preserves designs through customization and undo", async 
   page,
 }) => {
   const base = process.env.STUDIO_URL || "http://127.0.0.1:8118";
+  test.setTimeout(120000);
   for (const [family, label, first, second] of [
     ["machine_gears", "Gear arrangement", "planetary", "twin_gears"],
     ["break_shapes", "Target design", "diamond", "heart"],
+    ["capture_fields", "Field layout", "quadrupole", "binary"],
+    ["descent_race", "Obstacle layout", "slalom", "duel"],
+    ["curve_tracer", "Curve equation", "helix", "bloom"],
   ]) {
     await page.goto(base + "/#/templates");
     await page.getByLabel("Search templates").fill(first);

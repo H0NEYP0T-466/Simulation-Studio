@@ -733,3 +733,14 @@ def test_contest_minimum(template, mode, minimum):
     with pytest.raises(ValueError, match="at least"):
         Scene.model_validate(base | mode | {"count": minimum - 1})
     assert Scene.model_validate(base | mode | {"count": minimum}).count == minimum
+
+
+def test_grouped_catalog_preserves_design_ids():
+    entries = api.get("templates?grouped=true").json()
+    ids = [key for entry in entries for key in entry.get("variants", [entry["id"]])]
+    assert sorted(ids) == sorted(t["id"] for t in registry())
+    assert len(entries) == len({entry["id"] for entry in entries})
+    for entry in entries:
+        if "variants" in entry:
+            assert list(entry["choices"]) == entry["variants"]
+    assert all("defaults" not in entry for entry in entries)

@@ -30,6 +30,9 @@ type Rail = {
   level: number;
 };
 export class Course extends System {
+  // Gate lanes determine both the physical dividers and the finish order layout.
+  readonly gateLanes =
+    this.kind === "duel" ? 2 : this.kind === "slalom" ? 1 : 0;
   rails: Rail[] = [];
   get collecting() {
     return this.kind === "hourglass" || this.kind === "multiplier";
@@ -52,7 +55,7 @@ export class Course extends System {
     b.vx = this.w.rng() * 70 - 35;
     b.vy = 45;
     b.trail = [];
-    if (this.kind === "duel") b.x = b.x * 0.44 + (b.id % 2 ? 145 : -145);
+    if (this.gateLanes === 2) b.x = b.x * 0.44 + (b.id % 2 ? 145 : -145);
     if (this.kind === "switchback") b.x = -265 + this.w.rng() * 80;
   }
   layout() {
@@ -83,9 +86,9 @@ export class Course extends System {
           const x = -235 + i * 94 + 36 * sin(this.a * 1.4 + j * 2 + i * 0.38);
           bar(x, y, x, y, 14, j);
         }
-      if (k === "slalom" || k === "duel") {
-        const width = k === "duel" ? 150 : 300;
-        for (let i = 0; i < 300 / width; i++) {
+      if (this.gateLanes > 0) {
+        const width = 300 / this.gateLanes;
+        for (let i = 0; i < this.gateLanes; i++) {
           const center = -300 + width + 2 * width * i;
           const gap = c.gap * 0.45 + 14,
             lane =
@@ -98,18 +101,13 @@ export class Course extends System {
     }
   }
   step() {
-    if (
-      this.kind === "pinball" ||
-      this.kind === "duel" ||
-      this.kind === "slalom"
-    )
-      this.layout();
+    if (this.kind === "pinball" || this.gateLanes > 0) this.layout();
     for (const b of this.balls) {
       if (b.hidden) continue;
       if (this.finite) {
         if (b.level && !this.collecting) {
           // Keep competitors on their own side and show the actual order.
-          const dual = this.kind === "duel",
+          const dual = this.gateLanes === 2,
             rank = b.level - 1;
           const x = dual
             ? (b.id % 2 ? 150 : -150) +
@@ -136,11 +134,11 @@ export class Course extends System {
           this.progress < (0.56 * b.id) / this.c.count
         )
           continue;
-        if (this.kind === "slalom" || this.kind === "duel") {
+        if (this.gateLanes > 0) {
           const rail = this.rails.find(
             (r) =>
               r.y > b.y &&
-              r.x === (this.kind === "slalom" ? -300 : b.id % 2 ? 0 : -300),
+              r.x === (this.gateLanes === 1 ? -300 : b.id % 2 ? 0 : -300),
           );
           if (rail && rail.y - b.y < 78) {
             const target = rail.u + this.c.gap * 0.45 + 14;
@@ -158,14 +156,14 @@ export class Course extends System {
         const slow =
           this.kind === "multiplier"
             ? Math.max(1, this.c.duration * 0.6)
-            : this.kind === "duel"
+            : this.gateLanes === 2
               ? 1.38
               : 1;
         b.vy += (this.c.gravity * dt) / slow;
         b.x += (b.vx * dt) / slow;
         b.y += (b.vy * dt) / slow;
       }
-      const dual = this.kind === "duel",
+      const dual = this.gateLanes === 2,
         cx = dual ? (b.id % 2 ? 150 : -150) : 0,
         limit = (dual ? 150 : 300) - this.c.radius;
       if (abs(b.x - cx) > limit) {
@@ -228,8 +226,7 @@ export class Course extends System {
           )
         )
           this.cue(b, level * 2);
-        if (this.kind === "slalom" || this.kind === "duel")
-          b.vx += sin(this.a * 4 + level) * 1.7;
+        if (this.gateLanes > 0) b.vx += sin(this.a * 4 + level) * 1.7;
       }
       if (b.y > (this.finite && this.collecting ? 270 : 302)) {
         if (!this.finite || !this.collecting) this.w.winner ??= b.id;
@@ -263,7 +260,7 @@ export class Course extends System {
         const lead =
           winner === undefined
             ? ""
-            : this.kind === "duel"
+            : this.gateLanes === 2
               ? winner % 2
                 ? "RIGHT"
                 : "LEFT"
@@ -282,12 +279,12 @@ export class Course extends System {
       this.balls[0].hidden = false;
     }
     this.label =
-      this.kind === "duel" && this.w.winner !== undefined
+      this.gateLanes === 2 && this.w.winner !== undefined
         ? "FIRST  " + (this.w.winner % 2 ? "RIGHT" : "LEFT")
         : "COLLECTED  " + this.w.score;
   }
   paint(g: Pen, p: string[]) {
-    for (const x of this.kind === "duel" ? [-300, 0, 300] : [-300, 300])
+    for (const x of this.gateLanes === 2 ? [-300, 0, 300] : [-300, 300])
       line(g, x, -310, x, 310, "#93a4c295");
     for (const { x, y, u, v, r, level } of this.rails) {
       const col = p[level % p.length];

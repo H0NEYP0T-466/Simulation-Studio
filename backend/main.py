@@ -65,8 +65,19 @@ def health():
 
 
 @api.get("/templates")
-def catalog():
-    return registry()
+def catalog(grouped: bool = False):
+    """Optionally return the gallery in display order without full scene defaults."""
+    if not grouped:
+        return registry()
+    grouped_by_design = {v: group for group in families() for v in group["variants"]}
+    result = []
+    for t in registry():
+        group = grouped_by_design.get(t["id"])
+        if group is None:
+            result.append({k: t[k] for k in ("id", "name", "category", "objective")})
+        elif t["id"] == group["variants"][0]:
+            result.append(group)
+    return result
 
 
 @api.get("/countries")

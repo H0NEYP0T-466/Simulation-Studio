@@ -58,8 +58,9 @@ def health():
 
 
 @templates.command("list")
-def catalog():
-    emit(call("templates"))
+def catalog(grouped: bool = False):
+    """Use --grouped for a compact gallery with selectable variants."""
+    emit(call("templates?grouped=true" if grouped else "templates"))
 
 
 @templates.command()
