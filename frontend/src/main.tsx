@@ -27,6 +27,7 @@ import "@fontsource-variable/inter/index.css";
 import "./style.css";
 import { type Scene, catalog, parse } from "../../packages/core";
 import contract from "../../packages/contract.json";
+import extras from "../../packages/extras.json";
 import review from "../../packages/review";
 import { Editor, Still } from "./editor";
 import { answers } from "../../packages/variation";
@@ -289,7 +290,9 @@ function Gallery({ compact = false }: { compact?: boolean } = {}) {
   const prefs = useRead<Prefs>("settings"),
     nav = useNavigate(),
     open = useStudio((s) => s.open);
-  const cutId = search.trim().toUpperCase();
+  const queryId = search.trim().toUpperCase();
+  const source = extras.find((row) => row.id.toUpperCase() === queryId);
+  const cutId = source?.refs.length === 1 ? source.refs[0] : queryId;
   const cut = reviewedCuts.get(cutId);
   const [selected, choose] = useState<Record<string, string>>({});
   const term = search.trim().toLowerCase();
@@ -416,7 +419,33 @@ function Gallery({ compact = false }: { compact?: boolean } = {}) {
               </>
             )}
           </div>
-          {cut && (
+          {source && (
+            <section aria-label="Archive source">
+              <p>
+                {source.id} · {source.note}
+              </p>
+              {source.refs.length > 1 && (
+                <div className="row flex-wrap">
+                  {source.refs.map((ref, i) => (
+                    <button
+                      key={i}
+                      onClick={() => {
+                        set(ref);
+                        turn(0);
+                        choose({});
+                      }}
+                    >
+                      {i + 1}.{" "}
+                      {reviewedCuts.get(ref)?.presentation?.name ||
+                        reviewedCuts.get(ref)?.template}{" "}
+                      · {ref}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </section>
+          )}
+          {cut && !source && (
             <p aria-live="polite">
               <b>{cutId}</b> · {cut.observation}
             </p>
@@ -444,7 +473,7 @@ function Gallery({ compact = false }: { compact?: boolean } = {}) {
               </select>
             </label>
           )}
-          {!filtered.length && !recipeHits.length && (
+          {!source && !filtered.length && !recipeHits.length && (
             <div className="list">
               No matching templates.{" "}
               <button onClick={clear}>Clear filters</button>

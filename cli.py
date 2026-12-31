@@ -144,6 +144,36 @@ def reviewed() -> list[dict]:
     return json.loads(path.read_text())
 
 
+def extras() -> list[dict]:
+    path = Path(__file__).resolve().parent / "packages" / "extras.json"
+    return json.loads(path.read_text())
+
+
+@templates.command("extras")
+def list_extras(search: str = ""):
+    """Find sampled scenes, including compilations and unavailable files."""
+    term = search.strip().casefold()
+    emit([
+        row for row in extras()
+        if term in " ".join([row["id"], row["note"], *row["refs"]]).casefold()
+    ])
+
+
+def expand_references(reference: str) -> list[str]:
+    groups = {row["id"].upper(): row for row in extras()}
+    result = []
+    for token in reference.split(","):
+        key = token.strip().upper()
+        row = groups.get(key)
+        if row is None:
+            result.append(key)
+        elif not row["refs"]:
+            raise ValueError(f"{row['id']} has no playable recipe. {row['note']}")
+        else:
+            result.extend(row["refs"])
+    return result
+
+
 @templates.command("coverage")
 def coverage():
     """Summarize the manual review ledger against the frozen archive inventory."""
@@ -159,10 +189,17 @@ def coverage():
         f"{key}-{n}" for key, count in counts.items() for n in range(1, count + 1)
     }
     listed = [cut for row in rows for cut in row["files"]]
-    sampled = set(listed)
+    sources = extras()
+    identified = {row["id"] for row in sources}
+    playable = {row["id"] for row in sources if row["refs"]}
+    sampled = set(listed) | playable
     unavailable = set(index["unreadable"])
     if (
-        len(sampled) != len(listed)
+        len(set(listed)) != len(listed)
+        or len(identified) != len(sources)
+        or not identified <= inventory
+        or not identified - playable <= unavailable
+        or not {ref for row in sources for ref in row["refs"]} <= set(listed)
         or sampled & unavailable
         or not set(index["partial"]) <= sampled
         or not (sampled | unavailable) <= inventory
@@ -457,7 +494,7 @@ def produce(
     refs = (
         folder_references(folder, recipes)
         if folder
-        else reference.split(",")
+        else expand_references(reference)
         if reference
         else []
     )

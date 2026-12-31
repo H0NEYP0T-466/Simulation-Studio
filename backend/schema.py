@@ -184,6 +184,7 @@ class Scene(Strict):
     cluster_targets: bool = Field(False, description="Swing a grouped train of plus targets")
     shuttle_targets: bool = Field(False, description='Swing one plus opposite a sliding row')
     pendulum_keys: bool = Field(False, description='Pluck a rainbow of swinging strings')
+    star_swaps: int = Field(0,ge=0,le=60,description="Light swaps (0 uses cycles)")
     star_pattern: Literal["Classic", "Counterturn", "Spiral", "Ripple", "Switch"] = Field("Classic", description="Light shuffle")
     star_lanes: int = Field(2, ge=2, le=5, description="Constellation rings")
     attention_size: int = Field(4,ge=3,le=7,description="Board size")
@@ -194,18 +195,19 @@ class Scene(Strict):
     rps_arena: Literal["Classic","Hourglass","Island","Gate","Open","Pillars","Twin lanes","Whirlpool","Trio","Diagonal"] = Field("Classic",description="Battle arena")
     lone_team: Literal["Balanced","Rock","Paper","Scissors","Corner","Paper pair","Rock wave","Mirrored"] = Field("Balanced",description="Starting teams")
     sprint_style: Literal["Classic","Seeded","Grand Prix","Stadium","Drill","Ocean","Rocket","Downhill","Buggy","Penguin","Bike","Meteor"] = Field("Classic",description="Month race style")
+    sprint_hazards: bool = Field(False,description="Mechanical hazards")
     sprint_boosts: int = Field(8,ge=1,le=24,description="Boost rounds")
     blink_face: Literal["Classic","Seeded","Headphones","Panda","Robot","Frog","Fox","Owl","Cat","Moon","Bear"] = Field("Classic",description="Wink character")
     blink_pattern: Literal["Mixed","Pairs","Switch","Offbeat","Echo","Shuffle","Double time"] = Field("Mixed",description="Cue rhythm")
     blink_beats: int = Field(15,ge=3,le=48,description="Total lane beats")
-    cut_subject: Literal["Fruit","Dragon Fruit","Kiwi","Pineapple","Strawberry","Games","PUBG","Call of Duty","Rocket League","Minecraft","Valorant","Cricket","Babar Azam","Virat Kohli","MS Dhoni","Football","Lionel Messi","C. Ronaldo","Neymar Jr","Seeded","Landmarks","Cars","Lahore","Agra","Paris","Honshu","Rio de Janeiro","Sydney","Aventador","F40","911","Chiron","Supra","Animals","Red Panda","Tiger","Macaw","Giraffe"] = Field("Seeded",description="Picture subject")
+    cut_subject: Literal["Giza","Fruit","Dragon Fruit","Kiwi","Pineapple","Strawberry","Games","PUBG","Call of Duty","Rocket League","Minecraft","Valorant","Cricket","Babar Azam","Virat Kohli","MS Dhoni","Football","Lionel Messi","C. Ronaldo","Neymar Jr","Seeded","Landmarks","Cars","Lahore","Agra","Paris","Honshu","Rio de Janeiro","Sydney","Aventador","F40","911","Chiron","Supra","Animals","Red Panda","Tiger","Macaw","Giraffe"] = Field("Seeded",description="Picture subject")
     cut_grid: Literal["32","64","128","256"] = Field("128",description="Final grid width")
     cut_pattern: Literal["Alternating","Vertical first","Seeded"] = Field("Alternating",description="Cut order")
     memory_mode: Literal["Classic","Corners","Tunnel","Peripheral","Rows","Switch","Gap"] = Field("Classic",description="Attention task")
     rhythm_task: Literal["Classic","Pitch","Softest","Echo","Bells","Bend","Thumbs","Freeze","Missing","Reverse","Coincide"] = Field("Classic",description="Rhythm task")
     breath_mode: Literal["Classic","Meter","Ocean","Release"] = Field("Classic",description="Breath guide")
     scene_subject: Literal["Classic","Seeded","Midnight Pines","Desert Caravan","Beyond Saturn","City After Rain","Snow Summit","Lantern Flight","Ocean Beacon","Bamboo Moon","Deep Orbit","Island Dusk"] = Field("Classic",description="Scene subject")
-    ink_style: Literal["Splashes","Drops","Brush"] = Field("Splashes",description="Ink brush")
+    ink_style: Literal["Pendulum","Splashes","Drops","Brush"] = Field("Splashes",description="Ink brush")
     bead_layout: Literal["Classic","Cyclone","Reunion","Disk","Heart","Saturn","Square","Twin helix","Petals","Infinity","Crown","Silk","Fountains","Polygon","Lantern"] = Field("Classic", description="Bead layout")
     ring_value: Literal[
         "Final five",
@@ -236,6 +238,7 @@ class Scene(Strict):
     ] = Field("Sliding door", description="Drain layout")
     drain_count: int = Field(0, ge=0, le=4, description="Exits (0 uses layout)")
     peg_radius: int = Field(52, ge=12, le=96, description="Pin radius")
+    drain_reset: bool = Field(False, description="Reset at capacity")
     escape_yield: int = Field(3, ge=2, le=8, description="New balls per escape")
     wake_style: Literal[
         "Classic", "Phosphor", "Arcs", "Smoke", "Prism", "Ripples",
@@ -511,6 +514,8 @@ class Scene(Strict):
         "Notches",
         "Counter",
     ] = Field("Tracks", description="Alignment layout")
+    merge_ladder: Literal["Numbers","Browsers","Dev tools","Seeded"] = Field("Numbers",description="Merge ladder")
+    merge_goal: int = Field(6,ge=2,le=8,description="Final form rank")
     fusion_vessel: Literal["Classic", "Beaker", "Circuit"] = Field("Classic", description="Merge vessel")
     circuit_path: Literal["Braid", "Orbit", "Rush", "Knot", "Wave"] = Field("Braid", description="Fusion routes")
     circuit_teams: Literal["Mint Pink", "Sky Peach", "Coral Sky", "Gold Aqua", "Lilac Lime", "Ice Rose", "Violet Mint", "Pink Cyan", "Aqua Lilac", "Ice Peach", "Cyan Rose"] = Field("Mint Pink", description="Tally colors")

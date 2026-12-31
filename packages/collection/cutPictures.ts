@@ -2,6 +2,7 @@ import { polygon } from "./inkScene";
 import { type Pen, disk, ring, line, text, cos, sin, T } from "./system";
 
 export const cards: Record<string, [string, string]> = {
+  Giza: ["Landmarks", "Egypt"],
   Lahore: ["Landmarks", "Pakistan"],
   Agra: ["Landmarks", "India"],
   Paris: ["Landmarks", "France"],
@@ -61,6 +62,33 @@ function rect(
   g.fillRect(x, y, w, h);
 }
 function landmark(g: Pen, s: string) {
+  if (s === "Giza") {
+    disk(g, 387, 93, 51, "#fff5b1");
+    rect(g, 0, 320, 512, 192, "#e9af58");
+    for (const [x, y, r] of [
+      [90, 325, 122],
+      [420, 334, 136],
+      [247, 408, 226],
+    ]) {
+      const tip = y - r * 1.31;
+      polygon(g, "#e6ae5a", x - r, y, x, tip, x + 0.38 * r, y);
+      polygon(g, "#82442e", x + 0.38 * r, y, x, tip, x + r, y - 13);
+      for (let j = 1; j <= 18; j++) {
+        const f = j / 19;
+        line(
+          g,
+          x - r * f,
+          tip + (y - tip) * f,
+          x + r * 0.38 * f,
+          tip + (y - tip) * f,
+          "#67352355",
+          2,
+        );
+      }
+    }
+    polygon(g, "#ffc86b", 0, 450, 147, 429, 512, 470, 512, 512, 0, 512);
+    return;
+  }
   const taj = s === "Agra";
   if (s === "Lahore" || taj) {
     const stone = taj ? "#fff7de" : "#bb6245",

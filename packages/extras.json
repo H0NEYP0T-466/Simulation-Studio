@@ -1,0 +1,553 @@
+[
+  {
+    "id": "Aext-1",
+    "refs": [
+      "A001-1",
+      "A002-1",
+      "A003-1",
+      "A004-1",
+      "A005-1",
+      "A006-1",
+      "A007-1",
+      "A008-1",
+      "A009-1",
+      "A010-1",
+      "A011-1",
+      "A012-1",
+      "A013-1",
+      "A014-1",
+      "A015-1",
+      "A016-1",
+      "A017-1",
+      "A018-1",
+      "A019-1",
+      "A020-1",
+      "A021-1",
+      "A022-1",
+      "A023-1",
+      "A024-1",
+      "A025-1",
+      "A026-1",
+      "A027-1",
+      "A028-1",
+      "A029-1",
+      "A030-1"
+    ],
+    "note": "An open scoop and twin gears fill and burst, then bent and straight rotors, spiral scoops, eccentric disk, index wheel, lift, split arms, hanging weights, satellites, bells, triangle and tipped spokes. The second half runs through flywheel, bare arms, pockets, turbine, spiral, short arms, elbows, spring plate, shutter, escapement, two feeders, hopper gears, triangle deflector and a two-headed bat."
+  },
+  {
+    "id": "Aext-2",
+    "refs": [
+      "A131-4"
+    ],
+    "note": "A six-column penguin grid shifts sideways. A red circle reveals the reversed bird at upper right."
+  },
+  {
+    "id": "Aext-3",
+    "refs": [
+      "A174-4"
+    ],
+    "note": "Four striped straws peek above a blue cup. The cup drops and C is shortest."
+  },
+  {
+    "id": "Aext-4",
+    "refs": [
+      "A196-4"
+    ],
+    "note": "Blue bubbles pop in alternating row sweeps, leaving one gold face near the middle."
+  },
+  {
+    "id": "Aext-5",
+    "refs": [
+      "A201-2"
+    ],
+    "note": "A cyan ray leaves the upper focus of a tall oval, reflects and heads toward the lower focus. Only the first intersection is visible.",
+    "partial": "Missing index. Payload matched A201-2. Sampled nine of 56 complete frames through 0.933334 seconds."
+  },
+  {
+    "id": "Aext-6",
+    "refs": [
+      "A203-2"
+    ],
+    "note": "Two vertical ovals carry synchronized bouncing beams. The displayed count grows from two to 42 before the cut.",
+    "partial": "Missing index. Payload matched Aext-10. Sampled nine of 493 complete frames through 8.216667 seconds."
+  },
+  {
+    "id": "Aext-7",
+    "refs": [
+      "A207-2"
+    ],
+    "note": "Rays leave opposite yellow points inside a green ellipse. The mirrors still overlap in this opening. Intersections rise from two to ten.",
+    "partial": "Missing index. Recovered 276 complete H.264 frames using compatible decoder headers from Aext-10. Nine samples. Original timestamps unavailable."
+  },
+  {
+    "id": "Aext-8",
+    "refs": [
+      "A211-2"
+    ],
+    "note": "Colored spokes spread from a common point. Curved trails form a rainbow heart and then overlapping solid echoes at 377 particles.",
+    "partial": "Missing index. Payload matched A211-2. Sampled nine of 856 complete frames through 14.266667 seconds."
+  },
+  {
+    "id": "Aext-9",
+    "refs": [
+      "A219-2"
+    ],
+    "note": "Colored arcs curl around an open center. A bright woven disk develops as the counter reaches 377.",
+    "partial": "Missing index. Recovered 788 complete H.264 frames with compatible decoder headers from Aext-10. Nine samples. Original timestamps unavailable."
+  },
+  {
+    "id": "Aext-10",
+    "refs": [
+      "A203-2"
+    ],
+    "note": "Matched fans reflect in two tall purple ellipses. At 466 the light forms overlapping circles and settles into two dots."
+  },
+  {
+    "id": "Aext-11",
+    "refs": [
+      "A205-2"
+    ],
+    "note": "A tilted gold ellipse rotates through faint outlines. A fan builds to 377 before a pair of points remain."
+  },
+  {
+    "id": "Aext-12",
+    "refs": [
+      "A351-2"
+    ],
+    "note": "Ninety pink balls compete against a single Fibonacci ball. The solo side clears its barriers first."
+  },
+  {
+    "id": "Aext-13",
+    "refs": [
+      "A352-2"
+    ],
+    "note": "Orange marbles erode three bars faster than the doubling ball. The last blue wall remains at swarm victory."
+  },
+  {
+    "id": "Aext-14",
+    "refs": [
+      "A353-2"
+    ],
+    "note": "A small yellow swarm chips at the upper bars. Squared strikes complete the lower course first."
+  },
+  {
+    "id": "Aext-15",
+    "refs": [
+      "A354-2"
+    ],
+    "note": "The green swarm breaks through first against tripling strikes. The remaining lower bar reads 109,288."
+  },
+  {
+    "id": "Aext-16",
+    "refs": [
+      "A355-2"
+    ],
+    "note": "A green swarm and pink solo ball hit three walls per side. Cubed strikes clear the bottom lane first."
+  },
+  {
+    "id": "Aext-17",
+    "refs": [
+      "A356-2"
+    ],
+    "note": "A blue group wins before the single orange ball can deliver its next factorial strike."
+  },
+  {
+    "id": "Aext-18",
+    "refs": [
+      "A357-2"
+    ],
+    "note": "The yellow solo marble doubles damage on each hit. It clears the bottom lane while 10,622 remains above."
+  },
+  {
+    "id": "Aext-19",
+    "refs": [
+      "A358-2"
+    ],
+    "note": "Purple marbles chip the top wall. The green ball below reaches four damage after its first impact. The remaining sequence is outside this clip.",
+    "partial": "Missing index. Recovered 41 complete H.264 frames with compatible decoder headers from Aext-18. Nine samples. Original timestamps unavailable."
+  },
+  {
+    "id": "Aext-20",
+    "refs": [
+      "A250-2"
+    ],
+    "note": "The square contains a vertical row of pins. Escapes feed three marbles apiece and the filled square bursts.",
+    "partial": "Missing index. Payload matched A250-2. Sampled nine of 819 complete frames through 13.65 seconds."
+  },
+  {
+    "id": "Aext-21",
+    "refs": [
+      "Aext-21"
+    ],
+    "note": "A moving floor gap lets marbles drain as replacements enter from above. The count passes 4,929 before the reset. Studio uses a smaller population and the same reset."
+  },
+  {
+    "id": "Aext-22",
+    "refs": [
+      "A223-2"
+    ],
+    "note": "Flag balls cut each other’s threads in a hexagon. India and Argentina are the surviving pair at the cutoff.",
+    "partial": "Missing index. Payload matched A223-2. Sampled nine of 424 complete frames through 7.066667 seconds."
+  },
+  {
+    "id": "Aext-23",
+    "refs": [
+      "Aext-23"
+    ],
+    "note": "Six flag balls sever opposing threads in a circle. The last pair is Pakistan and the United States. Pakistan wins in the reference."
+  },
+  {
+    "id": "Aext-24",
+    "refs": [
+      "A103-2"
+    ],
+    "note": "Three starters meet three orbiting plus signs. Each hit adds a marble. The crowd fills the disk and spills toward the outer frame. Studio uses a smaller pool."
+  },
+  {
+    "id": "Aext-25",
+    "refs": [
+      "A103-2",
+      "A115-2",
+      "A111-4",
+      "A170-2"
+    ],
+    "note": "A plus-target burst gives way to rainbow beads sliding along horizontal rails. The rotating optical spiral resolves into ten rings, followed by a signed dial with a narrow green zero target."
+  },
+  {
+    "id": "Aext-26",
+    "refs": [
+      "A262-2"
+    ],
+    "note": "A small bouncing loop gradually fills the outline of a heart with nineteen rainbow layers from outside inward."
+  },
+  {
+    "id": "Aext-27",
+    "refs": [
+      "A262-2"
+    ],
+    "note": "Second heart cut. A pink outline ricochets inside the heart until the last layers leave a tiny central loop."
+  },
+  {
+    "id": "Aext-28",
+    "refs": [
+      "A267-2"
+    ],
+    "note": "Two offset circles fill side by side. Each bouncing circle leaves a rainbow band until both centers close."
+  },
+  {
+    "id": "Aext-29",
+    "refs": [
+      "A267-2"
+    ],
+    "note": "Second paired cut. Green and cyan loops expand outward and both piles of concentric bands converge on full disks."
+  },
+  {
+    "id": "Aext-30",
+    "refs": [
+      "A261-2"
+    ],
+    "note": "A single growing hoop bounces in the remaining open region. The wall thickens with colored bands until the middle fills."
+  },
+  {
+    "id": "Aext-31",
+    "refs": [
+      "A295-2"
+    ],
+    "note": "A tiled polygon disk unfolds into staggered descending polygonal loops that reverse at the base and realign.",
+    "partial": "Missing index. Extracted 666 complete AVC picture units into a temporary stream with reconstructed decoder headers. Sampled 12 frames. Original timing and total duration unknown."
+  },
+  {
+    "id": "Aext-32",
+    "refs": [
+      "A281-2"
+    ],
+    "note": "An amber disk separates into a stack of rising and falling horizontal hoops. A dark circular base remains beneath the projected rings."
+  },
+  {
+    "id": "Aext-33",
+    "refs": [
+      "A281-2",
+      "A282-2",
+      "A283-2",
+      "A284-2",
+      "A285-2",
+      "A286-2",
+      "A287-2",
+      "A288-2",
+      "A289-2",
+      "A290-2",
+      "A291-2",
+      "A292-2",
+      "A293-2",
+      "A294-2",
+      "A295-2",
+      "A296-2",
+      "A297-2",
+      "A298-2",
+      "A299-2",
+      "A300-2"
+    ],
+    "note": "Four panels at a time. Two disks, hearts and tilted rings give way to squares, twin helices, a wavy disk and clover. Stars, crossed loops, a crown and silk disperse, followed by twin fountains, petals, polygon tiers and a lantern. Infinity, flares, cyclone and reunion finish the sampler."
+  },
+  {
+    "id": "Aext-34",
+    "refs": [
+      "A312-2"
+    ],
+    "note": "A sequence lights three numbered circles over a changing waveform. The first answer highlights number two before round two starts.",
+    "partial": "Missing index. Extracted 162 complete AVC picture units into a temporary stream with reconstructed decoder headers. Sampled 12 frames. Original timing and total duration unknown."
+  },
+  {
+    "id": "Aext-35",
+    "refs": [
+      "A326-2"
+    ],
+    "note": "Two paper pieces begin in a narrow central lane. Opposing groups sweep around two vertical fences. Walls close and rock wins.",
+    "partial": "Missing index. Extracted 681 complete AVC picture units into a temporary stream with reconstructed decoder headers. Sampled 12 frames. Original timing and total duration unknown."
+  },
+  {
+    "id": "Aext-36",
+    "refs": [
+      "A159-4"
+    ],
+    "note": "A cyan triangle develops an inverted central hole. Smaller cutouts repeat through five visible levels as the color warms.",
+    "partial": "Missing index. Extracted 360 complete AVC picture units into a temporary stream with reconstructed decoder headers. Sampled 12 frames. Original timing and total duration unknown."
+  },
+  {
+    "id": "Aext-37",
+    "refs": [
+      "A137-4"
+    ],
+    "note": "Vertical cyan and white gratings start to form broad moving wavy bands. Only a short opening is recoverable.",
+    "partial": "Missing index. Extracted 15 complete AVC picture units into a temporary stream with reconstructed decoder headers. Sampled 12 frames. Original timing and total duration unknown."
+  },
+  {
+    "id": "Aext-38",
+    "refs": [],
+    "note": "No video frames available.",
+    "unreadable": "Empty 48-byte MP4 container with no media payload."
+  },
+  {
+    "id": "Aext-39",
+    "refs": [
+      "A114-4"
+    ],
+    "note": "A glowing yellow dot drops into a red boot and the first green shoots emerge above its lip. No final bloom visible.",
+    "partial": "Missing index. Extracted 160 complete AVC picture units into a temporary stream with reconstructed decoder headers. Sampled 12 frames. Original timing and total duration unknown."
+  },
+  {
+    "id": "Aext-40",
+    "refs": [
+      "A173-4"
+    ],
+    "note": "A volcanic cone rises from rolling sea waves. Orange sparks spray from the opening and dark smoke curls upwards.",
+    "partial": "Missing index. Extracted 230 complete AVC picture units into a temporary stream with reconstructed decoder headers. Sampled 12 frames. Original timing and total duration unknown."
+  },
+  {
+    "id": "Aext-41",
+    "refs": [
+      "A101-2",
+      "A115-2",
+      "A118-2",
+      "A132-2",
+      "A150-2",
+      "A109-2",
+      "A116-2",
+      "A161-2",
+      "A103-2",
+      "A113-2",
+      "A121-2",
+      "A200-2"
+    ],
+    "note": "Two mirrored bead strands, center-crossing rails, a pendulum fan, straight spokes and circular chords. Pause challenges line up heart halves, three notches and seven beads. A plus burst leads to competing brick claims, a solo ring breaker and a four-color ring race won by gold."
+  },
+  {
+    "id": "Bext-1",
+    "refs": [
+      "Bext-1"
+    ],
+    "note": "Browser badges drop through a neck, merge into larger kinds and culminate in a giant purple onion emblem. Studio uses typographic ranks and a reachable tier target."
+  },
+  {
+    "id": "Bext-2",
+    "refs": [
+      "Bext-2"
+    ],
+    "note": "Developer tool emblems cascade into a rainbow flask. Equal badges fuse until one large orange disk fills the vessel. Studio uses short tool names with an earned final tier."
+  },
+  {
+    "id": "Bext-3",
+    "refs": [
+      "Bext-3"
+    ],
+    "note": "One gold point hides among 60 lights. Circular rows shuffle for 48 counted swaps, then numbered dots reveal 43 in this run."
+  },
+  {
+    "id": "Bext-4",
+    "refs": [
+      "B261-1"
+    ],
+    "note": "Two independent rows of three cups hide gold and pink beads. Both finish beneath cup three."
+  },
+  {
+    "id": "Bext-5",
+    "refs": [
+      "Bext-5"
+    ],
+    "note": "A gold two-link arm strikes white pegs, throwing pigment that uncovers a forest village after 103 splashes. Studio uses a driven arm and a procedurally selected landscape."
+  },
+  {
+    "id": "Bext-6",
+    "refs": [
+      "B272-1"
+    ],
+    "note": "Lunar Tide. Numbers sweep around the curved wall, merging along the left bank to a best of 32."
+  },
+  {
+    "id": "Bext-7",
+    "refs": [
+      "B273-1"
+    ],
+    "note": "Twin Feeders. Left and right launches meet near the base with 32 at center."
+  },
+  {
+    "id": "Bext-8",
+    "refs": [
+      "B274-1"
+    ],
+    "note": "Tilt Chamber. Low orbs drift right then left as small ranks feed a central 32."
+  },
+  {
+    "id": "Bext-9",
+    "refs": [
+      "B275-1"
+    ],
+    "note": "Heavy Rain. A dense stream of fours builds a crowded base around 32."
+  },
+  {
+    "id": "Bext-10",
+    "refs": [
+      "B276-1"
+    ],
+    "note": "Pinball Flask. Two fixed bumpers split the stream above the main pile."
+  },
+  {
+    "id": "Bext-11",
+    "refs": [
+      "B277-1"
+    ],
+    "note": "Sidewinder. Successive launches arc right and left before the 32 settles between smaller orbs."
+  },
+  {
+    "id": "Bext-12",
+    "refs": [
+      "B278-1"
+    ],
+    "note": "Pulse Well. Bunched releases and high rebounds scatter ranks around the flask."
+  },
+  {
+    "id": "Bext-13",
+    "refs": [
+      "B279-1"
+    ],
+    "note": "Double Bounce. Fours rebound high over the pile before merging. Two sixteens flank the final 32."
+  },
+  {
+    "id": "Bext-14",
+    "refs": [
+      "B280-1"
+    ],
+    "note": "Last Drop. Small ranks stack to the right of a large 32 and a late sixteen rests above it."
+  },
+  {
+    "id": "Bext-15",
+    "refs": [
+      "Bext-15"
+    ],
+    "note": "A blade cuts a colored slab. Progressively finer samples resolve the Giza pyramids into Egypt at 16,384 pixels."
+  },
+  {
+    "id": "Bext-16",
+    "refs": [
+      "B341-1"
+    ],
+    "note": "A yellow headphone face winks as separate left and right notes descend. Bridged notes trigger paired blinks."
+  },
+  {
+    "id": "Bext-17",
+    "refs": [
+      "Bext-17"
+    ],
+    "note": "Twelve month drills race to the core through water, granite and hotter layers. Jams, overheating and boosts change progress. September leads at the finish."
+  },
+  {
+    "id": "Bext-18",
+    "refs": [
+      "B351-1"
+    ],
+    "note": "Month cars surge from Old Town through a tunnel to neon lanes. October tops the two-column results."
+  },
+  {
+    "id": "Bext-19",
+    "refs": [
+      "B352-1"
+    ],
+    "note": "Runners spread down red stadium lanes through the headwind. May wins the home straight."
+  },
+  {
+    "id": "Bext-20",
+    "refs": [
+      "B353-1"
+    ],
+    "note": "Diverging vertical drill tracks descend from bedrock through magma. July wins the inner-core race."
+  },
+  {
+    "id": "Bext-21",
+    "refs": [
+      "B354-1"
+    ],
+    "note": "Small boats travel through lagoon, reef and deep water. April heads the finish list."
+  },
+  {
+    "id": "Bext-22",
+    "refs": [
+      "B355-1"
+    ],
+    "note": "Rocket markers streak downward from liftoff to orbit and the moon before October wins."
+  },
+  {
+    "id": "Bext-23",
+    "refs": [
+      "B266-1",
+      "B274-1",
+      "B287-1",
+      "B298-1",
+      "B307-1"
+    ],
+    "note": "Two rows of cups hide two gold balls. Equal numbers merge in a tilting flask up to 128. A gold target blends into a moving star field. Pink and cyan rings fuse to a pink win. Ink clears to reveal a lighthouse and moon."
+  },
+  {
+    "id": "Bext-24",
+    "refs": [
+      "B311-1",
+      "B317-1",
+      "B322-1",
+      "B326-1",
+      "B330-1",
+      "B335-1",
+      "B338-1"
+    ],
+    "note": "Successively finer alternating slices reveal Lahore, a red Lamborghini, red panda, dragon fruit, a game title, Pakistan number 56 and Argentina number 10. The answer holds before the next grid resets."
+  },
+  {
+    "id": "Bext-25",
+    "refs": [
+      "B341-1",
+      "B348-1",
+      "B351-1",
+      "B352-1"
+    ],
+    "note": "Two lane cues trigger single or paired winks on yellow then lavender faces. Cars then runners race in twelve lanes with boosts. October and May head their respective standings."
+  }
+]

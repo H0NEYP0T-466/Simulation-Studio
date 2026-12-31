@@ -725,7 +725,8 @@
   },
   "unreadable": {
     "B081-3": "Empty 48-byte MP4 container with no media payload.",
-    "B260-3": "Empty 48-byte MP4 container with no media payload."
+    "B260-3": "Empty 48-byte MP4 container with no media payload.",
+    "Aext-38": "Empty 48-byte MP4 container with no media payload."
   },
   "partial": {
     "B353-2": "Missing index. Verified payload prefix against B353-1 and sampled eight of 332 complete frames through 13.833334 seconds.",
@@ -736,6 +737,21 @@
     "B322-3": "Missing index. Verified matching payload prefix against B322-1 and sampled eight of 32 complete frames through 1.333 seconds using its index.",
     "B325-2": "Missing index. Verified matching payload prefix against B325-1 and sampled eight of 129 complete frames (5.375 seconds) using its index.",
     "B085-3": "Truncated recording. Sampled through the last complete packet at 21.116667 seconds using the matching B085-1 container index.",
-    "B083-3": "Truncated recording. Sampled through the last complete video packet at 18.9 seconds using the matching B083-1 container index."
+    "B083-3": "Truncated recording. Sampled through the last complete video packet at 18.9 seconds using the matching B083-1 container index.",
+    "Aext-5": "Missing index. Payload matched A201-2. Sampled nine of 56 complete frames through 0.933334 seconds.",
+    "Aext-6": "Missing index. Payload matched Aext-10. Sampled nine of 493 complete frames through 8.216667 seconds.",
+    "Aext-7": "Missing index. Recovered 276 complete H.264 frames using compatible decoder headers from Aext-10. Nine samples. Original timestamps unavailable.",
+    "Aext-8": "Missing index. Payload matched A211-2. Sampled nine of 856 complete frames through 14.266667 seconds.",
+    "Aext-9": "Missing index. Recovered 788 complete H.264 frames with compatible decoder headers from Aext-10. Nine samples. Original timestamps unavailable.",
+    "Aext-19": "Missing index. Recovered 41 complete H.264 frames with compatible decoder headers from Aext-18. Nine samples. Original timestamps unavailable.",
+    "Aext-20": "Missing index. Payload matched A250-2. Sampled nine of 819 complete frames through 13.65 seconds.",
+    "Aext-22": "Missing index. Payload matched A223-2. Sampled nine of 424 complete frames through 7.066667 seconds.",
+    "Aext-31": "Missing index. Extracted 666 complete AVC picture units into a temporary stream with reconstructed decoder headers. Sampled 12 frames. Original timing and total duration unknown.",
+    "Aext-34": "Missing index. Extracted 162 complete AVC picture units into a temporary stream with reconstructed decoder headers. Sampled 12 frames. Original timing and total duration unknown.",
+    "Aext-35": "Missing index. Extracted 681 complete AVC picture units into a temporary stream with reconstructed decoder headers. Sampled 12 frames. Original timing and total duration unknown.",
+    "Aext-36": "Missing index. Extracted 360 complete AVC picture units into a temporary stream with reconstructed decoder headers. Sampled 12 frames. Original timing and total duration unknown.",
+    "Aext-37": "Missing index. Extracted 15 complete AVC picture units into a temporary stream with reconstructed decoder headers. Sampled 12 frames. Original timing and total duration unknown.",
+    "Aext-39": "Missing index. Extracted 160 complete AVC picture units into a temporary stream with reconstructed decoder headers. Sampled 12 frames. Original timing and total duration unknown.",
+    "Aext-40": "Missing index. Extracted 230 complete AVC picture units into a temporary stream with reconstructed decoder headers. Sampled 12 frames. Original timing and total duration unknown."
   }
 }

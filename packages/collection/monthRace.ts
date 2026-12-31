@@ -60,6 +60,7 @@ export class MonthRace extends System {
   lanes = months.map(() => [0]);
   distance = months.map(() => 0);
   ranking: number[] = [];
+  stalls: number[] = [];
   leader = 0;
   stage = -1;
   target: number;
@@ -77,8 +78,17 @@ export class MonthRace extends System {
       const boost = (last + 1 + floor(w.rng() * (last < 0 ? 12 : 11))) % 12;
       this.boosts.push(boost);
       last = boost;
+      // A jam or an overheat costs one lane most of this segment.
+      const stalled = this.c.sprint_hazards
+        ? (boost + 1 + floor(w.rng() * 11)) % 12
+        : -1;
+      this.stalls.push(stalled);
       this.lanes.forEach((lane, i) =>
-        lane.push(lane[n] + 0.52 + 0.86 * w.rng() + (i === boost ? 0.94 : 0)),
+        lane.push(
+          lane[n] +
+            (0.52 + 0.86 * w.rng() + (i === boost ? 0.94 : 0)) *
+              (i === stalled ? 0.14 : 1),
+        ),
       );
     }
     this.target = min(...this.lanes.map((l) => l.at(-1)!));
@@ -200,6 +210,10 @@ export class MonthRace extends System {
       disk(g, 0, -1, 6, "white");
     }
     g.restore();
+    if (this.stalls[this.stage] === i) {
+      pill(g, 0, 25, 46, 16, "#fb4c45");
+      text(g, 0, 25, this.stage % 2 ? "HOT" : "JAM", "white", 13);
+    }
     pill(g, 0, -38, 45, 21, c);
     text(g, 0, -38, months[i], ink, 17);
     g.restore();
@@ -226,7 +240,28 @@ export class MonthRace extends System {
       const { style: k, phase: q } = this;
       const road = k === "Grand Prix" || k === "Bike";
       const scroll = this.a * 105;
-      g.fillStyle = courses[k][q < 0.55 ? 0 : 1];
+      const strata = [
+          "SOIL",
+          "WATER",
+          "GRANITE",
+          "MAGMA",
+          "MANTLE",
+          "OUTER CORE",
+          "INNER CORE",
+        ],
+        stratum = min(strata.length - 1, floor(strata.length * q)),
+        digging = k === "Drill" && this.c.sprint_hazards;
+      g.fillStyle = digging
+        ? [
+            "#663e30",
+            "#1f619b",
+            "#645471",
+            "#ad4133",
+            "#be3726",
+            "#d68424",
+            "#ffd66a",
+          ][stratum]
+        : courses[k][q < 0.55 ? 0 : 1];
       g.fillRect(-300, -286, 600, 552);
       for (let i = 0; i < 12; i++) {
         const x = (i - 6) * 50;
@@ -256,7 +291,9 @@ export class MonthRace extends System {
         -317,
         this.stage < 0
           ? "PICK YOUR MONTH"
-          : this.style.toUpperCase() + "   /   " + floor(q * 100) + "%",
+          : digging
+            ? strata[stratum] + "   /   " + floor(q * 6371) + " KM"
+            : this.style.toUpperCase() + "   /   " + floor(q * 100) + "%",
         "#ffe284",
         22,
       );

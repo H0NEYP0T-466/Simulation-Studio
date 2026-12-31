@@ -790,7 +790,7 @@ export function Editor() {
                   ].includes(k))) &&
             (c.template !== "sprint" ||
               (c.sprint_style === "Classic"
-                ? k !== "sprint_boosts"
+                ? !["sprint_boosts", "sprint_hazards"].includes(k)
                 : k !== "count")) &&
             (c.template !== "blink" ||
               (!c.feather_sneeze &&
@@ -812,6 +812,14 @@ export function Editor() {
               (c.rhythm_task === "Classic"
                 ? k !== "rounds"
                 : !["count", "beat_shape", "speed", "radius"].includes(k))) &&
+            (k !== "merge_ladder" || c.fusion_vessel === "Beaker") &&
+            (k !== "merge_goal" ||
+              (c.fusion_vessel === "Beaker" && c.merge_ladder !== "Numbers")) &&
+            (k !== "star_swaps" || c.star_pattern !== "Classic") &&
+            (k !== "rounds" ||
+              c.template !== "gold_star" ||
+              c.star_pattern === "Classic" ||
+              !c.star_swaps) &&
             (k !== "star_lanes" || c.star_pattern !== "Classic") &&
             (k !== "shuffle_pattern" || c.shell_style === "Split cups") &&
             (c.template !== "heart_echo" ||

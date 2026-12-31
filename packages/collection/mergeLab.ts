@@ -33,7 +33,18 @@ const colors = [
   "#ffa071",
 ];
 // Finite drop budget. A contact removes one body and conserves the sum of the printed values.
+const ladders: Record<string, string[]> = {
+  Browsers: ["IE", "OP", "EDGE", "SAFARI", "FOX", "CHROME", "TOR", "BRAVE"],
+  "Dev tools": ["BOT", "VIM", "CODE", "IDE", "CHAT", "CLAUDE", "STACK", "GIT"],
+};
 export class MergeLab extends System {
+  ladder: string;
+  tier(level: number) {
+    return ladders[this.ladder]?.[level - 1] ?? String(2 ** level);
+  }
+  get objective() {
+    return this.ladder === "Numbers" ? "" : this.tier(this.c.merge_goal);
+  }
   hideBodies = true;
   emitted = 0;
   best = 0;
@@ -42,6 +53,12 @@ export class MergeLab extends System {
   bumpers: { x: number; y: number; flash: number }[] = [];
   constructor(w: World) {
     super(w);
+    this.ladder =
+      this.c.merge_ladder === "Seeded"
+        ? w.rng() < 0.5
+          ? "Browsers"
+          : "Dev tools"
+        : this.c.merge_ladder;
     for (const b of this.balls) {
       b.hidden = true;
       b.x = b.y = b.vx = b.vy = 0;
@@ -194,7 +211,10 @@ export class MergeLab extends System {
       }
       this.boundary(b);
     }
-    this.label = "BEST " + this.best;
+    this.label = "BEST " + this.tier(Math.log2(this.best));
+    if (this.objective && this.best >= 2 ** this.c.merge_goal) {
+      this.label = "UNLOCKED  " + this.objective;
+    }
     if (this.progress >= 0.9) this.w.finish(this.label);
   }
   paint(g: Pen) {
@@ -233,9 +253,9 @@ export class MergeLab extends System {
         g,
         b.x,
         b.y,
-        String(2 ** b.level!),
+        this.tier(b.level!),
         "#101424",
-        min(36, 1.2 * r, (2.4 * r) / String(2 ** b.level!).length),
+        min(36, 1.2 * r, (2.4 * r) / this.tier(b.level!).length),
       );
       if (b.ready !== undefined && this.t - b.ready < 0.35) {
         const age = (this.t - b.ready) / 0.35;
@@ -251,12 +271,51 @@ export class MergeLab extends System {
         }
       }
     }
+    if (
+      this.objective &&
+      this.w.result &&
+      this.best >= 2 ** this.c.merge_goal
+    ) {
+      const q = min(
+        1,
+        (this.t - this.w.result.at) / min(0.45, this.c.duration * 0.06),
+      );
+      const r = 206 * (1 - (1 - q) ** 3);
+      if (r > 0) {
+        disk(g, 0, 0, 257, "#080d20dc");
+        const color = this.ladder === "Browsers" ? "#9e54dd" : "#ea7937";
+        disk(g, 0, 0, r, color);
+        ring(g, 0, 0, r * 0.88, "#ffffff99", 3);
+        for (let j = 0; j < 20; j++) {
+          const a = this.a * 0.55 + (T * j) / 20;
+          disk(
+            g,
+            (r + 19) * cos(a),
+            (r + 19) * sin(a),
+            4 + 2 * sin(a * 5),
+            "#ffea92",
+          );
+        }
+        text(
+          g,
+          0,
+          0,
+          this.objective,
+          "white",
+          min(r * 0.62, (r * 2) / this.objective.length),
+        );
+      }
+    }
     if (!this.c.hud)
       text(
         g,
         0,
         307,
-        this.w.result ? this.label : "MATCH EQUAL NUMBERS",
+        this.w.result
+          ? this.label
+          : this.objective
+            ? "REACH  " + this.objective
+            : "MATCH EQUAL NUMBERS",
         "#ffdb79",
         24,
       );

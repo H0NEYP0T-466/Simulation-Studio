@@ -868,6 +868,11 @@ test("A117 sand lettering and B117 layout survive editor export", async ({
 });
 
 for (const [cut, label, value, key] of [
+  ["Bext-1", "Merge ladder", "Dev tools", "merge_ladder"],
+  ["Bext-3", "Light swaps (0 uses cycles)", "33", "star_swaps"],
+  ["Bext-5", "Ink brush", "Brush", "ink_style"],
+  ["Bext-15", "Picture subject", "Lahore", "cut_subject"],
+  ["Bext-17", "Month race style", "Bike", "sprint_style"],
   ["A351-1", "Pin layout", "Center rift", "rotor_pins"],
   ["A360-1", "Layout repeats", "6", "gate_count"],
   ["A351-2", "Solo damage sequence", "Factorial", "damage_rule"],
@@ -927,6 +932,7 @@ for (const [cut, label, value, key] of [
     await page.getByLabel("Search templates").fill(cut);
     await page.getByText("Customize", { exact: true }).click();
     const select = ![
+      "star_swaps",
       "count",
       "first_hp",
       "sprint_boosts",
@@ -992,4 +998,20 @@ test("find a reviewed preset by its machine setting", async ({ page }) => {
   await expect(
     page.getByRole("combobox", { name: "Pin layout", exact: true }),
   ).toHaveValue("Granite rollers");
+});
+
+test("open a scene from an unnumbered compilation", async ({ page }) => {
+  await page.goto(
+    (process.env.STUDIO_URL || "http://127.0.0.1:8118") + "/#/templates",
+  );
+  const search = page.getByLabel("Search templates");
+  await search.fill("bext-25");
+  const group = page.getByRole("region", { name: "Archive source" });
+  await expect(group.getByRole("button")).toHaveCount(4);
+  await group.getByRole("button", { name: /Lunar Echo/ }).click();
+  await expect(search).toHaveValue("B348-1");
+  await page.getByText("Customize", { exact: true }).click();
+  await expect(
+    page.getByRole("combobox", { name: "Wink character" }),
+  ).toHaveValue("Moon");
 });

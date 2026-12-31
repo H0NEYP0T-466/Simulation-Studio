@@ -535,3 +535,9 @@ The team visually inspected chronological samples from 73 more MP4 paths. B353-2
 Inspected six frames per CLI export across 30 distinct six-second 270×480 H.264 pilots at 24 fps. All passed technical QA with audio and no warnings. Ten bursts, six swarm wins, three solo wins, one draw and ten month finishes. The wrapper exited with signal 15 during shutdown. Verified all 30 saved IDs, videos and QA sidecars independently. Full playback, reference audio comparison and high-resolution output are unverified for this group.
 
 101 focused Vitest cases, eight Python tests, seven Playwright control and JSON round trips, ESLint, Ruff and production builds passed. Vite still warns about large bundles.
+
+## Unnumbered archive checkpoint
+
+All 2,906 indexed files are accounted for. The team inspected chronological samples from 2,903 paths, including 24 partial recoveries. Three files are empty. The 66 extra paths include 65 with footage, 15 of those partial. See [review notes](archive/visual-review.md) for sampling and adaptation limits. Eight new recipes bring the ledger to 1,091 across 300 installed templates. Seven compilations resolve into ordered scene lists.
+
+Production builds, 84 focused Vitest tests, ten Python tests, six Playwright tests, Ruff and ESLint passed. Both merge ladders initially fell short of their goal. Increased the highest incoming rank from two to three and rechecked their earned final badges. The eight revised presets passed Chromium preflight at authored duration and six seconds. Inspected six samples from each of eight 270×480 H.264 CLI exports at 24 fps. All eight passed technical QA with audio and no warnings. Bext-25 expanded into four scenes and passed CLI preflight. Full-resolution export, continuous viewing and source audio matching remain open.

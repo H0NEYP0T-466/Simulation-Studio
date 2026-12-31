@@ -72,11 +72,29 @@ export class InkScene extends System {
         })),
       );
     }
+    if (this.swing) {
+      this.rounds.forEach((drops, round) =>
+        drops.forEach((drop, j) => Object.assign(drop, this.arm(round, j + 1))),
+      );
+    }
     this.stars = Array.from({ length: 176 }, () => ({
       x: w.rng() * 520 - 260,
       y: w.rng() * 300 - 260,
       r: w.rng() * 1.7 + 0.4,
     }));
+  }
+  get swing() {
+    return this.c.ink_style === "Pendulum";
+  }
+  // A driven two-link arm. Targets are the sampled endpoint positions of
+  // upcoming strikes, so each splash and cue has the same contact time.
+  arm(round: number, t: number) {
+    const offset = ((this.c.seed % 360) * T) / 360 + round;
+    const a = offset + t * 0.67 + sin(t * 0.4),
+      b = offset * 3 - t * 1.02;
+    const u = 112 * cos(a),
+      v = 112 * sin(a);
+    return { u, v, x: u + 118 * cos(b), y: v + 118 * sin(b) };
   }
   get round() {
     return floor(this.cycle);
@@ -98,12 +116,29 @@ export class InkScene extends System {
     b.y = drop.y;
     b.vx = b.vy = 0;
     const index = this.round * this.c.count + j;
-    if (index !== this.last) {
+    if (this.swing) {
+      const phase = this.amount * this.c.count;
+      const point = this.arm(this.round, phase);
+      b.x = point.x;
+      b.y = point.y;
+      const strike = floor(phase);
+      if (strike > 0 && this.last !== this.round * this.c.count + strike - 1) {
+        const hit = this.rounds[this.round][strike - 1];
+        b.x = hit.x;
+        b.y = hit.y;
+        this.cue(b, strike % 12);
+        this.last = this.round * this.c.count + strike - 1;
+      }
+    } else if (index !== this.last) {
       this.cue(b, j % 12);
       this.last = index;
     }
     this.label =
-      this.amount < 1 ? "WHAT IS HIDING HERE?" : this.subject.toUpperCase();
+      this.amount < 1
+        ? this.swing
+          ? floor(this.amount * this.c.count) + " SPLASHES"
+          : "WHAT IS HIDING HERE?"
+        : this.subject.toUpperCase();
     if (this.amount === 1 && this.round === this.c.rounds - 1)
       this.w.finish(this.label, true, b);
   }
@@ -302,9 +337,13 @@ export class InkScene extends System {
       phase = this.amount * drops.length,
       style = this.c.ink_style;
     g.beginPath();
-    for (let j = 0; j < phase; j++) {
+    for (let j = 0; j < (this.swing ? floor(phase) : phase); j++) {
       const { x, y, r } = drops[j],
-        size = r * this.c.radius * 9 * min(1, (phase - j) / 3);
+        size =
+          r *
+          this.c.radius *
+          9 *
+          min(1, this.swing ? 0.55 + (phase - j - 1) : (phase - j) / 3);
       g.moveTo(x + size, y);
       g.arc(x, y, size, 0, T);
       if (style === "Brush" && j > 0) {
@@ -318,7 +357,7 @@ export class InkScene extends System {
         g.lineTo(prev.x + dx, prev.y + dy);
         g.closePath();
       }
-      if (style === "Splashes")
+      if (style === "Splashes" || this.swing)
         for (let k = 0; k < 13; k++) {
           const a = k * 2.4 + j,
             d = size * (1.12 + 0.26 * sin(a * 7)),
@@ -338,7 +377,25 @@ export class InkScene extends System {
     g.clip();
     this.picture(g);
     g.restore();
-    if (this.amount < 1) {
+    if (this.swing && this.amount < 1) {
+      const { u, v, x, y } = this.arm(this.round, phase);
+      for (const pin of drops.slice(floor(phase), floor(phase) + 6)) {
+        disk(g, pin.x, pin.y, 11, "#30272366");
+        disk(g, pin.x - 2, pin.y - 3, 9, "white");
+      }
+      for (const [width, color] of [
+        [9, "#513626"],
+        [4, "#e1af5b"],
+      ] as const) {
+        line(g, 0, 0, u, v, color, width);
+        line(g, u, v, x, y, color, width);
+      }
+      disk(g, 0, 0, 16, "#5a422d");
+      disk(g, 0, 0, 9, "#f9df86");
+      disk(g, u, v, 8, "#624929");
+      disk(g, x, y, 14, "#a04f14");
+      disk(g, x - 2, y - 3, 10, "#ffd966");
+    } else if (this.amount < 1) {
       const p = drops[floor(phase)];
       ring(g, p.x, p.y, 15 + 24 * (phase % 1), "#fff", 2);
     }

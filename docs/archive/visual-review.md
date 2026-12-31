@@ -996,3 +996,13 @@ Eight chronological samples per cut across all 33 paths. Additional enlarged rac
 | B360 | Meteor | Flaming meteors fall through violet sky into a warm lower layer. February wins. |
 
 All show twelve birth months, a lead and boost strip and a two-column standings reveal. The simulation integrates lane speeds with seeded boosts and ranks by finish crossing. The reference winners above are observations only. Timing and scenery are approximate. No continuous playback or source audio comparison.
+
+## Unnumbered archive pass
+
+The [extra inventory](../../packages/extras.json) holds a separate observation and ordered list of recipe references for each of the 66 MP4s. The archive index records the 15 incomplete recoveries and the empty Aext-38. A source with an empty reference list cannot be rendered. Multiple references describe consecutive scenes. They do not multiply the file count.
+
+* Aext-1 was inspected about every three seconds through the final bat and burst. It contains 30 machine scenes. Bext-23 through Bext-25 were inspected at half-second intervals plus their final frames. They contain five, seven and four scenes.
+* Aext-2 through Aext-23 and Bext-1 through Bext-22 received nine chronological samples each, including shortened streams. Aext-24 through Aext-41 received individual samples including the three compilations. Seven of these streams were partially recovered with reconstructed decoder headers. The empty container had no pictures.
+* Of 65 sources with footage, 50 use an existing single recipe, seven combine existing scenes and eight have new presets. Review was visual. Missing frames, original audio, full playback and exact timing remain unverified. A match represents the main visible rules and can have different artwork, body limits and results.
+
+Overflow Reset replaces a burst with a fresh starting drop at the end of a full chamber. It uses a bounded 280 marbles. Six Nations Survival fixes the roster and simulates the thread cuts. The two beaker challenges use text ranks and a visible goal. A run can end below that goal. Drone Mandala counts light exchanges. Pendulum Paint uses a driven arm and a seeded scene with a 100-splash budget. Sands of Giza uses original illustration. Core Expedition adds stalls to the twelve-month race.

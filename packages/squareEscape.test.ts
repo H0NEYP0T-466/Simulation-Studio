@@ -84,3 +84,23 @@ test("each of four sliding exits is finite, disjoint and pays out", () => {
   }
   expect(system.active).toBe(9);
 });
+
+test("overflow reset restores the starting drop after filling from real exits", () => {
+  const row = ledger.find((r) => r.files.includes("Aext-21"))!;
+  const c = parse({
+    ...defaults,
+    ...row.settings,
+    ...row.presentation,
+    seed: 40,
+    duration: 6,
+  });
+  const w = new World(c),
+    system = w.system as SquareEscape;
+  w.advance(3);
+  expect(system.active).toBeGreaterThan(c.starters);
+  w.advance(6);
+  expect(w.result?.label).toBe("RESET AT " + c.count);
+  expect(system.active).toBe(c.starters);
+  expect(w.bodies.filter((b) => !b.hidden)).toHaveLength(c.starters);
+  expect(system.fullAt).toBeUndefined();
+});

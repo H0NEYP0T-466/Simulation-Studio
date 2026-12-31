@@ -291,3 +291,16 @@ B351–360 sprint_style selects a twelve-month course. Change the seed or sprint
 ```
 
 Run templates coverage --json for the remaining inventory. Aext and Bext identify unnumbered groups and cannot be used as numbered folder ranges.
+
+## Unnumbered sources and compilations
+
+```sh
+./simstudio templates extras --json
+./simstudio templates extras --search lighthouse --json
+./simstudio produce --reference Bext-25 --seed 73 --duration 6 --preflight-only --json
+./simstudio produce --reference Aext-21,Bext-15 --seed 40 --json
+```
+
+Use exact source IDs in --reference. A single mapping resolves to its recipe. A compilation expands in playback order and produces a separate video per scene. Omit --count for one pass. The manifest stores resolved recipe IDs. For one scene choose its ID from refs. Empty refs indicate unavailable footage. Search the gallery by source ID for clickable scene choices. Numbered --folder ranges do not accept Aext or Bext.
+
+Use drain_reset on square_escape for a fresh drop at capacity. For fusion use Beaker with merge_ladder and merge_goal. Inspect the result label for UNLOCKED versus BEST. For gold_star set star_swaps, for landscape select Pendulum with a non-Classic scene, and for sprint choose Drill with sprint_hazards. Changing seeds can change outcomes. Recheck preflight before production.

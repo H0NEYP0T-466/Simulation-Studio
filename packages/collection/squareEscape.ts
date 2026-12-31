@@ -29,6 +29,7 @@ export class SquareEscape extends System {
   active = 0;
   clock = 0;
   fullAt?: number;
+  resetAt?: number;
   falling: { x: number; y: number; color: number }[] = [];
   constructor(w: World) {
     super(w);
@@ -239,6 +240,24 @@ export class SquareEscape extends System {
       this.falling[i].y += dt * 940;
       if (this.falling[i].y > 470) this.falling.splice(i, 1);
     }
+    if (this.resetAt !== undefined) {
+      // Hold the crowd briefly, then show a fresh drop without another score.
+      if (this.t < c.duration - min(0.45, c.duration * 0.06)) {
+        for (const b of this.balls) this.advanceBall(b, dt);
+      } else if (this.resetAt >= 0) {
+        for (const b of this.balls) {
+          b.hidden = true;
+          b.trail = [];
+        }
+        this.falling.length = 0;
+        this.active = 0;
+        while (this.active < min(c.starters, c.count))
+          this.drop(this.balls[this.active++]);
+        this.label = this.active + " INSIDE";
+        this.resetAt = -1;
+      }
+      return;
+    }
     if (this.fullAt !== undefined) {
       for (const b of this.balls) {
         if (b.hidden) continue;
@@ -273,6 +292,11 @@ export class SquareEscape extends System {
       for (let i = 0; i < n; i++) {
         this.advanceBall(this.balls[i], h);
         if (this.active === c.count && this.finite) {
+          if (c.drain_reset) {
+            this.resetAt = this.t;
+            this.w.finish("RESET AT " + this.active);
+            return;
+          }
           this.fullAt = this.t;
           this.w.finish("FULL! " + this.active + " INSIDE");
           for (const b of this.balls) {

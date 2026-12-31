@@ -54,7 +54,7 @@ export class StarTrack extends System {
       rows.push(row);
     }
     let before = this.balls.map((b) => b.id);
-    for (let j = 0; j < rounds; j++) {
+    for (let j = 0; j < (this.c.star_swaps || rounds); j++) {
       const direction = w.rng() < 0.5 ? 1 : -1;
       const shifts = rows.map(
         (row, lane) =>
@@ -96,8 +96,9 @@ export class StarTrack extends System {
     return this.turns.at(-1)!.after[this.marked] + 1;
   }
   step() {
-    const beat = max(0, min(1, (this.progress - 0.11) / 0.64)) * this.c.rounds;
-    const j = min(floor(beat), this.c.rounds - 1),
+    const beat =
+      max(0, min(1, (this.progress - 0.11) / 0.64)) * this.turns.length;
+    const j = min(floor(beat), this.turns.length - 1),
       f = beat - j;
     const { before, rotated, after, angles } = this.turns[j];
     for (const b of this.balls) {
@@ -159,6 +160,17 @@ export class StarTrack extends System {
           min(15, 280 / this.slots[0].width),
         );
     }
-    if (!this.c.hud) text(g, 0, 319, this.label, "#ffdf78", 22);
+    if (!this.c.hud) {
+      text(g, 0, 319, this.label, "#ffdf78", 22);
+      if (this.c.star_swaps)
+        text(
+          g,
+          0,
+          -310,
+          "SWAP " + this.last + " / " + this.turns.length,
+          "#a4f3ff",
+          21,
+        );
+    }
   }
 }
