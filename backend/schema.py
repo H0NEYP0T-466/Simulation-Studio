@@ -193,6 +193,8 @@ class Scene(Strict):
     gate_factors: Literal["Seeded","2x2x2x2x3","3x2x3x3","2x3x2x2x2","2x2x5x2","3x3x2x2x2","2x4x2x3","5x2x3x2","2x2x2x2x2x2","3x2x2x5","2x3x3x2x2","2x5x2x5x2x5","3x3x3x3x3x3","2x4x2x4x2","7x2x7x2x7","2x2x2x2x2x2x2x2x2x2","5x2x5x3x2","2x3x5x7x3","4x3x4x3x4","2x2x2x3x10","5x4x3x2x2x5"] = Field("Seeded",description="Gate factors")
     rps_arena: Literal["Classic","Hourglass","Island","Gate","Open","Pillars","Twin lanes","Whirlpool","Trio","Diagonal"] = Field("Classic",description="Battle arena")
     lone_team: Literal["Balanced","Rock","Paper","Scissors","Corner","Paper pair","Rock wave","Mirrored"] = Field("Balanced",description="Starting teams")
+    sprint_style: Literal["Classic","Seeded","Grand Prix","Stadium","Drill","Ocean","Rocket","Downhill","Buggy","Penguin","Bike","Meteor"] = Field("Classic",description="Month race style")
+    sprint_boosts: int = Field(8,ge=1,le=24,description="Boost rounds")
     blink_face: Literal["Classic","Seeded","Headphones","Panda","Robot","Frog","Fox","Owl","Cat","Moon","Bear"] = Field("Classic",description="Wink character")
     blink_pattern: Literal["Mixed","Pairs","Switch","Offbeat","Echo","Shuffle","Double time"] = Field("Mixed",description="Cue rhythm")
     blink_beats: int = Field(15,ge=3,le=48,description="Total lane beats")
@@ -210,7 +212,12 @@ class Scene(Strict):
         "Repeat","Bonus", "Single", "Triple"] = Field(
         "Bonus", description="Ring scoring"
     )
-    claim_shape: Literal[
+    damage_rule: Literal["Seeded","Fibonacci","Double","Square","Triple","Cube","Factorial","Prime square","Combo"] = Field("Fibonacci",description="Solo damage sequence")
+    swarm_damage: int = Field(4,ge=1,le=10000,description="Damage per swarm hit")
+    first_hp: int = Field(609,ge=1,le=10000000,description="First wall HP")
+    second_hp: int = Field(1826,ge=1,le=10000000,description="Second wall HP")
+    third_hp: int = Field(4329,ge=1,le=10000000,description="Third wall HP")
+    claim_shape: Literal["Damage race",
         "Fork","Ring", "Wall", "Mosaic", "Checker", "Barbell"] = Field(
         "Ring", description="Claim layout"
     )
@@ -245,6 +252,8 @@ class Scene(Strict):
     ] = Field("Classic", description="Wake style")
     split_speed: int = Field(300, ge=100, le=900, description="Split below speed")
     rotor_pins: Literal[
+        "Fractal boundary", "Rolling petals", "Spiral siphon", "Vibrating pivot", "Butterfly orbit",
+        "Cell fracture", "Precession", "Ferrofluid", "Center rift", "Field synthesis",
         "Granite rollers", "Shredder belt", "Cross shears", "Stepping walls", "Citadel",
         "Hyperbolic rim", "Star chords", "Quasicrystal", "Twist ribbon", "Hypercube",
         "Fractal pegs", "Standing waves", "Territories", "Constant width", "Golden vanes",

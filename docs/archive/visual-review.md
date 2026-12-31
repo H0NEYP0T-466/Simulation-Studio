@@ -939,3 +939,60 @@ Inspected eight chronological samples per MP4, including alternate framings, and
 | B350 | Stacked runs and joined hits accelerate into double time. 26 beats. |
 
 B326–340 retain the 254-cut refinement and answer hold with original fruit illustrations, typeset game clues and unbranded jerseys. B341–350 use two falling lanes. Joined cues close both eyes. The Studio counts paired hits at the finish. Seeded patterns approximate the timing and order. No source audio or uninterrupted playback comparison.
+
+## A351–360 and B351–360
+
+The last 20 numbered folders contain 40 A files and 33 B files. Every alternate framing had separate visual samples. Three partial files are described below. All 30 recipes use existing templates. The first A cut uses Field Rotor, the other A cuts use the Damage race layout in Claim the Ring, and the B cuts use month styles in Midnight Grand Prix.
+
+### A351–360 first cuts
+
+Inspected eight chronological samples from each film, plus the opening image and enlarged caption. Each starts with six marbles, grows to fill the ring, then ejects debris radially. Studio uses fewer bodies and interprets the captioned fields with bounded forces. These effects approximate the visible motion. The final composite blends field effects. The original twelve-way interaction and audio have not been verified.
+
+| Cut | Equipment | Observation |
+|---|---|---|
+| A351-1 | Fractal boundary | A pink three-spoke rotor turns across a dark Mandelbrot silhouette. Marbles fill the bottom before climbing both sides. |
+| A352-1 | Rolling petals | Overlapping lobed curves turn behind a rose cross. Marbles tumble across the petals and settle into a dense bed. |
+| A353-1 | Spiral siphon | A continuous inward spiral leads to the turquoise three-arm turbine. Orange and cyan marbles accumulate at the rim. |
+| A354-1 | Vibrating pivot | A gold cross spins over amber interference bands. The caption describes a rapidly driven pivot. |
+| A355-1 | Butterfly orbit | A fine line sweeps twin wings behind a lavender three-blade turbine. The upper cloud gives way to a rising bed. |
+| A356-1 | Cell fracture | The field is divided into irregular polygon cells. Cyan cross impacts flash as the cell outlines recede. |
+| A357-1 | Precession | Tilted elliptical rings overlap behind an icy three-arm rotor. The caption links the tilt to swarm torque. |
+| A358-1 | Ferrofluid | Blue spiked contours undulate around a cyan cross. Blue and gold particles form a dense circular shell. |
+| A359-1 | Center rift | Two colored groups start on opposite sides of a vertical seam. The three-arm rotor mixes pink and cyan across the divide. |
+| A360-1 | Field synthesis | Rippling gold-edged peaks overlap faint orbital lines behind a gold cross. A multicolored packing bursts into a broad halo. |
+
+### A351–360 second cuts and alternate framings
+
+Eight chronological samples per cut, plus enlarged start, middle and end counters for each second cut. Extra samples from A359 show the combo 12, 24, 36, 480, 60 and later 2,400. A352 and A357 both use doubling. The same hit rule serves both. Two lanes race through three equal sets of HP bars. Marbles bounce independently and each hit removes damage from the nearest remaining wall without carrying over excess. Exact launch angles and speeds are approximated. Timing scales with duration. The solo launch pace accounts for growth at standard wall strengths. Faster sequences get fewer opportunities to hit. Seeded launches and collisions determine the winner. At timeout the side with less HP remaining leads. Winners vary with the seed. No reference audio matching or continuous playback.
+
+| Folder | Match | Swarm size × damage | Observation |
+|---|---|---|---|
+| A351 | Swarm vs Fibonacci | 90 × 4 | The solo marble clears the last green bar with Fibonacci damage 4,181 while the upper pack still needs 197. |
+| A352 | Rush vs Doubling | 55 × 31 | The orange swarm breaks through before the doubling ball can deliver its next 16,384 hit. |
+| A353 | Rain vs Squares | 24 × 4 | The square sequence reaches 324. Blue clears the third wall with only 49 remaining on the yellow side. |
+| A354 | Flock vs Triples | 38 × 1104 | Triple damage scales against a heavy final wall. The flock finishes first with 106,288 left below. |
+| A355 | Speed vs Cubes | 44 × 28 | A thinner middle wall accelerates both lanes. The cubed sequence reaches 5,832 and wins the race. |
+| A356 | Squad vs Factorial | 60 × 3542 | The team clears three large barriers just before the factorial marble can deal 3,628,800. |
+| A357 | Wave vs Powers | 30 × 172 | The lower powers of two grow to 32,768. The yellow marble wins with 10,622 still above. |
+| A358 | Dash vs Primes | 48 × 18 | Solo damage progresses through prime squares including 289 and 2,809. The swarm breaks through first. |
+| A359 | Storm vs Combo | 18 × 19 | Damage grows by twelve with tenfold strikes every fourth hit. The combo marble wins on 2,400. |
+| A360 | Final Showdown | 100 × 24 | A hundred marbles rush a thinner middle bar. The swarm wins with 10,946 displayed per hit below. |
+
+### B351–360
+
+Eight chronological samples per cut across all 33 paths. Additional enlarged race frames for each style. Three incomplete MP4s had no index. Their payloads matched intact sibling prefixes byte for byte, so temporary copies used the corresponding sibling headers. B353-2 yielded 332 frames through 13.833334 seconds, B355-1 yielded 153 through 6.375 and B358-2 yielded 238 through 9.916667. Their results screens were unavailable.
+
+| Folder | Style | Observation |
+|---|---|---|
+| B351 | Grand Prix | Cars spread down the blue dashed lanes. October leads early and wins. |
+| B352 | Stadium | Twelve runners pump their arms on a rust track. May wins ahead of June. |
+| B353 | Drill | Pointed drills carve dark shafts through rock. July pulls clear and tops the results. |
+| B354 | Ocean | Boat wakes cross deep blue water. February leads before April takes the race. |
+| B355 | Rocket | Rocket exhaust lengthens during bursts. December drops far below the pack to win. |
+| B356 | Downhill | Sled runners fan out over a snow field. September takes first place. |
+| B357 | Buggy | Buggies race over ochre sand. August passes the early leaders. |
+| B358 | Penguin | Penguins slide on colored rails across icy lanes. March wins after January leads. |
+| B359 | Bike | Bikes surge on dark asphalt. January finishes ahead of May. |
+| B360 | Meteor | Flaming meteors fall through violet sky into a warm lower layer. February wins. |
+
+All show twelve birth months, a lead and boost strip and a two-column standings reveal. The simulation integrates lane speeds with seeded boosts and ranks by finish crossing. The reference winners above are observations only. Timing and scenery are approximate. No continuous playback or source audio comparison.

@@ -1,3 +1,4 @@
+import review from "../../packages/review";
 import { isWorkshop } from "../../packages/collection/workshop";
 import { drumLayout } from "../../packages/collection/drumLayouts";
 import { families, familyFor, switchDesign } from "../../packages/families";
@@ -104,6 +105,19 @@ export function Control({
           ? { ...fields[k], maximum: 14 }
           : fields[k];
   const change = (val: unknown) => {
+    if (
+      k === "damage_rule" &&
+      val !== c.damage_rule &&
+      review.some(
+        (row) =>
+          row.template === "tile_rivals" &&
+          row.settings?.damage_rule === c.damage_rule &&
+          row.presentation?.name === c.name,
+      )
+    ) {
+      edit({ damage_rule: String(val), name: "Swarm vs Solo" });
+      return;
+    }
     if (k === "rps_arena" && val !== "Classic") {
       edit({ rps_arena: String(val), count: Math.max(3, c.count) });
       return;
@@ -158,6 +172,10 @@ export function Control({
           ? { count: "Final rays", spread: "Fan spread" }
           : (controlLabels[c.template] ?? controlLabels[c.goal] ?? {});
   const title =
+    (c.template === "tile_rivals" &&
+      c.claim_shape === "Damage race" &&
+      k === "count" &&
+      "Swarm size") ||
     (c.template === "rhythm" &&
       c.rhythm_task !== "Classic" &&
       k === "spread" &&
@@ -682,6 +700,8 @@ export function Editor() {
   const bodyLayer = useMemo(() => !new World(c).system?.hideBodies, [c]);
   const usesRadius =
     bodyLayer ||
+    (c.template === "tile_rivals" && c.claim_shape === "Damage race") ||
+    (c.template === "sprint" && c.sprint_style !== "Classic") ||
     (c.template === "multiplier" && c.gate_route !== "Classic") ||
     (c.template === "blink" && c.blink_face !== "Classic");
   const groups: [string, typeof Film, Key[]][] = [
@@ -758,6 +778,20 @@ export function Editor() {
             (c.rotor_pins !== "Twin vent" ||
               !["arena_sides", "arena_turn"].includes(k)) &&
             (k !== "split_speed" || c.rotor_pins === "Speed filter") &&
+            (c.template !== "tile_rivals" ||
+              (c.claim_shape === "Damage race"
+                ? k !== "tiles"
+                : ![
+                    "damage_rule",
+                    "swarm_damage",
+                    "first_hp",
+                    "second_hp",
+                    "third_hp",
+                  ].includes(k))) &&
+            (c.template !== "sprint" ||
+              (c.sprint_style === "Classic"
+                ? k !== "sprint_boosts"
+                : k !== "count")) &&
             (c.template !== "blink" ||
               (!c.feather_sneeze &&
                 (c.blink_face !== "Classic" ||

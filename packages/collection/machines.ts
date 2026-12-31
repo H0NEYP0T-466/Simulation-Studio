@@ -1,3 +1,4 @@
+import { RotorField, fieldNames } from "./rotorFields";
 import { field, transfer, drawField } from "./machineLattice";
 import { pluck } from "./orchestra";
 import { recordWakeHit, type StrikeBloom } from "./impactWakes";
@@ -76,6 +77,7 @@ type Bar = {
 };
 export class Machine extends System {
   rig?: DrumLayout;
+  rotorField?: RotorField;
   reservoir?: Reservoir;
   feedPivots: FeedPivot[] = [];
   shifts = 0;
@@ -232,6 +234,8 @@ export class Machine extends System {
     super(w);
     if (this.kind === "field_rotor" && drumLayout(this.c.rotor_pins))
       this.rig = new DrumLayout(this);
+    if (this.rig && fieldNames.includes(this.c.rotor_pins))
+      this.rotorField = new RotorField(this);
     this.multiplying = ["propeller", "scissor", "vice"].includes(this.kind);
     this.active = this.multiplying ? min(5, this.c.count) : this.c.count;
     for (const b of this.balls) {
@@ -616,6 +620,7 @@ export class Machine extends System {
       if (this.kind === "field_rotor" && this.c.rotor_pins.startsWith("Wake "))
         recordWakeHit(this, b, index);
       this.rig?.hit(index);
+      this.rotorField?.hit(px, py);
       if (this.rig) {
         const k = this.c.rotor_pins;
         if (k === "Shredder belt" && index === 20) {
@@ -1097,7 +1102,8 @@ export class Machine extends System {
       )
         b.vy -= dt * c.pull * 5;
       if (k === "field_rotor" && !chamber?.released) {
-        if (this.rig) field(this, b);
+        if (this.rotorField) this.rotorField.apply(b);
+        else if (this.rig) field(this, b);
         if (c.rotor_pins.startsWith("Wake ")) wakeForce(this, b);
         if (
           this.pulsing &&

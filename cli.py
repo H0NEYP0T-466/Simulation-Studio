@@ -503,6 +503,12 @@ def produce(
         if paddle or arms is not None:
             raise ValueError("Put paddle and arms inside --params when using it")
         apply_parameters(rows, params)
+        if refs:
+            for i, scene in enumerate(rows):
+                recipe = cuts[refs[i % len(refs)]]
+                rule = recipe.get("settings", {}).get("damage_rule")
+                if rule and scene.get("damage_rule") != rule:
+                    scene["name"] = "Swarm vs Solo"
     if paddle or arms is not None:
         # Explicit operator choices take precedence over reviewed preset settings.
         names = [row["template"] for row in rows]

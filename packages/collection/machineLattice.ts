@@ -45,7 +45,15 @@ export function lattice(m: Machine, bar: Emit, shade: string) {
     bar(...p, ...h, r, col, "laser", 0, 0, spin);
   const pin = (p: Point, r: number, omega = 0) =>
     bar(...p, ...p, r, gold, "pin", -omega * p[1], omega * p[0]);
-  if (k === "Granite rollers") {
+  if (k === "Vibrating pivot") {
+    const h = T * (g + 4),
+      y = 5 * sin(m.t * h),
+      v = 5 * h * cos(m.t * h);
+    for (let i = 0; i < n; i++) {
+      const q = a + (i * T) / n;
+      bar(0, y, d * cos(q), y + d * sin(q), 5, shade, "laser", y * s, v, s);
+    }
+  } else if (k === "Granite rollers") {
     for (const j of [-1, 1]) {
       const [x, y] = polar(d * j, -a * 0.3),
         spin = j * s;
@@ -294,7 +302,8 @@ export function drawField(m: Machine, g: Pen) {
   g.beginPath();
   g.arc(0, 0, 305, 0, T);
   g.clip();
-  if (k === "Granite rollers") {
+  if (m.rotorField) m.rotorField.paint(g);
+  else if (k === "Granite rollers") {
     line(
       g,
       ...polar(-c.pin_distance, -a * 0.3),

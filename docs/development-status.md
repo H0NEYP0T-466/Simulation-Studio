@@ -525,3 +525,13 @@ All 75 new recipes extend five installed templates. The gallery and CLI now find
 All 75 recipes passed Chromium preflight at authored duration with seed 42. Increasing A326 to eight starters cleared the late burst warning in the six-second pilot. The CLI exported 75 distinct six-second 270×480 H.264 files at 24 fps with audio, 25 measured bursts and 50 successful finishes. All passed QA without warnings. Inspected six frames from each export. Continuous playback, matching reference audio and full-resolution exports remain unverified for this batch. Ramp blocks clear on first contact because the source damage rule is uncertain.
 
 Passed 170 focused Vitest cases, six Python tests, eight Playwright tests, Ruff, ESLint and production builds. Vite still warns about bundle size.
+
+## 720 numbered folders through A360 and B360
+
+The team visually inspected chronological samples from 73 more MP4 paths. B353-2, B355-1 and B358-2 were recoverable only in part. See [review notes](archive/visual-review.md) for observed rules and limits. The ledger accounts for 2,840 numbered files including 2,838 sampled paths (nine partial) and two empty containers. The 66 unnumbered files still await review.
+
+30 recipes extend Field Rotor, Claim the Ring and Midnight Grand Prix. The catalog remains at 300 installed templates with 1,083 recipes. A353 and A360 initially missed their bursts at seed 42 at recipe duration. Adjusted gravity and pull for Spiral siphon and speed for Field synthesis. All 30 then passed Chromium preflight at authored duration. Verified three seeded damage-rule overrides via CLI. Changing a pinned sequence now clears a misleading recipe title. Month race speed affects race duration while preserving time for standings.
+
+Inspected six frames per CLI export across 30 distinct six-second 270×480 H.264 pilots at 24 fps. All passed technical QA with audio and no warnings. Ten bursts, six swarm wins, three solo wins, one draw and ten month finishes. The wrapper exited with signal 15 during shutdown. Verified all 30 saved IDs, videos and QA sidecars independently. Full playback, reference audio comparison and high-resolution output are unverified for this group.
+
+101 focused Vitest cases, eight Python tests, seven Playwright control and JSON round trips, ESLint, Ruff and production builds passed. Vite still warns about large bundles.

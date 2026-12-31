@@ -161,7 +161,9 @@ export function draw(canvas: HTMLCanvasElement, w: World) {
       }
       if (
         c.template === "field_rotor" &&
-        (c.rotor_pins === "Territories" || c.rotor_pins === "Mirror sectors")
+        (c.rotor_pins === "Center rift" ||
+          c.rotor_pins === "Territories" ||
+          c.rotor_pins === "Mirror sectors")
       ) {
         circle(
           b.x,

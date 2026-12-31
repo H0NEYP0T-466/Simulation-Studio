@@ -510,6 +510,9 @@ def test_offline_coverage_separates_cuts_templates_and_unreadable_files(monkeypa
     cli.coverage()
     assert report["indexed_files"] == 2906
     assert report["numbered_folders"] == 720
+    assert report["numbered_folders_accounted_for"] == 720
+    assert report["pending_files"] == report["pending_unnumbered_files"]
+    assert len(cli.folder_references("A351-A360,B351-B360", cli.reviewed())) == 30
     assert report["installed_templates"] == len(registry())
     assert report["recipes"] == len(cli.reviewed())
     assert report["visually_sampled"] == sum(

@@ -1,3 +1,5 @@
+import { DamageRace } from "./damageRace";
+import { MonthRace } from "./monthRace";
 import { WinkLanes } from "./winkLanes";
 import { GateRun } from "./gateRun";
 import { Kingdoms } from "./kingdoms";
@@ -159,6 +161,10 @@ export function createSystem(w: World): Simulation | undefined {
     return new OrbShuffle(w);
   if (w.c.template === "rhythm" && w.c.rhythm_task !== "Classic")
     return new RhythmTask(w);
+  if (w.c.template === "tile_rivals" && w.c.claim_shape === "Damage race")
+    return new DamageRace(w);
+  if (w.c.template === "sprint" && w.c.sprint_style !== "Classic")
+    return new MonthRace(w);
   if (w.c.template === "multiplier" && w.c.gate_route !== "Classic")
     return new GateRun(w);
   if (w.c.template === "rps" && w.c.rps_arena !== "Classic")

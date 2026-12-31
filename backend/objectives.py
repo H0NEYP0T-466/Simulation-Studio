@@ -89,7 +89,7 @@ objectives = {
     "ferris_lift": "Three new marbles per spill • Overload the wheel",
     "bolt_break": "One new marble for each broken brick up to capacity",
     "star_break": "Clear the star to trigger a supernova",
-    "tile_rivals": "Which side can claim more bricks?",
+    "tile_rivals": "Beat the other side to the bricks",
     "star_catch": "Watch for the catch",
     "escape_circle": "How many can escape before the ring seals?",
     "peg_race": "Which marble crosses the stripe first?",

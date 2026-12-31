@@ -868,6 +868,13 @@ test("A117 sand lettering and B117 layout survive editor export", async ({
 });
 
 for (const [cut, label, value, key] of [
+  ["A351-1", "Pin layout", "Center rift", "rotor_pins"],
+  ["A360-1", "Layout repeats", "6", "gate_count"],
+  ["A351-2", "Solo damage sequence", "Factorial", "damage_rule"],
+  ["A356-4", "Swarm size", "55", "count"],
+  ["A359-2", "First wall HP", "816", "first_hp"],
+  ["B351-1", "Month race style", "Penguin", "sprint_style"],
+  ["B360-3", "Boost rounds", "12", "sprint_boosts"],
   ["B326-1", "Picture subject", "Kiwi", "cut_subject"],
   ["B341-1", "Wink character", "Owl", "blink_face"],
   ["B350-1", "Cue rhythm", "Echo", "blink_pattern"],
@@ -920,6 +927,9 @@ for (const [cut, label, value, key] of [
     await page.getByLabel("Search templates").fill(cut);
     await page.getByText("Customize", { exact: true }).click();
     const select = ![
+      "count",
+      "first_hp",
+      "sprint_boosts",
       "gate_count",
       "pin_distance",
       "arena_turn",
@@ -943,6 +953,7 @@ for (const [cut, label, value, key] of [
     const file = page.waitForEvent("download");
     await page.getByTitle("Export JSON").click();
     const saved = JSON.parse(readFileSync(await (await file).path(), "utf8"));
+    if (key === "damage_rule") expect(saved.name).toBe("Swarm vs Solo");
     expect(saved[key]).toEqual(
       !select && key !== "countries" ? Number(value) : value,
     );

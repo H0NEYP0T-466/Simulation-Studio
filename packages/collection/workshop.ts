@@ -16,7 +16,9 @@ import {
 import { paddle } from "./paddles";
 
 import { lattice } from "./machineLattice";
+import { fieldNames } from "./rotorFields";
 const tools = new Set([
+  ...fieldNames,
   "Granite rollers",
   "Shredder belt",
   "Cross shears",

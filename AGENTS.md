@@ -277,3 +277,17 @@ Gallery search accepts preset names and string settings. Type Granite rollers an
 ```
 
 Use rotor_pins for equipment, rps_arena and lone_team for battles, gate_route and gate_factors for Power Drop. A pinned factor sequence fixes the target product. Set gate_reverse to mirror the course. Ramps skip gate_turns. Use cut_subject with Fruit, Games, Cricket or Football to draw from a group. The sports and game clues use original jersey diagrams or lettering. Use blink_face with Seeded to vary the character and blink_pattern to select the rhythm. Leave feather_sneeze off for the lane game. Inspect the answer before publishing. Seed variation can repeat.
+
+## Final numbered folders
+
+Use the cut suffix to choose between a machine and a damage race. A351-1 through A360-1 use rotor_pins. A351-2 through A360-2 use claim_shape set to Damage race. Their third and fourth cuts share those recipes. Adjust count, swarm_damage, damage_rule and first_hp, second_hp, third_hp. The two sides face identical walls. A timeout can produce a leader without a full clear, so inspect the result label. Changing damage_rule on a named recipe uses a neutral title.
+
+B351–360 sprint_style selects a twelve-month course. Change the seed or sprint_boosts for different standings. Changing between fixed costumes alone preserves the race at the same seed. Use Seeded for varying costumes. Classic retains the previous sprint.
+
+```sh
+./simstudio templates batches --folder A351-A360,B351-B360 --size 10 --json
+./simstudio produce --reference A351-2 --params '{"damage_rule":"Seeded"}' --seed 42 --count 3 --preflight-only --json
+./simstudio produce --reference A351-1,A351-2,B351-1 --seed 42 --json
+```
+
+Run templates coverage --json for the remaining inventory. Aext and Bext identify unnumbered groups and cannot be used as numbered folder ranges.
