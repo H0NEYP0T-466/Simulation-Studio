@@ -541,3 +541,7 @@ Inspected six frames per CLI export across 30 distinct six-second 270×480 H.264
 All 2,906 indexed files are accounted for. The team inspected chronological samples from 2,903 paths, including 24 partial recoveries. Three files are empty. The 66 extra paths include 65 with footage, 15 of those partial. See [review notes](archive/visual-review.md) for sampling and adaptation limits. Eight new recipes bring the ledger to 1,091 across 300 installed templates. Seven compilations resolve into ordered scene lists.
 
 Production builds, 84 focused Vitest tests, ten Python tests, six Playwright tests, Ruff and ESLint passed. Both merge ladders initially fell short of their goal. Increased the highest incoming rank from two to three and rechecked their earned final badges. The eight revised presets passed Chromium preflight at authored duration and six seconds. Inspected six samples from each of eight 270×480 H.264 CLI exports at 24 fps. All eight passed technical QA with audio and no warnings. Bext-25 expanded into four scenes and passed CLI preflight. Full-resolution export, continuous viewing and source audio matching remain open.
+
+## Library audit · 31 December 2026 PKT
+
+[Results and reproduction steps](quality-audit.md) cover 300 defaults, 1,091 recipes, a corrected burst timing, six seed fixes and a CLI MP4 export.

@@ -41,3 +41,5 @@ The cusp examples use seeded paths to guide contacts. Twin Cusp stores overflow 
 Stadium Cascade and Four Focus Gates use guided flight paths and an outer-first reservoir. Their final counts are estimates. Slipstream Run models deflections from pegs and walls. Racers can pass through one another. The chevron impulse is an interpretation of the footage.
 
 The two field equations in 069–070 are interpretations of the visible behavior. The diamond and nested oval flights use guidance and place overflow in a reservoir before release. The diamond and oval capacities are estimates. For a custom converting brick wall, allow at least one body per brick plus the starter. The number of bricks is the column count times one more than the column count. The preset uses thirteen columns and 183 bodies. A lower pool cap stops new projectiles from appearing once it fills.
+
+The December library check sampled two seeds. Other combinations and shortened durations can still miss their goal. Preflight actual batches before encoding. See [audit scope](quality-audit.md).

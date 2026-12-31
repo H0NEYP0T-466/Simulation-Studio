@@ -123,7 +123,8 @@ export class StripeKeys extends Story {
     const n = this.c.count;
     for (const b of this.balls) {
       const i = b.id,
-        f = ease(this.q * n - i),
+        order = (i + ((this.c.seed - 42) % n) + n) % n,
+        f = ease(this.q * n - order),
         x = (i + 0.5) / n - 0.5;
       box(
         g,
@@ -148,9 +149,10 @@ export class MoonMail extends Story {
     disk(g, 146, -155, 104, "#fff6d5");
     for (let i = 0; i < 6; i++)
       disk(g, 146 + 67 * sin(7 * i), -155 + 48 * cos(i * 5), 15, "#c7bcaa");
-    const r = 170 * sin(q * PI),
-      x = -174 + 320 * q + r * sin(q * T * this.c.rounds),
-      y = 174 - 329 * q + r * cos(q * T * this.c.rounds);
+    const phase = (((this.c.seed - 42) % 12) * PI) / 6,
+      r = 170 * sin(q * PI),
+      x = -174 + 320 * q + r * sin(q * T * this.c.rounds + phase),
+      y = 174 - 329 * q + r * cos(q * T * this.c.rounds + phase);
     box(g, x - 55, y - 30, 110, 68, "#ff4863", 7);
     poly(g, "#ff9d9d", x - 55, y - 30, x, y + 9, x + 55, y - 30);
   }
@@ -192,10 +194,11 @@ export class LadderLoop extends Story {
   );
   paint(g: Pen) {
     const n = this.c.tiles,
-      q = this.q * 4;
+      q = this.q * 4,
+      start = (this.c.seed - 42) % 4;
     for (let i = 0; i < 4; i++) {
       g.save();
-      g.rotate((i * PI) / 2);
+      g.rotate(((i + start) * PI) / 2);
       const c = hue(27 + 76 * i);
       for (const x of [-276, -203]) line(g, x, -276, x, 276, c, 9);
       for (let j = 0; j < n; j++) {
@@ -246,7 +249,12 @@ export class WishLamp extends Story {
       y = 49;
     for (let i = 1; i <= 38; i++) {
       const t = (i / 38) * f,
-        u = 218 - 189 * t + 57 * sin(T * this.c.rounds * t),
+        u =
+          218 -
+          189 * t +
+          (this.c.seed % 2 ? -1 : 1) *
+            (57 + 4 * ((this.c.seed % 5) - 2)) *
+            sin(T * this.c.rounds * t),
         v = 49 - 281 * t;
       line(g, x, y, u, v, "#9971ee", 9 + 39 * t);
       x = u;
@@ -271,7 +279,8 @@ export class AntBridge extends Story {
   );
   paint(g: Pen) {
     sky(g, "#37807e", "#0d1830");
-    const d = this.q * this.c.rounds;
+    const d = this.q * this.c.rounds,
+      sag = 50 + 6 * ((this.c.seed % 5) - 2);
     for (let j = -1; j <= 2; j++) {
       const x = 542 * (j - (d % 1));
       box(g, x - 135, 12, 270, 620, "#713f38");
@@ -279,12 +288,12 @@ export class AntBridge extends Story {
       for (let i = 0; i < this.c.count; i++) {
         const t = i / (this.c.count - 1 || 1),
           u = x + 135 + 272 * t,
-          v = 14 + 50 * sin(PI * t);
+          v = 14 + sag * sin(PI * t);
         disk(g, u, v, 7, "#091621");
         line(g, u - 6, v - 9, u + 6, v + 10, "#091621", 3);
       }
     }
-    oval(g, 0, -31 + 48 * max(0, -cos(T * d)), 75, 23, "#aff452", -0.5);
+    oval(g, 0, -31 + (sag - 2) * max(0, -cos(T * d)), 75, 23, "#aff452", -0.5);
   }
 }
 export class Theater extends Story {
@@ -300,7 +309,8 @@ export class Theater extends Story {
       const x = ((j % n) - (n - 1) / 2) * w,
         y = (floor(j / n) - (n - 1) / 2) * w;
       box(g, x - w * 0.46, y - w * 0.41, w * 0.92, w * 0.82, "#ed3952", 9);
-      if (j < this.q * n * n) {
+      const seat = (j + ((this.c.seed - 42) % (n * n)) + n * n) % (n * n);
+      if (seat < this.q * n * n) {
         disk(g, x, y, w * 0.28, "#4e233a");
         disk(g, x, y - w * 0.3, w * 0.16, "#ffbe69");
       }
