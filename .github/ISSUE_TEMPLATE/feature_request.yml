@@ -1,0 +1,33 @@
+name: Feature request
+description: Suggest an improvement to Studio.
+body:
+- type: textarea
+  id: field_0
+  attributes:
+    label: Problem
+  validations:
+    required: true
+- type: textarea
+  id: field_1
+  attributes:
+    label: Proposed solution
+  validations:
+    required: true
+- type: textarea
+  id: field_2
+  attributes:
+    label: Alternatives considered
+  validations:
+    required: true
+- type: textarea
+  id: field_3
+  attributes:
+    label: Scope and risks
+  validations:
+    required: true
+- type: textarea
+  id: field_4
+  attributes:
+    label: Additional context
+  validations:
+    required: false

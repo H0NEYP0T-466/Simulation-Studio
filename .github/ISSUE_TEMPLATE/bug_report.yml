@@ -1,0 +1,45 @@
+name: Bug report
+description: Describe a reproducible problem.
+body:
+- type: textarea
+  id: field_0
+  attributes:
+    label: Summary
+  validations:
+    required: true
+- type: textarea
+  id: field_1
+  attributes:
+    label: Steps to reproduce in order
+  validations:
+    required: true
+- type: textarea
+  id: field_2
+  attributes:
+    label: Expected behavior
+  validations:
+    required: true
+- type: textarea
+  id: field_3
+  attributes:
+    label: Actual behavior
+  validations:
+    required: true
+- type: textarea
+  id: field_4
+  attributes:
+    label: Environment and Studio commit
+  validations:
+    required: false
+- type: textarea
+  id: field_5
+  attributes:
+    label: Severity and impact
+  validations:
+    required: false
+- type: textarea
+  id: field_6
+  attributes:
+    label: Sanitized logs, screenshots and context
+  validations:
+    required: false
