@@ -15,7 +15,34 @@ import {
 } from "./system";
 import { paddle } from "./paddles";
 
+import { lattice } from "./machineLattice";
 const tools = new Set([
+  "Granite rollers",
+  "Shredder belt",
+  "Cross shears",
+  "Stepping walls",
+  "Citadel",
+  "Hyperbolic rim",
+  "Star chords",
+  "Quasicrystal",
+  "Twist ribbon",
+  "Hypercube",
+  "Fractal pegs",
+  "Standing waves",
+  "Territories",
+  "Constant width",
+  "Golden vanes",
+  "Hex births",
+  "Inverted rim",
+  "Mirror sectors",
+  "Portal rim",
+  "Magnetic cage",
+  "Geodesics",
+  "Harmonics",
+  "Shear fluid",
+  "Gimbal",
+  "Tunneling",
+
   "Shears",
   "Laser fan",
   "Mill twins",
@@ -38,7 +65,7 @@ const tools = new Set([
 export function isWorkshop(mode: string) {
   return tools.has(mode);
 }
-type Emit = (
+export type Emit = (
   x: number,
   y: number,
   u: number,
@@ -330,7 +357,7 @@ export function workshop(m: Machine, bar: Emit, shade: string) {
         );
       }
     }
-  }
+  } else lattice(m, bar, shade);
 }
 export function paintTool(
   m: Machine,

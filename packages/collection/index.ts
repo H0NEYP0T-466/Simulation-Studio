@@ -1,3 +1,5 @@
+import { WinkLanes } from "./winkLanes";
+import { GateRun } from "./gateRun";
 import { Kingdoms } from "./kingdoms";
 import { PixelCuts } from "./pixelCuts";
 import { Attention, OrbShuffle } from "./attention";
@@ -157,6 +159,8 @@ export function createSystem(w: World): Simulation | undefined {
     return new OrbShuffle(w);
   if (w.c.template === "rhythm" && w.c.rhythm_task !== "Classic")
     return new RhythmTask(w);
+  if (w.c.template === "multiplier" && w.c.gate_route !== "Classic")
+    return new GateRun(w);
   if (w.c.template === "rps" && w.c.rps_arena !== "Classic")
     return new Kingdoms(w);
   switch (w.c.template) {
@@ -609,7 +613,11 @@ export function createSystem(w: World): Simulation | undefined {
     case "vault":
       return new Challenge(w);
     case "blink":
-      return w.c.feather_sneeze ? new FeatherSneeze(w) : new Challenge(w);
+      return w.c.feather_sneeze
+        ? new FeatherSneeze(w)
+        : w.c.blink_face !== "Classic"
+          ? new WinkLanes(w)
+          : new Challenge(w);
     case "alignment":
       if (
         [

@@ -187,9 +187,16 @@ class Scene(Strict):
     star_pattern: Literal["Classic", "Counterturn", "Spiral", "Ripple", "Switch"] = Field("Classic", description="Light shuffle")
     star_lanes: int = Field(2, ge=2, le=5, description="Constellation rings")
     attention_size: int = Field(4,ge=3,le=7,description="Board size")
-    rps_arena: Literal["Classic","Hourglass","Island","Gate","Open","Pillars"] = Field("Classic",description="Battle arena")
-    lone_team: Literal["Balanced","Rock","Paper","Scissors","Corner"] = Field("Balanced",description="Starting teams")
-    cut_subject: Literal["Seeded","Landmarks","Cars","Lahore","Agra","Paris","Honshu","Rio de Janeiro","Sydney","Aventador","F40","911","Chiron","Supra","Animals","Red Panda","Tiger","Macaw","Giraffe"] = Field("Seeded",description="Picture subject")
+    gate_route: Literal["Classic","Circle","Square","Hexagon","Heart","Star","Clover","Diamond","Ripple","Rounded","Whirlpool","Ramps"] = Field("Classic",description="Multiplier course")
+    gate_reverse: bool = Field(False,description="Mirror the route")
+    gate_turns: int = Field(4, ge=2, le=6,description="Spiral turns")
+    gate_factors: Literal["Seeded","2x2x2x2x3","3x2x3x3","2x3x2x2x2","2x2x5x2","3x3x2x2x2","2x4x2x3","5x2x3x2","2x2x2x2x2x2","3x2x2x5","2x3x3x2x2","2x5x2x5x2x5","3x3x3x3x3x3","2x4x2x4x2","7x2x7x2x7","2x2x2x2x2x2x2x2x2x2","5x2x5x3x2","2x3x5x7x3","4x3x4x3x4","2x2x2x3x10","5x4x3x2x2x5"] = Field("Seeded",description="Gate factors")
+    rps_arena: Literal["Classic","Hourglass","Island","Gate","Open","Pillars","Twin lanes","Whirlpool","Trio","Diagonal"] = Field("Classic",description="Battle arena")
+    lone_team: Literal["Balanced","Rock","Paper","Scissors","Corner","Paper pair","Rock wave","Mirrored"] = Field("Balanced",description="Starting teams")
+    blink_face: Literal["Classic","Seeded","Headphones","Panda","Robot","Frog","Fox","Owl","Cat","Moon","Bear"] = Field("Classic",description="Wink character")
+    blink_pattern: Literal["Mixed","Pairs","Switch","Offbeat","Echo","Shuffle","Double time"] = Field("Mixed",description="Cue rhythm")
+    blink_beats: int = Field(15,ge=3,le=48,description="Total lane beats")
+    cut_subject: Literal["Fruit","Dragon Fruit","Kiwi","Pineapple","Strawberry","Games","PUBG","Call of Duty","Rocket League","Minecraft","Valorant","Cricket","Babar Azam","Virat Kohli","MS Dhoni","Football","Lionel Messi","C. Ronaldo","Neymar Jr","Seeded","Landmarks","Cars","Lahore","Agra","Paris","Honshu","Rio de Janeiro","Sydney","Aventador","F40","911","Chiron","Supra","Animals","Red Panda","Tiger","Macaw","Giraffe"] = Field("Seeded",description="Picture subject")
     cut_grid: Literal["32","64","128","256"] = Field("128",description="Final grid width")
     cut_pattern: Literal["Alternating","Vertical first","Seeded"] = Field("Alternating",description="Cut order")
     memory_mode: Literal["Classic","Corners","Tunnel","Peripheral","Rows","Switch","Gap"] = Field("Classic",description="Attention task")
@@ -238,6 +245,11 @@ class Scene(Strict):
     ] = Field("Classic", description="Wake style")
     split_speed: int = Field(300, ge=100, le=900, description="Split below speed")
     rotor_pins: Literal[
+        "Granite rollers", "Shredder belt", "Cross shears", "Stepping walls", "Citadel",
+        "Hyperbolic rim", "Star chords", "Quasicrystal", "Twist ribbon", "Hypercube",
+        "Fractal pegs", "Standing waves", "Territories", "Constant width", "Golden vanes",
+        "Hex births", "Inverted rim", "Mirror sectors", "Portal rim", "Magnetic cage",
+        "Geodesics", "Harmonics", "Shear fluid", "Gimbal", "Tunneling",
         "Shears", "Laser fan", "Mill twins", "Closing cell", "Swing blades", "Radial rams",
         "Acid bath", "Speed filter", "Drop gates", "Screw press", "Twin vent", "Conveyor",
         "Steel jaws", "Needle bed", "Rim flails", "Laser sieve", "Petal iris", "Drop hammer",

@@ -679,10 +679,11 @@ export function Editor() {
   const t = catalog.find((t) => t.id === c.template)!;
   const family = familyFor(c.template);
   const cards = answers(c);
-  const bodyLayer = useMemo(
-    () => !new World(t.defaults).system?.hideBodies,
-    [t],
-  );
+  const bodyLayer = useMemo(() => !new World(c).system?.hideBodies, [c]);
+  const usesRadius =
+    bodyLayer ||
+    (c.template === "multiplier" && c.gate_route !== "Classic") ||
+    (c.template === "blink" && c.blink_face !== "Classic");
   const groups: [string, typeof Film, Key[]][] = [
     [
       bodyLayer ? "Physics" : "Animation",
@@ -757,6 +758,16 @@ export function Editor() {
             (c.rotor_pins !== "Twin vent" ||
               !["arena_sides", "arena_turn"].includes(k)) &&
             (k !== "split_speed" || c.rotor_pins === "Speed filter") &&
+            (c.template !== "blink" ||
+              (!c.feather_sneeze &&
+                (c.blink_face !== "Classic" ||
+                  !["blink_pattern", "blink_beats"].includes(k))) ||
+              !["blink_face", "blink_pattern", "blink_beats"].includes(k)) &&
+            (c.template !== "multiplier" ||
+              (c.gate_route === "Classic"
+                ? !["gate_factors", "gate_reverse", "gate_turns"].includes(k)
+                : !["count", "rows", "gravity"].includes(k) &&
+                  (k !== "gate_turns" || c.gate_route !== "Ramps"))) &&
             (k !== "lone_team" || c.rps_arena !== "Classic") &&
             (k !== "attention_size" ||
               !["Classic", "Tunnel", "Peripheral"].includes(c.memory_mode)) &&
@@ -891,7 +902,7 @@ export function Editor() {
             (k !== "transit_goal" || c.focus_mode === "Transit") &&
             (k !== "strike_goal" || c.prism_exit === "Roof"),
         ),
-        ...(bodyLayer ? ["radius" as const] : []),
+        ...(usesRadius ? ["radius" as const] : []),
       ],
     ],
     [

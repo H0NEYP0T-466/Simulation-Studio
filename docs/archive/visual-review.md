@@ -1,6 +1,6 @@
 # Visual review and production
 
-A denotes videos/360 and B denotes videos2/360 in the local archive. The three digits are the numbered directory. The one-based suffix identifies the corresponding MP4 in sorted path order within it. The local inventory in storage/footage/list.json freezes this mapping for the working copy. Keep private paths out of Git. The two roots contain 2,094 MP4s at inventory time, 2,028 in the 720 numbered folders. Retain all cuts for comparison.
+A denotes videos/360 and B denotes videos2/360 in the local archive. The three digits are the numbered directory. The one-based suffix identifies the corresponding MP4 in sorted path order within it. The local inventory in storage/footage/list.json freezes this mapping for the working copy. Keep private paths out of Git. The refreshed inventory contains 2,906 MP4 paths, including 2,840 in the 720 numbered folders. Retain all cuts for comparison.
 
 The manually written [cut ledger](../../packages/review.json) records observations and recipes. Treat the older gallery references as discovery hints only. Only add a cut after looking at its footage. Multiple cuts may share one row when the observed rule is the same. A row documents an adaptation of visible behavior. Hidden rules cannot always be determined from pixels. Keep mechanics, seed-dependent settings and outcome checks separate. Never infer coverage from filenames, scripts, notes, or thumbnail similarity.
 
@@ -835,3 +835,107 @@ Inspected eight chronological samples per file. Each alternate framing showed th
 | B325 | Horizontal first cut. A long neck and spotted coat reveal a giraffe. |
 
 In the first ten puzzles the ink expands until the remaining paper clears, then the answer appears. In the last fifteen the accelerating blade passes refine one sample to 128 by 128 pixels in 254 cuts. Original vector illustrations replace reference photography. Grid refinement and sound cues are approximations. No source audio or uninterrupted playback comparison.
+
+## A326–350 and B326–350
+
+The refreshed path list matched all 100 A files and 77 B files in these folders. Video review used eight chronological samples per file. Two partial B files are described below. The 75 recipes reuse five templates.
+
+### A326–350 first cuts
+
+Inspected eight chronological samples plus enlarged early frames for every cut. The drum uses an adjustable body budget, hit cooldowns and measured packing. Stepping walls use moving chords. The hypercube projects four coordinates, while geodesics, fluid resistance, magnetic cage, hyperbolic shrink and acoustic patterns are stylized forces. Color sectors use equally spaced rotating sites. The hex map approximates crowd density. No comparison of audio or continuous playback.
+
+| Cut | Layout | Observed motion |
+|---|---|---|
+| A326-1 | Granite rollers | Two opposing rollers orbit on a common axis. Bright twin flashes precede a bottom-up fill. |
+| A327-1 | Shredder belt | A tilted conveyor feeds the right-hand spinning spiked wheel. The pile fills from beneath the belt. |
+| A328-1 | Cross shears | Gold and red bars cross at a central pivot. Their angle changes as both spin until the disk ruptures. |
+| A329-1 | Stepping walls | A cyan cross keeps spinning while polygon sides intrude successively and compress the load. |
+| A330-1 | Citadel | A long red laser sweeps past a smaller blue cross inside a closing polygon. A dense ring releases radially. |
+| A331-1 | Hyperbolic rim | Three cyan arms sweep a web of circular arcs. Small slow rim marbles surround a larger central load. |
+| A332-1 | Star chords | Gold and lilac triangles pass through each other, closing to a triangle then reopening into a six-point star. |
+| A333-1 | Quasicrystal | Five offset blue elbows turn amid gold pins. A star-shaped space remains in the packed center. |
+| A334-1 | Twist ribbon | Pink and blue open loops rotate around a crossing, filling both lobes and the outer band. |
+| A335-1 | Hypercube | A nested wireframe skews and flattens as bright links sweep through the growing pile. |
+| A336-1 | Fractal pegs | A turning open triangle carries three smaller pin clusters around its corners. The packed drum bursts. |
+| A337-1 | Standing waves | A yellow cross stirs marbles along a glowing symmetric nodal pattern. A dense bed fills upward. |
+| A338-1 | Territories | Six colored centers move around a white cross. Marbles take the color of the surrounding region. |
+| A339-1 | Constant width | Three curved vanes rotate within four open gold corners. The inner chamber fills after the outside. |
+| A340-1 | Golden vanes | Two yellow spirals sweep in opposite lobes. The packed center stays visible through the curved arms. |
+| A341-1 | Hex births | Cells brighten in a honeycomb around passing marbles. Occupied patches merge as the swarm expands. |
+| A342-1 | Inverted rim | A magenta cross stirs an infinity-shaped field. Rim crossings invert before a purple radial burst. |
+| A343-1 | Mirror sectors | Six vanes separate mirrored wedges. A bright edge forms as marbles accumulate from the floor. |
+| A344-1 | Portal rim | A cyan cross spins over looping guides. Marbles wrap across the boundary and pack into a broad ring. |
+| A345-1 | Magnetic cage | A slow polygonal cage turns around a five-bladed rotor. Colored marbles cluster on the edges before release. |
+| A346-1 | Geodesics | Pale arcs bend across a dark drum. A three-spoke rotor scatters the load along the curved background. |
+| A347-1 | Harmonics | A glowing yellow cross spins against a woven three-to-four oscillator path as a multicolor bed grows. |
+| A348-1 | Shear fluid | Wavy concentric contours surround a gold rotor. Quick hits rebound while slower marbles drift across the bands. |
+| A349-1 | Gimbal | Widely spaced marbles fall inward from the upper arc, floating around a three-arm rotor inside rotating latitude lines. |
+| A350-1 | Tunneling | A lilac cross spins over a violet grid. The caption specifies a six percent chance of passing through on impact. |
+
+### A326–350 second cuts and alternate framings
+
+The third and fourth cuts were inspected separately. Their visible mechanics matched the second cuts in these folders. The A330 adaptation uses 100 participants instead of the 150 shown.
+
+| Folder | Recipe | Observed motion |
+|---|---|---|
+| A326 | Double Trouble | Two paper pieces start between vertical fences with rock and scissors on opposing sides. Rock ultimately claims the shrinking field. |
+| A327 | The Whirlpool | Three even clusters flow around five round islands. Paper is almost gone before taking the whole shrinking arena. |
+| A328 | Rock Avalanche | A large group of rocks descends through three boulders toward two tiny teams. Scissors eventually takes all. |
+| A329 | Mirror Maze | Two diagonal fences break at the center. Four clusters of three teams mix through the gap and paper wins. |
+| A330 | One Against the Crowd | One scissors starts between 149 opponents above and below the waist and ends up converting them all. |
+| A331 | Spiral Rush | Circle coil. The train passes 2x2x2x2x3 gates and all 48 reach the core. |
+| A332 | Square Root | Square coil. The train passes 3x2x3x3 gates and all 54 reach the core. |
+| A333 | Honey Spiral | Hexagon coil. The train passes 2x3x2x2x2 gates and all 48 reach the core. |
+| A334 | Heart Chamber | Heart coil. The train passes 2x2x5x2 gates and all 40 reach the core. |
+| A335 | Star Tunnel | Star coil. The train passes 3x3x2x2x2 gates and all 72 reach the core. |
+| A336 | Clover Coil | Clover coil. The train passes 2x4x2x3 gates and all 48 reach the core. |
+| A337 | Diamond Mine | Diamond coil. The train passes 5x2x3x2 gates and all 60 reach the core. |
+| A338 | Solar Ripple | Ripple coil. The train passes 2x2x2x2x2x2 gates and all 64 reach the core. |
+| A339 | Soft Corners | Rounded coil. The train passes 3x2x2x5 gates and all 60 reach the core. |
+| A340 | Whirlpool | Whirlpool coil. The train passes 2x3x3x2x2 gates and all 72 reach the core. |
+| A341 | Thousand Drop | Left start. Numbered blocks clear along alternating ramps. Gates 2x5x2x5x2x5 deliver 1000 to the jar. |
+| A342 | Triple Stack | Right start. Numbered blocks clear along alternating ramps. Gates 3x3x3x3x3x3 deliver 729 to the jar. |
+| A343 | Split Decision | Left start. Numbered blocks clear along alternating ramps. Gates 2x4x2x4x2 deliver 128 to the jar. |
+| A344 | Lucky Sevens | Right start. Numbered blocks clear along alternating ramps. Gates 7x2x7x2x7 deliver 1372 to the jar. |
+| A345 | Power of Two | Left start. Numbered blocks clear along alternating ramps. Gates 2x2x2x2x2x2x2x2x2x2 deliver 1024 to the jar. |
+| A346 | Golden Rush | Right start. Numbered blocks clear along alternating ramps. Gates 5x2x5x3x2 deliver 300 to the jar. |
+| A347 | Prime Time | Left start. Numbered blocks clear along alternating ramps. Gates 2x3x5x7x3 deliver 630 to the jar. |
+| A348 | Full House | Right start. Numbered blocks clear along alternating ramps. Gates 4x3x4x3x4 deliver 576 to the jar. |
+| A349 | Last Multiplier | Left start. Numbered blocks clear along alternating ramps. Gates 2x2x2x3x10 deliver 240 to the jar. |
+| A350 | Jackpot Run | Right start. Numbered blocks clear along alternating ramps. Gates 5x4x3x2x2x5 deliver 1200 to the jar. |
+
+RPS uses smaller team budgets where necessary and reports the actual winner or leader at time. The multiplier uses scheduled trains along guide paths. Numbered blocks break on contact in this adaptation. Their original damage rules were not established. No source audio comparison.
+
+### B326–350
+
+Inspected eight chronological samples per MP4, including alternate framings, and enlarged the counters for all ten wink challenges. Of 77 cuts, two had missing indexes. Their complete payloads matched the corresponding first-cut prefixes. Temporary copies with the matching index yielded 330 frames (13.75 s) for B331-3 and 311 frames (12.958 s) for B335-2. The final answer was outside both fragments.
+
+| Folder | Observation |
+| --- | --- |
+| B326 | Vertical first cut. White seeded flesh beside a pink scaly fruit resolves as dragon fruit. |
+| B327 | Horizontal first cut. Two rows of scattered pieces and green circular slices resolve as kiwi. |
+| B328 | Vertical first cut. A diamond-textured fruit under a spiked green crown reveals pineapple. |
+| B329 | Horizontal first cut. A sideways red fruit with a leafy end and yellow seeds reveals strawberry. |
+| B330 | Vertical first cut. A gold title over Battlegrounds appears on a dark square. |
+| B331 | Horizontal first cut. Lime and white type resolves into Call of Duty with COD as the subtitle. |
+| B332 | Vertical first cut. A pale blue title and white second line reveal Rocket League. |
+| B333 | Horizontal first cut. Green and white halves join to spell Minecraft. |
+| B334 | Vertical first cut. Pink letters and a white V resolve into Valorant. |
+| B335 | Horizontal first cut. A green Pakistan shirt with number 56 leads to Babar Azam. |
+| B336 | Vertical first cut. A blue India shirt with number 18 leads to Virat Kohli. |
+| B337 | Horizontal first cut. The blue India shirt now carries number 7 for MS Dhoni. |
+| B338 | Vertical first cut. Argentina stripes frame a black 10 for Lionel Messi. |
+| B339 | Horizontal first cut. Portugal red and a white 7 reveal C. Ronaldo. |
+| B340 | Vertical first cut. Yellow Brazil shirt and a dark 10 reveal Neymar Jr. |
+| B341 | Turquoise and pink notes reach a smiling face with headphones. 15 beats. |
+| B342 | A linked blue and orange pair shuts both panda eyes. 16 beats. |
+| B343 | Coral and blue hits light opposite sides of a rectangular visor. 16 beats. |
+| B344 | Green and purple cues descend on a green face with raised eyes. 16 beats. |
+| B345 | Pointed ears frame fast alternating violet and mint winks. 20 beats. |
+| B346 | Unevenly spaced gold and blue notes fall toward the owl. 15 beats. |
+| B347 | Close cyan and coral notes queue up between pointed ears. 22 beats. |
+| B348 | Pink and icy blue pairs and singles land on a lavender headphone face. 19 beats. |
+| B349 | Staggered mint and pink beats pass the raised brown ears. 20 beats. |
+| B350 | Stacked runs and joined hits accelerate into double time. 26 beats. |
+
+B326–340 retain the 254-cut refinement and answer hold with original fruit illustrations, typeset game clues and unbranded jerseys. B341–350 use two falling lanes. Joined cues close both eyes. The Studio counts paired hits at the finish. Seeded patterns approximate the timing and order. No source audio or uninterrupted playback comparison.

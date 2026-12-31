@@ -217,6 +217,16 @@ function matches(t: (typeof catalog)[number], search: string) {
       id <= Number(end),
   );
 }
+const recipeIndex = review.map((row) => ({
+  row,
+  text: [
+    row.presentation?.name,
+    ...Object.keys(row.settings ?? {}),
+    ...Object.values(row.settings ?? {}).filter((v) => typeof v === "string"),
+  ]
+    .join(" ")
+    .toLowerCase(),
+}));
 const reviewedCuts = new Map(
   review.flatMap((row) => row.files.map((id) => [id, row] as const)),
 );
@@ -283,6 +293,18 @@ function Gallery({ compact = false }: { compact?: boolean } = {}) {
   const cut = reviewedCuts.get(cutId);
   const [selected, choose] = useState<Record<string, string>>({});
   const term = search.trim().toLowerCase();
+  const recipeHits =
+    !compact && !cut && term.length >= 3 && !/^[ab]\d/.test(term)
+      ? recipeIndex.filter(
+          ({ row, text }) =>
+            text.includes(term) &&
+            (!only || fav.includes(row.template)) &&
+            (!category ||
+              catalog.some(
+                (t) => t.id === row.template && t.category === category,
+              )),
+        )
+      : [];
   const filtered = families.flatMap((f) => {
     if (category && category !== f.category) return [];
     const options = f.variants.filter((t) => !only || fav.includes(t.id));
@@ -370,7 +392,12 @@ function Gallery({ compact = false }: { compact?: boolean } = {}) {
           </div>
           <div className="row mt-4">
             <small className="grow" aria-live="polite">
-              {filtered.length} {filtered.length === 1 ? "result" : "results"}
+              {filtered.length}{" "}
+              {recipeHits.length
+                ? "templates"
+                : filtered.length === 1
+                  ? "result"
+                  : "results"}
             </small>
             {pages > 1 && (
               <>
@@ -394,7 +421,30 @@ function Gallery({ compact = false }: { compact?: boolean } = {}) {
               <b>{cutId}</b> · {cut.observation}
             </p>
           )}
-          {!filtered.length && (
+          {recipeHits.length > 0 && (
+            <label className="row mt-4">
+              Matching presets
+              <select
+                aria-label="Matching presets"
+                value=""
+                onChange={(e) => {
+                  set(e.target.value);
+                  choose({});
+                  turn(0);
+                }}
+              >
+                <option value="" disabled>
+                  Choose a preset ({recipeHits.length})
+                </option>
+                {recipeHits.map(({ row }) => (
+                  <option key={row.files[0]} value={row.files[0]}>
+                    {row.files[0]} · {row.presentation?.name || row.template}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+          {!filtered.length && !recipeHits.length && (
             <div className="list">
               No matching templates.{" "}
               <button onClick={clear}>Clear filters</button>

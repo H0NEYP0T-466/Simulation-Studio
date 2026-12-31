@@ -265,3 +265,15 @@ For an interrupted production, use the same runtime and service profile. Run `./
 ./simstudio produce --reference B322-1 --params '{"cut_subject":"Animals","cut_grid":"64","rounds":3}' --seed 412 --preflight-only --json
 ./simstudio produce --reference A311-2,A321-2,B301-1,B311-1 --seed 40 --json
 ```
+
+## Find and vary the 326–350 recipes
+
+Gallery search accepts preset names and string settings. Type Granite rollers and choose A326-1 under Matching presets. CLI search also checks parameter keys, values and observations.
+
+```sh
+./simstudio templates reviewed --search 'Granite rollers' --brief --json
+./simstudio produce --reference A331-2 --params '{"gate_route":"Clover","gate_factors":"Seeded","gate_turns":5}' --seed 93 --count 3 --preflight-only --json
+./simstudio produce --reference A326-1,A328-2,A341-2,B326-1,B341-1 --seed 40 --json
+```
+
+Use rotor_pins for equipment, rps_arena and lone_team for battles, gate_route and gate_factors for Power Drop. A pinned factor sequence fixes the target product. Set gate_reverse to mirror the course. Ramps skip gate_turns. Use cut_subject with Fruit, Games, Cricket or Football to draw from a group. The sports and game clues use original jersey diagrams or lettering. Use blink_face with Seeded to vary the character and blink_pattern to select the rhythm. Leave feather_sneeze off for the lane game. Inspect the answer before publishing. Seed variation can repeat.

@@ -1,5 +1,5 @@
 import { polygon } from "./inkScene";
-import { type Pen, disk, ring, line, cos, sin, T } from "./system";
+import { type Pen, disk, ring, line, text, cos, sin, T } from "./system";
 
 export const cards: Record<string, [string, string]> = {
   Lahore: ["Landmarks", "Pakistan"],
@@ -17,6 +17,21 @@ export const cards: Record<string, [string, string]> = {
   Tiger: ["Animals", "Striped hunter"],
   Macaw: ["Animals", "Scarlet wings"],
   Giraffe: ["Animals", "African savanna"],
+  "Dragon Fruit": ["Fruit", "Pitaya"],
+  Kiwi: ["Fruit", "Green center"],
+  Pineapple: ["Fruit", "Tropical crown"],
+  Strawberry: ["Fruit", "Red and sweet"],
+  PUBG: ["Games", "Battlegrounds"],
+  "Call of Duty": ["Games", "COD"],
+  "Rocket League": ["Games", "Car soccer"],
+  Minecraft: ["Games", "Block world"],
+  Valorant: ["Games", "Five versus five"],
+  "Babar Azam": ["Cricket", "Pakistan #56"],
+  "Virat Kohli": ["Cricket", "India #18"],
+  "MS Dhoni": ["Cricket", "India #7"],
+  "Lionel Messi": ["Football", "Argentina #10"],
+  "C. Ronaldo": ["Football", "Portugal #7"],
+  "Neymar Jr": ["Football", "Brazil #10"],
 };
 const dark = "#172536",
   cream = "#ffefcb";
@@ -362,6 +377,219 @@ function animal(g: Pen, s: string) {
     oval(g, 342, 249, 22, 15, dark);
   }
 }
+function fruit(g: Pen, s: string) {
+  rect(g, 0, 0, 512, 512, "#fff6de");
+  if (s === "Dragon Fruit") {
+    for (const x of [142, 368]) {
+      for (let i = -1; i <= 1; i++)
+        polygon(
+          g,
+          "#7e9932",
+          x - 56,
+          162,
+          x + 61 * i,
+          22 + 52 * Math.abs(i),
+          x + 48,
+          178,
+        );
+      oval(g, x, 275, 111, 164, "#d11c59");
+      if (x === 142) {
+        for (let j = 0; j < 4; j++)
+          for (let i = -1; i <= 1; i++) {
+            const u = x + i * 64,
+              y = 198 + j * 55;
+            polygon(g, "#f55072", u - 25, y, u + 25, y, u + 16 * i, y + 60);
+            polygon(g, "#9db744", u - 17, y, u + 17, y, u + 31 * i, y - 35);
+          }
+      } else {
+        oval(g, x, 275, 90, 143, "#fff");
+        for (let i = 0; i < 132; i++)
+          oval(
+            g,
+            x + 84 * Math.sqrt(i / 132) * cos(2.4 * i),
+            275 + 137 * Math.sqrt(i / 132) * sin(2.4 * i),
+            2,
+            4,
+            dark,
+            i,
+          );
+      }
+    }
+  } else if (s === "Kiwi") {
+    rect(g, 0, 245, 512, 267, "#151426");
+    for (let i = 0; i < 9; i++) {
+      const x = 96 + 154 * (i % 3) + 17 * sin(i),
+        y = 60 + 77 * Math.floor(i / 3);
+      oval(g, x, y, 72, 41, "#957036", 0.2 * cos(i));
+      oval(g, x - 12, y - 8, 44, 19, "#b79359", 0.2 * cos(i));
+      if (i < 5) {
+        const u = 90 + i * 83,
+          v = 382 + 50 * sin(i * 2);
+        disk(g, u, v, 78, "#9c7045");
+        disk(g, u, v, 71, "#b6d94a");
+        disk(g, u, v, 25, cream);
+        for (let j = 0; j < 27; j++) {
+          const a = (j * T) / 27;
+          line(
+            g,
+            u + 21 * cos(a),
+            v + 21 * sin(a),
+            u + 66 * cos(a),
+            v + 66 * sin(a),
+            "#dfe894",
+            3,
+          );
+          oval(g, u + 38 * cos(a), v + 38 * sin(a), 5, 2, dark, a);
+        }
+      }
+    }
+  } else if (s === "Pineapple") {
+    rect(g, 0, 0, 512, 512, "#294b2b");
+    for (let i = 0; i < 24; i++)
+      polygon(
+        g,
+        i % 2 ? "#6c9442" : "#426e3e",
+        256,
+        512,
+        256 + 530 * cos(i),
+        510 - 480 * Math.abs(sin(i)),
+        310,
+        512,
+      );
+    for (let i = -3; i <= 3; i++)
+      polygon(
+        g,
+        i % 2 ? "#61934b" : "#9bbe46",
+        198,
+        203,
+        256 + 50 * i,
+        6 + 20 * Math.abs(i),
+        315,
+        208,
+      );
+    oval(g, 256, 324, 126, 163, "#9f522f");
+    for (let j = -4; j <= 4; j++)
+      for (let i = -3; i <= 3; i++) {
+        const x = 256 + 33 * i + 16 * (j % 2),
+          y = 324 + 34 * j;
+        if (((x - 256) / 114) ** 2 + ((y - 324) / 154) ** 2 > 1) continue;
+        polygon(g, "#ffc757", x, y - 24, x + 22, y, x, y + 24, x - 22, y);
+        polygon(g, "#d88b31", x - 14, y - 3, x + 14, y - 3, x, y + 16);
+      }
+  } else {
+    rect(g, 0, 0, 512, 512, "#212839");
+    oval(g, 230, 260, 177, 154, "#b9172f");
+    oval(g, 322, 260, 144, 120, "#e5233d");
+    oval(g, 226, 258, 148, 130, "#e5233d");
+    oval(g, 225, 178, 91, 35, "#ff6f69", -0.21);
+    for (let i = 0; i < 105; i++) {
+      const x = 272 + 180 * Math.sqrt(i / 105) * cos(i * 2.4),
+        y = 260 + 126 * Math.sqrt(i / 105) * sin(i * 2.4);
+      oval(g, x, y, 6, 3, "#ffdb80", 0.4);
+    }
+    for (let i = -2; i <= 2; i++)
+      polygon(
+        g,
+        i % 2 ? "#8dc942" : "#498048",
+        47,
+        223,
+        149 - 26 * Math.abs(i),
+        253 + 69 * i,
+        47,
+        294,
+      );
+  }
+}
+function quiz(g: Pen, s: string) {
+  const [group, clue] = cards[s];
+  rect(g, 0, 0, 512, 512, "#10182b");
+  disk(g, 256, 256, 246, "#1f2c4b");
+  if (group === "Games") {
+    const [top, bottom, accent] = (
+      {
+        PUBG: ["PUBG", "Battlegrounds", "#ffd466"],
+        "Call of Duty": ["Call of", "Duty", "#d5ef8a"],
+        "Rocket League": ["Rocket", "League", "#84c6ff"],
+        Minecraft: ["Mine", "Craft", "#96df8a"],
+        Valorant: ["Valorant", "5 vs 5", "#ff7981"],
+      } as Record<string, string[]>
+    )[s];
+    for (let i = 0; i < 12; i++)
+      disk(
+        g,
+        256 + 216 * cos((T * i) / 12),
+        256 + 216 * sin((T * i) / 12),
+        5,
+        accent,
+      );
+    rect(g, 23, 139, 466, 230, "#10182b");
+    line(g, 55, 251, 457, 251, accent, 4);
+    text(
+      g,
+      256,
+      200,
+      top.toUpperCase(),
+      accent,
+      Math.min(97, 660 / top.length),
+    );
+    text(
+      g,
+      256,
+      307,
+      bottom.toUpperCase(),
+      "#fff",
+      Math.min(92, 670 / bottom.length),
+    );
+  } else {
+    const [country, num] = clue.split(" #");
+    const [body, trim, ink] = (
+      {
+        Pakistan: ["#23bd7f", "#b6f271", "#fff"],
+        India: ["#176cbc", "#ffad46", "#fff"],
+        Argentina: ["#fff", "#96d4f1", dark],
+        Portugal: ["#d51f41", "#29865b", "#fff"],
+        Brazil: ["#ffe352", "#177844", dark],
+      } as Record<string, string[]>
+    )[country];
+    polygon(
+      g,
+      body,
+      15,
+      185,
+      86,
+      78,
+      177,
+      50,
+      335,
+      50,
+      426,
+      78,
+      497,
+      185,
+      419,
+      245,
+      391,
+      205,
+      391,
+      468,
+      121,
+      468,
+      121,
+      205,
+      93,
+      245,
+    );
+    if (country === "Argentina")
+      for (let i = 0; i < 3; i++) rect(g, 136 + 94 * i, 68, 49, 400, trim);
+    for (const d of [-1, 1])
+      line(g, 256 + 224 * d, 161, 256 + 149 * d, 219, trim, 13);
+    oval(g, 256, 50, 73, 47, trim);
+    oval(g, 256, 43, 68, 42, "#10182b");
+    text(g, 256, 153, country.toUpperCase(), ink, 37);
+    text(g, 256, 299, num, ink, 186);
+    text(g, 256, 423, group.toUpperCase(), ink, 23);
+  }
+}
 export function cutPicture(s: string, seed: number) {
   const c = document.createElement("canvas");
   c.width = c.height = 512;
@@ -383,6 +611,8 @@ export function cutPicture(s: string, seed: number) {
   const group = cards[s][0];
   if (group === "Landmarks") landmark(g, s);
   else if (group === "Cars") car(g, s);
-  else animal(g, s);
+  else if (group === "Animals") animal(g, s);
+  else if (group === "Fruit") fruit(g, s);
+  else quiz(g, s);
   return c;
 }

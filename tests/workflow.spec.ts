@@ -868,6 +868,13 @@ test("A117 sand lettering and B117 layout survive editor export", async ({
 });
 
 for (const [cut, label, value, key] of [
+  ["B326-1", "Picture subject", "Kiwi", "cut_subject"],
+  ["B341-1", "Wink character", "Owl", "blink_face"],
+  ["B350-1", "Cue rhythm", "Echo", "blink_pattern"],
+  ["A326-1", "Pin layout", "Cross shears", "rotor_pins"],
+  ["A326-2", "Battle arena", "Diagonal", "rps_arena"],
+  ["A331-2", "Multiplier course", "Heart", "gate_route"],
+  ["A341-2", "Gate factors", "Seeded", "gate_factors"],
   ["A198-1", "Layout radius (0 for automatic)", "175", "pin_distance"],
   ["A226-1", "Tray count", "4", "gate_count"],
   ["A313-1", "Split below speed", "580", "split_speed"],
@@ -927,6 +934,12 @@ for (const [cut, label, value, key] of [
       await input.fill(value);
       await input.press("Tab");
     }
+    if (key === "gate_route") {
+      await expect(page.getByText("96 bodies", { exact: true })).toHaveCount(0);
+      await expect(
+        page.getByLabel("Body radius", { exact: true }),
+      ).toBeVisible();
+    }
     const file = page.waitForEvent("download");
     await page.getByTitle("Export JSON").click();
     const saved = JSON.parse(readFileSync(await (await file).path(), "utf8"));
@@ -955,4 +968,17 @@ test("large recipe lists keep the selected folder and authored timing", async ({
   await search.fill("A301-2");
   await page.getByText("Customize", { exact: true }).click();
   await expect(page.getByLabel("Duration", { exact: true })).toHaveValue("16");
+});
+
+test("find a reviewed preset by its machine setting", async ({ page }) => {
+  await page.goto(
+    (process.env.STUDIO_URL || "http://127.0.0.1:8118") + "/#/templates",
+  );
+  await page.getByLabel("Search templates").fill("granite rollers");
+  await page.getByLabel("Matching presets").selectOption("A326-1");
+  await expect(page.getByLabel("Search templates")).toHaveValue("A326-1");
+  await page.getByText("Customize", { exact: true }).click();
+  await expect(
+    page.getByRole("combobox", { name: "Pin layout", exact: true }),
+  ).toHaveValue("Granite rollers");
 });

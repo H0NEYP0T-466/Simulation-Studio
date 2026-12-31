@@ -111,7 +111,7 @@ objectives = {
     "switchback": "Who will reach the bottom first?",
     "pinball": "Which marble gets past the bumpers first?",
     "hourglass": "Can every bead get through the funnel?",
-    "multiplier": "Each gate doubles the drop up to capacity",
+    "multiplier": "Multiply the drop at each gate and reach the finish",
     "cascade": "Can the hammers play every note?",
     "music_box": "Light every key with a falling note",
     "chime": "Three strikes light a bell. Can they light them all?",

@@ -54,17 +54,22 @@ export class PixelCuts extends System {
   }
   get answer() {
     return (
-      cards[this.subject][0] === "Animals"
+      !["Landmarks", "Cars"].includes(cards[this.subject][0])
         ? this.subject
         : cards[this.subject][1]
     ).toUpperCase();
   }
   get hint() {
     return (
-      { Landmarks: "COUNTRY", Cars: "CAR BRAND", Animals: "ANIMAL" } as Record<
-        string,
-        string
-      >
+      {
+        Landmarks: "COUNTRY",
+        Cars: "CAR BRAND",
+        Animals: "ANIMAL",
+        Fruit: "FRUIT",
+        Games: "GAME",
+        Cricket: "CRICKETER",
+        Football: "FOOTBALLER",
+      } as Record<string, string>
     )[cards[this.subject][0]];
   }
   step() {
@@ -141,10 +146,9 @@ export class PixelCuts extends System {
     g.restore();
     if (!this.c.hud) {
       text(g, 0, -304, this.label, this.q === 1 ? "#ffdb8a" : "#fff", 25);
-      const clue =
-        cards[this.subject][0] === "Animals"
-          ? cards[this.subject][1]
-          : this.subject;
+      const clue = !["Landmarks", "Cars"].includes(cards[this.subject][0])
+        ? cards[this.subject][1]
+        : this.subject;
       text(
         g,
         0,

@@ -159,6 +159,18 @@ export function draw(canvas: HTMLCanvasElement, w: World) {
         drawWake(g, b, c, P, w.time);
         continue;
       }
+      if (
+        c.template === "field_rotor" &&
+        (c.rotor_pins === "Territories" || c.rotor_pins === "Mirror sectors")
+      ) {
+        circle(
+          b.x,
+          b.y,
+          b.size ?? c.radius,
+          "hsl(" + (b.tint ?? 0) * 360 + " 85% 63%)",
+        );
+        continue;
+      }
       if (fan) {
         const hue = 480 - (215 * b.id) / Math.max(1, c.count - 1);
         const r = Math.min(c.radius, 202 / Math.max(1, c.count - 1));

@@ -214,7 +214,14 @@ def review(search: str = "", folder: str = "", brief: bool = False):
         if (
             term
             not in " ".join(
-                [row["template"], row["observation"], *row["files"]]
+                [
+                    row["template"],
+                    row["observation"],
+                    row.get("presentation", {}).get("name", ""),
+                    *row["files"],
+                    *row.get("settings", {}),
+                    *map(str, row.get("settings", {}).values()),
+                ]
             ).casefold()
         ):
             continue

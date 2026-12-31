@@ -515,3 +515,13 @@ The CLI produced 75 distinct six-second 270×480 H.264 pilots at 24 fps. Two int
 Ten pilots triggered repeated-frame warnings. Added visible timing indicators, animated blade travel and revised vehicle silhouettes. QA thresholds stayed unchanged.
 
 Re-rendered 20 affected recipes with a seed sequence starting at 72. All passed without warnings. Reviewed six frames per revised export. Some seeds differ from the first run. Passed 136 focused Vitest cases, 11 Python tests, 11 Playwright tests, Ruff, ESLint and production builds. Vite still warns about bundle size.
+
+## 700 numbered folders through A350 and B350
+
+The [review ledger](archive/visual-review.md) now records 1,053 recipes. The team inspected eight chronological samples per MP4 across 177 more paths, including alternate framings. B331-3 and B335-2 only yielded partial footage. Of 2,906 indexed paths, 2,765 have samples, six of those partial, two are empty and 139 await review. Continue with A351 and B351, then the 66 unnumbered files.
+
+All 75 new recipes extend five installed templates. The gallery and CLI now find preset names and parameter values. Checked the Granite rollers lookup and three seeded Clover preflights. The editor now uses the active scene to decide whether to display a body layer. The initial B326 browser test timed out during integration and passed on the rebuilt client.
+
+All 75 recipes passed Chromium preflight at authored duration with seed 42. Increasing A326 to eight starters cleared the late burst warning in the six-second pilot. The CLI exported 75 distinct six-second 270×480 H.264 files at 24 fps with audio, 25 measured bursts and 50 successful finishes. All passed QA without warnings. Inspected six frames from each export. Continuous playback, matching reference audio and full-resolution exports remain unverified for this batch. Ramp blocks clear on first contact because the source damage rule is uncertain.
+
+Passed 170 focused Vitest cases, six Python tests, eight Playwright tests, Ruff, ESLint and production builds. Vite still warns about bundle size.

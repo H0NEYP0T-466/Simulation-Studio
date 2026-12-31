@@ -71,23 +71,54 @@ export class Kingdoms extends System {
       if (arena === "Gate")
         for (let j = 0; j < 7; j++) this.posts.push([0, d * (84 + 34 * j), 18]);
     }
+    if (arena === "Twin lanes") {
+      for (const d of [-1, 1])
+        for (let j = -5; j <= 5; j++) this.posts.push([108 * d, 34 * j, 18]);
+    }
+    if (arena === "Diagonal") {
+      for (const d of [-1, 1])
+        for (let j = 0; j < 7; j++) {
+          const q = (95 + 25 * j) * d;
+          this.posts.push([q, q, 19]);
+        }
+    }
+    if (arena === "Whirlpool" || arena === "Trio") {
+      const n = arena === "Trio" ? 3 : 5;
+      for (let j = 0; j < n; j++) {
+        const a = (T * j) / n + (n === 3 ? -T / 4 : 0);
+        this.posts.push([119 * cos(a), 119 * sin(a), n === 3 ? 57 : 36]);
+      }
+    }
     const sole = ["Rock", "Paper", "Scissors"].indexOf(team);
     const cut = max(1, min(count - 2, floor(count * (0.4 + w.rng() * 0.2))));
     const shape = arena === "Hourglass" ? T / 4 : 0;
     const seen = [0, 0, 0];
     for (const b of this.balls) {
+      const minority = max(1, floor(count * 0.08));
       const group =
-        sole < 0
-          ? team === "Corner"
-            ? b.id < max(1, floor(count / 3.7))
+        team === "Paper pair"
+          ? b.id < min(2, count - 2)
+            ? 1
+            : b.id % 2
               ? 0
-              : b.id < count - max(1, floor(count / 4))
-                ? 1
-                : 2
-            : b.id % 3
-          : b.id === 0
-            ? sole
-            : (sole + (b.id <= cut ? 1 : 2)) % 3;
+              : 2
+          : team === "Rock wave"
+            ? b.id < minority
+              ? 1
+              : b.id < 2 * minority
+                ? 2
+                : 0
+            : sole < 0
+              ? team === "Corner"
+                ? b.id < max(1, floor(count / 3.7))
+                  ? 0
+                  : b.id < count - max(1, floor(count / 4))
+                    ? 1
+                    : 2
+                : b.id % 3
+              : b.id === 0
+                ? sole
+                : (sole + (b.id <= cut ? 1 : 2)) % 3;
       b.tint = group;
       b.ready = 0;
       const angle = (group * T) / 3 - T / 4;
@@ -98,7 +129,15 @@ export class Kingdoms extends System {
       const dir = w.rng() * T;
       let x = 0,
         y = 0;
-      if (team === "Corner") {
+      if (team === "Paper pair") {
+        x = (group - 1) * 188;
+      } else if (team === "Rock wave") {
+        y = group === 0 ? -195 : 190;
+        x = group === 0 ? 0 : group === 1 ? -187 : 187;
+      } else if (team === "Mirrored") {
+        x = group === 0 ? -171 : group === 1 ? 141 : (off % 2 ? -1 : 1) * 161;
+        y = group === 0 ? 155 : group === 1 ? -152 : x;
+      } else if (team === "Corner") {
         x = (group - 1) * 161;
         y = x;
       } else if (sole < 0) {
@@ -109,8 +148,13 @@ export class Kingdoms extends System {
         y = 151 * side * sin(shape);
         if (arena === "Island" && !side) y = 152;
       }
-      b.x = x + len * cos(q);
-      b.y = y + len * sin(q);
+      if (team === "Rock wave" && group === 0) {
+        x += ((off % 14) - 6.5) * 19;
+        y += floor(off / 14) * 15 - 60;
+      }
+      const spread = team === "Rock wave" && group === 0 ? 0 : len;
+      b.x = x + spread * cos(q);
+      b.y = y + spread * sin(q);
       b.vx = 116 * this.c.speed * cos(dir);
       b.vy = 116 * this.c.speed * sin(dir);
       this.census[group]++;

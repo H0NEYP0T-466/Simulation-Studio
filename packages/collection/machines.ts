@@ -1,3 +1,4 @@
+import { field, transfer, drawField } from "./machineLattice";
 import { pluck } from "./orchestra";
 import { recordWakeHit, type StrikeBloom } from "./impactWakes";
 import { wakeForce, drawWakeRotor } from "./wakes";
@@ -83,6 +84,8 @@ export class Machine extends System {
   gates?: Gates;
   bin?: { width: number; height: number };
   override contain(b: Marble, r = 305, speed = 0) {
+    if (this.rig && !this.chamber?.released && transfer(this, b, r))
+      return true;
     if (this.chamber?.vented && this.chamber.vent(b)) return true;
     const faces = this.chamber?.faces;
     if (faces?.length) {
@@ -497,6 +500,17 @@ export class Machine extends System {
       size = max(size, r + 5 + Math.sqrt(max(0, tip * tip - edge * edge)));
     }
     if (d >= size || !d) return;
+    if (
+      this.rig &&
+      this.c.rotor_pins === "Tunneling" &&
+      ox * b.vx + oy * b.vy < 0 &&
+      this.w.rng() < this.c.bend * 0.1
+    ) {
+      b.x = px - (ox * size) / d;
+      b.y = py - (oy * size) / d;
+      b.trail = [];
+      return;
+    }
     if (this.rig && this.c.rotor_pins === "Speed filter") {
       // A fast marble crosses the scanner unchanged. A slow one splits on entry.
       if (
@@ -602,6 +616,22 @@ export class Machine extends System {
       if (this.kind === "field_rotor" && this.c.rotor_pins.startsWith("Wake "))
         recordWakeHit(this, b, index);
       this.rig?.hit(index);
+      if (this.rig) {
+        const k = this.c.rotor_pins;
+        if (k === "Shredder belt" && index === 20) {
+          b.vx += 245 * this.c.speed;
+          return;
+        }
+        if (k === "Twist ribbon") b.tint = b.tint ? 0 : 1;
+        if (k === "Golden vanes") {
+          b.vx *= 1.16;
+          b.vy *= 1.16;
+        }
+        if (k === "Shear fluid" && hypot(b.vx, b.vy) > this.c.split_speed) {
+          b.vx += nx * 160;
+          b.vy += ny * 160;
+        }
+      }
       if (this.rig && this.c.rotor_pins === "Acid bath")
         b.vy = -max(470, Math.abs(b.vy));
       if (this.rig && this.c.rotor_pins === "Conveyor")
@@ -1067,6 +1097,7 @@ export class Machine extends System {
       )
         b.vy -= dt * c.pull * 5;
       if (k === "field_rotor" && !chamber?.released) {
+        if (this.rig) field(this, b);
         if (c.rotor_pins.startsWith("Wake ")) wakeForce(this, b);
         if (
           this.pulsing &&
@@ -1626,6 +1657,7 @@ export class Machine extends System {
       g.restore();
     }
     if (this.rig) {
+      if (!this.chamber?.released) drawField(this, g);
       this.rig.paint(g);
       return;
     }
