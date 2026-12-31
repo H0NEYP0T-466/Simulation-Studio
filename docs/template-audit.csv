@@ -1,0 +1,301 @@
+design,category,decision,gallery_id,selector,default_runtime,additional_recipe_runtimes,recipe_rows,objective,controls
+escape_circle,Escape,standalone,escape_circle,,core/escape_circle,,0,How many can escape before the ring seals?,goal count speed gap gravity bounce
+peg_race,Race,standalone,peg_race,,core/peg_race,,1,Which marble crosses the stripe first?,goal count gravity bounce rows
+pendulum,Harmonics,standalone,pendulum,,core/pendulum,,1,Watch the pendulums fall into sync,goal count speed spread radius falling_fan
+vortex,Particles,standalone,vortex,,core/vortex,,0,"When the last star falls in, the core erupts",goal count speed pull radius
+territory,Competition,standalone,territory,,core/territory,,0,Most tiles at the buzzer wins,goal count speed tiles
+propeller,Machines,previous family,machine_rotor,Rotor mechanism,Machine,,4,Choose the paddle shape and arm count. Each strike splits a ready marble. Pack the chamber to break the rim.,goal count paddle paddle_color arms speed bend gravity radius
+planetary,Machines,previous family,machine_gears,Gear arrangement,Machine,,2,One marble starts the chain. Gear hits split it into two. Fill the chamber to shatter the rim.,goal count arms speed gravity bounce
+geneva,Machines,previous family,machine_gears,Gear arrangement,Machine,,2,Each stroke of the indexing wheel can split a marble. Fill the drum to blow the rim apart.,goal count arms speed gravity
+scissor,Machines,previous family,machine_iris,Chamber mechanism,Machine,,2,Counter-rotating blades split passing marbles until the packed arena bursts.,goal housing count arms speed gravity
+vice,Machines,previous family,machine_jaws,Jaw layout,Machine,,1,Marbles split on the opposing jaws. Pack all four quadrants to rupture the drum.,goal count speed stroke gravity
+anvil,Machines,previous family,machine_stamp,Stamp mechanism,Machine,,0,Impacts on the ram and anvil split marbles until the packed chamber bursts.,goal count speed stroke gravity bounce
+cross_press,Machines,previous family,machine_jaws,Jaw layout,Machine,,1,Four pistons split marbles and squeeze them toward the corners until the rim breaks.,goal count speed stroke gravity
+iris,Machines,previous family,machine_iris,Chamber mechanism,Machine,,0,Radial pistons clone marbles on impact. Fill the chamber to break the ring.,goal count arms speed stroke
+pendulum_hammer,Machines,previous family,machine_strike,Striker,Machine,,0,Each strike of the swinging hammer can split a marble. Fill the basin to shatter its rim.,goal count speed gravity bounce
+shrink,Machines,standalone,shrink,,Machine,,0,Each squeeze knocks marbles out. Who survives?,goal count speed stroke bounce
+binary,Fields,new family,capture_fields,Field layout,Machine,,0,Which well gets the most hits?,goal count pull speed radius
+quadrupole,Fields,new family,capture_fields,Field layout,Machine,,0,A or B? The negative poles push marbles away,goal count pull speed radius
+repulsor,Fields,standalone,repulsor,,Machine,,0,Repeated hits break each shield segment,goal count pull speed radius
+gravity_clock,Fields,standalone,gravity_clock,,Machine,,0,Hit each hour while it’s active,goal count gravity speed arms bounce
+accretion,Fields,standalone,accretion,,Machine,HungryAccretion,1,Feed the core until it erupts,goal count pull radius speed accretion_mode
+nested_escape,Escape,standalone,nested_escape,,Machine,,6,One escape breaks a whole ring,goal shell_layout radius count rings speed gap gravity
+sieve,Escape,new family,escape_gates,Opening pattern,Machine,,0,How many can beat the rotating gates?,goal count arms speed gap gravity
+shutter,Escape,new family,escape_gates,Opening pattern,Machine,,0,Can they escape before the gate shuts?,goal count speed gap gravity
+slalom,Courses,new family,descent_race,Obstacle layout,Course,,0,First through every gap wins,goal count rows gap gravity speed
+duel,Courses,new family,descent_race,Obstacle layout,Course,,0,Left or right? First marble down wins,goal count rows gap gravity speed
+switchback,Courses,new family,descent_race,Obstacle layout,Course,,0,Who will reach the bottom first?,goal count rows gravity bounce radius
+pinball,Courses,new family,descent_race,Obstacle layout,Course,,0,Which marble gets past the bumpers first?,goal count rows speed gravity
+hourglass,Courses,standalone,hourglass,,Course,,0,Can every bead get through the funnel?,goal count gravity gap bounce radius
+multiplier,Courses,standalone,multiplier,,Course,GateRun,20,Multiply the drop at each gate and reach the finish,goal gate_route gate_factors gate_reverse gate_turns count rows gravity radius
+cascade,Sound,standalone,cascade,,Pattern,ChromaticHarp,1,Can the hammers play every note?,goal count speed spread pendulum_keys
+music_box,Sound,standalone,music_box,,Pattern,,1,Light every key with a falling note,goal count arms speed
+chime,Sound,standalone,chime,,Machine,,0,Three strikes light a bell. Can they light them all?,goal count arms gravity bounce
+brick,Demolition,previous family,break_shapes,Target design,Demolition,,13,Break bricks to release more marbles,goal wall_mode brick_shape count tiles speed radius
+heart,Demolition,previous family,break_shapes,Target design,Demolition,,1,Break every brick in the heart,goal wall_mode count tiles speed radius
+diamond,Demolition,previous family,break_shapes,Target design,Demolition,,1,Every tile takes two hits to break,goal wall_mode count tiles speed radius
+brick_orbit,Demolition,previous family,break_orbits,Target layout,Demolition,,1,Can the shards break through every shield?,goal wall_mode count rings speed radius
+infection,Competition,new family,contact_teams,Contact rule,Swarm,,2,Red spreads on contact. Can blue survive?,goal formation count speed cooldown
+rps,Competition,new family,contact_teams,Contact rule,Swarm,Kingdoms,10,"Rock beats scissors, scissors beat paper, paper beats rock",goal rps_arena lone_team count speed cooldown
+fusion,Fusion,standalone,fusion,,Swarm,MergeLab FusionCircuit,22,Equal tiles merge. How high can they go?,goal fusion_vessel merge_ladder merge_goal circuit_path circuit_teams team_margin feed_pattern bumper_count min_rank max_rank tilt_force count gravity bounce radius
+absorb,Fusion,standalone,absorb,,Swarm,,0,Can one marble swallow all the others?,goal count speed radius
+ellipse,Optics,new family,light_paths,Optical element,Pattern,,0,Can every ray reach the opposite focus?,goal count speed spread radius
+parabola,Optics,new family,light_paths,Optical element,Pattern,ShutterDish,1,Watch the rays meet at one point,goal dish_mode count speed radius
+prism,Optics,new family,light_paths,Optical element,Pattern,ReversePrism,1,One beam splits into a spectrum,goal prism_mode count speed spread radius
+mirror,Optics,standalone,mirror,,Pattern,,0,Every three bounces add a reflection,goal count arms speed radius
+fountain,Particles,standalone,fountain,,Pattern,,0,Catch the falling drops to fill the basin,goal count gravity speed radius
+fireworks,Particles,standalone,fireworks,,Pattern,,0,Each salvo grows until the finale,goal count gravity speed radius
+warp,Particles,standalone,warp,,Pattern,,0,Watch the stars form a halo,goal count speed radius
+aurora,Particles,standalone,aurora,,Pattern,,0,Follow the wave across the sky,goal count speed arms radius
+lorenz,Geometry,standalone,lorenz,,Pattern,,0,Watch the butterfly emerge,goal count speed radius
+lissajous,Geometry,new family,curve_tracer,Curve equation,Pattern,,0,Where will the two ends meet?,goal count arms speed radius
+bloom,Geometry,new family,curve_tracer,Curve equation,Pattern,,0,Count the petals as they form,goal count arms speed radius
+loom,Geometry,standalone,loom,,Pattern,,0,A new chord with every point,goal count speed radius
+helix,Geometry,new family,curve_tracer,Curve equation,Pattern,,0,Watch two strands twist together,goal count arms speed radius
+bead_wave,Geometry,standalone,bead_wave,,Pattern,OrbitDance BeadSync,22,Can every ring pulse in sync?,goal bead_layout arms spread count rings speed radius
+heart_echo,Geometry,new family,curve_tracer,Curve equation,Pattern,HeartMeter ContourFill,21,Watch the heart fill,goal contour_shape arena_turn layer_count arms plug_charge count rings speed radius
+spiral,Geometry,new family,curve_tracer,Curve equation,Pattern,PinwheelPulse,1,How many turns before the edge?,goal pinwheel count arms speed radius
+orbit_race,Race,new family,track_race,Track layout,Challenge,,4,First to complete three laps wins,goal race_track count arms speed radius
+lift,Race,new family,track_race,Track layout,Challenge,DispatchRace,2,Which lane reaches the top first?,goal dispatch_mode rows count speed radius
+sprint,Race,new family,track_race,Track layout,Challenge,MonthRace,11,Pick a lane before the finish,goal sprint_style sprint_boosts sprint_hazards count speed radius
+thread,Competition,standalone,thread,,Challenge,,21,Cut rivals’ threads. Most threads left wins,goal team_set arena_turn flag_teams countries arena_sides count speed arms radius
+domino,Demolition,standalone,domino,,Challenge,PivotChain DominoShortcut,19,Follow the chain to the last tile,goal chain_mode turn_steps bridge_below bridge_row bridge_position path_ratio pink_speed count rows speed radius
+shell_game,Perception,new family,follow_gold,Tracking challenge,Challenge,DualCups OrbShuffle,12,Which cup hides the gold?,goal shuffle_pattern shell_style count rounds radius
+gold_star,Perception,new family,follow_gold,Tracking challenge,Challenge,StarTrack,11,Keep your eyes on the gold light,goal star_pattern star_lanes star_swaps count rounds radius
+odd,Perception,standalone,odd,,Challenge,Penguins,17,Find the reversed ring,goal odd_mode ring_rows center_dots rows tiles speed radius
+rhythm,Perception,standalone,rhythm,,Challenge,RhythmTask,12,Which lane drifts off beat?,goal rhythm_task rounds beat_shape count speed spread radius
+barcode,Sound,standalone,barcode,,Challenge,,8,Hear the code one bar at a time,goal bar_style count speed radius
+blink,Sound,standalone,blink,,Challenge,FeatherSneeze WinkLanes,11,Count the double blinks,goal feather_sneeze blink_face blink_pattern blink_beats rounds radius
+breath,Focus,standalone,breath,,Challenge,BreathGuide,3,Breathe with the rings,goal breath_mode rounds arms radius
+vault,Focus,standalone,vault,,Challenge,,0,Wait for the notches to line up,goal rings rounds radius
+alignment,Focus,standalone,alignment,,Challenge,RailWave Notches Counter FigureEight Corner Racers Spokes Pocket TwistedLadder SquareFrame CometMatch CapsuleLanding Ports ParallelParking MissingPetal LevelBars ClockHands MovingGates TimingPuzzle Precision,41,When will every lane hit the center?,goal alignment_mode count rounds radius
+one_line,Puzzles,standalone,one_line,,Puzzle,Skyline,18,Can you draw it without retracing?,goal stroke_layout tiles rounds radius
+fit,Puzzles,standalone,fit,,Puzzle,Keys,7,Which slot fits?,goal fit_motion rounds
+contrast,Illusions,new family,visual_comparison,Comparison type,Puzzle,,7,Which circle is lighter?,goal separate_panels cyan_panels contrast_mode rounds stroke
+parallel,Illusions,new family,visual_comparison,Comparison type,Puzzle,BreathingFloor,2,Are the lines tilted?,goal radial_gauge breathing_floor rows rounds
+size_trick,Illusions,new family,visual_comparison,Comparison type,Puzzle,,1,Which circle is bigger?,goal size_layout arms rounds
+tile_count,Puzzles,standalone,tile_count,,Puzzle,EyePairs,19,Count the lights,goal count_mode tile_layout equal_groups left_columns right_columns tie_rows tiles rounds
+flag,Reveal,standalone,flag,,Puzzle,,1,Name the flag before the reveal,goal flag_choices tiles rounds
+memory,Puzzles,standalone,memory,,Puzzle,Attention,6,Remember the tiles. Which one changes?,goal memory_mode attention_size tiles rounds
+landscape,Reveal,standalone,landscape,,Puzzle,InkScene,11,Guess the scene as it appears,goal scene_subject ink_style radius count rounds
+pixel_cuts,Reveal,standalone,pixel_cuts,,PixelCuts,,31,Guess the hidden picture before the last cut,goal cut_subject cut_pattern cut_grid rounds
+mosaic,Reveal,standalone,mosaic,,Puzzle,ClearTiles,1,Name the fruit before the last tile,goal clear_tiles inscription tiles rounds
+pair,Particles,standalone,pair,,Puzzle,,0,Watch every pair meet at once,goal arms rounds radius
+gasket,Geometry,standalone,gasket,,Puzzle,,1,How many triangles can you see?,goal cut_levels rings speed
+orrery,Geometry,standalone,orrery,,Puzzle,SolarChoir PlanetLayers,3,Watch for the planetary alignment,goal sky_mode rings arms speed radius
+eclipse,Focus,standalone,eclipse,,Puzzle,,1,Wait for totality,goal transit arms rounds
+snow,Geometry,standalone,snow,,Puzzle,,1,Count the branches as the crystal grows,goal crystal_style arms rings rounds
+zipper,Scenes,standalone,zipper,,Vignette,Stitch,3,What’s behind the night sky?,goal roller_reveal stitch rounds tiles
+popcorn,Scenes,standalone,popcorn,,Vignette,BakeLoaf,2,Watch the heat transform the food,goal bake_loaf speed kernel_finale count gravity radius
+rain,Scenes,standalone,rain,,Vignette,Storm UmbrellaRain,2,Follow the falling drops,goal umbrella_rain storm count rounds
+false_spiral,Illusions,new family,pattern_illusion,Line layout,Vignette,,1,Is it really a spiral?,goal rings rounds
+beacon,Scenes,standalone,beacon,,Vignette,BeaconSweep,1,Can the lighthouse find the sail?,goal beacon_sweep rounds arms
+moire,Illusions,new family,pattern_illusion,Line layout,Vignette,,1,Watch the two grids become one,goal comb_wave tiles rounds
+web,Scenes,standalone,web,,Vignette,,1,Follow the last strand to the edge,goal web_inward arms rings
+tide,Scenes,standalone,tide,,Vignette,LeafBoat,2,Ride the waves to the finish flag,goal storm_crossing leaf_boat count speed stroke
+doors,Illusions,standalone,doors,,Vignette,,1,How many doors before the exit?,goal door_eyes rings rounds
+zero,Focus,standalone,zero,,Vignette,,1,Try to pause at zero,goal rounds gap
+straws,Puzzles,standalone,straws,,Vignette,,1,Pick the shortest straw,goal arms rounds
+fireflies,Scenes,standalone,fireflies,,Vignette,,1,Can every light flash together?,goal count radius speed
+sound_flower,Sound,standalone,sound_flower,,Vignette,,1,Watch the waves become petals,goal arms rings rounds
+combination,Puzzles,standalone,combination,,Vignette,PixelReveal,2,Can you guess the hidden word?,goal pixel_reveal inscription rounds speed
+wrap,Focus,standalone,wrap,,Vignette,,1,Follow the pops to the last bubble,goal tiles rounds
+scoop,Machines,previous family,machine_feed,Feed mechanism,Machine,,1,"A rotating open cup lifts, splits and spills marbles. Pack the chamber to shatter the rim.",goal count speed gravity radius gap
+twin_gears,Machines,previous family,machine_gears,Gear arrangement,Machine,,1,Two fixed shafts turn in opposite directions. Tooth strikes multiply the load. Pack the chamber to shatter the rim.,goal count speed gravity radius arms
+spiral_mill,Machines,previous family,machine_feed,Feed mechanism,Machine,,3,Coiled vanes split marbles along spiral channels and retract at capacity. Pack the chamber to shatter the rim.,goal count speed gravity radius after_burst arms bend stroke
+eccentric,Machines,previous family,machine_cams,Cam profile,Machine,,1,An off-axis disc multiplies marbles in a narrowing crescent before withdrawing. Pack the chamber to shatter the rim.,goal count speed gravity radius stroke
+screw_lift,Machines,previous family,machine_feed,Feed mechanism,Machine,,1,Slanted flights lift and split marbles through a vertical shaft with open ends. Pack the chamber to shatter the rim.,goal count speed gravity radius arms bend
+split_rotor,Machines,previous family,machine_orbits,Rotor arrangement,Machine,,1,A clear lane separates two opposing sets of cloning blades. Pack the chamber to shatter the rim.,goal count speed gravity radius arms stroke
+pendulum_bank,Machines,previous family,machine_strike,Striker,Machine,,1,A row of different-length bobs drifts out of sync. Each head can split a marble. Pack the chamber to shatter the rim.,goal count speed gravity radius arms stroke
+bowl_press,Machines,previous family,machine_stamp,Stamp mechanism,Machine,,1,A plunger splits marbles against a curved bowl that catches falling debris. Pack the chamber to shatter the rim.,goal count speed gravity radius stroke
+wedge_press,Machines,previous family,machine_jaws,Jaw layout,Machine,,1,Pointed radial jaws split the crowd along their sloping faces. Pack the chamber to shatter the rim.,goal count speed gravity radius arms stroke
+wave_press,Machines,previous family,machine_jaws,Jaw layout,Machine,,2,Scalloped jaws multiply marbles and vent them along the seam. Opening angle sets the axis. Pack the chamber to shatter the rim.,goal count speed gravity radius arms bend stroke gap
+stack_press,Machines,previous family,machine_jaws,Jaw layout,Machine,,1,A tier of moving shelves between two plates splits the load into layers. Pack the chamber to shatter the rim.,goal count speed gravity radius arms stroke
+sieve_press,Machines,previous family,machine_stamp,Stamp mechanism,Machine,,1,Two unequal pistons split marbles above and below a slotted floor. The chute vents upward. Pack the chamber to shatter the rim.,goal count speed gravity radius arms stroke
+crank_slice,Machines,previous family,machine_cams,Cam profile,Machine,,1,A crank drives a sliding blade through an inclined chute. Hits on either edge multiply marbles. Pack the chamber to shatter the rim.,goal count speed gravity radius stroke bend
+pulse_die,Machines,previous family,machine_iris,Chamber mechanism,Machine,,1,The contracting aperture clones marbles. The inner die keeps pumping after the outer shell breaks. Pack the chamber to shatter the rim.,goal count speed gravity radius stroke
+rim_bells,Machines,previous family,machine_strike,Striker,Machine,,1,A spinning bat ricochets marbles into a ring of musical cloning bumpers. Pack the chamber to shatter the rim.,goal count speed gravity radius arms stroke
+prism_striker,Machines,previous family,machine_strike,Striker,Machine,,1,The faces of a solid spinning polygon flash and split marbles on impact. Pack the chamber to shatter the rim.,goal count speed gravity radius arms stroke
+tip_wheel,Machines,previous family,machine_rotor,Rotor mechanism,Machine,,4,Short arms concentrate impacts near the hub. Curvature controls the size of the cloning heads. Pack the chamber to shatter the rim.,goal count speed gravity radius arms bend stroke
+flywheel,Machines,previous family,machine_feed,Feed mechanism,Machine,,1,Clone marbles in the outer lane as raised studs sweep the edge of a closed wheel. Pack the chamber to shatter the rim.,goal count speed gravity radius arms stroke
+pocket_wheel,Machines,previous family,machine_feed,Feed mechanism,Machine,,1,The open sectors between spokes catch marbles and split them against the next spoke. Pack the chamber to shatter the rim.,goal count speed gravity radius arms stroke
+turbine,Machines,previous family,machine_rotor,Rotor mechanism,Machine,,1,A fan of flared paddles scoops the load with its wide tips. Each hit can split a marble. Pack the chamber to shatter the rim.,goal count speed gravity radius arms stroke bend
+cup_press,Machines,previous family,machine_jaws,Jaw layout,Machine,,1,Moving concave pockets compress the load against the outside wall on the return stroke. Pack the chamber to shatter the rim.,goal count speed gravity radius stroke bend
+coil_press,Machines,previous family,machine_jaws,Jaw layout,Machine,,1,Closing plates focus marbles into two jets through the poles. Hits split the load. Pack the chamber to shatter the rim.,goal count speed gravity radius stroke
+through_press,Machines,previous family,machine_stamp,Stamp mechanism,Machine,,1,A moving die crosses the central splitting shelf and recirculates marbles on the return stroke. Pack the chamber to shatter the rim.,goal count speed gravity radius stroke
+vent_press,Machines,previous family,machine_stamp,Stamp mechanism,Machine,,1,Twin rams split and expel marbles through side slots into the outer lane. Pack the chamber to shatter the rim.,goal count speed gravity radius stroke gap
+toggle_press,Machines,previous family,machine_jaws,Jaw layout,Machine,,3,Long walls on reciprocating linkages split and squeeze the load through both ends before dropping it to the floor. Pack the chamber to shatter the rim.,goal count speed gravity radius stroke bend
+funnel_press,Machines,previous family,machine_stamp,Stamp mechanism,Machine,,1,A descending wedge pushes marbles down two inclined rails. Contacts split the stream at the throat. Pack the chamber to shatter the rim.,goal count speed gravity radius stroke gap
+comb_press,Machines,previous family,machine_stamp,Stamp mechanism,Machine,,1,A toothed ram meets a comb bed. Their teeth split a row of marbles into side streams. Pack the chamber to shatter the rim.,goal count speed gravity radius stroke arms
+pulse_ring,Machines,previous family,machine_iris,Chamber mechanism,Machine,,1,Inward waves multiply marbles at a contracting boundary. The final pulse releases the load onto the floor. Pack the chamber to shatter the rim.,goal count speed gravity radius stroke
+elbow_wheel,Machines,previous family,machine_rotor,Rotor mechanism,Machine,,1,The outer links swing independently at the elbow of every rotating arm. Impacts split marbles. Pack the chamber to shatter the rim.,goal count speed gravity radius arms stroke bend
+springboard,Machines,previous family,machine_strike,Striker,Machine,,1,Marble strikes depress a sprung platform between two sloping guides. The recoil kicks new pairs upward. Pack the chamber to shatter the rim.,goal count speed gravity radius stroke
+shutter_mill,Machines,previous family,machine_iris,Chamber mechanism,Machine,,1,A funnel feeds marbles into the moving leaves of a circular shutter. Closing blades split marbles. Pack the chamber to shatter the rim.,goal count speed gravity radius arms stroke
+escapement,Machines,previous family,machine_gears,Gear arrangement,Machine,,1,Two rocking pallets redirect incoming marbles onto a toothed wheel. Contact multiplies them. Pack the chamber to shatter the rim.,goal count speed gravity radius arms stroke
+split_bed,Machines,previous family,machine_stamp,Stamp mechanism,Machine,,1,Two floor plates rise in opposite phases. Their shared edge transfers and splits marbles between halves. Pack the chamber to shatter the rim.,goal count speed gravity radius stroke
+rocker_jaw,Machines,previous family,machine_jaws,Jaw layout,Machine,,1,A hinged jaw pushes marbles against a stationary inclined face. Only space inside the hopper counts. Pack the chamber to shatter the rim.,goal count speed gravity radius stroke
+annulus,Machines,previous family,machine_iris,Chamber mechanism,Machine,,1,A piston ring squeezes marbles against a fixed hub. Contacts multiply them in the annular lane. Pack the chamber to shatter the rim.,goal count speed gravity radius stroke
+diagonal_vice,Machines,previous family,machine_jaws,Jaw layout,Machine,,1,An opposed pair of beveled hammers drives a growing load along a diagonal seam. Pack the chamber to shatter the rim.,goal count speed gravity radius stroke
+cam_drop,Machines,previous family,machine_stamp,Stamp mechanism,Machine,,1,A cam slowly lifts a stamp then drops it against a lower anvil. Each strike can split the load. Pack the chamber to shatter the rim.,goal count speed gravity radius stroke
+feed_mill,Machines,previous family,machine_feed,Feed mechanism,Machine,,6,A hopper feeds a rotor or a twin plinko mill. Impacts multiply marbles until the drum bursts. Pack the chamber to shatter the rim.,goal count speed gravity radius feeder_layout arms bend stroke
+hopper_gears,Machines,previous family,machine_gears,Gear arrangement,Machine,,1,Carried gears sweep beneath a feed chute. The carrier throws split marbles along two exit ramps. Pack the chamber to shatter the rim.,goal count speed gravity radius arms
+deflector,Machines,previous family,machine_strike,Striker,Machine,,1,A short spinning bat sends marbles against a triangular divider. Impacts split them into two return lanes. Pack the chamber to shatter the rim.,goal count speed gravity radius stroke
+binary_bat,Machines,previous family,machine_strike,Striker,Machine,,1,Two weighted ends throw marbles against four angled return bumpers. Contact splits feed the next swing. Pack the chamber to shatter the rim.,goal count speed gravity radius stroke
+bellows,Machines,previous family,machine_jaws,Jaw layout,Machine,,1,Linked walls squeeze a rectangular slot. Contact doubles ready marbles until the packed column vents through both ends. Pack the chamber to shatter the rim.,goal count speed gravity radius stroke
+chute_stamp,Machines,previous family,machine_stamp,Stamp mechanism,Machine,,1,A plunger drives marbles through a neck onto a triangular splitter. The full tank drops its floor. Pack the chamber to shatter the rim.,goal count speed gravity radius stroke
+staged_jaws,Machines,previous family,machine_jaws,Jaw layout,Machine,,1,Staggered pairs of sliding jaws divide the falling stream at successive heights. A packed tower drains through its base. Pack the chamber to shatter the rim.,goal count speed gravity radius arms stroke
+spine_press,Machines,previous family,machine_jaws,Jaw layout,Machine,,1,Two paddles close around a fixed spine. Marbles multiply on both sides and spill onto the floor when the tank opens. Pack the chamber to shatter the rim.,goal count speed gravity radius stroke
+orbit_well,Machines,previous family,machine_force,Force mechanism,Machine,,1,Opposite curved gates drive marbles around a gravity well. Contact splits feed the orbit until the rim bursts. Pack the chamber to shatter the rim.,goal count speed gravity radius gap pull
+oval_cam,Machines,previous family,machine_cams,Cam profile,Machine,,1,An inclined oval spins about a fixed off-center bearing. Strikes clone marbles and the cam catches part of the load at rupture. Pack the chamber to shatter the rim.,goal count speed gravity radius stroke spread
+aperture_swarm,Machines,previous family,machine_gates,Gate mechanism,Machine,,1,Every marble leaving the rotating opening falls to a catch tray and releases three more into the drum. Pack the chamber to shatter the rim.,goal count speed gravity radius gap
+vernier_lock,Machines,previous family,machine_gates,Gate mechanism,Machine,,1,Thread opposing gaps in sequence. Only a double escape releases five new marbles. Pack the chamber to shatter the rim.,goal count speed gravity radius gap
+index_gate,Machines,previous family,machine_gates,Gate mechanism,Machine,,1,The gate snaps one half-pitch then locks. Each outward crossing feeds three more marbles. Pack the chamber to shatter the rim.,goal count speed gravity radius arms gap
+variable_gate,Machines,previous family,machine_gates,Gate mechanism,Machine,,1,The rotating aperture widens and narrows. Wider escapes award larger groups of new marbles. Pack the chamber to shatter the rim.,goal count speed gravity radius gap
+laser_drum,Machines,previous family,machine_gates,Gate mechanism,Machine,,1,Passing through the rotating laser splits a charged marble in two. Rim pegs redirect the survivors. Pack the chamber to shatter the rim.,goal count speed gravity radius arms
+polygon_lock,Machines,previous family,machine_gates,Gate mechanism,Machine,,1,Outer strikes seed a counter-rotating core inside a segmented polygon. Both lanes multiply marbles. Pack the chamber to shatter the rim.,goal count speed gravity radius arms gap
+sickle,Machines,previous family,machine_rotor,Rotor mechanism,Machine,,1,A single long hook and a stubby counterweight fling new marbles into the outer lane. Pack the chamber to shatter the rim.,goal count speed gravity radius bend
+petal_drive,Machines,previous family,machine_rotor,Rotor mechanism,Machine,,1,Thick rounded paddles pinch and split marbles in the valleys around a central hub. Pack the chamber to shatter the rim.,goal count speed gravity radius arms stroke
+four_bar,Machines,previous family,machine_cams,Cam profile,Machine,,1,A short crank pulls a coupler past a grounded rocker. The tip swings through the load and splits marbles on impact. Pack the chamber to shatter the rim.,goal count speed gravity radius stroke
+bolt_break,Demolition,previous family,break_shapes,Target design,Demolition,,1,One new marble for each broken brick up to capacity,goal tiles count speed radius
+star_break,Demolition,previous family,break_shapes,Target design,Demolition,,1,Clear the star to trigger a supernova,goal tiles count speed radius
+tile_rivals,Demolition,standalone,tile_rivals,,Demolition,DamageRace,16,Beat the other side to the bricks,goal claim_shape damage_rule swarm_damage first_hp second_hp third_hp tiles count speed radius
+star_catch,Focus,standalone,star_catch,,Collector,StarBounce,2,Watch for the catch,goal star_bounce count radius stroke speed gravity
+apex_spring,Machines,previous family,machine_strike,Striker,Machine,,1,A spring cup fires the center column into a roof opening. Each escape adds eight. Pack the chamber to shatter the rim.,goal count speed gravity radius stroke gap
+tiered_drum,Machines,previous family,machine_drum,Drum layout,Machine,,1,"Three geared rings pay one, two and five marbles for outward crossings. Escapees drop into a tray. Pack the chamber to shatter the rim.",goal count speed gravity radius gap
+spiral_drum,Machines,previous family,machine_drum,Drum layout,Machine,,1,Broken spiral channels turn inside a slotted shell. Each rim escape releases three new marbles. Pack the chamber to shatter the rim.,goal count speed gravity radius arms gap
+rocker_drum,Machines,previous family,machine_drum,Drum layout,Machine,,1,Two discharge ports rock back and forth on a cradle. Each outlet adds three and tracks its own score. Pack the chamber to shatter the rim.,goal count speed gravity radius gap
+trapdoor_drum,Machines,previous family,machine_drum,Drum layout,Machine,,1,Hinged doors open below the axle. Each escaping marble adds six inside the drum. Pack the chamber to shatter the rim.,goal count speed gravity radius arms gap
+twin_cams,Machines,previous family,machine_cams,Cam profile,Machine,,2,Opposed lobed cams squeeze marbles through a moving nip. Adjust the lobe count and throw. Pack the chamber to shatter the rim.,goal count speed gravity radius arms stroke
+tri_rotor,Machines,previous family,machine_orbits,Rotor arrangement,Machine,,1,Three fixed spindles sweep the load. The upper spindle runs against the lower pair. Pack the chamber to shatter the rim.,goal count speed gravity radius arms stroke
+square_spiral,Machines,previous family,machine_feed,Feed mechanism,Machine,,1,Curled vanes multiply marbles against a flexing rounded square. The vanes survive the release. Pack the chamber to shatter the rim.,goal count speed gravity radius arms stroke bend
+clover_cam,Machines,previous family,machine_cams,Cam profile,Machine,,1,A solid lobed cam sweeps the outer lane of a flexing square. Pack the chamber to shatter the rim.,goal count speed gravity radius arms stroke
+ring_points,Competition,standalone,ring_points,,Machine,,12,Most points wins • Claim each ring first,goal ring_value gold_duel last_ring first_to ring_gaps count rings radius gap speed gravity
+ice_skull,Demolition,previous family,break_shapes,Target design,Demolition,,1,Two hits break each ice tile,goal tiles count speed radius
+orb_spiral,Demolition,previous family,break_orbits,Target layout,Demolition,,1,Can the spiral free every orb?,goal rings count speed radius
+cherry_fuse,Demolition,standalone,cherry_fuse,,Fuse,,4,Follow the white fuse,goal fuse_shape tiles count speed radius
+solar_shield,Demolition,standalone,solar_shield,,Demolition,,2,Break through and touch the sun,goal rings count speed radius
+grade_drum,Machines,previous family,machine_drum,Drum layout,Machine,,1,Four grades pass only through matching slots. Each escape delivers three marbles. Pack the chamber to shatter the rim.,goal count speed gravity radius gap
+ferris_lift,Machines,previous family,machine_spill,Return path,Ferris,,1,Three new marbles per spill • Overload the wheel,goal arms count speed gravity radius
+gyro_nodes,Machines,previous family,machine_orbits,Rotor arrangement,Machine,,1,Counter-rotating inner and outer ports line up. Each alignment with a loaded inner race sends five new marbles out along the spokes. Pack the chamber to shatter the rim.,goal count speed gravity radius arms gap
+flipper_drum,Machines,previous family,machine_drum,Drum layout,Machine,,1,"Twin flippers kick the lower pool toward two moving exits. Each exit releases two new marbles and earns 2,000 points. Pack the chamber to shatter the rim.",goal count speed gravity radius gap
+chute_drum,Machines,previous family,machine_drum,Drum layout,Machine,,1,"A rotating outlet feeds a descending spiral. Hoops replenish the drum. Each finished descent earns 1,500 points, even after rupture. Pack the chamber to shatter the rim.",goal count speed gravity radius gap
+curl_iris,Machines,previous family,machine_iris,Chamber mechanism,Machine,,1,Curved leaves turn on moving pivots. The pocket pinches the center load and lets marbles spill into the outer lane. Pack the chamber to shatter the rim.,goal count speed gravity radius arms stroke bend
+cam_door,Machines,previous family,machine_spill,Return path,CamDoor,,1,Each exit adds three • Overflow breaks the drum,goal count speed gravity gap radius
+fork_tree,Machines,standalone,fork_tree,,ForkTree,,4,Each fork doubles the light,goal count radius speed spread
+hub_sweep,Machines,previous family,machine_rotor,Rotor mechanism,Machine,,1,Long rotating spokes carry marbles around a broad solid hub. Tip gaps let neighboring pockets exchange marbles. Pack the chamber to shatter the rim.,goal count speed gravity radius arms stroke
+melon_break,Demolition,previous family,break_shapes,Target design,Demolition,,1,Break the melon • Each brick joins the attack,goal tiles count speed radius
+slot_star,Machines,previous family,machine_rotor,Rotor mechanism,Machine,,1,Deep slots between tapered vanes sling marbles into the corners of a breathing square. Pack the chamber to shatter the rim.,goal count speed gravity radius arms stroke
+ring_duel,Race,standalone,ring_duel,,RingDuel,,5,Which team breaks free first?,goal duel_layout count rings speed gap radius
+gear_cluster,Machines,previous family,machine_gears,Gear arrangement,Machine,,1,Three fixed toothed gears shear the growing load between opposing teeth and throw it into the corners. Pack the chamber to shatter the rim.,goal count speed gravity radius arms stroke
+star_maze,Race,standalone,star_maze,,StarMaze,,4,First to the star wins,goal count tiles speed radius
+hydro_loop,Machines,previous family,machine_spill,Return path,HydroLoop,,1,Each escape adds four • Watch the turbine speed,goal arms count speed gravity radius
+pole_motor,Machines,previous family,machine_force,Force mechanism,Machine,,1,Opposite colored poles pull their own charge and repel the other. A strike on the rotating magnet splits a marble. Pack the chamber to shatter the rim.,goal count speed gravity radius arms stroke pull
+wobble_piston,Machines,previous family,machine_stamp,Stamp mechanism,Machine,,1,A wandering piston stirs marbles toward moving splitter arcs. A charged marble doubles when it hits a lit arc. Pack the chamber to shatter the rim.,goal count speed gravity radius arms stroke gap
+portal_iris,Machines,previous family,machine_iris,Chamber mechanism,Machine,,1,A pulsing segmented ring separates two lanes. Crossing a lit portal in either direction splits a charged marble. Pack the chamber to shatter the rim.,goal count speed gravity radius arms stroke gap
+bass_drop,Sound,standalone,bass_drop,,BassDrop,UpSteps,5,Land every bounce to finish,goal step_path rounds speed spread radius
+orbit_cross,Machines,previous family,machine_rotor,Rotor mechanism,Machine,,2,A crank carries a small rotor around the drum. The rotor spins against the crank and divides passing marbles. Pack the chamber to shatter the rim.,goal count speed gravity radius crank_style arms stroke
+paint_flood,Competition,standalone,paint_flood,,PaintFlood,RollerStripes,5,Most painted tiles at zero wins,goal paint_mode count tiles speed radius
+flex_bar,Machines,previous family,machine_rotor,Rotor mechanism,Machine,,1,A chain of pivoting links flexes as it sweeps the drum. Strikes on either half multiply the load. Pack the chamber to shatter the rim.,goal count speed gravity radius arms bend
+anvil_rocker,Machines,previous family,machine_stamp,Stamp mechanism,Machine,,1,A rocking beam tosses marbles between paired side anvils. Lit tips and side arcs split marbles. Pack the chamber to shatter the rim.,goal count speed gravity radius gap stroke
+chroma_shift,Machines,standalone,chroma_shift,,Machine,,1,Four rotating paddles recolor marbles on contact. Matching a rim sector splits a marble. Mismatches rebound. Pack the chamber to shatter the rim.,goal count speed gravity radius stroke
+silk_loop,Patterns,standalone,silk_loop,,SilkLoop,,4,Can one thread touch every pin?,goal pin_shape count radius spread
+piston_cross,Machines,previous family,machine_rotor,Rotor mechanism,Machine,,1,Each sliding hammer extends at a different phase. A hit on the moving rods or heads divides a marble. Pack the chamber to shatter the rim.,goal count speed gravity radius arms stroke
+sun_reel,Arcade,standalone,sun_reel,,SunReel,,4,Watch the white ring,goal target_shape count speed radius
+screw_return,Machines,new family,machine_return,Return mechanism,ReturnFlow,,1,Fill both chutes to break the cabinet,goal count speed arms radius
+merge_grid,Arcade,standalone,merge_grid,,MergeGrid,,4,Double each pair • What remains?,goal merge_shape count spread
+sector_trap,Machines,previous family,machine_iris,Chamber mechanism,Machine,,1,Two independent fans swing about one pivot. Their closing edges trap and split the load. Pack the chamber to shatter the rim.,goal count speed gravity radius stroke gap
+spiral_resonator,Particles,new family,particle_resonance,Orbit layout,Resonator,,1,Arm crossings split the stars,goal count arms bend speed radius
+binary_resonator,Particles,new family,particle_resonance,Orbit layout,Resonator,,1,Fill the ring to collide the suns,goal count stroke speed radius
+cone_fountain,Machines,new family,machine_return,Return mechanism,ReturnFlow,,1,Cone hits multiply the fountain,goal count arms speed radius gravity
+shear_tower,Arcade,standalone,shear_tower,,ShearTower,,4,Only supported blocks survive,goal rounds spread
+crown_rotors,Machines,previous family,machine_orbits,Rotor arrangement,Machine,,1,Three-pronged rotors spin against a toothed hub. Impacts multiply the load. Pack the chamber to shatter the rim.,goal count speed gravity radius arms stroke
+bumper_capsule,Machines,previous family,machine_strike,Striker,Machine,,1,Hit a moving bumper or the center post to make a twin. The capsule breaks open and the marbles rain down. Pack the chamber to shatter the rim.,goal count speed gravity radius arms stroke
+spring_jaws,Machines,previous family,machine_jaws,Jaw layout,Machine,,1,Spring tension drives a pair of curved jaws. Jaw and rim impacts make twins as the outer lane fills. Pack the chamber to shatter the rim.,goal count speed gravity radius gap stroke
+cup_vote,Competition,standalone,cup_vote,,CupVote,,4,Which cup catches the most?,goal count arms rows peg_sway radius gravity bounce
+wave_rollers,Machines,previous family,machine_feed,Feed mechanism,Machine,,1,Rollers pinch marbles against the rim. The three-lobed divider recedes as the load grows and opens the inner lane. Pack the chamber to shatter the rim.,goal count speed gravity radius arms stroke
+blade_bloom,Machines,previous family,machine_rotor,Rotor mechanism,Machine,,2,Each curved blade grows its own color. Set curvature to zero for straight paddles that preserve each family color. Pack the chamber to shatter the rim.,goal count speed gravity radius paddle paddle_color arms bend
+snail_sluice,Machines,previous family,machine_feed,Feed mechanism,Machine,,1,Two spiral pockets guide marbles through hinged gates. Gate and rim contacts divide the stream. Pack the chamber to shatter the rim.,goal count speed gravity radius stroke bend
+orbit_harvest,Arcade,standalone,orbit_harvest,,Harvest,,4,Collect every orbit,goal orbit_shape count rings spread radius
+twin_satellites,Machines,previous family,machine_orbits,Rotor arrangement,Machine,,1,A carrier orbits two three-arm rotors. The shafts counter-rotate around their own pins and split marbles on contact. Pack the chamber to shatter the rim.,goal count speed gravity radius arms stroke
+flip_capsule,Machines,previous family,machine_drum,Drum layout,Machine,,1,Gravity reverses between two lit ends. Only hits on a lit end create a twin. Pack the chamber to shatter the rim.,goal count speed gravity radius gap bounce
+pressure_column,Machines,standalone,pressure_column,,PressureColumn,,1,Fill the dome to vent the column,goal count speed gravity radius
+air_curtain,Machines,previous family,machine_jaws,Jaw layout,Machine,,1,A tilted air stream passes between two hinged guides. Crossing the throat splits a charged marble. Pack the chamber to shatter the rim.,goal count speed gravity radius stroke gap
+spoke_maze,Machines,previous family,machine_rotor,Rotor mechanism,Machine,,1,A rotating wheel sweeps marbles into three rows of offset baffles. Only spoke strikes multiply the load. Pack the chamber to shatter the rim.,goal count speed gravity radius arms stroke
+rotor_duel,Machines,standalone,rotor_duel,,Machine,,1,Which rotor makes more twins? Each strike that produces a child scores one point for its rotor. Pack the chamber to shatter the rim.,goal count speed gravity radius stroke
+drain_drum,Machines,standalone,drain_drum,,DrainDrum,,1,Fill the track to open the chute,goal count speed gap radius
+cam_follower,Machines,previous family,machine_cams,Cam profile,Machine,,1,A lobed cam raises a pivoting striker above the return shelf. The striker and lower rotor multiply the load. Pack the chamber to shatter the rim.,goal count speed gravity radius arms stroke
+focal_relay,Machines,standalone,focal_relay,,FocalRelay,,4,Each F2 hit adds one marble,goal count speed spread radius spin focus_mode transit_goal
+gravity_reactor,Fields,standalone,gravity_reactor,,GravityReactor,,2,Each capture returns twins,goal count arms speed pull radius wells
+infinity_break,Machines,standalone,infinity_break,,Demolition,,1,Clear both loops,goal count speed radius tiles
+square_orbit,Machines,previous family,machine_orbits,Rotor arrangement,Machine,,1,Four linked hubs orbit together. Bent blades spin on the corners and split marbles while the connecting rods only deflect them. Pack the chamber to shatter the rim.,goal count speed gravity radius arms stroke
+prism_rain,Machines,standalone,prism_rain,,PrismRain,,2,Hit the ceiling to make twins,goal count speed radius prism_exit strike_goal
+hourglass_split,Machines,previous family,machine_walls,Impact geometry,Hourglass,,1,Each curved wall hit splits a marble,goal count speed radius gap
+split_vanes,Machines,previous family,machine_rotor,Rotor mechanism,Machine,,1,Long curved blades and shorter fins alternate around one hub. Both lengths split marbles on contact. Pack the chamber to shatter the rim.,goal count speed gravity radius arms stroke bend
+caustic_bloom,Fields,standalone,caustic_bloom,,CausticBloom,,1,Wall strikes make twins,goal count speed radius bend
+cusp_triplets,Machines,previous family,machine_walls,Impact geometry,CuspTriplets,,1,Hit either tip to make three,goal count speed radius gap
+tier_rotor,Machines,previous family,machine_rotor,Rotor mechanism,Machine,,1,Two starters meet three independently spinning tiers of blades. Opposing rotation carries children from the inner cross to the bent outer paddles. Pack the chamber to shatter the rim.,goal count speed gravity radius arms bend
+tripod,Machines,previous family,machine_rotor,Rotor mechanism,Machine,,1,A three-spoke carrier sweeps hinged elbows through the drum. Only the elbows split the marbles. Pack the chamber to shatter the rim.,goal count speed gravity radius arms stroke bend
+stadium_split,Machines,previous family,machine_walls,Impact geometry,Fanout,,1,Wall hit +1,goal count radius speed stroke
+focus_gates,Fields,standalone,focus_gates,,Fanout,,1,Cross a portal to split,goal count radius speed gap
+boost_race,Competition,standalone,boost_race,,BoostRace,,1,Who will reach the stripe first?,goal count rows speed radius gravity
+square_escape,Machines,standalone,square_escape,,SquareEscape,,21,Each ball through a floor opening drops in a new group. Fill the box to burst it.,goal drain_layout drain_count gate_count peg_radius arms pin_distance arena_turn drain_reset escape_yield count starters speed radius gap
+field_rotor,Machines,previous family,machine_rotor,Rotor mechanism,Machine,,287,A bent rotor splits marbles in a selectable force field. Watch the flow change as the chamber fills. Pack the chamber to shatter the rim.,goal count speed gravity radius wake_style split_speed field_mode rotor_pins mass_gravity reversible_pairs pair_style layered_shells growing_hub arena_sides ring_gaps gate_count bowl_pins pin_distance bead_clusters starters retain_rotor paddle paddle_color arms bend pull
+corner_twins,Machines,previous family,machine_walls,Impact geometry,Fanout,,1,Hit a corner to make twins,goal count radius speed gap
+ripple_gates,Fields,standalone,ripple_gates,,RippleGates,,1,Cross an oval gate to split,goal count speed radius oval_layers gap
+eight_swarm,Machines,previous family,machine_orbits,Rotor arrangement,Machine,,1,Three spinning paddles chase each other along a figure eight. Each charged impact splits a marble. Pack the chamber to shatter the rim.,goal count speed gravity radius arms stroke
+gate_drop,Courses,standalone,gate_drop,,GateDrop,,2,Can it drop through every gate?,goal count rows speed gap gravity radius
+slit_focus,Optics,standalone,slit_focus,,SlitFocus,,1,Can one slit pass the entire fan?,goal count slit_width spread
+mirror_home,Optics,standalone,mirror_home,,MirrorHome,LeafRelay,2,Will every reflection find its way home?,goal mirror_layout count spread spin
+meeting_waves,Optics,standalone,meeting_waves,,MeetingWaves,,1,Where will the waves cross?,goal count spread focal_length
+rainbow_store,Optics,standalone,rainbow_store,,RainbowStore,,1,Will every color fit up the middle?,goal count spread speed
+confocal_duet,Optics,standalone,confocal_duet,,ConfocalDuet,,1,Will both colors land together?,goal count spread path_ratio pink_speed
+flat_focus,Optics,standalone,flat_focus,,FlatFocus,BentFocus,2,Can every ray hit the gold target?,goal mirror_mode count spread
+quartets,Optics,standalone,quartets,,Quartets,,1,Can all four directions hit gold?,goal count spread
+strands,Harmonics,standalone,strands,,Strands,RippleClock RibbonEngine RainTracks SquareTracks,11,When will the beads line up?,goal slow_pearl single_rail square_tracks odd_even vertical_rain fold radial_clock petals ribbon_loop rounds count speed spread radius
+cloud_fish,Scenes,standalone,cloud_fish,,CloudFish,SockEscape,2,Watch for the escape,goal sock_escape count speed spread
+plus_arena,Machines,standalone,plus_arena,,PlusArena,,14,Hit a plus to add a marble,goal mirror_targets paired_targets pulse_targets cluster_targets shuttle_targets pulse_spin wave_targets line_targets nested_targets twin_orbits starters center_target count radius arms speed
+train,Scenes,standalone,train,,Train,Tunnels,2,Will the last car make it across?,goal tunnels count rows speed
+repair,Machines,standalone,repair,,Repair,,2,Fill the missing tooth,goal repair_shape tiles speed
+hatch,Scenes,standalone,hatch,,Hatch,,1,What is inside?,goal count speed
+glider,Scenes,standalone,glider,,Glider,OrigamiFlight,2,Will the plane climb again?,goal count speed spread paper_folds
+boot_garden,Scenes,standalone,boot_garden,,BootGarden,DriftingSeed LastLight,3,Watch the seed grow,goal drifting_seed sunlight spread count tiles speed
+citrus,Scenes,standalone,citrus,,Citrus,,1,Can it peel in one strip?,goal count tiles rounds speed
+bottle_flip,Scenes,standalone,bottle_flip,,BottleFlip,,2,Can it land upright?,goal pancake count rounds gravity speed
+sand_name,Scenes,standalone,sand_name,,SandName,,1,What will the tide leave behind?,goal inscription count speed
+midnight_snack,Scenes,standalone,midnight_snack,,MidnightSnack,,1,How many bites until the cookie disappears?,goal count rounds
+tower_lights,Scenes,standalone,tower_lights,,TowerLights,MidnightSpark NeonSign,3,Watch the lights reveal the final scene,goal light_scene rounds radius arms inscription tower_symbol count tiles speed
+gift_swing,Scenes,standalone,gift_swing,,GiftSwing,,1,Will the gift land in the basket?,goal gravity speed
+frog_catch,Scenes,standalone,frog_catch,,FrogCatch,,1,Can the frog catch the fly?,goal rounds speed spread
+ice_stack,Scenes,standalone,ice_stack,,IceStack,,1,Stack every scoop on the cone,goal count speed gravity
+lava_climb,Scenes,standalone,lava_climb,,LavaClimb,InkRace,2,Reach the top before the lava rises,goal ink_race count gravity speed
+untie_knot,Geometry,standalone,untie_knot,,UntieKnot,,1,Follow the two gold ends,goal count radius speed
+vinyl_weather,Scenes,standalone,vinyl_weather,,VinylWeather,,1,Watch the rain hit the record,goal count speed rounds
+magnet_lift,Scenes,standalone,magnet_lift,,MagnetLift,,1,Lift both chains clear of the platform,goal count gravity speed
+kite_rescue,Scenes,standalone,kite_rescue,,KiteRescue,,1,Will the wind free the trapped kite?,goal count pull speed radius
+elevator_guess,Puzzles,standalone,elevator_guess,,ElevatorGuess,,1,Which elevator opens first?,goal arms rounds speed count radius
+tea_whale,Scenes,standalone,tea_whale,,TeaWhale,,1,What is hiding in the tea?,goal count speed radius spread
+arch_builder,Scenes,standalone,arch_builder,,ArchBuilder,,1,Build the arch before removing the support,goal arms count speed radius rows
+shadow_dance,Scenes,standalone,shadow_dance,,ShadowDance,FutureMirror,2,Which one moves first?,goal future_mirror count rounds speed spread radius
+melting_clock,Scenes,standalone,melting_clock,,MeltingClock,,1,Watch the clock slide over the edge,goal count speed spread pull
+conveyor_pick,Scenes,standalone,conveyor_pick,,ConveyorPick,,1,Which parcel will the robot lift?,goal count speed spread radius
+edge_rescue,Scenes,standalone,edge_rescue,,EdgeRescue,,1,Will the cat save the mug?,goal count speed spread gravity
+signal_lock,Reveal,standalone,signal_lock,,SignalLock,,1,Which signal is hiding in the static?,goal count speed spread inscription
+wax_pool,Scenes,standalone,wax_pool,,WaxPool,,1,Watch the wax collect below each flame,goal count speed spread
+ice_trail,Scenes,standalone,ice_trail,,IceTrail,,1,Under the Ice,goal count speed rounds spread
+island_rise,Scenes,standalone,island_rise,,IslandRise,,1,Volcanic Island,goal count speed spread
+count_sheep,Scenes,standalone,count_sheep,,CountSheep,,1,Counting Sheep,goal count speed rounds spread
+float_room,Scenes,standalone,float_room,,FloatRoom,,1,Weightless Room,goal count speed spread
+join_drops,Scenes,standalone,join_drops,,JoinDrops,,1,Two Drops Meet,goal count radius spread speed
+balloon_release,Scenes,standalone,balloon_release,,Balloon,,1,One Breath Too Many,goal count spread speed
+noodle_pull,Scenes,standalone,noodle_pull,,Noodle,,1,"Tiny Chef, Giant Noodle",goal count speed rounds
+crab_shelter,Scenes,standalone,crab_shelter,,CrabShelter,,1,Can the Crab Hide?,goal count arms speed
+globe_escape,Scenes,standalone,globe_escape,,GlobeEscape,,1,Snow Globe Jailbreak,goal count speed spread
+stripe_keys,Scenes,standalone,stripe_keys,,StripeKeys,,1,Who Stole the Stripes?,goal count speed
+moon_mail,Scenes,standalone,moon_mail,,MoonMail,,1,The Moon Has Mail,goal count speed rounds
+split_face,Scenes,standalone,split_face,,SplitFace,,1,Two Halves of a Face,goal count rounds speed
+ladder_loop,Scenes,standalone,ladder_loop,,LadderLoop,,1,The Impossible Ladder,goal count tiles speed
+tree_age,Scenes,standalone,tree_age,,TreeAge,,1,Rings in the Wood,goal count speed spread
+wish_lamp,Scenes,standalone,wish_lamp,,WishLamp,,1,One Last Wish,goal count speed rounds
+ant_bridge,Scenes,standalone,ant_bridge,,AntBridge,,1,A Bridge of Ants,goal count speed rounds
+theater,Scenes,standalone,theater,,Theater,,1,The Theater Is Empty,goal count tiles speed
+fibonacci_light,Scenes,standalone,fibonacci_light,,LightSequence,,20,Grow the light sequence and converge in sync,goal count speed spread rounds light_path

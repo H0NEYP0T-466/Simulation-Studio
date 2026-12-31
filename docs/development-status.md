@@ -545,3 +545,7 @@ Production builds, 84 focused Vitest tests, ten Python tests, six Playwright tes
 ## Library audit · 31 December 2026 PKT
 
 [Results and reproduction steps](quality-audit.md) cover 300 defaults, 1,091 recipes, a corrected burst timing, six seed fixes and a CLI MP4 export.
+
+## Catalog consolidation · 1 January 2027 PKT
+
+[Design review](template-consolidation.md) covers 300 designs and 1,091 recipe configurations. The gallery now presents 173 entries. Verified the grouped CLI and schema, a real Tower Duel export, five browser switching and undo paths, and 147 targeted simulation comparisons. Use npm test to restrict Vitest discovery to the active packages directory.

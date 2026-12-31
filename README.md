@@ -1,6 +1,6 @@
 <h1 align="center"><img src="docs/assets/banner.svg" width="100%" alt="Simulation Studio — seeded physics videos"></h1>
 
-<p align="center"><a href="packages/contract.json"><img src="docs/assets/studio-0.svg" alt="300 templates"></a> <a href="packages/review.json"><img src="docs/assets/studio-1.svg" alt="1091 recipes"></a> <a href="AGENTS.md"><img src="docs/assets/studio-2.svg" alt="Local CLI"></a> <a href="docs/licensing.md"><img src="docs/assets/studio-3.svg" alt="License"></a> </p>
+<p align="center"><a href="packages/contract.json"><img src="docs/assets/studio-0.svg" alt="300 designs"></a> <a href="packages/review.json"><img src="docs/assets/studio-1.svg" alt="1091 recipes"></a> <a href="AGENTS.md"><img src="docs/assets/studio-2.svg" alt="Local CLI"></a> <a href="docs/licensing.md"><img src="docs/assets/studio-3.svg" alt="License"></a> </p>
 
 Local physics video production in a browser. Edit a seeded scene, play or scrub it, save a project, and submit a job to a separate Python worker. The studio runs without a model or cloud account.
 
@@ -10,7 +10,7 @@ Local physics video production in a browser. Edit a seeded scene, play or scrub 
 
 **[Download the 12-second demo](docs/assets/burst.mp4)** · Four paddles split the marbles until the chamber bursts. This preview is a silent, reduced-size copy of a Studio export.
 
-The gallery includes 300 templates and 1,091 reviewed recipes. Enter a reviewed cut ID such as A004-1 to apply its settings, or run `./simstudio produce --reference A004-1 --json` with the service and worker running. See [visual review](docs/archive/visual-review.md) for coverage and CLI production. Filter by category or search the reference field for A101 studio or B305. See [archive coverage](docs/archive/README.md) for the inventory, method and open concepts.
+The gallery has [173 entries](docs/template-consolidation.md) covering 300 designs. The reference library includes 1,091 reviewed recipes. Enter a reviewed cut ID such as A004-1 to apply its settings, or run `./simstudio produce --reference A004-1 --json` with the service and worker running. See [visual review](docs/archive/visual-review.md) for coverage and CLI production. Filter by category or search the reference field for A101 studio or B305. See [archive coverage](docs/archive/README.md) for the inventory, method and open concepts.
 
 New templates open in **Dynamic** mode. Change the seed to draw new questions or vary motion and settings. For older projects, select **Variation → Dynamic** to opt in. See [creating a series without repeating answers](docs/variation.md) for the editor, CLI and batch controls.
 

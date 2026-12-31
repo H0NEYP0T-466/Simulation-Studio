@@ -129,6 +129,18 @@ For eight examples through 112, run `./simstudio produce --folder A111-A112,B111
 
 Use `./simstudio produce --folder A113,B113 --width 270 --height 480 --fps 24 --json` with a running API and worker to render four rules. In the editor, search A113-7 and change Eye pairs to set the answer. B113 and B103 share one rule. Search either ID in storage/productions/review.html after `./simstudio templates review-page --json`.
 
+### Discover and select grouped templates
+
+Start with the compact catalog. A standalone entry goes directly into --template. When an entry has choices, use its ID with one choice key as --variant. Inspect that design before choosing parameters. The following sequence renders a small vertical video.
+
+```sh
+./simstudio templates list --grouped --json
+./simstudio templates schema descent_race --variant duel --brief --json
+./simstudio produce --template descent_race --variant duel --seed 42 --width 270 --height 480 --fps 24 --output storage/group-smoke --json
+```
+
+Use the [design ledger](docs/template-audit.csv) for individual IDs and the [consolidation guide](docs/template-consolidation.md) for grouping decisions.
+
 ### Machine and demolition families
 
 Use `./simstudio templates families --json` to discover grouped choices. The flat list still includes every concrete design for replay. Choose one family per pinned variant.

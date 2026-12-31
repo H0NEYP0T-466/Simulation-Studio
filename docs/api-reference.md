@@ -90,3 +90,7 @@ The schema endpoint and editor use the same named controls. Choose an exact cut 
 The new `pixel_cuts` template exposes cut_subject, cut_pattern, cut_grid and rounds. The four grid widths are strings. The pool has six landmarks, five car models and four animals. Each step adds one row or column. The final frame shows the original illustration. To vary a reviewed cut automatically, override the subject with a group or Seeded.
 
 The CLI command `simstudio resume PATH/manifest.json --json` polls existing IDs and downloads verified files. It requires the runtime fingerprint recorded by produce and does not resubmit a batch. A failed job still requires an explicit retry.
+
+## Compact gallery
+
+GET `/api/v1/templates?grouped=true` returns gallery entries in display order. For a family, read the selector label and choices, then send the family ID in templates and one design ID in variant to the generation endpoint. For a standalone ID omit variant. GET `/api/v1/templates` retains the full concrete list for existing clients.
