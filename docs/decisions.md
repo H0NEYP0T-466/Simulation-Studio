@@ -1,5 +1,5 @@
 # Discovery
-Read-only sample under ~/Obsidian/~Honeypot/{videos,videos2}/360. File counts include remakes, QA and references. 431 source Python files mention ffmpeg. This is a targeted audit, not verification of all videos.
+Read-only sample from both original video collections. File counts include remakes, QA and references. 431 source Python files mention ffmpeg. This is a targeted audit, not verification of all videos.
 
 * videos/360/308-concentric-iris-slicing-blades/source/simulate_from_html.js uses 4 substeps at 60 Hz, a seeded integer mixer, grid pairs, radial projection, velocity impulses and gated sparks. The iris splits into twins up to 720 bodies. Adapt the RNG and wall projection directly with configurable restitution. Keep the event gating. No grid needed for independent tracers.
 * Its render_video_308.py consumes sim_data.json, composites sprites, masked glow and HUD, synthesizes decaying partials and pipes raw frames. metadata.md, publish.md and QA sit beside final.mp4. Avoid duplicate scene code and potentially large frame histories.

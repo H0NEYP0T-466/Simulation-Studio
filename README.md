@@ -1,14 +1,16 @@
 <h1 align="center"><img src="docs/assets/banner.svg" width="100%" alt="Simulation Studio — seeded physics videos"></h1>
 
-<p align="center"><a href="packages/contract.json"><img src="docs/assets/studio-0.svg" alt="300 designs"></a> <a href="packages/review.json"><img src="docs/assets/studio-1.svg" alt="1091 recipes"></a> <a href="AGENTS.md"><img src="docs/assets/studio-2.svg" alt="Local CLI"></a> <a href="docs/licensing.md"><img src="docs/assets/studio-3.svg" alt="License"></a> </p>
+<p align="center"><a href="packages/contract.json"><img src="docs/assets/studio-0.svg" alt="300 designs"></a> <a href="packages/review.json"><img src="docs/assets/studio-1.svg" alt="1091 recipes"></a> <a href="AGENTS.md"><img src="docs/assets/studio-2.svg" alt="Local CLI"></a> <a href="LICENSE"><img src="docs/assets/studio-3.svg" alt="MIT License"></a> </p>
 
-Local physics video production in a browser. Edit a seeded scene, play or scrub it, save a project, and submit a job to a separate Python worker. The studio runs without a model or cloud account.
+Turn a seeded physics scene into a vertical video from the browser editor or CLI, with local rendering and no model or cloud account.
 
 [Requirements](#requirements) · [Start on Linux](#start-on-linux) · [Dependencies](#dependencies) · [API](docs/api-reference.md) · [Quality audit](docs/quality-audit.md)
 
 [![Marbles multiply, burst out of the chamber and settle](docs/assets/burst.jpg)](docs/assets/burst.mp4)
 
 **[Download the 12-second demo](docs/assets/burst.mp4)** · Four paddles split the marbles until the chamber bursts. This preview is a silent, reduced-size copy of a Studio export.
+
+![Tower Duel in the editor with a two-lane preview, timeline and physics controls](docs/assets/editor.png)
 
 The gallery has [173 entries](docs/template-consolidation.md) covering 300 designs. The reference library includes 1,091 reviewed recipes. Enter a reviewed cut ID such as A004-1 to apply its settings, or run `./simstudio produce --reference A004-1 --json` with the service and worker running. See [visual review](docs/archive/visual-review.md) for coverage and CLI production. Filter by category or search the reference field for A101 studio or B305. See [archive coverage](docs/archive/README.md) for the inventory, method and open concepts.
 
@@ -52,6 +54,10 @@ From a second terminal in the checkout, run the command below. It waits for the 
 ./simstudio produce --reference B060-1 --seed 42 --output storage/demo --json
 ```
 
+For a smaller test, add `--width 270 --height 480 --fps 24`. The CLI writes the video, scene JSON, QA report and a manifest under the chosen output directory. Open the MP4 and check the QA file for `"passed": true`.
+
+Jobs, settings and exports live under `storage/local` by default. Keep the API on localhost. See [support](SUPPORT.md) if the worker stalls or Chromium fails to start.
+
 ## Automate
 
 ```sh
@@ -85,9 +91,24 @@ Read [architecture](docs/architecture.md), [decisions and source audit](docs/dec
 
 With `make start` running, `./simstudio produce --folder A045 --json` makes three videos from five reviewed cuts. It selects one preset per distinct activity. For a small test use `--width 270 --height 480 --fps 24`. Add `--preflight-only` to inspect the exact settings and goals before spending time on video encoding. See [the cut ledger guide](docs/archive/visual-review.md).
 
+## Project layout
+
+| Path | What lives here |
+| --- | --- |
+| [frontend/src](frontend/src) | Gallery, editor, preview, timeline and queue |
+| [packages](packages) | Shared TypeScript runtime, simulation mechanics and recipe registry |
+| [backend](backend) | Scene validation, FastAPI routes, SQLite jobs, encoding and QA |
+| [cli.py](cli.py) | Commands used by creators and agents |
+| [tests](tests) | API, production and browser workflows |
+| [docs](docs) | Architecture, operational guides and audit evidence |
+
 ## Dependencies
 
-<p align="center"><a href="https://www.npmjs.com/package/react"><img src="docs/assets/deps-0.svg" alt="React 19"></a> <a href="https://pypi.org/project/fastapi/"><img src="docs/assets/deps-1.svg" alt="FastAPI 0.168.1"></a> <a href="https://pypi.org/project/playwright/"><img src="docs/assets/deps-2.svg" alt="Playwright 1.64.1"></a> <a href="package.json"><img src="docs/assets/deps-3.svg" alt="Vitest"></a> </p>
+<p align="center"><a href="https://www.npmjs.com/package/react"><img src="docs/assets/deps-0.svg" alt="React ^19"></a> <a href="https://pypi.org/project/fastapi/"><img src="docs/assets/deps-1.svg" alt="FastAPI 0.168.1"></a> <a href="https://pypi.org/project/playwright/"><img src="docs/assets/deps-2.svg" alt="Playwright 1.64.1"></a> </p>
+
+<p align="center"><a href="https://www.npmjs.com/package/vitest"><img src="docs/assets/deps-3.svg" alt="Vitest 4.1.10"></a> <a href="https://www.npmjs.com/package/vite"><img src="docs/assets/deps-4.svg" alt="Vite 8.2.2"></a> <a href="https://pypi.org/project/pytest/"><img src="docs/assets/deps-5.svg" alt="pytest 9.2.0"></a></p>
+
+The first row covers runtime packages and the second covers build and test tools. Chromium and FFmpeg run separately. No optional AI provider is required. See the [npm lockfile](package-lock.json) and [Python pins](requirements.txt) for resolved versions.
 
 | Direct dependency | Version | Use |
 |---|---|---|
@@ -131,8 +152,8 @@ With `make start` running, `./simstudio produce --folder A045 --json` makes thre
 | [ruff](https://pypi.org/project/ruff/) | 0.17.8 | Development |
 | [mypy](https://pypi.org/project/mypy/) | 2.5.0 | Development |
 
-See the [dependency inventory](docs/dependency-inventory.json) and [third-party notices](docs/licensing.md). The project has no open-source license.
+See the [dependency inventory](docs/dependency-inventory.json) and [third-party notices](docs/licensing.md). Simulation Studio uses the [MIT License](LICENSE).
 
-[Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Troubleshooting](docs/operations.md)
+[Contributing](CONTRIBUTING.md) · [Support](SUPPORT.md) · [Security](SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Citation](CITATION.cff) · [License](LICENSE)
 
 <p align="center">Made with 💜 by <a href="https://github.com/H0NEYP0T-466">H0NEYP0T-466</a></p>

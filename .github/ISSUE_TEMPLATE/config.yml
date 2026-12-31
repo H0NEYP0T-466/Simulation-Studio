@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Setup and rendering support
+    url: https://github.com/H0NEYP0T-466/Simulation-Studio/blob/master/SUPPORT.md
+    about: Check service startup, browser installation, queue progress and missing endings.
+  - name: Report a security concern privately
+    url: https://github.com/H0NEYP0T-466/Simulation-Studio/security/policy
+    about: Read the private reporting instructions before sharing sensitive details.
